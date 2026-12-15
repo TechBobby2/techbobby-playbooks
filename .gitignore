@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-results/
+# the truncation playbook ships its recorded JSON because a test reads it
+playbooks/*/*/results/*.json
+!playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 nginx-src/
 docs/
