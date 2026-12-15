@@ -1,0 +1,13 @@
+slug: nginx-499-vs-408-which-side-ended-the-connection
+category: http
+article_url: https://techbobby.com/nginx-499-vs-408-which-side-ended-the-connection/
+date: 2026-12-15
+python: "3.11+"
+tests_count: 33
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118
+  cpus: 4
+  nginx_source: release-1.27.3

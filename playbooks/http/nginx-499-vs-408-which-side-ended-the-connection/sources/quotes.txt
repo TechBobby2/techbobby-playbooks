@@ -1,0 +1,143 @@
+# The quoted lines
+
+## header_timeout - nginx documentation, client_header_timeout
+https://nginx.org/en/docs/http/ngx_http_core_module.html#client_header_timeout
+    Defines a timeout for reading client request header. If a client does not transmit the entire header within this time, the request is terminated with the 408 (Request Time-out) error.
+
+## body_timeout - nginx documentation, client_body_timeout
+https://nginx.org/en/docs/http/ngx_http_core_module.html#client_body_timeout
+    The timeout is set only for a period between two successive read operations, not for the transmission of the whole request body. If a client does not transmit anything within this time, the request is terminated with the 408 (Request Time-out) error.
+
+## send_timeout - nginx documentation, send_timeout
+https://nginx.org/en/docs/http/ngx_http_core_module.html#send_timeout
+    Sets a timeout for transmitting a response to the client. The timeout is set only between two successive write operations, not for the transmission of the whole response. If the client does not receive anything within this time, the connection is closed.
+
+## client_abort - nginx documentation, proxy_ignore_client_abort
+https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_ignore_client_abort
+    Determines whether the connection with a proxied server should be closed when a client closes the connection without waiting for a response.
+
+## read_timeout - nginx documentation, proxy_read_timeout
+https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout
+    Defines a timeout for reading a response from the proxied server. The timeout is set only between two successive read operations, not for the transmission of the whole response. If the proxied server does not transmit anything within this time, the connection is closed.
+
+## status_499 - ngx_http_request.h, line 135
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.h
+    #define NGX_HTTP_CLIENT_CLOSED_REQUEST     499
+
+## status_408 - ngx_http_request.h, line 97
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.h
+    #define NGX_HTTP_REQUEST_TIME_OUT          408
+
+## no_page - ngx_http_special_response.c, line 399
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_special_response.c
+    ngx_null_string,                     /* 499, client has closed connection */
+
+## error_page - ngx_http_core_module.c, line 4916
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_core_module.c#L4916
+    if (err->status == NGX_ERROR || err->status == 499) {
+
+## invalid_value - ngx_http_core_module.c, line 4917
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_core_module.c#L4917
+    ngx_conf_log_error(NGX_LOG_EMERG, cf, 0,
+                                   "invalid value \"%V\"", &value[i]);
+
+## upstream_abort - ngx_http_upstream.c, line 1532
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_upstream.c#L1532
+    "client prematurely closed connection, "
+                          "so upstream connection is closed too"
+
+## header_eof - ngx_http_request.c, line 1594
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L1594
+    if (n == 0) {
+            ngx_log_error(NGX_LOG_INFO, c->log, 0,
+                          "client prematurely closed connection");
+        }
+    
+        if (n == 0 || n == NGX_ERROR) {
+            c->error = 1;
+            c->log->action = "reading client request headers";
+
+## header_eof_status - ngx_http_request.c, line 1603
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L1603
+    ngx_http_finalize_request(r, NGX_HTTP_BAD_REQUEST);
+
+## body_eof - ngx_http_request_body.c, line 386
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request_body.c#L386
+    if (n == 0) {
+                    ngx_log_error(NGX_LOG_INFO, c->log, 0,
+                                  "client prematurely closed connection");
+                }
+    
+                if (n == 0 || n == NGX_ERROR) {
+                    c->error = 1;
+                    return NGX_HTTP_BAD_REQUEST;
+
+## no_request - ngx_http_request.c, line 808
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L808
+    ngx_log_error(NGX_LOG_INFO, c->log, 0, "client closed connection");
+        ngx_http_close_connection(c);
+
+## wait_timeout - ngx_http_request.c, line 384
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L384
+    ngx_log_error(NGX_LOG_INFO, c->log, NGX_ETIMEDOUT, "client timed out");
+            ngx_http_close_connection(c);
+
+## writer_timeout - ngx_http_request.c, line 2879
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L2879
+    ngx_http_finalize_request(r, NGX_HTTP_REQUEST_TIME_OUT);
+
+## terminate_rule - ngx_http_request.c, line 2699
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L2699
+    if (rc > 0 && (mr->headers_out.status == 0 || mr->connection->sent == 0)) {
+            mr->headers_out.status = rc;
+        }
+
+## free_rule - ngx_http_request.c, line 3740
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L3740
+    if (rc > 0 && (r->headers_out.status == 0 || r->connection->sent == 0)) {
+            r->headers_out.status = rc;
+        }
+
+## sent_reset - ngx_http_request.c, line 3435
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L3435
+    c->sent = 0;
+        c->destroyed = 0;
+    
+        ngx_del_timer(rev);
+    
+        rev->handler = ngx_http_process_request_line;
+
+## sending_timeout - ngx_http_upstream.c, line 3691
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_upstream.c#L3691
+    c->log->action = "sending to client";
+    
+        if (wev->timedout) {
+            c->timedout = 1;
+            ngx_connection_error(c, NGX_ETIMEDOUT, "client timed out");
+            ngx_http_upstream_finalize_request(r, u, NGX_HTTP_REQUEST_TIME_OUT);
+            return;
+        }
+
+## test_reading_499 - ngx_http_request.c, line 3091
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/ngx_http_request.c#L3091
+    ngx_log_error(NGX_LOG_INFO, c->log, err,
+                      "client prematurely closed connection");
+    
+        ngx_http_finalize_request(r, NGX_HTTP_CLIENT_CLOSED_REQUEST);
+
+## h2_stream - v2/ngx_http_v2.c, line 3773
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/v2/ngx_http_v2.c#L3773
+    "client prematurely closed stream");
+
+## rfc_408 - RFC 9110, section 15.5.9
+https://www.rfc-editor.org/rfc/rfc9110.txt#section-15.5.9
+    The 408 (Request Timeout) status code indicates that the server did not receive a complete request message within the time that it was prepared to wait. If the client has an outstanding request in transit, it MAY repeat that request. If the current connection is not usable (e.g., as it would be in HTTP/1.1 because request delimitation is lost), a new connection will be used.
+
+## rfc_close - RFC 9112, section 9.6
+https://www.rfc-editor.org/rfc/rfc9112.txt#section-9.6
+    The "close" connection option is defined as a signal that the sender will close this connection after completion of the response. A sender SHOULD send a Connection header field (Section 7.6.1 of [HTTP]) containing the "close" connection option when it intends to close a connection. For example, Connection: close as a request header field indicates that this is the last request that the client will send on this connection, while in a response, the same field indicates that the server is going to close this connection after the response message is complete. Note that the field name "Close" is reserved, since using that name as a header field might conflict with the "close" connection option. A client that sends a "close" connection option MUST NOT send further requests on that connection (after the one containing the "close") and MUST close the connection after reading the final response message corresponding to this request. A server that receives a "close" connection option MUST initiate closure of the connection (see below) after it sends the final response to the request that contained the "close" connection option. The server SHOULD send a "close" connection option in its final response on that connection. The server MUST NOT process any further requests received on that connection. A server that sends a "close" connection option MUST initiate closure of the connection (see below) after it sends the response containing the "close" connection option. The server MUST NOT process any further requests received on that connection. A client that receives a "close" connection option MUST cease sending requests on that connection and close the connection after reading the response message containing the "close" connection option; if additional pipelined requests had been sent on the connection, the client SHOULD NOT assume that they will be processed by the server. If a server performs an immediate close of a TCP connection, there is a significant risk that the client will not be able to read the last HTTP response. If the server receives additional data from the client on a fully closed connection, such as another request sent by the client before receiving the server's response, the server's TCP stack will send a reset packet to the client; unfortunately, the reset packet might erase the client's unacknowledged input buffers before they can be read and interpreted by the client's HTTP parser. To avoid the TCP reset problem, servers typically close a connection in stages. First, the server performs a half-close by closing only the write side of the read/write connection. The server then continues to read from the connection until it receives a corresponding close by the client, or until the server is reasonably certain that its own TCP stack has received the client's acknowledgement of the packet(s) containing the server's last response. Finally, the server fully closes the connection. It is unknown whether the reset problem is exclusive to TCP or might also be found in other transport connection protocols. Note that a TCP connection that is half-closed by the client does not delimit a request message, nor does it imply that the client is no longer interested in a response. In general, transport signals cannot be relied upon to signal edge cases, since HTTP/1.1 is independent of transport.
+
+# The status registry: 75 codes, 499 present: False
+https://www.iana.org/assignments/http-status-codes/http-status-codes-1.csv
+# nginx source: github.com/nginx/nginx, release-1.27.3
+https://github.com/nginx/nginx/blob/release-1.27.3/src/http/
