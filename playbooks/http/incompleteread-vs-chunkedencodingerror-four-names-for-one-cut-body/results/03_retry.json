@@ -1,0 +1,816 @@
+{
+ "cases": {
+  "cl_short_fin": {
+   "requests default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', IncompleteRead(400 bytes read, 600 more expected))",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', IncompleteRead(400 bytes read, 600 more expected))",
+    "elapsed_ms": 0.9
+   },
+   "httpx default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (received 400 bytes, expected 1000)",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (received 400 bytes, expected 1000)",
+    "elapsed_ms": 8.0
+   },
+   "requests default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', IncompleteRead(400 bytes read, 600 more expected))",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', IncompleteRead(400 bytes read, 600 more expected))",
+    "elapsed_ms": 2.5
+   },
+   "httpx default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (received 400 bytes, expected 1000)",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (received 400 bytes, expected 1000)",
+    "elapsed_ms": 1.5
+   }
+  },
+  "cl_short_rst": {
+   "requests default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+    "elapsed_ms": 1.2
+   },
+   "httpx default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ReadError",
+    "message": "[Errno 104] Connection reset by peer",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ReadError",
+    "message": "[Errno 104] Connection reset by peer",
+    "elapsed_ms": 2.1
+   },
+   "requests default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+    "elapsed_ms": 1.5
+   },
+   "httpx default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ReadError",
+    "message": "[Errno 104] Connection reset by peer",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ReadError",
+    "message": "[Errno 104] Connection reset by peer",
+    "elapsed_ms": 1.4
+   }
+  },
+  "cl_stall": {
+   "requests default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ConnectionError",
+    "message": "HTTPConnectionPool(host='127.0.0.1', port=43095): Read timed out.",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ConnectionError",
+    "message": "HTTPConnectionPool(host='127.0.0.1', port=43095): Read timed out.",
+    "elapsed_ms": 1003.1
+   },
+   "httpx default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ReadTimeout",
+    "message": "timed out",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ReadTimeout",
+    "message": "timed out",
+    "elapsed_ms": 1003.8
+   },
+   "requests default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ConnectionError",
+    "message": "HTTPConnectionPool(host='127.0.0.1', port=43095): Read timed out.",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ConnectionError",
+    "message": "HTTPConnectionPool(host='127.0.0.1', port=43095): Read timed out.",
+    "elapsed_ms": 1004.3
+   },
+   "httpx default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ReadTimeout",
+    "message": "timed out",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ReadTimeout",
+    "message": "timed out",
+    "elapsed_ms": 1003.6
+   }
+  },
+  "chunk_no_last_fin": {
+   "requests default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "Response ended prematurely",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "Response ended prematurely",
+    "elapsed_ms": 2.0
+   },
+   "httpx default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+    "elapsed_ms": 1.7
+   },
+   "requests default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "Response ended prematurely",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "Response ended prematurely",
+    "elapsed_ms": 2.7
+   },
+   "httpx default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+    "elapsed_ms": 1.5
+   }
+  },
+  "chunk_bad_size": {
+   "requests default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: InvalidChunkLength(got length b'zz\\\\r\\\\n', 0 bytes read)\", InvalidChunkLength(got length b'zz\\r\\n', 0 bytes read))",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: InvalidChunkLength(got length b'zz\\\\r\\\\n', 0 bytes read)\", InvalidChunkLength(got length b'zz\\r\\n', 0 bytes read))",
+    "elapsed_ms": 1.5
+   },
+   "httpx default GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "illegal chunk header: bytearray(b'zz\\r\\n')",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 GET": {
+    "method": "GET",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "GET"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "illegal chunk header: bytearray(b'zz\\r\\n')",
+    "elapsed_ms": 1.9
+   },
+   "requests default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: InvalidChunkLength(got length b'zz\\\\r\\\\n', 0 bytes read)\", InvalidChunkLength(got length b'zz\\r\\n', 0 bytes read))",
+    "elapsed_ms": 0.0
+   },
+   "requests Retry(total=2) POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "ChunkedEncodingError",
+    "message": "(\"Connection broken: InvalidChunkLength(got length b'zz\\\\r\\\\n', 0 bytes read)\", InvalidChunkLength(got length b'zz\\r\\n', 0 bytes read))",
+    "elapsed_ms": 1.1
+   },
+   "httpx default POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "illegal chunk header: bytearray(b'zz\\r\\n')",
+    "elapsed_ms": 0.0
+   },
+   "httpx retries=2 POST": {
+    "method": "POST",
+    "runs": 5,
+    "arrivals": 1,
+    "arrivals_runs": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "stable": true,
+    "arrival_methods": [
+     "POST"
+    ],
+    "outcome": "raised",
+    "class": "RemoteProtocolError",
+    "message": "illegal chunk header: bytearray(b'zz\\r\\n')",
+    "elapsed_ms": 2.2
+   }
+  }
+ },
+ "runs_each": 5,
+ "note": "arrivals are counted at the origin, not in the client"
+}

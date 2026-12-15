@@ -1,0 +1,2151 @@
+{
+ "cells": {
+  "fin|h": {
+   "ending": "cl_short_fin",
+   "client": "http.client read()",
+   "kind": "short_body",
+   "class": "IncompleteRead",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": 400,
+   "partial_outer": 400,
+   "elapsed_ms": 0.5359309998311801,
+   "message": "IncompleteRead(400 bytes read, 600 more expected)",
+   "classes": [
+    "IncompleteRead"
+   ]
+  },
+  "fin|hamt": {
+   "ending": "cl_short_fin",
+   "client": "http.client read(64) loop",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5203609998716274,
+   "message": null,
+   "classes": []
+  },
+  "fin|rb": {
+   "ending": "cl_short_fin",
+   "client": "requests (buffered)",
+   "kind": "short_body",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": 400,
+   "partial_outer": null,
+   "elapsed_ms": 1.357731998723466,
+   "message": "('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', IncompleteRead(400 bytes read, 600 more expected))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "fin|rs": {
+   "ending": "cl_short_fin",
+   "client": "requests (streamed)",
+   "kind": "short_body",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": 384,
+   "partial": 400,
+   "partial_outer": null,
+   "elapsed_ms": 1.2519720003183465,
+   "message": "('Connection broken: IncompleteRead(400 bytes read, 600 more expected)', IncompleteRead(400 bytes read, 600 more expected))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "fin|xb": {
+   "ending": "cl_short_fin",
+   "client": "httpx (buffered)",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 8.966243000031682,
+   "message": "peer closed connection without sending complete message body (received 400 bytes, expected 1000)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "fin|xs": {
+   "ending": "cl_short_fin",
+   "client": "httpx (streamed)",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.234738000581274,
+   "message": "peer closed connection without sending complete message body (received 400 bytes, expected 1000)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "fin|xa": {
+   "ending": "cl_short_fin",
+   "client": "httpx AsyncClient",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 7.2234110011777375,
+   "message": "peer closed connection without sending complete message body (received 400 bytes, expected 1000)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "fin|ab": {
+   "ending": "cl_short_fin",
+   "client": "aiohttp (buffered)",
+   "kind": "short_body",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.023712000460364,
+   "message": "Response payload is not completed: <ContentLengthError: 400, message='Not enough data to satisfy content length header (received 400 of 1000 bytes).'>",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "fin|as": {
+   "ending": "cl_short_fin",
+   "client": "aiohttp (streamed)",
+   "kind": "short_body",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.0267819998261984,
+   "message": "Response payload is not completed: <ContentLengthError: 400, message='Not enough data to satisfy content length header (received 400 of 1000 bytes).'>",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "rst|h": {
+   "ending": "cl_short_rst",
+   "client": "http.client read()",
+   "kind": "reset",
+   "class": "ConnectionResetError",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.6483209999714745,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ConnectionResetError"
+   ]
+  },
+  "rst|hamt": {
+   "ending": "cl_short_rst",
+   "client": "http.client read(64) loop",
+   "kind": "reset",
+   "class": "ConnectionResetError",
+   "raised": 5,
+   "ok": 0,
+   "received": 384,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5473310011439025,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ConnectionResetError"
+   ]
+  },
+  "rst|rb": {
+   "ending": "cl_short_rst",
+   "client": "requests (buffered)",
+   "kind": "reset",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.2941519999003503,
+   "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "rst|rs": {
+   "ending": "cl_short_rst",
+   "client": "requests (streamed)",
+   "kind": "reset",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": 384,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.2157620003563352,
+   "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "rst|xb": {
+   "ending": "cl_short_rst",
+   "client": "httpx (buffered)",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.68354799906956,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "rst|xs": {
+   "ending": "cl_short_rst",
+   "client": "httpx (streamed)",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.916747000606847,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "rst|xa": {
+   "ending": "cl_short_rst",
+   "client": "httpx AsyncClient",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.628080000155023,
+   "message": "",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "rst|ab": {
+   "ending": "cl_short_rst",
+   "client": "aiohttp (buffered)",
+   "kind": "reset",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8417910012212815,
+   "message": "Response payload is not completed: <ContentLengthError: 400, message='Not enough data to satisfy content length header (received 400 of 1000 bytes).'>. ConnectionResetError(104, 'Connection reset by peer')",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "rst|as": {
+   "ending": "cl_short_rst",
+   "client": "aiohttp (streamed)",
+   "kind": "reset",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8667510010127444,
+   "message": "Response payload is not completed: <ContentLengthError: 400, message='Not enough data to satisfy content length header (received 400 of 1000 bytes).'>. ConnectionResetError(104, 'Connection reset by peer')",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "stall|h": {
+   "ending": "cl_stall",
+   "client": "http.client read()",
+   "kind": "stalled",
+   "class": "TimeoutError",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1002.1596139995381,
+   "message": "timed out",
+   "classes": [
+    "TimeoutError"
+   ]
+  },
+  "stall|hamt": {
+   "ending": "cl_stall",
+   "client": "http.client read(64) loop",
+   "kind": "stalled",
+   "class": "TimeoutError",
+   "raised": 5,
+   "ok": 0,
+   "received": 384,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1002.0821329999308,
+   "message": "timed out",
+   "classes": [
+    "TimeoutError"
+   ]
+  },
+  "stall|rb": {
+   "ending": "cl_stall",
+   "client": "requests (buffered)",
+   "kind": "stalled",
+   "class": "ConnectionError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1003.0379239997274,
+   "message": "HTTPConnectionPool(host='127.0.0.1', port=37669): Read timed out.",
+   "classes": [
+    "ConnectionError"
+   ]
+  },
+  "stall|rs": {
+   "ending": "cl_stall",
+   "client": "requests (streamed)",
+   "kind": "stalled",
+   "class": "ConnectionError",
+   "raised": 5,
+   "ok": 0,
+   "received": 384,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1003.061665000132,
+   "message": "HTTPConnectionPool(host='127.0.0.1', port=37669): Read timed out.",
+   "classes": [
+    "ConnectionError"
+   ]
+  },
+  "stall|xb": {
+   "ending": "cl_stall",
+   "client": "httpx (buffered)",
+   "kind": "stalled",
+   "class": "ReadTimeout",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1007.524550999733,
+   "message": "timed out",
+   "classes": [
+    "ReadTimeout"
+   ]
+  },
+  "stall|xs": {
+   "ending": "cl_stall",
+   "client": "httpx (streamed)",
+   "kind": "stalled",
+   "class": "ReadTimeout",
+   "raised": 5,
+   "ok": 0,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1007.290361001651,
+   "message": "timed out",
+   "classes": [
+    "ReadTimeout"
+   ]
+  },
+  "stall|xa": {
+   "ending": "cl_stall",
+   "client": "httpx AsyncClient",
+   "kind": "stalled",
+   "class": "ReadTimeout",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1009.1982940011803,
+   "message": "",
+   "classes": [
+    "ReadTimeout"
+   ]
+  },
+  "stall|ab": {
+   "ending": "cl_stall",
+   "client": "aiohttp (buffered)",
+   "kind": "stalled",
+   "class": "TimeoutError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1002.4065439993137,
+   "message": "",
+   "classes": [
+    "TimeoutError"
+   ]
+  },
+  "stall|as": {
+   "ending": "cl_stall",
+   "client": "aiohttp (streamed)",
+   "kind": "stalled",
+   "class": "TimeoutError",
+   "raised": 5,
+   "ok": 0,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1001.7326830002276,
+   "message": "",
+   "classes": [
+    "TimeoutError"
+   ]
+  },
+  "exact|h": {
+   "ending": "cl_exact",
+   "client": "http.client read()",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5635400011669844,
+   "message": null,
+   "classes": []
+  },
+  "exact|hamt": {
+   "ending": "cl_exact",
+   "client": "http.client read(64) loop",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.3091609996772604,
+   "message": null,
+   "classes": []
+  },
+  "exact|rb": {
+   "ending": "cl_exact",
+   "client": "requests (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8223810000345111,
+   "message": null,
+   "classes": []
+  },
+  "exact|rs": {
+   "ending": "cl_exact",
+   "client": "requests (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8304510010930244,
+   "message": null,
+   "classes": []
+  },
+  "exact|xb": {
+   "ending": "cl_exact",
+   "client": "httpx (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.0530879998405,
+   "message": null,
+   "classes": []
+  },
+  "exact|xs": {
+   "ending": "cl_exact",
+   "client": "httpx (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.613106999386218,
+   "message": null,
+   "classes": []
+  },
+  "exact|xa": {
+   "ending": "cl_exact",
+   "client": "httpx AsyncClient",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.479449999460485,
+   "message": null,
+   "classes": []
+  },
+  "exact|ab": {
+   "ending": "cl_exact",
+   "client": "aiohttp (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5350709998310776,
+   "message": null,
+   "classes": []
+  },
+  "exact|as": {
+   "ending": "cl_exact",
+   "client": "aiohttp (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.6251509985304438,
+   "message": null,
+   "classes": []
+  },
+  "no_last|h": {
+   "ending": "chunk_no_last_fin",
+   "client": "http.client read()",
+   "kind": "short_body",
+   "class": "IncompleteRead",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": 300,
+   "partial_outer": 300,
+   "elapsed_ms": 0.4066500005137641,
+   "message": "IncompleteRead(300 bytes read)",
+   "classes": [
+    "IncompleteRead"
+   ]
+  },
+  "no_last|hamt": {
+   "ending": "chunk_no_last_fin",
+   "client": "http.client read(64) loop",
+   "kind": "short_body",
+   "class": "IncompleteRead",
+   "raised": 5,
+   "ok": 0,
+   "received": 256,
+   "partial": 44,
+   "partial_outer": 44,
+   "elapsed_ms": 0.538890999450814,
+   "message": "IncompleteRead(44 bytes read)",
+   "classes": [
+    "IncompleteRead"
+   ]
+  },
+  "no_last|rb": {
+   "ending": "chunk_no_last_fin",
+   "client": "requests (buffered)",
+   "kind": "short_body",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.1046510007872712,
+   "message": "Response ended prematurely",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "no_last|rs": {
+   "ending": "chunk_no_last_fin",
+   "client": "requests (streamed)",
+   "kind": "short_body",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.9848609988694079,
+   "message": "Response ended prematurely",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "no_last|xb": {
+   "ending": "chunk_no_last_fin",
+   "client": "httpx (buffered)",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.44319900109258,
+   "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "no_last|xs": {
+   "ending": "chunk_no_last_fin",
+   "client": "httpx (streamed)",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.887107001195545,
+   "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "no_last|xa": {
+   "ending": "chunk_no_last_fin",
+   "client": "httpx AsyncClient",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.835129999672063,
+   "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "no_last|ab": {
+   "ending": "chunk_no_last_fin",
+   "client": "aiohttp (buffered)",
+   "kind": "short_body",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8046610000747023,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "no_last|as": {
+   "ending": "chunk_no_last_fin",
+   "client": "aiohttp (streamed)",
+   "kind": "short_body",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7689710000704508,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "no_last_rst|h": {
+   "ending": "chunk_no_last_rst",
+   "client": "http.client read()",
+   "kind": "reset",
+   "class": "ConnectionResetError",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.49304099957225844,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ConnectionResetError"
+   ]
+  },
+  "no_last_rst|hamt": {
+   "ending": "chunk_no_last_rst",
+   "client": "http.client read(64) loop",
+   "kind": "reset",
+   "class": "ConnectionResetError",
+   "raised": 5,
+   "ok": 0,
+   "received": 256,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.47565099885105155,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ConnectionResetError"
+   ]
+  },
+  "no_last_rst|rb": {
+   "ending": "chunk_no_last_rst",
+   "client": "requests (buffered)",
+   "kind": "reset",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.1111109997727908,
+   "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "no_last_rst|rs": {
+   "ending": "chunk_no_last_rst",
+   "client": "requests (streamed)",
+   "kind": "reset",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.0022210008173715,
+   "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "no_last_rst|xb": {
+   "ending": "chunk_no_last_rst",
+   "client": "httpx (buffered)",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.253207998975995,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "no_last_rst|xs": {
+   "ending": "chunk_no_last_rst",
+   "client": "httpx (streamed)",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.0152280000475,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "no_last_rst|xa": {
+   "ending": "chunk_no_last_rst",
+   "client": "httpx AsyncClient",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.925530999069451,
+   "message": "",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "no_last_rst|ab": {
+   "ending": "chunk_no_last_rst",
+   "client": "aiohttp (buffered)",
+   "kind": "reset",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.0872719994949875,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>. ConnectionResetError(104, 'Connection reset by peer')",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "no_last_rst|as": {
+   "ending": "chunk_no_last_rst",
+   "client": "aiohttp (streamed)",
+   "kind": "reset",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.1089420004282147,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>. ConnectionResetError(104, 'Connection reset by peer')",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "mid|h": {
+   "ending": "chunk_mid_fin",
+   "client": "http.client read()",
+   "kind": "short_body",
+   "class": "IncompleteRead",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": 200,
+   "partial_outer": 0,
+   "elapsed_ms": 0.5691810001735575,
+   "message": "IncompleteRead(0 bytes read)",
+   "classes": [
+    "IncompleteRead"
+   ]
+  },
+  "mid|hamt": {
+   "ending": "chunk_mid_fin",
+   "client": "http.client read(64) loop",
+   "kind": "short_body",
+   "class": "IncompleteRead",
+   "raised": 5,
+   "ok": 0,
+   "received": 192,
+   "partial": 8,
+   "partial_outer": 0,
+   "elapsed_ms": 0.580641000851756,
+   "message": "IncompleteRead(0 bytes read)",
+   "classes": [
+    "IncompleteRead"
+   ]
+  },
+  "mid|rb": {
+   "ending": "chunk_mid_fin",
+   "client": "requests (buffered)",
+   "kind": "short_body",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": 200,
+   "partial_outer": null,
+   "elapsed_ms": 1.2204019985802006,
+   "message": "('Connection broken: IncompleteRead(200 bytes read, 300 more expected)', IncompleteRead(200 bytes read, 300 more expected))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "mid|rs": {
+   "ending": "chunk_mid_fin",
+   "client": "requests (streamed)",
+   "kind": "short_body",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": 192,
+   "partial": 8,
+   "partial_outer": null,
+   "elapsed_ms": 1.0728519991971552,
+   "message": "('Connection broken: IncompleteRead(8 bytes read, 56 more expected)', IncompleteRead(8 bytes read, 56 more expected))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "mid|xb": {
+   "ending": "chunk_mid_fin",
+   "client": "httpx (buffered)",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.581798001003335,
+   "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "mid|xs": {
+   "ending": "chunk_mid_fin",
+   "client": "httpx (streamed)",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": 200,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.238907999228104,
+   "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "mid|xa": {
+   "ending": "chunk_mid_fin",
+   "client": "httpx AsyncClient",
+   "kind": "short_body",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 7.044260000839131,
+   "message": "peer closed connection without sending complete message body (incomplete chunked read)",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "mid|ab": {
+   "ending": "chunk_mid_fin",
+   "client": "aiohttp (buffered)",
+   "kind": "short_body",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8206919992517214,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "mid|as": {
+   "ending": "chunk_mid_fin",
+   "client": "aiohttp (streamed)",
+   "kind": "short_body",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 200,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5871009998372756,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "mid_rst|h": {
+   "ending": "chunk_mid_rst",
+   "client": "http.client read()",
+   "kind": "reset",
+   "class": "ConnectionResetError",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.2928100002463907,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ConnectionResetError"
+   ]
+  },
+  "mid_rst|hamt": {
+   "ending": "chunk_mid_rst",
+   "client": "http.client read(64) loop",
+   "kind": "reset",
+   "class": "ConnectionResetError",
+   "raised": 5,
+   "ok": 0,
+   "received": 192,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.434280000263243,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ConnectionResetError"
+   ]
+  },
+  "mid_rst|rb": {
+   "ending": "chunk_mid_rst",
+   "client": "requests (buffered)",
+   "kind": "reset",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.2544519995572045,
+   "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "mid_rst|rs": {
+   "ending": "chunk_mid_rst",
+   "client": "requests (streamed)",
+   "kind": "reset",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": 192,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 1.3331019999895943,
+   "message": "(\"Connection broken: ConnectionResetError(104, 'Connection reset by peer')\", ConnectionResetError(104, 'Connection reset by peer'))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "mid_rst|xb": {
+   "ending": "chunk_mid_rst",
+   "client": "httpx (buffered)",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.454078000184381,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "mid_rst|xs": {
+   "ending": "chunk_mid_rst",
+   "client": "httpx (streamed)",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 200,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.1993079996464076,
+   "message": "[Errno 104] Connection reset by peer",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "mid_rst|xa": {
+   "ending": "chunk_mid_rst",
+   "client": "httpx AsyncClient",
+   "kind": "reset",
+   "class": "ReadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 8.000021998668672,
+   "message": "",
+   "classes": [
+    "ReadError"
+   ]
+  },
+  "mid_rst|ab": {
+   "ending": "chunk_mid_rst",
+   "client": "aiohttp (buffered)",
+   "kind": "reset",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.9081419993890449,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>. ConnectionResetError(104, 'Connection reset by peer')",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "mid_rst|as": {
+   "ending": "chunk_mid_rst",
+   "client": "aiohttp (streamed)",
+   "kind": "reset",
+   "class": "ClientPayloadError",
+   "raised": 5,
+   "ok": 0,
+   "received": 200,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7349810002779122,
+   "message": "Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>. ConnectionResetError(104, 'Connection reset by peer')",
+   "classes": [
+    "ClientPayloadError"
+   ]
+  },
+  "bad|h": {
+   "ending": "chunk_bad_size",
+   "client": "http.client read()",
+   "kind": "framing_ambiguous",
+   "class": "IncompleteRead",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": 0,
+   "partial_outer": 0,
+   "elapsed_ms": 0.34932999915326945,
+   "message": "IncompleteRead(0 bytes read)",
+   "classes": [
+    "IncompleteRead"
+   ]
+  },
+  "bad|hamt": {
+   "ending": "chunk_bad_size",
+   "client": "http.client read(64) loop",
+   "kind": "framing_ambiguous",
+   "class": "IncompleteRead",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": 0,
+   "partial_outer": 0,
+   "elapsed_ms": 0.35505999949236866,
+   "message": "IncompleteRead(0 bytes read)",
+   "classes": [
+    "IncompleteRead"
+   ]
+  },
+  "bad|rb": {
+   "ending": "chunk_bad_size",
+   "client": "requests (buffered)",
+   "kind": "bad_framing",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": 0,
+   "partial_outer": null,
+   "elapsed_ms": 1.0257110006932635,
+   "message": "(\"Connection broken: InvalidChunkLength(got length b'zz\\\\r\\\\n', 0 bytes read)\", InvalidChunkLength(got length b'zz\\r\\n', 0 bytes read))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "bad|rs": {
+   "ending": "chunk_bad_size",
+   "client": "requests (streamed)",
+   "kind": "bad_framing",
+   "class": "ChunkedEncodingError",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": 0,
+   "partial_outer": null,
+   "elapsed_ms": 1.0500520002096891,
+   "message": "(\"Connection broken: InvalidChunkLength(got length b'zz\\\\r\\\\n', 0 bytes read)\", InvalidChunkLength(got length b'zz\\r\\n', 0 bytes read))",
+   "classes": [
+    "ChunkedEncodingError"
+   ]
+  },
+  "bad|xb": {
+   "ending": "chunk_bad_size",
+   "client": "httpx (buffered)",
+   "kind": "bad_framing",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.2371379988471745,
+   "message": "illegal chunk header: bytearray(b'zz\\r\\n')",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "bad|xs": {
+   "ending": "chunk_bad_size",
+   "client": "httpx (streamed)",
+   "kind": "bad_framing",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.9093670004367596,
+   "message": "illegal chunk header: bytearray(b'zz\\r\\n')",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "bad|xa": {
+   "ending": "chunk_bad_size",
+   "client": "httpx AsyncClient",
+   "kind": "bad_framing",
+   "class": "RemoteProtocolError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.24418000006699,
+   "message": "illegal chunk header: bytearray(b'zz\\r\\n')",
+   "classes": [
+    "RemoteProtocolError"
+   ]
+  },
+  "bad|ab": {
+   "ending": "chunk_bad_size",
+   "client": "aiohttp (buffered)",
+   "kind": "bad_framing",
+   "class": "ClientResponseError",
+   "raised": 5,
+   "ok": 0,
+   "received": null,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.9404209995409474,
+   "message": "400, message=\"Invalid character in chunk size:\\n\\n  b'zz'\\n    ^\", url='http://127.0.0.1:37669/s/chunk_bad_size'",
+   "classes": [
+    "ClientResponseError"
+   ]
+  },
+  "bad|as": {
+   "ending": "chunk_bad_size",
+   "client": "aiohttp (streamed)",
+   "kind": "bad_framing",
+   "class": "ClientResponseError",
+   "raised": 5,
+   "ok": 0,
+   "received": 0,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7605310001963517,
+   "message": "400, message=\"Invalid character in chunk size:\\n\\n  b'zz'\\n    ^\", url='http://127.0.0.1:37669/s/chunk_bad_size'",
+   "classes": [
+    "ClientResponseError"
+   ]
+  },
+  "chunk_ok|h": {
+   "ending": "chunk_ok",
+   "client": "http.client read()",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5048310013080481,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|hamt": {
+   "ending": "chunk_ok",
+   "client": "http.client read(64) loop",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.4586510003719013,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|rb": {
+   "ending": "chunk_ok",
+   "client": "requests (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8484010013489751,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|rs": {
+   "ending": "chunk_ok",
+   "client": "requests (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7418310015054885,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|xb": {
+   "ending": "chunk_ok",
+   "client": "httpx (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.0470570004108595,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|xs": {
+   "ending": "chunk_ok",
+   "client": "httpx (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.8720570011937525,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|xa": {
+   "ending": "chunk_ok",
+   "client": "httpx AsyncClient",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.083619000492035,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|ab": {
+   "ending": "chunk_ok",
+   "client": "aiohttp (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5036700003984151,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok|as": {
+   "ending": "chunk_ok",
+   "client": "aiohttp (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5432110010588076,
+   "message": null,
+   "classes": []
+  },
+  "gzip|h": {
+   "ending": "gz_short",
+   "client": "http.client read()",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 100,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.3402010006539058,
+   "message": null,
+   "classes": []
+  },
+  "gzip|hamt": {
+   "ending": "gz_short",
+   "client": "http.client read(64) loop",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 100,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.36501000067801215,
+   "message": null,
+   "classes": []
+  },
+  "gzip|rb": {
+   "ending": "gz_short",
+   "client": "requests (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 89,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7857309992687078,
+   "message": null,
+   "classes": []
+  },
+  "gzip|rs": {
+   "ending": "gz_short",
+   "client": "requests (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 89,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7923509983811527,
+   "message": null,
+   "classes": []
+  },
+  "gzip|xb": {
+   "ending": "gz_short",
+   "client": "httpx (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 89,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.958247000104166,
+   "message": null,
+   "classes": []
+  },
+  "gzip|xs": {
+   "ending": "gz_short",
+   "client": "httpx (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 100,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.249206998996669,
+   "message": null,
+   "classes": []
+  },
+  "gzip|xa": {
+   "ending": "gz_short",
+   "client": "httpx AsyncClient",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 89,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 8.579383000324015,
+   "message": null,
+   "classes": []
+  },
+  "gzip|ab": {
+   "ending": "gz_short",
+   "client": "aiohttp (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 89,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8726819996809354,
+   "message": null,
+   "classes": []
+  },
+  "gzip|as": {
+   "ending": "gz_short",
+   "client": "aiohttp (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 89,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5799610007670708,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|h": {
+   "ending": "cl_full_rst",
+   "client": "http.client read()",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.30696999965584837,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|hamt": {
+   "ending": "cl_full_rst",
+   "client": "http.client read(64) loop",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.3125200000795303,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|rb": {
+   "ending": "cl_full_rst",
+   "client": "requests (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.9398719994351268,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|rs": {
+   "ending": "cl_full_rst",
+   "client": "requests (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7754910002404358,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|xb": {
+   "ending": "cl_full_rst",
+   "client": "httpx (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.083718000605586,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|xs": {
+   "ending": "cl_full_rst",
+   "client": "httpx (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.94992799940519,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|xa": {
+   "ending": "cl_full_rst",
+   "client": "httpx AsyncClient",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.20967900067626,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|ab": {
+   "ending": "cl_full_rst",
+   "client": "aiohttp (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8847720000630943,
+   "message": null,
+   "classes": []
+  },
+  "full_rst|as": {
+   "ending": "cl_full_rst",
+   "client": "aiohttp (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.9460319997742772,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|h": {
+   "ending": "chunk_ok_rst",
+   "client": "http.client read()",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.49041099919122644,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|hamt": {
+   "ending": "chunk_ok_rst",
+   "client": "http.client read(64) loop",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.3437899995333282,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|rb": {
+   "ending": "chunk_ok_rst",
+   "client": "requests (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.9229709994542645,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|rs": {
+   "ending": "chunk_ok_rst",
+   "client": "requests (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.7929610001156107,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|xb": {
+   "ending": "chunk_ok_rst",
+   "client": "httpx (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.205347999435617,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|xs": {
+   "ending": "chunk_ok_rst",
+   "client": "httpx (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.587978001130978,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|xa": {
+   "ending": "chunk_ok_rst",
+   "client": "httpx AsyncClient",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 6.2501889988197945,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|ab": {
+   "ending": "chunk_ok_rst",
+   "client": "aiohttp (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5770110001321882,
+   "message": null,
+   "classes": []
+  },
+  "chunk_ok_rst|as": {
+   "ending": "chunk_ok_rst",
+   "client": "aiohttp (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 300,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.5913309996685712,
+   "message": null,
+   "classes": []
+  },
+  "close|h": {
+   "ending": "close_ok",
+   "client": "http.client read()",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.33424100001866464,
+   "message": null,
+   "classes": []
+  },
+  "close|hamt": {
+   "ending": "close_ok",
+   "client": "http.client read(64) loop",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.30114000037428923,
+   "message": null,
+   "classes": []
+  },
+  "close|rb": {
+   "ending": "close_ok",
+   "client": "requests (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.9405710006831214,
+   "message": null,
+   "classes": []
+  },
+  "close|rs": {
+   "ending": "close_ok",
+   "client": "requests (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.8563920000597136,
+   "message": null,
+   "classes": []
+  },
+  "close|xb": {
+   "ending": "close_ok",
+   "client": "httpx (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.916947998935939,
+   "message": null,
+   "classes": []
+  },
+  "close|xs": {
+   "ending": "close_ok",
+   "client": "httpx (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 4.735866999908467,
+   "message": null,
+   "classes": []
+  },
+  "close|xa": {
+   "ending": "close_ok",
+   "client": "httpx AsyncClient",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 5.912358001296525,
+   "message": null,
+   "classes": []
+  },
+  "close|ab": {
+   "ending": "close_ok",
+   "client": "aiohttp (buffered)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.6240809998416808,
+   "message": null,
+   "classes": []
+  },
+  "close|as": {
+   "ending": "close_ok",
+   "client": "aiohttp (streamed)",
+   "kind": null,
+   "class": null,
+   "raised": 0,
+   "ok": 5,
+   "received": 400,
+   "partial": null,
+   "partial_outer": null,
+   "elapsed_ms": 0.602490999881411,
+   "message": null,
+   "classes": []
+  }
+ },
+ "per_ending": {
+  "fin": {
+   "kinds": {
+    "h": "short_body",
+    "hamt": "none",
+    "rb": "short_body",
+    "rs": "short_body",
+    "xb": "short_body",
+    "xs": "short_body",
+    "xa": "short_body",
+    "ab": "short_body",
+    "as": "short_body"
+   },
+   "distinct": [
+    "short_body"
+   ]
+  },
+  "rst": {
+   "kinds": {
+    "h": "reset",
+    "hamt": "reset",
+    "rb": "reset",
+    "rs": "reset",
+    "xb": "reset",
+    "xs": "reset",
+    "xa": "reset",
+    "ab": "reset",
+    "as": "reset"
+   },
+   "distinct": [
+    "reset"
+   ]
+  },
+  "stall": {
+   "kinds": {
+    "h": "stalled",
+    "hamt": "stalled",
+    "rb": "stalled",
+    "rs": "stalled",
+    "xb": "stalled",
+    "xs": "stalled",
+    "xa": "stalled",
+    "ab": "stalled",
+    "as": "stalled"
+   },
+   "distinct": [
+    "stalled"
+   ]
+  },
+  "exact": {
+   "kinds": {
+    "h": "none",
+    "hamt": "none",
+    "rb": "none",
+    "rs": "none",
+    "xb": "none",
+    "xs": "none",
+    "xa": "none",
+    "ab": "none",
+    "as": "none"
+   },
+   "distinct": []
+  },
+  "no_last": {
+   "kinds": {
+    "h": "short_body",
+    "hamt": "short_body",
+    "rb": "short_body",
+    "rs": "short_body",
+    "xb": "short_body",
+    "xs": "short_body",
+    "xa": "short_body",
+    "ab": "short_body",
+    "as": "short_body"
+   },
+   "distinct": [
+    "short_body"
+   ]
+  },
+  "no_last_rst": {
+   "kinds": {
+    "h": "reset",
+    "hamt": "reset",
+    "rb": "reset",
+    "rs": "reset",
+    "xb": "reset",
+    "xs": "reset",
+    "xa": "reset",
+    "ab": "reset",
+    "as": "reset"
+   },
+   "distinct": [
+    "reset"
+   ]
+  },
+  "mid": {
+   "kinds": {
+    "h": "short_body",
+    "hamt": "short_body",
+    "rb": "short_body",
+    "rs": "short_body",
+    "xb": "short_body",
+    "xs": "short_body",
+    "xa": "short_body",
+    "ab": "short_body",
+    "as": "short_body"
+   },
+   "distinct": [
+    "short_body"
+   ]
+  },
+  "mid_rst": {
+   "kinds": {
+    "h": "reset",
+    "hamt": "reset",
+    "rb": "reset",
+    "rs": "reset",
+    "xb": "reset",
+    "xs": "reset",
+    "xa": "reset",
+    "ab": "reset",
+    "as": "reset"
+   },
+   "distinct": [
+    "reset"
+   ]
+  },
+  "bad": {
+   "kinds": {
+    "h": "framing_ambiguous",
+    "hamt": "framing_ambiguous",
+    "rb": "bad_framing",
+    "rs": "bad_framing",
+    "xb": "bad_framing",
+    "xs": "bad_framing",
+    "xa": "bad_framing",
+    "ab": "bad_framing",
+    "as": "bad_framing"
+   },
+   "distinct": [
+    "bad_framing",
+    "framing_ambiguous"
+   ]
+  },
+  "chunk_ok": {
+   "kinds": {
+    "h": "none",
+    "hamt": "none",
+    "rb": "none",
+    "rs": "none",
+    "xb": "none",
+    "xs": "none",
+    "xa": "none",
+    "ab": "none",
+    "as": "none"
+   },
+   "distinct": []
+  },
+  "gzip": {
+   "kinds": {
+    "h": "none",
+    "hamt": "none",
+    "rb": "none",
+    "rs": "none",
+    "xb": "none",
+    "xs": "none",
+    "xa": "none",
+    "ab": "none",
+    "as": "none"
+   },
+   "distinct": []
+  },
+  "close": {
+   "kinds": {
+    "h": "none",
+    "hamt": "none",
+    "rb": "none",
+    "rs": "none",
+    "xb": "none",
+    "xs": "none",
+    "xa": "none",
+    "ab": "none",
+    "as": "none"
+   },
+   "distinct": []
+  },
+  "full_rst": {
+   "kinds": {
+    "h": "none",
+    "hamt": "none",
+    "rb": "none",
+    "rs": "none",
+    "xb": "none",
+    "xs": "none",
+    "xa": "none",
+    "ab": "none",
+    "as": "none"
+   },
+   "distinct": []
+  },
+  "chunk_ok_rst": {
+   "kinds": {
+    "h": "none",
+    "hamt": "none",
+    "rb": "none",
+    "rs": "none",
+    "xb": "none",
+    "xs": "none",
+    "xa": "none",
+    "ab": "none",
+    "as": "none"
+   },
+   "distinct": []
+  }
+ },
+ "stable_cells": 126,
+ "unstable_cells": [],
+ "attr_partial_cells": 13,
+ "message_partial_cells": 18,
+ "raised_cells": 71,
+ "ok_cells": 55,
+ "counts": {
+  "attr_any": 13,
+  "msg_only": 7,
+  "no_count": 51,
+  "outer_classes": 10,
+  "cause_only": 10
+ },
+ "retry": {
+  "cells": 40,
+  "arrivals_min": 1,
+  "arrivals_max": 1,
+  "single_arrival_cells": 40
+ },
+ "silent": {
+  "http_amt_short": 400,
+  "http_amt_expected": 1000,
+  "gzip_returned": 89,
+  "gzip_plain": 100,
+  "gzip_whole": 512
+ }
+}
