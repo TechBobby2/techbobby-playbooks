@@ -1,26 +1,40 @@
 # techbobby-playbooks
 
-Lab scripts and runbooks for the failure write-ups at [techbobby.com](https://techbobby.com).
+Reproducible Python playbooks for Linux errno, HTTP and TLS failures — measured, with tests.
 
-Each entry takes one failure and keeps it small: the exact error, the smallest
-reproduction, the root cause, and the fix. Where a fix depends on a version, a
-kernel setting, or a timeout default, the value is written down next to the fix
-so the reproduction still means something a year later.
+Each directory is the code behind one write-up at [techbobby.com](https://techbobby.com): the
+smallest reproduction, the recorded output, and the tests that keep the numbers from drifting.
 
-Most labs are Python 3.11+ on Linux and use nothing outside the standard
-library. The ones that spawn processes or open sockets are meant for a
-throwaway machine, and say so at the top of their notes.
+## Playbooks
 
-```
-cd <slug>
-python3 repro.py
-```
+| Error / Symptom | Error strings | Finding | Playbook | Article |
+|---|---|---|---|---|
+| One connection, four nginx statuses | `nginx 499`, `408`, `400`, `502`, `504` | The status names the phase the connection died in: 499 for a complete request whose reader left, 408 for a timer between two reads, 400 for an unfinished head or body, and a 200 kept once a byte of the response has gone out | [nginx-499-vs-408](playbooks/http/nginx-499-vs-408-which-side-ended-the-connection/) | [techbobby.com](https://techbobby.com/nginx-499-vs-408-which-side-ended-the-connection/) |
+
+## Running one
+
+    cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
+    python3 -m pytest tests -q
+
+Python 3.11 or newer on Linux, with pytest. Everything else is the standard library. A playbook
+that opens sockets binds loopback ports and is meant for a throwaway machine; its README says so.
+
+## Layout
+
+    playbooks/<category>/<slug>/
+        README.md       how to run it, what it measured, what it cannot
+        playbook.yaml   slug, category, article URL, date, test count
+        sandbox/        the module under test
+        probes/         the measurement scripts, one JSON per probe
+        tests/          pytest
+        sources/        the quoted lines, with the script that fetches them
+
+Categories: `http`, `linux`, `tls`, `python`, `automation`, `data`.
 
 ## Corrections
 
-If a reproduction does not fail the way its notes say, open an issue with the
-kernel and Python version you ran. A lab that stopped reproducing is a bug in
-the lab, and it gets fixed.
+If a reproduction does not fail the way its notes say, open an issue with the kernel and Python
+version you ran. A playbook that stopped reproducing is a bug in the playbook, and it gets fixed.
 
 ## License
 
