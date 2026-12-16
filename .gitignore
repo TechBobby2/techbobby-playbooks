@@ -2,8 +2,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation playbook ships its recorded JSON because a test reads it
+# the truncation and websocket playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
+!playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
 nginx-src/
 docs/
