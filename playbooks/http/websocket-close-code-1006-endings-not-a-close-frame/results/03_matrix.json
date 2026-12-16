@@ -1,0 +1,6292 @@
+{
+ "calls": 270,
+ "cells": {
+  "bad_reason_utf8|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.001080849999198108,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006515009999930044,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006820300004619639,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0009381810004924773,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005852799995409441,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "bad_reason_utf8",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1007,
+    "client_close_stable": true,
+    "code": 1007,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "bad_reason_utf8|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.503368314999534,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5036083159993723,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5034943149994433,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032700760002626,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.503210984999896,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    }
+   ],
+   "scenario": "bad_reason_utf8",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1007,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "UnicodeDecodeError"
+    ],
+    "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1007
+   }
+  },
+  "bad_reason_utf8|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5067131380001229,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5043910360000154,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5044886059995406,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.504449275999832,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "UnicodeDecodeError"
+     ],
+     "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5046959459996287,
+     "sent_code": 1007,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid start byte at position 0"
+     }
+    }
+   ],
+   "scenario": "bad_reason_utf8",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1007,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "UnicodeDecodeError"
+    ],
+    "message": "sent 1007 (invalid frame payload data) invalid start byte at position 0; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1007
+   }
+  },
+  "close_1005|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0010654210000211606,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0007004399994912092,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006683510000584647,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006235400005607517,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005914809999012505,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "close_1005",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1002,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "close_1005|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032899950001593,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5031701349998912,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5033062550000977,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032922649998,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.503622526000072,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    }
+   ],
+   "scenario": "close_1005",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  },
+  "close_1005|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5046560259997932,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5043783359997178,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5049199259992747,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5034084859998984,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5038913059997867,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    }
+   ],
+   "scenario": "close_1005",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  },
+  "close_one_byte|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0012415609999152366,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000711100999978953,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0008678399999553221,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006691010003123665,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1002,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006444499995268416,
+     "sent_code": null,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "close_one_byte",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1002,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "close_one_byte|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5036328260002847,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032153949996427,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032634949993735,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.503299416000118,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5031483550001212,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    }
+   ],
+   "scenario": "close_one_byte",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  },
+  "close_one_byte|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5037489260002985,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5039044259992806,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5046726059999855,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5043547559998842,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5045132060004107,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "close frame too short"
+     }
+    }
+   ],
+   "scenario": "close_one_byte",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "message": "sent 1002 (protocol error) close frame too short; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  },
+  "close_then_rst|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0010288910007147933,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005491899992193794,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0010765309998532757,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0004898300003333134,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005336410004019854,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "close_then_rst",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "close_then_rst|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.021645034999892232,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.021287216000018816,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.021466714999405667,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.021488634999514034,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.021586474999821803,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "close_then_rst",
+   "seconds_median": 0.021,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "done",
+    "sent_code": null
+   }
+  },
+  "close_then_rst|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.02217062599993369,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.022239425999941886,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.02194203599992761,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.022195905999979004,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 0.021816645999933826,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "close_then_rst",
+   "seconds_median": 0.022,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "done",
+    "sent_code": null
+   }
+  },
+  "fin_no_close|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0009387410000272212,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006261609996727202,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0008622900004411349,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005661109998982283,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005735800004913472,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "fin_no_close",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [],
+    "message": "ClientConnectionResetError: Cannot write to closing transport",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "fin_no_close|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0013026010001340182,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0007635810006831889,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0006628399996770895,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.000625691000095685,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0007832299997971859,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "fin_no_close",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "EOFError"
+    ],
+    "message": "no close frame received or sent",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "fin_no_close|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0024449420006931177,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0016839909994814661,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0014063109993003309,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0012326509995546076,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0012381810001897975,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "fin_no_close",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "EOFError"
+    ],
+    "message": "no close frame received or sent",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "gone|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.001295650999963982,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006436600006054505,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006016910001562792,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005732899999202345,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005599209998763399,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "gone",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1001,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "gone|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5031565760000376,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.503114154999821,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.503130804999273,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5031701749994681,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5030980550000095,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    }
+   ],
+   "scenario": "gone",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1001,
+    "client_close_stable": true,
+    "code": 1001,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "restart",
+    "sent_code": null
+   }
+  },
+  "gone|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5047133460002442,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5037237760006974,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5054041670000515,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5038441249998868,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1001,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "restart",
+     "seconds": 1.5038241149995883,
+     "sent_code": null,
+     "wire": {
+      "close": 1001,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    }
+   ],
+   "scenario": "gone",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1001,
+    "client_close_stable": true,
+    "code": 1001,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "restart",
+    "sent_code": null
+   }
+  },
+  "internal|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0010737410002548131,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006417199992938549,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005812409999634838,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005979600000500795,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005668610001521301,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "internal",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1011,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "internal|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5033923160008271,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5032271950003633,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5032444549997308,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.503169235000314,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5032086350001919,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    }
+   ],
+   "scenario": "internal",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1011,
+    "client_close_stable": true,
+    "code": 1011,
+    "exc": [
+     "ConnectionClosedError"
+    ],
+    "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "oops",
+    "sent_code": 1011
+   }
+  },
+  "internal|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.503851935000057,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5038160750000316,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5041665660000945,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5041854450000756,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1011,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "oops",
+     "seconds": 1.5027380450001147,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       8
+      ],
+      "reason": "oops"
+     }
+    }
+   ],
+   "scenario": "internal",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1011,
+    "client_close_stable": true,
+    "code": 1011,
+    "exc": [
+     "ConnectionClosedError"
+    ],
+    "message": "received 1011 (internal error) oops; then sent 1011 (internal error) oops",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "oops",
+    "sent_code": 1011
+   }
+  },
+  "masked|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.001080830999853788,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006602510002267081,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006388599995261757,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000585521000175504,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006050399997548084,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "masked",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "masked|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032722750001994,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5033735360002538,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032530950002183,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5035150250005245,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5031910649995552,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    }
+   ],
+   "scenario": "masked",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  },
+  "masked|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5042346359996372,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.504150345999733,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5046832059997541,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5044968769998377,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5046382959999391,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "incorrect masking"
+     }
+    }
+   ],
+   "scenario": "masked",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "message": "sent 1002 (protocol error) incorrect masking; no close frame received",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  },
+  "normal|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0012547209998956532,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.001656141000239586,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006432709997170605,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006260899999688263,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005973509996692883,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "normal",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "normal|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5130692419998013,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5031612060001862,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5030106550002529,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5031426949999513,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5030489649998344,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    }
+   ],
+   "scenario": "normal",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "done",
+    "sent_code": null
+   }
+  },
+  "normal|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5055402869993486,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.503474085000562,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5035198460000174,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.503476836000118,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "done",
+     "seconds": 1.5020719439999084,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": "done"
+     }
+    }
+   ],
+   "scenario": "normal",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "done",
+    "sent_code": null
+   }
+  },
+  "ping_timeout|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ServerTimeoutError: No PONG received after 0.15 seconds",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.4524512730004062,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [
+       9
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ServerTimeoutError: No PONG received after 0.15 seconds",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.4525938840006347,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [
+       9
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ServerTimeoutError: No PONG received after 0.15 seconds",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.45249904399952356,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [
+       9
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ServerTimeoutError: No PONG received after 0.15 seconds",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.45270286400045734,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [
+       9
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ServerTimeoutError: No PONG received after 0.15 seconds",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.4527123939997182,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [
+       9
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "ping_timeout",
+   "seconds_median": 0.453,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [],
+    "message": "ServerTimeoutError: No PONG received after 0.15 seconds",
+    "messages": 0,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "ping_timeout|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6044162580001284,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6049550080006156,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6042906769998808,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6044095970000853,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6049888879997525,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    }
+   ],
+   "scenario": "ping_timeout",
+   "seconds_median": 1.604,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": 1011,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "TimeoutError"
+    ],
+    "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1011
+   }
+  },
+  "ping_timeout|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6045496579999963,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6040734369998972,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.6030551759995433,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.603598957000031,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "TimeoutError"
+     ],
+     "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.603268487000605,
+     "sent_code": 1011,
+     "wire": {
+      "close": 1011,
+      "opcodes": [
+       9,
+       8
+      ],
+      "reason": "keepalive ping timeout"
+     }
+    }
+   ],
+   "scenario": "ping_timeout",
+   "seconds_median": 1.604,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": 1011,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "TimeoutError"
+    ],
+    "message": "sent 1011 (internal error) keepalive ping timeout; no close frame received",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1011
+   }
+  },
+  "reject400|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "400, message='Invalid response status', url='ws://127.0.0.1:34061/reject400?c=reject400-aiohttp-0'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005719509999835282,
+     "sent_code": null,
+     "status": 400,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "400, message='Invalid response status', url='ws://127.0.0.1:34061/reject400?c=reject400-aiohttp-1'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.00044066999998904066,
+     "sent_code": null,
+     "status": 400,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "400, message='Invalid response status', url='ws://127.0.0.1:34061/reject400?c=reject400-aiohttp-2'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.00043340999945939984,
+     "sent_code": null,
+     "status": 400,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "400, message='Invalid response status', url='ws://127.0.0.1:34061/reject400?c=reject400-aiohttp-3'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.00040741100019658916,
+     "sent_code": null,
+     "status": 400,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "400, message='Invalid response status', url='ws://127.0.0.1:34061/reject400?c=reject400-aiohttp-4'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0004027899994980544,
+     "sent_code": null,
+     "status": 400,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "reject400",
+   "seconds_median": 0.0,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "WSServerHandshakeError"
+    ],
+    "message": "400, message='Invalid response status', url='ws://origin/path'",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "reject400|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005607310004052124,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0004956200000378885,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.00047172000085993204,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0004913109996778076,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0004927200006932253,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "reject400",
+   "seconds_median": 0.0,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "InvalidStatus"
+    ],
+    "message": "server rejected WebSocket connection: HTTP 400",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "reject400|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0009228709996023099,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.000673851000101422,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.002243621000161511,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0006214209997779108,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 400",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005709900005967938,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "reject400",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "InvalidStatus"
+    ],
+    "message": "server rejected WebSocket connection: HTTP 400",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "reject403|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "403, message='Invalid response status', url='ws://127.0.0.1:34061/reject403?c=reject403-aiohttp-0'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0009965909994207323,
+     "sent_code": null,
+     "status": 403,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "403, message='Invalid response status', url='ws://127.0.0.1:34061/reject403?c=reject403-aiohttp-1'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0004926900001009926,
+     "sent_code": null,
+     "status": 403,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "403, message='Invalid response status', url='ws://127.0.0.1:34061/reject403?c=reject403-aiohttp-2'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0004357110001365072,
+     "sent_code": null,
+     "status": 403,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "403, message='Invalid response status', url='ws://127.0.0.1:34061/reject403?c=reject403-aiohttp-3'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0004160899998169043,
+     "sent_code": null,
+     "status": 403,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "WSServerHandshakeError"
+     ],
+     "message": "403, message='Invalid response status', url='ws://127.0.0.1:34061/reject403?c=reject403-aiohttp-4'",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.00047747000007802853,
+     "sent_code": null,
+     "status": 403,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "reject403",
+   "seconds_median": 0.0,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "WSServerHandshakeError"
+    ],
+    "message": "403, message='Invalid response status', url='ws://origin/path'",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "reject403|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0010684609997042571,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005383199995776522,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005475010002555791,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005264700002953759,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.000817320999885851,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "reject403",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "InvalidStatus"
+    ],
+    "message": "server rejected WebSocket connection: HTTP 403",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "reject403|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0008743899998080451,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0009014110000862274,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0006319510002867901,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0006540499998664018,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "InvalidStatus"
+     ],
+     "message": "server rejected WebSocket connection: HTTP 403",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0008495410002069548,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "reject403",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "InvalidStatus"
+    ],
+    "message": "server rejected WebSocket connection: HTTP 403",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "restart|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0011503710002216394,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0007039399997665896,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000645281000288378,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006225699999049539,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005834009998579859,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "restart",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1012,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "restart|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.5021262549998937,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.5032530449998376,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.50343178500043,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.5034171760007666,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.503526354999849,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    }
+   ],
+   "scenario": "restart",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1012,
+    "client_close_stable": true,
+    "code": 1012,
+    "exc": [
+     "ConnectionClosedError"
+    ],
+    "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "restart",
+    "sent_code": 1012
+   }
+  },
+  "restart|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.5045523260005211,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.5043320959994162,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.5042584860002535,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.504087585999514,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1012,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "restart",
+     "seconds": 1.5056289570002264,
+     "sent_code": 1012,
+     "wire": {
+      "close": 1012,
+      "opcodes": [
+       8
+      ],
+      "reason": "restart"
+     }
+    }
+   ],
+   "scenario": "restart",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1012,
+    "client_close_stable": true,
+    "code": 1012,
+    "exc": [
+     "ConnectionClosedError"
+    ],
+    "message": "received 1012 (service restart) restart; then sent 1012 (service restart) restart",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "restart",
+    "sent_code": 1012
+   }
+  },
+  "rst_no_close|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0009321600000475883,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005580509996434557,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005320899999787798,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000519510999765771,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005253500003163936,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "rst_no_close",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [],
+    "message": "ClientConnectionResetError: Cannot write to closing transport",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "rst_no_close|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0010830000001078588,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.000645539999823086,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0006017799996698159,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0006227909998415271,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.000750279999920167,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "rst_no_close",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ConnectionResetError"
+    ],
+    "message": "no close frame received or sent",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "rst_no_close|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.002376211000409967,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0018970809996972093,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0012485509996622568,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0010516610000195215,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ConnectionResetError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0010113409998666612,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "rst_no_close",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ConnectionResetError"
+    ],
+    "message": "no close frame received or sent",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "stall|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 4.002429552000649,
+     "sent_code": null,
+     "status": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 4.001673083000242,
+     "sent_code": null,
+     "status": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 4.00187790200016,
+     "sent_code": null,
+     "status": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 4.001793873000679,
+     "sent_code": null,
+     "status": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 4.001609052000276,
+     "sent_code": null,
+     "status": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "stall",
+   "seconds_median": 4.002,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "TimeoutError",
+     "CancelledError"
+    ],
+    "message": "",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "stall|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "timed out during opening handshake",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5025899550000759,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "timed out during opening handshake",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5028346449998935,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "timed out during opening handshake",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5028574549996847,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "timed out during opening handshake",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5029231950002213,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError",
+      "TimeoutError",
+      "CancelledError"
+     ],
+     "message": "timed out during opening handshake",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5029036750001978,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "stall",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "TimeoutError",
+     "TimeoutError",
+     "CancelledError"
+    ],
+    "message": "timed out during opening handshake",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "stall|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError"
+     ],
+     "message": "timed out while waiting for handshake response",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5017081140003938,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError"
+     ],
+     "message": "timed out while waiting for handshake response",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5007117539998944,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError"
+     ],
+     "message": "timed out while waiting for handshake response",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5013364939995881,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError"
+     ],
+     "message": "timed out while waiting for handshake response",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.500782832999903,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": null,
+     "exc": [
+      "TimeoutError"
+     ],
+     "message": "timed out while waiting for handshake response",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5010349429994676,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "stall",
+   "seconds_median": 1.501,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": null,
+    "exc": [
+     "TimeoutError"
+    ],
+    "message": "timed out while waiting for handshake response",
+    "messages": 0,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "text_bad_utf8|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.001350760000605078,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006164599999465281,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000574330000745249,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006184310004755389,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1007,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005770599991592462,
+     "sent_code": null,
+     "wire": {
+      "close": 1007,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "text_bad_utf8",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": 1007,
+    "client_close_stable": true,
+    "code": 1007,
+    "exc": [],
+    "message": "",
+    "messages": 0,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "text_bad_utf8|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0025486670001555,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.002630336999573,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0029649279995283,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0026062570004797,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0028156369999124,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "text_bad_utf8",
+   "seconds_median": 1.003,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 0,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "text_bad_utf8|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.003023767999366,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0030694970000695,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0027234170001975,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0025820969995038,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 1.0021309969997674,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "text_bad_utf8",
+   "seconds_median": 1.003,
+   "stable": true,
+   "summary": {
+    "bytes": 0,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "messages": 0,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "too_big|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0010476309998921352,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006491199992524344,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006034400003045448,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005365600000004633,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005270999999993364,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "too_big",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "code": 1009,
+    "exc": [],
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "too_big|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.5032574659999227,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.5032500650004295,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.503222254999855,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.503220435000003,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.5032640360004734,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    }
+   ],
+   "scenario": "too_big",
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1009,
+    "client_close_stable": true,
+    "code": 1009,
+    "exc": [
+     "ConnectionClosedError"
+    ],
+    "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "too big",
+    "sent_code": 1009
+   }
+  },
+  "too_big|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.503766535000068,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.5040446749999319,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.5038241950005613,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.5040695750003579,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "too big",
+     "seconds": 1.504059414999574,
+     "sent_code": 1009,
+     "wire": {
+      "close": 1009,
+      "opcodes": [
+       8
+      ],
+      "reason": "too big"
+     }
+    }
+   ],
+   "scenario": "too_big",
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1009,
+    "client_close_stable": true,
+    "code": 1009,
+    "exc": [
+     "ConnectionClosedError"
+    ],
+    "message": "received 1009 (message too big) too big; then sent 1009 (message too big) too big",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "too big",
+    "sent_code": 1009
+   }
+  },
+  "truncated|aiohttp": {
+   "client": "aiohttp",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000882409999576339,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005810210004710825,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000567850000152248,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005520610002349713,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0005811599994558492,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "truncated",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [],
+    "message": "ClientConnectionResetError: Cannot write to closing transport",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "truncated|ws_async": {
+   "client": "ws_async",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0009409009999217233,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005835399997522472,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005592210000031628,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005562699998336029,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0005552709999392391,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "truncated",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "EOFError"
+    ],
+    "message": "no close frame received or sent",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "truncated|ws_sync": {
+   "client": "ws_sync",
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0018303320002814871,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0013064210006632493,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.001230560999829322,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0010895000004893518,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.0015398810000988306,
+     "sent_code": null,
+     "wire": {
+      "close": null,
+      "opcodes": [],
+      "reason": ""
+     }
+    }
+   ],
+   "scenario": "truncated",
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": null,
+    "client_close_stable": true,
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "EOFError"
+    ],
+    "message": "no close frame received or sent",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": null
+   }
+  }
+ },
+ "clients": [
+  "ws_async",
+  "ws_sync",
+  "aiohttp"
+ ],
+ "runs_each": 5,
+ "scenario_text": {
+  "bad_reason_utf8": "close 1000 whose reason is not UTF-8",
+  "close_1005": "close frame carrying 1005",
+  "close_one_byte": "close frame with a one-byte payload",
+  "close_then_rst": "close 1000, then RST",
+  "fin_no_close": "text, then FIN",
+  "gone": "close 1001",
+  "internal": "close 1011",
+  "masked": "text frame masked by the server",
+  "normal": "close 1000 with a reason",
+  "ping_timeout": "handshake done, pings ignored",
+  "reject400": "HTTP 400 to the upgrade",
+  "reject403": "HTTP 403 to the upgrade",
+  "restart": "close 1012",
+  "rst_no_close": "text, then RST",
+  "stall": "upgrade accepted on the socket, no answer",
+  "text_bad_utf8": "text frame whose payload is not UTF-8, then close 1000",
+  "too_big": "close 1009",
+  "truncated": "frame announces 100 bytes, 40 sent, then FIN"
+ },
+ "scenarios": [
+  "normal",
+  "gone",
+  "internal",
+  "restart",
+  "too_big",
+  "fin_no_close",
+  "rst_no_close",
+  "truncated",
+  "close_then_rst",
+  "bad_reason_utf8",
+  "close_1005",
+  "close_one_byte",
+  "masked",
+  "text_bad_utf8",
+  "reject403",
+  "reject400",
+  "stall",
+  "ping_timeout"
+ ]
+}

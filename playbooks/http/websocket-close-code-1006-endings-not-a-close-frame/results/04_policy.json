@@ -1,0 +1,435 @@
+{
+ "keepalive": {
+  "close_code": 1011,
+  "frames": [
+   [
+    "ping",
+    null
+   ],
+   [
+    "close",
+    1011
+   ]
+  ],
+  "runs": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 4,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "ping"
+     },
+     {
+      "bytes": 24,
+      "code": 1011,
+      "declared": 24,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "keepalive ping timeout",
+      "reason_bytes": 22
+     }
+    ],
+    "path": "",
+    "seconds": 0.403,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 4,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "ping"
+     },
+     {
+      "bytes": 24,
+      "code": 1011,
+      "declared": 24,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "keepalive ping timeout",
+      "reason_bytes": 22
+     }
+    ],
+    "path": "",
+    "seconds": 0.403,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 4,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "ping"
+     },
+     {
+      "bytes": 24,
+      "code": 1011,
+      "declared": 24,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "keepalive ping timeout",
+      "reason_bytes": 22
+     }
+    ],
+    "path": "",
+    "seconds": 0.402,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 4,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "ping"
+     },
+     {
+      "bytes": 24,
+      "code": 1011,
+      "declared": 24,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "keepalive ping timeout",
+      "reason_bytes": 22
+     }
+    ],
+    "path": "",
+    "seconds": 0.403,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 4,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "ping"
+     },
+     {
+      "bytes": 24,
+      "code": 1011,
+      "declared": 24,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "keepalive ping timeout",
+      "reason_bytes": 22
+     }
+    ],
+    "path": "",
+    "seconds": 0.403,
+    "status": 101
+   }
+  ],
+  "stable": true
+ },
+ "max_size": 1024,
+ "oversize": {
+  "aiohttp": {
+   "code": 1009,
+   "exc": [],
+   "message": "",
+   "outcome": "closed",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0016920520001804107,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.000939749999815831,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0008049010002650903,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0007768109999233275,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0009029100001498591,
+     "sent_code": null
+    }
+   ],
+   "stable": true
+  },
+  "ws_async": {
+   "code": 1009,
+   "exc": [
+    "ConnectionClosedError"
+   ],
+   "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+   "outcome": "raised",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.0063939550000213785,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.001957291000053374,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.0009488010000495706,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.000916190999760147,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.000921700000162673,
+     "sent_code": 1009
+    }
+   ],
+   "stable": true
+  },
+  "ws_sync": {
+   "code": 1009,
+   "exc": [
+    "ConnectionClosedError"
+   ],
+   "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+   "outcome": "raised",
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.004022043000077247,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.001747840999996697,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.001579191000018909,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.0017806420000852086,
+     "sent_code": 1009
+    },
+    {
+     "bytes": 0,
+     "code": 1009,
+     "exc": [
+      "ConnectionClosedError"
+     ],
+     "message": "received 1009 (message too big) frame exceeds limit of 1024 bytes; then sent 1009 (message too big) frame exceeds limit of 1024 bytes",
+     "messages": 0,
+     "outcome": "raised",
+     "reason": "frame exceeds limit of 1024 bytes",
+     "seconds": 0.0013843309998264886,
+     "sent_code": 1009
+    }
+   ],
+   "stable": true
+  }
+ },
+ "runs_each": 5,
+ "scenario_text": {
+  "lib_oversize": "message above the server's max_size",
+  "lib_ping_timeout": "the server's keepalive gets no pong"
+ },
+ "sent_bytes": 4096,
+ "server_side": [
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  },
+  {
+   "code": 1006,
+   "raised": "ConnectionClosedError"
+  }
+ ]
+}

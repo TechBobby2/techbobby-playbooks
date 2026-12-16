@@ -1,0 +1,186 @@
+{
+ "quote_count": 23,
+ "quotes": {
+  "aiohttp_close_allow": {
+   "file": "aiohttp/_websocket/reader_py.py",
+   "line": 25,
+   "quote": "ALLOWED_CLOSE_CODES: set[int] = {int(i) for i in WSCloseCode}",
+   "section": ""
+  },
+  "aiohttp_close_check": {
+   "file": "aiohttp/_websocket/reader_py.py",
+   "line": 356,
+   "quote": "        elif opcode == OP_CODE_CLOSE:\n            if len(payload) >= 2:\n                close_code = UNPACK_CLOSE_CODE(payload[:2])[0]\n                if close_code < 3000 and close_code not in ALLOWED_CLOSE_CODES:\n                    raise WebSocketError(\n                        WSCloseCode.PROTOCOL_ERROR,\n                        f\"Invalid close code: {close_code}\",\n                    )",
+   "section": ""
+  },
+  "aiohttp_code": {
+   "file": "aiohttp/client_ws.py",
+   "line": 223,
+   "quote": "    def _handle_ping_pong_exception(self, exc: BaseException) -> None:\n        \"\"\"Handle exceptions raised during ping/pong processing.\"\"\"\n        if self._closed:\n            return\n        self._set_closed()\n        # close() is never reached after this; release the parser here.\n        self._parser = None\n        self._close_code = WSCloseCode.ABNORMAL_CLOSURE\n        self._exception = exc\n        self._response.close()",
+   "section": ""
+  },
+  "aiohttp_mask_read": {
+   "file": "aiohttp/_websocket/reader_py.py",
+   "line": 540,
+   "quote": "                self._state = READ_PAYLOAD_MASK if self._has_mask else READ_PAYLOAD\n\n            # read payload mask\n            if self._state == READ_PAYLOAD_MASK:\n                if data_len - start_pos < 4:\n                    break\n                self._frame_mask = data_cstr[start_pos : start_pos + 4]\n                start_pos += 4\n                self._state = READ_PAYLOAD",
+   "section": ""
+  },
+  "aiohttp_unmask": {
+   "file": "aiohttp/_websocket/reader_py.py",
+   "line": 595,
+   "quote": "                elif self._has_mask:\n                    assert self._frame_mask is not None\n                    payload_bytearray = data_cstr[f_start_pos:f_end_pos]  # type: ignore[assignment]\n                    if type(payload_bytearray) is not bytearray:\n                        # Cython will do the conversion for us\n                        # but we need to do it for Python and we\n                        # will always get here in Python\n                        payload_bytearray = bytearray(payload_bytearray)\n                    websocket_mask(self._frame_mask, payload_bytearray)\n                    payload = payload_bytearray",
+   "section": ""
+  },
+  "backoff": {
+   "file": "rfc6455.txt",
+   "line": 2453,
+   "line_end": 2454,
+   "quote": "The first reconnect attempt SHOULD be delayed by a random amount of time.",
+   "section": "7.2.3",
+   "section_lines": "2437-2470"
+  },
+  "client_masked_must": {
+   "file": "rfc6455.txt",
+   "line": 1499,
+   "line_end": 1501,
+   "quote": "A client MUST close a connection if it detects a masked frame. In this case, it MAY use the status code 1002 (protocol error) as defined in Section 7.4.1.",
+   "section": "5.1",
+   "section_lines": "1487-1522"
+  },
+  "close_code_1006": {
+   "file": "rfc6455.txt",
+   "line": 2339,
+   "line_end": 2343,
+   "quote": "If _The WebSocket Connection is Closed_ and no Close control frame was received by the endpoint (such as could occur if the underlying transport connection is lost), _The WebSocket Connection Close Code_ is considered to be 1006.",
+   "section": "7.1.5",
+   "section_lines": "2330-2365"
+  },
+  "code_1007": {
+   "file": "rfc6455.txt",
+   "line": 2548,
+   "line_end": 2551,
+   "quote": "1007 indicates that an endpoint is terminating the connection because it has received data within a message that was not consistent with the type of the message (e.g., non-UTF-8 [RFC3629] data within a text message).",
+   "section": "7.4.1",
+   "section_lines": "2490-2600"
+  },
+  "code_1009": {
+   "file": "rfc6455.txt",
+   "line": 2563,
+   "line_end": 2565,
+   "quote": "1009 indicates that an endpoint is terminating the connection because it has received a message that is too big for it to process.",
+   "section": "7.4.1",
+   "section_lines": "2490-2600"
+  },
+  "code_1011": {
+   "file": "rfc6455.txt",
+   "line": 2589,
+   "line_end": 2591,
+   "quote": "1011 indicates that a server is terminating the connection because it encountered an unexpected condition that prevented it from fulfilling the request.",
+   "section": "7.4.1",
+   "section_lines": "2490-2600"
+  },
+  "codes_disagree": {
+   "file": "rfc6455.txt",
+   "line": 2345,
+   "line_end": 2346,
+   "quote": "NOTE: Two endpoints may not agree on the value of _The WebSocket Connection Close Code_.",
+   "section": "7.1.5",
+   "section_lines": "2330-2365"
+  },
+  "dos": {
+   "file": "rfc6455.txt",
+   "line": 2445,
+   "line_end": 2446,
+   "quote": "the server may experience what amounts to a denial-of-service attack by a large number of clients trying to reconnect",
+   "section": "7.2.3",
+   "section_lines": "2437-2470"
+  },
+  "reserved_1005": {
+   "file": "rfc6455.txt",
+   "line": 2533,
+   "line_end": 2534,
+   "quote": "1005 is a reserved value and MUST NOT be set as a status code in a Close control frame by an endpoint.",
+   "section": "7.4.1",
+   "section_lines": "2490-2600"
+  },
+  "reserved_1006": {
+   "file": "rfc6455.txt",
+   "line": 2540,
+   "line_end": 2541,
+   "quote": "1006 is a reserved value and MUST NOT be set as a status code in a Close control frame by an endpoint.",
+   "section": "7.4.1",
+   "section_lines": "2490-2600"
+  },
+  "server_no_mask": {
+   "file": "rfc6455.txt",
+   "line": 1498,
+   "line_end": 1499,
+   "quote": "A server MUST NOT mask any frames that it sends to the client.",
+   "section": "5.1",
+   "section_lines": "1487-1522"
+  },
+  "transport_lost": {
+   "file": "rfc6455.txt",
+   "line": 2424,
+   "line_end": 2425,
+   "quote": "If at any point the underlying transport layer connection is unexpectedly lost, the client MUST _Fail the WebSocket Connection_.",
+   "section": "7.2.1",
+   "section_lines": "2417-2430"
+  },
+  "utf8_fail": {
+   "file": "rfc6455.txt",
+   "line": 2643,
+   "line_end": 2645,
+   "quote": "When an endpoint is to interpret a byte stream as UTF-8 but finds that the byte stream is not, in fact, a valid UTF-8 stream, that endpoint MUST _Fail the WebSocket Connection_.",
+   "section": "8.1",
+   "section_lines": "2641-2648"
+  },
+  "ws_close_check": {
+   "file": "websockets/frames.py",
+   "line": 486,
+   "quote": "        if not (self.code in EXTERNAL_CLOSE_CODES or 3000 <= self.code < 5000):\n            raise ProtocolError(\"invalid status code\")",
+   "section": ""
+  },
+  "ws_enum": {
+   "file": "websockets/frames.py",
+   "line": 54,
+   "quote": "    NORMAL_CLOSURE = 1000\n    GOING_AWAY = 1001\n    PROTOCOL_ERROR = 1002\n    UNSUPPORTED_DATA = 1003\n    # 1004 is reserved\n    NO_STATUS_RCVD = 1005\n    ABNORMAL_CLOSURE = 1006\n    INVALID_DATA = 1007\n    POLICY_VIOLATION = 1008\n    MESSAGE_TOO_BIG = 1009\n    MANDATORY_EXTENSION = 1010\n    INTERNAL_ERROR = 1011\n    SERVICE_RESTART = 1012",
+   "section": ""
+  },
+  "ws_mask_check": {
+   "file": "websockets/frames.py",
+   "line": 303,
+   "quote": "        if (True if head2 & 0b10000000 else False) != mask:\n            raise ProtocolError(\"incorrect masking\")",
+   "section": ""
+  },
+  "ws_side_mask": {
+   "file": "websockets/protocol.py",
+   "line": 603,
+   "quote": "                frame = yield from Frame.parse(\n                    self.reader.read_exact,\n                    mask=self.side is SERVER,\n                    max_size=max_size,",
+   "section": ""
+  },
+  "ws_str": {
+   "file": "websockets/exceptions.py",
+   "line": 122,
+   "quote": "            if self.sent is None:\n                return \"no close frame received or sent\"\n            else:\n                return f\"sent {self.sent}; no close frame received\"",
+   "section": ""
+  }
+ },
+ "rfc_lines": 3980,
+ "rfc_sections": 88,
+ "section_check": {
+  "backoff": true,
+  "client_masked_must": true,
+  "close_code_1006": true,
+  "code_1007": true,
+  "code_1009": true,
+  "code_1011": true,
+  "codes_disagree": true,
+  "dos": true,
+  "reserved_1005": true,
+  "reserved_1006": true,
+  "server_no_mask": true,
+  "transport_lost": true,
+  "utf8_fail": true
+ }
+}

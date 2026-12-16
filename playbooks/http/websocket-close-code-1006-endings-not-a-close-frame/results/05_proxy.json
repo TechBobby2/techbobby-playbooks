@@ -1,0 +1,788 @@
+{
+ "cells": {
+  "idle|aiohttp": {
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.6110848070002248,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.6081614549993901,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.6101454259996899,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.6119205880004301,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [],
+     "message": "ClientConnectionResetError: Cannot write to closing transport",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.6133599189997767,
+     "sent_code": null
+    }
+   ],
+   "summary": {
+    "code": 1006,
+    "exc": [],
+    "message": "ClientConnectionResetError: Cannot write to closing transport",
+    "origin_close_frames": [],
+    "origin_frames": [],
+    "origin_received_eof": true,
+    "outcome": "closed",
+    "seconds_median": 0.611,
+    "stable": true
+   }
+  },
+  "idle|ws_async": {
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6253338670003359,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6106530070001099,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.61131802699947,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6107359869993161,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.609547695999936,
+     "sent_code": null
+    }
+   ],
+   "summary": {
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "EOFError"
+    ],
+    "message": "no close frame received or sent",
+    "origin_close_frames": [],
+    "origin_frames": [],
+    "origin_received_eof": true,
+    "outcome": "raised",
+    "seconds_median": 0.611,
+    "stable": true
+   }
+  },
+  "idle|ws_sync": {
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6156231810000463,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6107347970000774,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6095794060001936,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6095204960001865,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "EOFError"
+     ],
+     "message": "no close frame received or sent",
+     "messages": 0,
+     "origin_close_frames": [],
+     "origin_frames": [],
+     "origin_received_eof": true,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 0.6097611959994538,
+     "sent_code": null
+    }
+   ],
+   "summary": {
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "EOFError"
+    ],
+    "message": "no close frame received or sent",
+    "origin_close_frames": [],
+    "origin_frames": [],
+    "origin_received_eof": true,
+    "outcome": "raised",
+    "seconds_median": 0.61,
+    "stable": true
+   }
+  },
+  "keepalive|aiohttp": {
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 3.0024776479995126,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 3.003188808000232,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 3.0033613490004427,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 3.0021384470001067,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 3.0034214380002595,
+     "sent_code": null
+    }
+   ],
+   "summary": {
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "origin_close_frames": [
+     1000
+    ],
+    "origin_frames": [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     8
+    ],
+    "origin_received_eof": true,
+    "outcome": "closed",
+    "seconds_median": 3.003,
+    "stable": true
+   }
+  },
+  "keepalive|ws_async": {
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.604207717999998,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.616263977000017,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.610185841999737,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.62289366099958,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.616838497000572,
+     "sent_code": null
+    }
+   ],
+   "summary": {
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "origin_close_frames": [
+     1000
+    ],
+    "origin_frames": [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     8
+    ],
+    "origin_received_eof": true,
+    "outcome": "closed",
+    "seconds_median": 3.616,
+    "stable": true
+   }
+  },
+  "keepalive|ws_sync": {
+   "runs": [
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.619397159000073,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.618265818000509,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.6179301479996866,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.6220174809996024,
+     "sent_code": null
+    },
+    {
+     "bytes": 0,
+     "code": 1000,
+     "exc": [],
+     "message": "",
+     "messages": 0,
+     "origin_close_frames": [
+      1000
+     ],
+     "origin_frames": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8
+     ],
+     "origin_received_eof": true,
+     "outcome": "closed",
+     "reason": "bye",
+     "seconds": 3.6112662329996965,
+     "sent_code": null
+    }
+   ],
+   "summary": {
+    "code": 1000,
+    "exc": [],
+    "message": "",
+    "origin_close_frames": [
+     1000
+    ],
+    "origin_frames": [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     8
+    ],
+    "origin_received_eof": true,
+    "outcome": "closed",
+    "seconds_median": 3.618,
+    "stable": true
+   }
+  }
+ },
+ "idle_seconds": 0.6,
+ "origin": "wsorigin.Origin",
+ "proxied_path": "silent",
+ "runs_each": 5
+}

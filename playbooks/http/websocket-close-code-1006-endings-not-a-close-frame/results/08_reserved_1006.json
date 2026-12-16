@@ -1,0 +1,426 @@
+{
+ "aiohttp_refuses": false,
+ "calls": 15,
+ "cells": {
+  "aiohttp": {
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.001146620999861625,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0007039700003588223,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006495999996332102,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0006064600001991494,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [],
+     "message": "",
+     "messages": 1,
+     "outcome": "closed",
+     "reason": "",
+     "seconds": 0.0008776509994277149,
+     "sent_code": null,
+     "wire": {
+      "close": 1000,
+      "opcodes": [
+       8
+      ],
+      "reason": ""
+     }
+    }
+   ],
+   "seconds_median": 0.001,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1000,
+    "client_close_stable": true,
+    "client_opcodes": [
+     8
+    ],
+    "code": 1006,
+    "exc": [],
+    "kind": "no_close_frame",
+    "message": "",
+    "messages": 1,
+    "outcome": "closed",
+    "reason": "",
+    "sent_code": null
+   }
+  },
+  "ws_async": {
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5114978110004813,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5032662760004314,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.50296670500029,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5030468450004264,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5031405649997396,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    }
+   ],
+   "seconds_median": 1.503,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "client_opcodes": [
+     8
+    ],
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "kind": "peer_frame_rejected",
+    "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  },
+  "ws_sync": {
+   "runs": [
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5069040580001456,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5036328460000732,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5043321659995854,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.5037652060000255,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    },
+    {
+     "bytes": 5,
+     "code": 1006,
+     "exc": [
+      "ConnectionClosedError",
+      "ProtocolError"
+     ],
+     "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+     "messages": 1,
+     "outcome": "raised",
+     "reason": "",
+     "seconds": 1.503551394999704,
+     "sent_code": 1002,
+     "wire": {
+      "close": 1002,
+      "opcodes": [
+       8
+      ],
+      "reason": "invalid status code"
+     }
+    }
+   ],
+   "seconds_median": 1.504,
+   "stable": true,
+   "summary": {
+    "bytes": 5,
+    "client_close": 1002,
+    "client_close_stable": true,
+    "client_opcodes": [
+     8
+    ],
+    "code": 1006,
+    "exc": [
+     "ConnectionClosedError",
+     "ProtocolError"
+    ],
+    "kind": "peer_frame_rejected",
+    "message": "sent 1002 (protocol error) invalid status code; no close frame received",
+    "messages": 1,
+    "outcome": "raised",
+    "reason": "",
+    "sent_code": 1002
+   }
+  }
+ },
+ "ending": "reserved_1006",
+ "origin_frame": [
+  {
+   "bytes": 5,
+   "frame": "text"
+  },
+  {
+   "code": 1006,
+   "frame": "close",
+   "reason": "reserved"
+  }
+ ],
+ "rules": {
+  "aiohttp": {
+   "codes": 13,
+   "has_1005": false,
+   "has_1006": true,
+   "has_1015": false
+  },
+  "files": {
+   "aiohttp_allow": "aiohttp/_websocket/reader_py.py",
+   "aiohttp_check": "aiohttp/_websocket/reader_py.py",
+   "aiohttp_invalid": "aiohttp/_websocket/reader_py.py",
+   "ws_check": "websockets/frames.py",
+   "ws_invalid": "websockets/frames.py"
+  },
+  "lines": {
+   "aiohttp_allow": 25,
+   "aiohttp_check": 359,
+   "aiohttp_invalid": 362,
+   "ws_check": 486,
+   "ws_invalid": 487
+  },
+  "websockets": {
+   "codes": 12,
+   "has_1005": false,
+   "has_1006": false,
+   "has_1015": false
+  }
+ },
+ "runs_each": 5,
+ "send_side": {
+  "message": "invalid status code",
+  "raised": "ProtocolError",
+  "valid_example_bytes": 6
+ },
+ "stable": 3,
+ "websockets_refuses": true
+}

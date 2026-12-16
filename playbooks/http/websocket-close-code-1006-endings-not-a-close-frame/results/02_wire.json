@@ -1,0 +1,1891 @@
+{
+ "cells": {
+  "bad_reason_utf8": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 4,
+      "code": 1000,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "\ufffd\ufffd",
+      "reason_bytes": 2
+     }
+    ],
+    "path": "bad_reason_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 4,
+      "code": 1000,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "\ufffd\ufffd",
+      "reason_bytes": 2
+     }
+    ],
+    "path": "bad_reason_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 4,
+      "code": 1000,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "\ufffd\ufffd",
+      "reason_bytes": 2
+     }
+    ],
+    "path": "bad_reason_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 4,
+      "code": 1000,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "\ufffd\ufffd",
+      "reason_bytes": 2
+     }
+    ],
+    "path": "bad_reason_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 4,
+      "code": 1000,
+      "declared": 4,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "\ufffd\ufffd",
+      "reason_bytes": 2
+     }
+    ],
+    "path": "bad_reason_utf8",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "close_1005": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1005,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_1005",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1005,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_1005",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1005,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_1005",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1005,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_1005",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1005,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_1005",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "close_one_byte": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 1,
+      "code": null,
+      "declared": 1,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_one_byte",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 1,
+      "code": null,
+      "declared": 1,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_one_byte",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 1,
+      "code": null,
+      "declared": 1,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_one_byte",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 1,
+      "code": null,
+      "declared": 1,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_one_byte",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 1,
+      "code": null,
+      "declared": 1,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "close_one_byte",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "close_then_rst": [
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "close_then_rst",
+    "seconds": 0.021,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "close_then_rst",
+    "seconds": 0.021,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "close_then_rst",
+    "seconds": 0.022,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "close_then_rst",
+    "seconds": 0.021,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "close_then_rst",
+    "seconds": 0.021,
+    "status": 101
+   }
+  ],
+  "fin_no_close": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "fin_no_close",
+    "seconds": 0.001,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "fin_no_close",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "fin_no_close",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "fin_no_close",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "fin_no_close",
+    "seconds": 0.001,
+    "status": 101
+   }
+  ],
+  "gone": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1001,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "gone",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1001,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "gone",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1001,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "gone",
+    "seconds": 1.502,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1001,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "gone",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1001,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "gone",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "internal": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1011,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "oops",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "internal",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1011,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "oops",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "internal",
+    "seconds": 1.502,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1011,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "oops",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "internal",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1011,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "oops",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "internal",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1011,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "oops",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "internal",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "masked": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": true,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "masked",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": true,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "masked",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": true,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "masked",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": true,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "masked",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": true,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "masked",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "normal": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "normal",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "normal",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "normal",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "normal",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 6,
+      "code": 1000,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "done",
+      "reason_bytes": 4
+     }
+    ],
+    "path": "normal",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "ping_timeout": [
+   {
+    "ended": "timeout",
+    "error": "",
+    "frames": [],
+    "path": "ping_timeout",
+    "seconds": 2.503,
+    "status": 101
+   },
+   {
+    "ended": "timeout",
+    "error": "",
+    "frames": [],
+    "path": "ping_timeout",
+    "seconds": 2.503,
+    "status": 101
+   },
+   {
+    "ended": "timeout",
+    "error": "",
+    "frames": [],
+    "path": "ping_timeout",
+    "seconds": 2.503,
+    "status": 101
+   },
+   {
+    "ended": "timeout",
+    "error": "",
+    "frames": [],
+    "path": "ping_timeout",
+    "seconds": 2.503,
+    "status": 101
+   },
+   {
+    "ended": "timeout",
+    "error": "",
+    "frames": [],
+    "path": "ping_timeout",
+    "seconds": 2.503,
+    "status": 101
+   }
+  ],
+  "reject400": [
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject400",
+    "seconds": 0.00028893099988636095,
+    "status": 400
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject400",
+    "seconds": 0.0002770199998849421,
+    "status": 400
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject400",
+    "seconds": 0.000262999999904423,
+    "status": 400
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject400",
+    "seconds": 0.00030242000002544955,
+    "status": 400
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject400",
+    "seconds": 0.0002635209998516075,
+    "status": 400
+   }
+  ],
+  "reject403": [
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject403",
+    "seconds": 0.00048465100007888395,
+    "status": 403
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject403",
+    "seconds": 0.0003086599999733153,
+    "status": 403
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject403",
+    "seconds": 0.00027990999979010667,
+    "status": 403
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject403",
+    "seconds": 0.0003170499999214371,
+    "status": 403
+   },
+   {
+    "ended": "http_error",
+    "error": "",
+    "frames": [],
+    "path": "reject403",
+    "seconds": 0.0003558499997780018,
+    "status": 403
+   }
+  ],
+  "restart": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1012,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "restart",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1012,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "restart",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1012,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "restart",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1012,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "restart",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1012,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "restart",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "restart",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "rst_no_close": [
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "rst_no_close",
+    "seconds": 0.001,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "rst_no_close",
+    "seconds": 0.001,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "rst_no_close",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "rst_no_close",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "reset",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "rst_no_close",
+    "seconds": 0.0,
+    "status": 101
+   }
+  ],
+  "stall": [
+   {
+    "ended": "no_answer",
+    "error": "",
+    "frames": [],
+    "path": "stall",
+    "seconds": 2.502947370000129,
+    "status": null
+   },
+   {
+    "ended": "no_answer",
+    "error": "",
+    "frames": [],
+    "path": "stall",
+    "seconds": 2.5034420100000716,
+    "status": null
+   },
+   {
+    "ended": "no_answer",
+    "error": "",
+    "frames": [],
+    "path": "stall",
+    "seconds": 2.503359910999734,
+    "status": null
+   },
+   {
+    "ended": "no_answer",
+    "error": "",
+    "frames": [],
+    "path": "stall",
+    "seconds": 2.5034267010000804,
+    "status": null
+   },
+   {
+    "ended": "no_answer",
+    "error": "",
+    "frames": [],
+    "path": "stall",
+    "seconds": 2.503338729999996,
+    "status": null
+   }
+  ],
+  "text_bad_utf8": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 6,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "text_bad_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 6,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "text_bad_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 6,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "text_bad_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 6,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "text_bad_utf8",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 6,
+      "declared": 6,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 2,
+      "code": 1000,
+      "declared": 2,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "",
+      "reason_bytes": 0
+     }
+    ],
+    "path": "text_bad_utf8",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "too_big": [
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1009,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "too big",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "too_big",
+    "seconds": 1.504,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1009,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "too big",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "too_big",
+    "seconds": 1.502,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1009,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "too big",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "too_big",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1009,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "too big",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "too_big",
+    "seconds": 1.503,
+    "status": 101
+   },
+   {
+    "ended": "fin",
+    "error": "",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     },
+     {
+      "bytes": 9,
+      "code": 1009,
+      "declared": 9,
+      "fin": true,
+      "masked": false,
+      "opcode": "close",
+      "reason": "too big",
+      "reason_bytes": 7
+     }
+    ],
+    "path": "too_big",
+    "seconds": 1.503,
+    "status": 101
+   }
+  ],
+  "truncated": [
+   {
+    "ended": "short_frame",
+    "error": "frame declared 100, 40 bytes arrived",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "truncated",
+    "seconds": 0.001,
+    "status": 101
+   },
+   {
+    "ended": "short_frame",
+    "error": "frame declared 100, 40 bytes arrived",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "truncated",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "short_frame",
+    "error": "frame declared 100, 40 bytes arrived",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "truncated",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "short_frame",
+    "error": "frame declared 100, 40 bytes arrived",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "truncated",
+    "seconds": 0.0,
+    "status": 101
+   },
+   {
+    "ended": "short_frame",
+    "error": "frame declared 100, 40 bytes arrived",
+    "frames": [
+     {
+      "bytes": 5,
+      "declared": 5,
+      "fin": true,
+      "masked": false,
+      "opcode": "text"
+     }
+    ],
+    "path": "truncated",
+    "seconds": 0.0,
+    "status": 101
+   }
+  ]
+ },
+ "runs_each": 5,
+ "scenarios": {
+  "bad_reason_utf8": "close 1000 whose reason is not UTF-8",
+  "close_1005": "close frame carrying 1005",
+  "close_one_byte": "close frame with a one-byte payload",
+  "close_then_rst": "close 1000, then RST",
+  "fin_no_close": "text, then FIN",
+  "gone": "close 1001",
+  "internal": "close 1011",
+  "masked": "text frame masked by the server",
+  "normal": "close 1000 with a reason",
+  "ping_timeout": "handshake done, pings ignored",
+  "reject400": "HTTP 400 to the upgrade",
+  "reject403": "HTTP 403 to the upgrade",
+  "restart": "close 1012",
+  "rst_no_close": "text, then RST",
+  "stall": "upgrade accepted on the socket, no answer",
+  "text_bad_utf8": "text frame whose payload is not UTF-8, then close 1000",
+  "too_big": "close 1009",
+  "truncated": "frame announces 100 bytes, 40 sent, then FIN"
+ }
+}

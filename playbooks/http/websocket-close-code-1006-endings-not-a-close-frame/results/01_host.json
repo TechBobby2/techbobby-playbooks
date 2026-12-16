@@ -1,0 +1,14 @@
+{
+ "clients": {
+  "aiohttp": "3.14.5",
+  "h11": "0.16.0",
+  "websockets": "17.4",
+  "wsproto": "absent"
+ },
+ "cpus": 4,
+ "glibc": "2.41",
+ "hostname_class": "wor",
+ "kernel": "6.12.118-guest-1.2",
+ "loop": "asyncio, default selector loop",
+ "python": "3.12.16"
+}

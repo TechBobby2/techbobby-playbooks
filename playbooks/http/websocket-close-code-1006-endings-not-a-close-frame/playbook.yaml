@@ -1,0 +1,15 @@
+slug: websocket-close-code-1006-endings-not-a-close-frame
+category: http
+article_url: https://techbobby.com/websocket-close-code-1006-endings-not-a-close-frame/
+date: 2026-12-16
+python: "3.12"
+tests_count: 67
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118-guest-1.2
+  cpus: 4
+  websockets: 17.4
+  aiohttp: 3.14.5
+  h11: 0.16.0

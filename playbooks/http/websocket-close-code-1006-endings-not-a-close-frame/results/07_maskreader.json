@@ -1,0 +1,60 @@
+{
+ "aiohttp": "3.14.5",
+ "both_accept": true,
+ "code_reported": 1000,
+ "messages_delivered": {
+  "default": 1,
+  "python_reader": 1
+ },
+ "reader_py": {
+  "file": "aiohttp/_websocket/reader_py.py",
+  "init_parameters": [
+   "self",
+   "queue",
+   "max_msg_size",
+   "compress",
+   "decode_text"
+  ],
+  "mask_bit": [
+   459
+  ],
+  "mask_key": [
+   546
+  ],
+  "mask_state": [
+   540
+  ],
+  "side_words": {
+   "client": 2,
+   "server": 0,
+   "side": 0
+  },
+  "unmask": [
+   590,
+   603
+  ]
+ },
+ "readers": {
+  "default": {
+   "aiohttp": "3.14.5",
+   "bytes": 5,
+   "code": 1000,
+   "exc": [],
+   "messages": 1,
+   "no_extensions": false,
+   "outcome": "closed",
+   "reader": "aiohttp._websocket.reader_c.WebSocketReader"
+  },
+  "python_reader": {
+   "aiohttp": "3.14.5",
+   "bytes": 5,
+   "code": 1000,
+   "exc": [],
+   "messages": 1,
+   "no_extensions": true,
+   "outcome": "closed",
+   "reader": "aiohttp._websocket.reader_py.WebSocketReader"
+  }
+ },
+ "websockets_check": "websockets/frames.py:303 compares the MASK bit with the value its caller expects for its side and raises ProtocolError"
+}
