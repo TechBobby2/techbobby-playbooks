@@ -6,5 +6,6 @@ __pycache__/
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
+!playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue/results/*.json
 nginx-src/
 docs/
