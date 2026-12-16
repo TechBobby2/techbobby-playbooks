@@ -1,0 +1,309 @@
+{
+ "config": {
+  "max_connections": 16,
+  "superuser_reserved_connections": 2,
+  "pool_max_size": 2,
+  "tasks": 8,
+  "query_sleep_s": 0.15,
+  "acquire_timeout_s": 0.25,
+  "command_timeout_s": 0.25,
+  "command_sleep_s": 1.0
+ },
+ "runs_each": 5,
+ "acquire_timeout": {
+  "runs": [
+   {
+    "ok": 2,
+    "timeouts": 6,
+    "other_failures": [],
+    "timeout_ms": {
+     "median": 251.16,
+     "min": 251.05,
+     "max": 251.18,
+     "n": 6
+    },
+    "timeout_classes": [
+     "TimeoutError"
+    ],
+    "timeout_messages": [
+     ""
+    ],
+    "timeout_sqlstates": [
+     "None"
+    ],
+    "wait_ms": {
+     "median": 1.37,
+     "min": 0.05,
+     "max": 2.69,
+     "n": 2
+    },
+    "reached_rows": 2,
+    "makespan_ms": 587.08,
+    "pool_peak": 2,
+    "followup_ok": true
+   },
+   {
+    "ok": 4,
+    "timeouts": 4,
+    "other_failures": [],
+    "timeout_ms": {
+     "median": 251.13,
+     "min": 251.1,
+     "max": 251.13,
+     "n": 4
+    },
+    "timeout_classes": [
+     "TimeoutError"
+    ],
+    "timeout_messages": [
+     ""
+    ],
+    "timeout_sqlstates": [
+     "None"
+    ],
+    "wait_ms": {
+     "median": 77.49,
+     "min": 0.07,
+     "max": 153.61,
+     "n": 4
+    },
+    "reached_rows": 4,
+    "makespan_ms": 306.0,
+    "pool_peak": 2,
+    "followup_ok": true
+   },
+   {
+    "ok": 4,
+    "timeouts": 4,
+    "other_failures": [],
+    "timeout_ms": {
+     "median": 250.66,
+     "min": 250.64,
+     "max": 250.67,
+     "n": 4
+    },
+    "timeout_classes": [
+     "TimeoutError"
+    ],
+    "timeout_messages": [
+     ""
+    ],
+    "timeout_sqlstates": [
+     "None"
+    ],
+    "wait_ms": {
+     "median": 77.1,
+     "min": 0.03,
+     "max": 153.25,
+     "n": 4
+    },
+    "reached_rows": 4,
+    "makespan_ms": 304.73,
+    "pool_peak": 2,
+    "followup_ok": true
+   },
+   {
+    "ok": 4,
+    "timeouts": 4,
+    "other_failures": [],
+    "timeout_ms": {
+     "median": 251.28,
+     "min": 251.21,
+     "max": 251.29,
+     "n": 4
+    },
+    "timeout_classes": [
+     "TimeoutError"
+    ],
+    "timeout_messages": [
+     ""
+    ],
+    "timeout_sqlstates": [
+     "None"
+    ],
+    "wait_ms": {
+     "median": 77.54,
+     "min": 0.04,
+     "max": 153.67,
+     "n": 4
+    },
+    "reached_rows": 4,
+    "makespan_ms": 305.41,
+    "pool_peak": 2,
+    "followup_ok": true
+   },
+   {
+    "ok": 4,
+    "timeouts": 4,
+    "other_failures": [],
+    "timeout_ms": {
+     "median": 250.53,
+     "min": 250.5,
+     "max": 250.53,
+     "n": 4
+    },
+    "timeout_classes": [
+     "TimeoutError"
+    ],
+    "timeout_messages": [
+     ""
+    ],
+    "timeout_sqlstates": [
+     "None"
+    ],
+    "wait_ms": {
+     "median": 77.36,
+     "min": 0.03,
+     "max": 153.82,
+     "n": 4
+    },
+    "reached_rows": 4,
+    "makespan_ms": 305.46,
+    "pool_peak": 2,
+    "followup_ok": true
+   }
+  ],
+  "ok": {
+   "median": 4,
+   "min": 2,
+   "max": 4,
+   "n": 5
+  },
+  "timeouts": {
+   "median": 4,
+   "min": 4,
+   "max": 6,
+   "n": 5
+  },
+  "reached_rows": {
+   "median": 4,
+   "min": 2,
+   "max": 4,
+   "n": 5
+  },
+  "timeout_ms": {
+   "median": 251.13,
+   "min": 250.53,
+   "max": 251.28,
+   "n": 5
+  },
+  "timeout_classes": [
+   "TimeoutError"
+  ],
+  "timeout_messages": [
+   ""
+  ],
+  "timeout_sqlstates": [
+   "None"
+  ],
+  "makespan_ms": {
+   "median": 305.46,
+   "min": 304.73,
+   "max": 587.08,
+   "n": 5
+  },
+  "followup_ok": true,
+  "pool_peak": 2,
+  "stable": false
+ },
+ "command_timeout": {
+  "runs": [
+   {
+    "error": {
+     "class": "TimeoutError",
+     "sqlstate": null,
+     "message": "",
+     "ms": 251.45
+    },
+    "same_connection": {
+     "ok": true,
+     "same_pid": true,
+     "pid": 54
+    },
+    "pid_before": 54,
+    "fresh_pid": 56,
+    "fresh_ok": true
+   },
+   {
+    "error": {
+     "class": "TimeoutError",
+     "sqlstate": null,
+     "message": "",
+     "ms": 251.42
+    },
+    "same_connection": {
+     "ok": true,
+     "same_pid": true,
+     "pid": 58
+    },
+    "pid_before": 58,
+    "fresh_pid": 60,
+    "fresh_ok": true
+   },
+   {
+    "error": {
+     "class": "TimeoutError",
+     "sqlstate": null,
+     "message": "",
+     "ms": 251.52
+    },
+    "same_connection": {
+     "ok": true,
+     "same_pid": true,
+     "pid": 62
+    },
+    "pid_before": 62,
+    "fresh_pid": 64,
+    "fresh_ok": true
+   },
+   {
+    "error": {
+     "class": "TimeoutError",
+     "sqlstate": null,
+     "message": "",
+     "ms": 251.25
+    },
+    "same_connection": {
+     "ok": true,
+     "same_pid": true,
+     "pid": 66
+    },
+    "pid_before": 66,
+    "fresh_pid": 68,
+    "fresh_ok": true
+   },
+   {
+    "error": {
+     "class": "TimeoutError",
+     "sqlstate": null,
+     "message": "",
+     "ms": 250.96
+    },
+    "same_connection": {
+     "ok": true,
+     "same_pid": true,
+     "pid": 70
+    },
+    "pid_before": 70,
+    "fresh_pid": 72,
+    "fresh_ok": true
+   }
+  ],
+  "error_class": "TimeoutError",
+  "error_message": "",
+  "error_sqlstate": null,
+  "error_ms": {
+   "median": 251.42,
+   "min": 250.96,
+   "max": 251.52,
+   "n": 5
+  },
+  "same_connection": {
+   "ok": true,
+   "same_pid": true,
+   "pid": 54
+  },
+  "fresh_ok": true,
+  "stable": true
+ }
+}

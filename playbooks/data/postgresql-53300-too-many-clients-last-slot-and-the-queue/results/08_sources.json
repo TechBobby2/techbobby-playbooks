@@ -1,0 +1,218 @@
+{
+ "tag": "REL_16_2",
+ "asyncpg": "0.32.0",
+ "quotes": {
+  "errcodes_53300": {
+   "file": "src/backend/utils/errcodes.txt",
+   "line": 403,
+   "lines": 1,
+   "quote": "53300    E    ERRCODE_TOO_MANY_CONNECTIONS                                   too_many_connections",
+   "tag": "REL_16_2"
+  },
+  "errcodes_25p02": {
+   "file": "src/backend/utils/errcodes.txt",
+   "line": 253,
+   "lines": 1,
+   "quote": "25P02    E    ERRCODE_IN_FAILED_SQL_TRANSACTION                              in_failed_sql_transaction",
+   "tag": "REL_16_2"
+  },
+  "errcodes_25p03": {
+   "file": "src/backend/utils/errcodes.txt",
+   "line": 254,
+   "lines": 1,
+   "quote": "25P03    E    ERRCODE_IDLE_IN_TRANSACTION_SESSION_TIMEOUT                    idle_in_transaction_session_timeout",
+   "tag": "REL_16_2"
+  },
+  "errcodes_55p03": {
+   "file": "src/backend/utils/errcodes.txt",
+   "line": 420,
+   "lines": 1,
+   "quote": "55P03    E    ERRCODE_LOCK_NOT_AVAILABLE                                     lock_not_available",
+   "tag": "REL_16_2"
+  },
+  "errcodes_57014": {
+   "file": "src/backend/utils/errcodes.txt",
+   "line": 427,
+   "lines": 1,
+   "quote": "57014    E    ERRCODE_QUERY_CANCELED                                         query_canceled",
+   "tag": "REL_16_2"
+  },
+  "errcodes_57p01": {
+   "file": "src/backend/utils/errcodes.txt",
+   "line": 428,
+   "lines": 1,
+   "quote": "57P01    E    ERRCODE_ADMIN_SHUTDOWN                                         admin_shutdown",
+   "tag": "REL_16_2"
+  },
+  "errcodes_57p05": {
+   "file": "src/backend/utils/errcodes.txt",
+   "line": 432,
+   "lines": 1,
+   "quote": "57P05    E    ERRCODE_IDLE_SESSION_TIMEOUT                                   idle_session_timeout",
+   "tag": "REL_16_2"
+  },
+  "postmaster_toomany": {
+   "file": "src/backend/postmaster/postmaster.c",
+   "line": 2360,
+   "lines": 5,
+   "quote": "\t\tcase CAC_TOOMANY:\n\t\t\tereport(FATAL,\n\t\t\t\t\t(errcode(ERRCODE_TOO_MANY_CONNECTIONS),\n\t\t\t\t\t errmsg(\"sorry, too many clients already\")));\n\t\t\tbreak;",
+   "tag": "REL_16_2"
+  },
+  "proc_toomany": {
+   "file": "src/backend/storage/lmgr/proc.c",
+   "line": 351,
+   "lines": 4,
+   "quote": "\t\tereport(FATAL,\n\t\t\t\t(errcode(ERRCODE_TOO_MANY_CONNECTIONS),\n\t\t\t\t errmsg(\"sorry, too many clients already\")));\n\t}",
+   "tag": "REL_16_2"
+  },
+  "postinit_reserved": {
+   "file": "src/backend/utils/init/postinit.c",
+   "line": 931,
+   "lines": 27,
+   "quote": "\t/*\n\t * The last few connection slots are reserved for superusers and roles\n\t * with privileges of pg_use_reserved_connections.  Replication\n\t * connections are drawn from slots reserved with max_wal_senders and are\n\t * not limited by max_connections, superuser_reserved_connections, or\n\t * reserved_connections.\n\t *\n\t * Note: At this point, the new backend has already claimed a proc struct,\n\t * so we must check whether the number of free slots is strictly less than\n\t * the reserved connection limits.\n\t */\n\tif (!am_superuser && !am_walsender &&\n\t\t(SuperuserReservedConnections + ReservedConnections) > 0 &&\n\t\t!HaveNFreeProcs(SuperuserReservedConnections + ReservedConnections, &nfree))\n\t{\n\t\tif (nfree < SuperuserReservedConnections)\n\t\t\tereport(FATAL,\n\t\t\t\t\t(errcode(ERRCODE_TOO_MANY_CONNECTIONS),\n\t\t\t\t\t errmsg(\"remaining connection slots are reserved for roles with the %s attribute\",\n\t\t\t\t\t\t\t\"SUPERUSER\")));\n\n\t\tif (!has_privs_of_role(GetUserId(), ROLE_PG_USE_RESERVED_CONNECTIONS))\n\t\t\tereport(FATAL,\n\t\t\t\t\t(errcode(ERRCODE_TOO_MANY_CONNECTIONS),\n\t\t\t\t\t errmsg(\"remaining connection slots are reserved for roles with privileges of the \\\"%s\\\" role\",\n\t\t\t\t\t\t\t\"pg_use_reserved_connections\")));\n\t}",
+   "tag": "REL_16_2"
+  },
+  "proc_have_n_free": {
+   "file": "src/backend/storage/lmgr/proc.c",
+   "line": 654,
+   "lines": 22,
+   "quote": "bool\nHaveNFreeProcs(int n, int *nfree)\n{\n\tdlist_iter\titer;\n\n\tAssert(n > 0);\n\tAssert(nfree);\n\n\tSpinLockAcquire(ProcStructLock);\n\n\t*nfree = 0;\n\tdlist_foreach(iter, &ProcGlobal->freeProcs)\n\t{\n\t\t(*nfree)++;\n\t\tif (*nfree == n)\n\t\t\tbreak;\n\t}\n\n\tSpinLockRelease(ProcStructLock);\n\n\treturn (*nfree == n);\n}",
+   "tag": "REL_16_2"
+  },
+  "guc_max_connections": {
+   "file": "src/backend/utils/misc/guc_tables.c",
+   "line": 2176,
+   "lines": 6,
+   "quote": "\t\t{\"max_connections\", PGC_POSTMASTER, CONN_AUTH_SETTINGS,\n\t\t\tgettext_noop(\"Sets the maximum number of concurrent connections.\"),\n\t\t\tNULL\n\t\t},\n\t\t&MaxConnections,\n\t\t100, 1, MAX_BACKENDS,",
+   "tag": "REL_16_2"
+  },
+  "guc_superuser_reserved": {
+   "file": "src/backend/utils/misc/guc_tables.c",
+   "line": 2187,
+   "lines": 6,
+   "quote": "\t\t{\"superuser_reserved_connections\", PGC_POSTMASTER, CONN_AUTH_SETTINGS,\n\t\t\tgettext_noop(\"Sets the number of connection slots reserved for superusers.\"),\n\t\t\tNULL\n\t\t},\n\t\t&SuperuserReservedConnections,\n\t\t3, 0, MAX_BACKENDS,",
+   "tag": "REL_16_2"
+  },
+  "guc_reserved_connections": {
+   "file": "src/backend/utils/misc/guc_tables.c",
+   "line": 2197,
+   "lines": 7,
+   "quote": "\t\t{\"reserved_connections\", PGC_POSTMASTER, CONN_AUTH_SETTINGS,\n\t\t\tgettext_noop(\"Sets the number of connection slots reserved for roles \"\n\t\t\t\t\t\t \"with privileges of pg_use_reserved_connections.\"),\n\t\t\tNULL\n\t\t},\n\t\t&ReservedConnections,\n\t\t0, 0, MAX_BACKENDS,",
+   "tag": "REL_16_2"
+  },
+  "guc_idle_in_txn": {
+   "file": "src/backend/utils/misc/guc_tables.c",
+   "line": 2513,
+   "lines": 6,
+   "quote": "\t\t{\"idle_in_transaction_session_timeout\", PGC_USERSET, CLIENT_CONN_STATEMENT,\n\t\t\tgettext_noop(\"Sets the maximum allowed idle time between queries, when in a transaction.\"),\n\t\t\tgettext_noop(\"A value of 0 turns off the timeout.\"),\n\t\t\tGUC_UNIT_MS\n\t\t},\n\t\t&IdleInTransactionSessionTimeout,",
+   "tag": "REL_16_2"
+  },
+  "guc_idle_session": {
+   "file": "src/backend/utils/misc/guc_tables.c",
+   "line": 2524,
+   "lines": 6,
+   "quote": "\t\t{\"idle_session_timeout\", PGC_USERSET, CLIENT_CONN_STATEMENT,\n\t\t\tgettext_noop(\"Sets the maximum allowed idle time between queries, when not in a transaction.\"),\n\t\t\tgettext_noop(\"A value of 0 turns off the timeout.\"),\n\t\t\tGUC_UNIT_MS\n\t\t},\n\t\t&IdleSessionTimeout,",
+   "tag": "REL_16_2"
+  },
+  "postgres_57p01": {
+   "file": "src/backend/tcop/postgres.c",
+   "line": 3257,
+   "lines": 5,
+   "quote": "\t\telse\n\t\t\tereport(FATAL,\n\t\t\t\t\t(errcode(ERRCODE_ADMIN_SHUTDOWN),\n\t\t\t\t\t errmsg(\"terminating connection due to administrator command\")));\n\t}",
+   "tag": "REL_16_2"
+  },
+  "postgres_57p05": {
+   "file": "src/backend/tcop/postgres.c",
+   "line": 3417,
+   "lines": 7,
+   "quote": "\tif (IdleSessionTimeoutPending)\n\t{\n\t\t/* As above, ignore the signal if the GUC has been reset to zero. */\n\t\tif (IdleSessionTimeout > 0)\n\t\t\tereport(FATAL,\n\t\t\t\t\t(errcode(ERRCODE_IDLE_SESSION_TIMEOUT),\n\t\t\t\t\t errmsg(\"terminating connection due to idle-session timeout\")));",
+   "tag": "REL_16_2"
+  },
+  "asyncpg_53300": {
+   "file": "asyncpg/exceptions/__init__.py",
+   "line": 823,
+   "lines": 2,
+   "quote": "class TooManyConnectionsError(InsufficientResourcesError):\n    sqlstate = '53300'",
+   "version": "0.32.0"
+  },
+  "asyncpg_acquire_timeout": {
+   "file": "asyncpg/pool.py",
+   "line": 1013,
+   "lines": 5,
+   "quote": "        if timeout is None:\n            return await _acquire_impl()\n        else:\n            return await compat.wait_for(\n                _acquire_impl(), timeout=timeout)",
+   "version": "0.32.0"
+  },
+  "asyncpg_wait_for_doc": {
+   "file": "asyncpg/_asyncio_compat.py",
+   "line": 30,
+   "lines": 2,
+   "quote": "    Returns result of the Future or coroutine.  When a timeout occurs,\n    it cancels the task and raises TimeoutError.",
+   "version": "0.32.0"
+  },
+  "doc_max_connections": {
+   "file": "runtime-config-connection.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-connection.html",
+   "line": null,
+   "lines": null,
+   "quote": "Determines the maximum number of concurrent connections to the database server.",
+   "kind": "documentation"
+  },
+  "doc_superuser": {
+   "file": "runtime-config-connection.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-connection.html",
+   "line": null,
+   "lines": null,
+   "quote": "At most max_connections connections can ever be active simultaneously.",
+   "kind": "documentation"
+  },
+  "doc_superuser_default": {
+   "file": "runtime-config-connection.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-connection.html",
+   "line": null,
+   "lines": null,
+   "quote": "The default value is three connections.",
+   "kind": "documentation"
+  },
+  "doc_reserved": {
+   "file": "runtime-config-connection.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-connection.html",
+   "line": null,
+   "lines": null,
+   "quote": "The default value is zero connections.",
+   "kind": "documentation"
+  },
+  "doc_idle_session": {
+   "file": "runtime-config-client.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+   "line": null,
+   "lines": null,
+   "quote": "Terminate any session that has been idle (that is, waiting for a client query), but not within an open transaction, for longer than the specified amount of time.",
+   "kind": "documentation"
+  },
+  "doc_idle_in_txn": {
+   "file": "runtime-config-client.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+   "line": null,
+   "lines": null,
+   "quote": "Terminate any session that has been idle (that is, waiting for a client query) within an open transaction for longer than the specified amount of time.",
+   "kind": "documentation"
+  },
+  "doc_statement_timeout": {
+   "file": "runtime-config-client.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+   "line": null,
+   "lines": null,
+   "quote": "Abort any statement that takes more than the specified amount of time.",
+   "kind": "documentation"
+  },
+  "doc_lock_timeout": {
+   "file": "runtime-config-client.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+   "line": null,
+   "lines": null,
+   "quote": "Abort any statement that waits longer than the specified amount of time while attempting to acquire a lock on a table, index, row, or other database object.",
+   "kind": "documentation"
+  }
+ },
+ "server_version_tested": "16.2"
+}

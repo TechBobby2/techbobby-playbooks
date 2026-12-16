@@ -1,0 +1,631 @@
+{
+ "max_connections": 24,
+ "superuser_reserved_connections": 3,
+ "runs_each": 5,
+ "cases": {
+  "plain": {
+   "config": {
+    "max_connections": 24,
+    "superuser_reserved_connections": 3,
+    "reserved_connections": 0,
+    "server_version": "16.2"
+   },
+   "runs_each": 5,
+   "summary": {
+    "reserved_connections": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "same": true
+    },
+    "app_accepted": {
+     "median": 21,
+     "min": 21,
+     "max": 21,
+     "same": true
+    },
+    "app_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+     "ms": {
+      "median": 1.850222000030044,
+      "min": 1.7052809999995588,
+      "max": 3.3852020000040284,
+      "same": false
+     }
+    },
+    "app_second_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+    },
+    "res_accepted": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "same": true
+    },
+    "res_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+     "ms": {
+      "median": 1.5992909999908989,
+      "min": 1.4440610000292509,
+      "max": 2.2833010000340437,
+      "same": false
+     }
+    },
+    "super_accepted": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "same": true
+    },
+    "super_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "sorry, too many clients already",
+     "ms": {
+      "median": 1.8552610000028835,
+      "min": 1.231630999996014,
+      "max": 3.5746919999724014,
+      "same": false
+     }
+    },
+    "app_at_hard_wall": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "sorry, too many clients already"
+    },
+    "app_at_hard_wall_ms": {
+     "median": 1.7638019999708376,
+     "min": 1.173800999993091,
+     "max": 1.897012000029008,
+     "same": false
+    },
+    "res_at_hard_wall_message": "sorry, too many clients already",
+    "client_backends_at_wall": {
+     "median": 24,
+     "min": 24,
+     "max": 24,
+     "same": true
+    },
+    "states_at_wall": {
+     "active": {
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "same": true
+     },
+     "idle": {
+      "median": 23,
+      "min": 23,
+      "max": 23,
+      "same": true
+     }
+    }
+   },
+   "runs": [
+    {
+     "reserved_connections": 0,
+     "app_accepted": 21,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 3.3852020000040284
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+     },
+     "res_accepted": 0,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 2.2833010000340437
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 3.5746919999724014
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.897012000029008,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 0,
+     "app_accepted": 21,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.850222000030044
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+     },
+     "res_accepted": 0,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.579800999991221
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.231630999996014
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.5439709999895967,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 0,
+     "app_accepted": 21,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.846511999985978
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+     },
+     "res_accepted": 0,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.9496310000022277
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.4985710000132713
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.173800999993091,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 0,
+     "app_accepted": 21,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.7052809999995588
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+     },
+     "res_accepted": 0,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.5992909999908989
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.8578109999793924
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.8739610000011453,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 0,
+     "app_accepted": 21,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.9326309999883051
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+     },
+     "res_accepted": 0,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.4440610000292509
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.8552610000028835
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.7638019999708376,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    }
+   ]
+  },
+  "reserved2": {
+   "config": {
+    "max_connections": 24,
+    "superuser_reserved_connections": 3,
+    "reserved_connections": 2,
+    "server_version": "16.2"
+   },
+   "runs_each": 5,
+   "summary": {
+    "reserved_connections": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "same": true
+    },
+    "app_accepted": {
+     "median": 19,
+     "min": 19,
+     "max": 19,
+     "same": true
+    },
+    "app_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role",
+     "ms": {
+      "median": 1.5754209999840896,
+      "min": 1.5174810000075922,
+      "max": 2.8746819999696527,
+      "same": false
+     }
+    },
+    "app_second_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role"
+    },
+    "res_accepted": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "same": true
+    },
+    "res_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+     "ms": {
+      "median": 1.6146609999623251,
+      "min": 1.4669409999896743,
+      "max": 2.136120999978175,
+      "same": false
+     }
+    },
+    "super_accepted": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "same": true
+    },
+    "super_refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "sorry, too many clients already",
+     "ms": {
+      "median": 1.2865909999959513,
+      "min": 1.0802009999792972,
+      "max": 2.7019519999953445,
+      "same": false
+     }
+    },
+    "app_at_hard_wall": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "sorry, too many clients already"
+    },
+    "app_at_hard_wall_ms": {
+     "median": 1.0525009999469148,
+     "min": 0.9774810000067191,
+     "max": 1.6480609999689477,
+     "same": false
+    },
+    "res_at_hard_wall_message": "sorry, too many clients already",
+    "client_backends_at_wall": {
+     "median": 24,
+     "min": 24,
+     "max": 24,
+     "same": true
+    },
+    "states_at_wall": {
+     "active": {
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "same": true
+     },
+     "idle": {
+      "median": 23,
+      "min": 23,
+      "max": 23,
+      "same": true
+     }
+    }
+   },
+   "runs": [
+    {
+     "reserved_connections": 2,
+     "app_accepted": 19,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role",
+      "ms": 2.8746819999696527
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role"
+     },
+     "res_accepted": 2,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 2.136120999978175
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 2.7019519999953445
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.6480609999689477,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 2,
+     "app_accepted": 19,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role",
+      "ms": 1.8451810000215119
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role"
+     },
+     "res_accepted": 2,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.5758609999920736
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.1026500000070882
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 0.9887109999908716,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 2,
+     "app_accepted": 19,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role",
+      "ms": 1.5174810000075922
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role"
+     },
+     "res_accepted": 2,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.6146609999623251
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.2865909999959513
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 0.9774810000067191,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 2,
+     "app_accepted": 19,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role",
+      "ms": 1.5718610000021727
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role"
+     },
+     "res_accepted": 2,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.4669409999896743
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.0802009999792972
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.0525009999469148,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    },
+    {
+     "reserved_connections": 2,
+     "app_accepted": 19,
+     "app_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role",
+      "ms": 1.5754209999840896
+     },
+     "app_second_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with privileges of the \"pg_use_reserved_connections\" role"
+     },
+     "res_accepted": 2,
+     "res_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+      "ms": 1.690991000032227
+     },
+     "super_accepted": 3,
+     "super_refusal": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already",
+      "ms": 1.3633410000011281
+     },
+     "app_at_hard_wall": {
+      "class": "TooManyConnectionsError",
+      "sqlstate": "53300",
+      "message": "sorry, too many clients already"
+     },
+     "app_at_hard_wall_ms": 1.1124410000320495,
+     "res_at_hard_wall_message": "sorry, too many clients already",
+     "client_backends_at_wall": 24,
+     "states_at_wall": {
+      "active": 1,
+      "idle": 23
+     }
+    }
+   ]
+  }
+ }
+}

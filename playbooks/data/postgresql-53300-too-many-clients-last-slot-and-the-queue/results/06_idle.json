@@ -1,0 +1,325 @@
+{
+ "config": {
+  "max_connections": 8,
+  "superuser_reserved_connections": 1,
+  "idle_session_timeout_s": 1.0,
+  "idle_in_transaction_session_timeout_s": 0.5,
+  "server_log_idle_session_lines": 40,
+  "server_log_idle_txn_lines": 5
+ },
+ "runs_each": 5,
+ "idle_session": {
+  "runs": [
+   {
+    "accepted": 7,
+    "refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+    },
+    "reaped": {
+     "initial": 7,
+     "first_freed_ms": 987.9,
+     "all_freed_ms": 1009.1,
+     "samples": [
+      [
+       0.0,
+       7
+      ],
+      [
+       987.9,
+       2
+      ],
+      [
+       1009.1,
+       0
+      ]
+     ]
+    },
+    "freed_after_ms": 1009.1,
+    "victim_error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    },
+    "reconnect_ok": true,
+    "reconnect_ms": 3.61
+   },
+   {
+    "accepted": 7,
+    "refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+    },
+    "reaped": {
+     "initial": 7,
+     "first_freed_ms": 986.6,
+     "all_freed_ms": 1007.4,
+     "samples": [
+      [
+       0.0,
+       7
+      ],
+      [
+       986.6,
+       3
+      ],
+      [
+       1007.4,
+       0
+      ]
+     ]
+    },
+    "freed_after_ms": 1007.4,
+    "victim_error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    },
+    "reconnect_ok": true,
+    "reconnect_ms": 2.57
+   },
+   {
+    "accepted": 7,
+    "refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+    },
+    "reaped": {
+     "initial": 7,
+     "first_freed_ms": 986.5,
+     "all_freed_ms": 1007.2,
+     "samples": [
+      [
+       0.0,
+       7
+      ],
+      [
+       986.5,
+       4
+      ],
+      [
+       1007.2,
+       0
+      ]
+     ]
+    },
+    "freed_after_ms": 1007.2,
+    "victim_error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    },
+    "reconnect_ok": true,
+    "reconnect_ms": 2.79
+   },
+   {
+    "accepted": 7,
+    "refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+    },
+    "reaped": {
+     "initial": 7,
+     "first_freed_ms": 986.2,
+     "all_freed_ms": 1007.0,
+     "samples": [
+      [
+       0.0,
+       7
+      ],
+      [
+       986.2,
+       5
+      ],
+      [
+       1007.0,
+       0
+      ]
+     ]
+    },
+    "freed_after_ms": 1007.0,
+    "victim_error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    },
+    "reconnect_ok": true,
+    "reconnect_ms": 2.59
+   },
+   {
+    "accepted": 7,
+    "refusal": {
+     "class": "TooManyConnectionsError",
+     "sqlstate": "53300",
+     "message": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
+    },
+    "reaped": {
+     "initial": 7,
+     "first_freed_ms": 986.3,
+     "all_freed_ms": 1007.6,
+     "samples": [
+      [
+       0.0,
+       7
+      ],
+      [
+       986.3,
+       5
+      ],
+      [
+       1007.6,
+       0
+      ]
+     ]
+    },
+    "freed_after_ms": 1007.6,
+    "victim_error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    },
+    "reconnect_ok": true,
+    "reconnect_ms": 3.36
+   }
+  ],
+  "accepted": {
+   "median": 7,
+   "min": 7,
+   "max": 7,
+   "n": 5
+  },
+  "refusal_class": "TooManyConnectionsError",
+  "refusal_sqlstate": "53300",
+  "refusal_message": "remaining connection slots are reserved for roles with the SUPERUSER attribute",
+  "first_freed_ms": {
+   "median": 986.5,
+   "min": 986.2,
+   "max": 987.9,
+   "n": 5
+  },
+  "all_freed_ms": {
+   "median": 1007.4,
+   "min": 1007.0,
+   "max": 1009.1,
+   "n": 5
+  },
+  "victim_error_classes": [
+   "InterfaceError"
+  ],
+  "victim_error_messages": [
+   "connection is closed"
+  ],
+  "reconnect_ok": true,
+  "reconnect_ms": {
+   "median": 2.79,
+   "min": 2.57,
+   "max": 3.61,
+   "n": 5
+  }
+ },
+ "idle_txn": {
+  "runs": [
+   {
+    "gone_ms": 501.3,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    }
+   },
+   {
+    "gone_ms": 498.7,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    }
+   },
+   {
+    "gone_ms": 507.5,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    }
+   },
+   {
+    "gone_ms": 507.3,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    }
+   },
+   {
+    "gone_ms": 509.3,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed"
+    }
+   }
+  ],
+  "gone_ms": {
+   "median": 507.3,
+   "min": 498.7,
+   "max": 509.3,
+   "n": 5
+  },
+  "error_classes": [
+   "InterfaceError"
+  ],
+  "error_messages": [
+   "connection is closed"
+  ]
+ },
+ "pool_idle": {
+  "runs": [
+   {
+    "ok": true,
+    "replaced": true,
+    "first_pid": 123,
+    "ms": 1.42
+   },
+   {
+    "ok": true,
+    "replaced": true,
+    "first_pid": 127,
+    "ms": 1.91
+   },
+   {
+    "ok": true,
+    "replaced": true,
+    "first_pid": 131,
+    "ms": 1.73
+   },
+   {
+    "ok": true,
+    "replaced": true,
+    "first_pid": 135,
+    "ms": 1.57
+   },
+   {
+    "ok": true,
+    "replaced": true,
+    "first_pid": 139,
+    "ms": 1.61
+   }
+  ],
+  "ok": true,
+  "replaced": true,
+  "classes": [
+   "none"
+  ],
+  "ms": {
+   "median": 1.61,
+   "min": 1.42,
+   "max": 1.91,
+   "n": 5
+  }
+ }
+}

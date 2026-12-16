@@ -1,0 +1,30 @@
+{
+ "kernel": "6.12.118-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "glibc": "2.41",
+ "cpus": 4,
+ "mem_total_kb": 4023796,
+ "driver": {
+  "asyncpg": "0.32.0"
+ },
+ "psql_client": "psql (PostgreSQL) 16.2",
+ "server_version": "16.2",
+ "server_version_num": 160002,
+ "server_build": "postgres (PostgreSQL) 16.2",
+ "defaults": {
+  "max_connections": 100,
+  "superuser_reserved_connections": 3,
+  "reserved_connections": 0,
+  "idle_session_timeout": "0",
+  "idle_in_transaction_session_timeout": "0",
+  "statement_timeout": "0",
+  "lock_timeout": "0",
+  "tcp_keepalives_idle": 7200
+ },
+ "transport": "TCP over loopback 127.0.0.1, trust authentication",
+ "driver_settings": {
+  "min_size_default": 10,
+  "max_size_default": 10
+ }
+}

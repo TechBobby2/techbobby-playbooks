@@ -1,0 +1,578 @@
+{
+ "config": {
+  "max_connections": 16,
+  "superuser_reserved_connections": 2,
+  "statement_timeout_ms": 200,
+  "lock_timeout_ms": 200,
+  "sleep_s": 2.0
+ },
+ "runs_each": 5,
+ "statement_timeout": {
+  "runs": [
+   {
+    "error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.55
+    },
+    "same_conn_ok": true,
+    "same_conn_error": null,
+    "same_pid": true,
+    "pid": 214,
+    "in_txn_error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.46
+    },
+    "txn_second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "txn_rollback_ok": true,
+    "elapsed_ms": 200.56
+   },
+   {
+    "error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.45
+    },
+    "same_conn_ok": true,
+    "same_conn_error": null,
+    "same_pid": true,
+    "pid": 215,
+    "in_txn_error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.43
+    },
+    "txn_second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "txn_rollback_ok": true,
+    "elapsed_ms": 200.46
+   },
+   {
+    "error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.48
+    },
+    "same_conn_ok": true,
+    "same_conn_error": null,
+    "same_pid": true,
+    "pid": 216,
+    "in_txn_error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.44
+    },
+    "txn_second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "txn_rollback_ok": true,
+    "elapsed_ms": 200.49
+   },
+   {
+    "error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.5
+    },
+    "same_conn_ok": true,
+    "same_conn_error": null,
+    "same_pid": true,
+    "pid": 217,
+    "in_txn_error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.46
+    },
+    "txn_second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "txn_rollback_ok": true,
+    "elapsed_ms": 200.51
+   },
+   {
+    "error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.47
+    },
+    "same_conn_ok": true,
+    "same_conn_error": null,
+    "same_pid": true,
+    "pid": 218,
+    "in_txn_error": {
+     "class": "QueryCanceledError",
+     "sqlstate": "57014",
+     "message": "canceling statement due to statement timeout",
+     "ms": 200.45
+    },
+    "txn_second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "txn_rollback_ok": true,
+    "elapsed_ms": 200.48
+   }
+  ],
+  "error": {
+   "classes": [
+    "QueryCanceledError"
+   ],
+   "sqlstates": [
+    "57014"
+   ],
+   "messages": [
+    "canceling statement due to statement timeout"
+   ],
+   "ms": {
+    "median": 200.48,
+    "min": 200.45,
+    "max": 200.55,
+    "n": 5
+   }
+  },
+  "same_conn_ok": true,
+  "in_txn_error_classes": [
+   "QueryCanceledError"
+  ],
+  "in_txn_error_sqlstates": [
+   "57014"
+  ],
+  "in_txn_error_messages": [
+   "canceling statement due to statement timeout"
+  ],
+  "txn_second_classes": [
+   "InFailedSQLTransactionError"
+  ],
+  "txn_second_sqlstates": [
+   "25P02"
+  ],
+  "txn_second_messages": [
+   "current transaction is aborted, commands ignored until end of transaction block"
+  ],
+  "txn_rollback_ok": true
+ },
+ "lock_timeout": {
+  "runs": [
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.96
+    },
+    "same_conn_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.97
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.78
+    },
+    "same_conn_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.79
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.81
+    },
+    "same_conn_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.82
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.89
+    },
+    "same_conn_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.9
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.91
+    },
+    "same_conn_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.92
+   }
+  ],
+  "error": {
+   "classes": [
+    "LockNotAvailableError"
+   ],
+   "sqlstates": [
+    "55P03"
+   ],
+   "messages": [
+    "canceling statement due to lock timeout"
+   ],
+   "ms": {
+    "median": 200.89,
+    "min": 200.78,
+    "max": 200.96,
+    "n": 5
+   }
+  },
+  "same_conn_ok": true,
+  "after_release_ok": true
+ },
+ "lock_timeout_in_txn": {
+  "runs": [
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.85
+    },
+    "in_transaction": true,
+    "second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "rollback_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.86
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.95
+    },
+    "in_transaction": true,
+    "second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "rollback_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.96
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.84
+    },
+    "in_transaction": true,
+    "second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "rollback_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.85
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.89
+    },
+    "in_transaction": true,
+    "second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "rollback_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.9
+   },
+   {
+    "error": {
+     "class": "LockNotAvailableError",
+     "sqlstate": "55P03",
+     "message": "canceling statement due to lock timeout",
+     "ms": 200.9
+    },
+    "in_transaction": true,
+    "second_query": {
+     "ok": false,
+     "class": "InFailedSQLTransactionError",
+     "sqlstate": "25P02",
+     "message": "current transaction is aborted, commands ignored until end of transaction block"
+    },
+    "rollback_ok": true,
+    "after_release_ok": true,
+    "elapsed_ms": 200.9
+   }
+  ],
+  "error": {
+   "classes": [
+    "LockNotAvailableError"
+   ],
+   "sqlstates": [
+    "55P03"
+   ],
+   "messages": [
+    "canceling statement due to lock timeout"
+   ],
+   "ms": {
+    "median": 200.89,
+    "min": 200.84,
+    "max": 200.95,
+    "n": 5
+   }
+  },
+  "in_transaction": true,
+  "second_classes": [
+   "InFailedSQLTransactionError"
+  ],
+  "second_sqlstates": [
+   "25P02"
+  ],
+  "second_messages": [
+   "current transaction is aborted, commands ignored until end of transaction block"
+  ],
+  "rollback_ok": true,
+  "after_release_ok": true
+ },
+ "fatal_delivery": {
+  "runs": [
+   {
+    "terminated": true,
+    "pid": 240,
+    "fatal": "FATAL:  57P01: terminating connection due to administrator command",
+    "location": "LOCATION:  ProcessInterrupts, postgres.c:3258",
+    "sqlstate_in_fatal": "57P01",
+    "stdout": "SET",
+    "ms": 2.34
+   },
+   {
+    "terminated": true,
+    "pid": 242,
+    "fatal": "FATAL:  57P01: terminating connection due to administrator command",
+    "location": "LOCATION:  ProcessInterrupts, postgres.c:3258",
+    "sqlstate_in_fatal": "57P01",
+    "stdout": "SET",
+    "ms": 1.66
+   },
+   {
+    "terminated": true,
+    "pid": 244,
+    "fatal": "FATAL:  57P01: terminating connection due to administrator command",
+    "location": "LOCATION:  ProcessInterrupts, postgres.c:3258",
+    "sqlstate_in_fatal": "57P01",
+    "stdout": "SET",
+    "ms": 1.99
+   },
+   {
+    "terminated": true,
+    "pid": 246,
+    "fatal": "FATAL:  57P01: terminating connection due to administrator command",
+    "location": "LOCATION:  ProcessInterrupts, postgres.c:3258",
+    "sqlstate_in_fatal": "57P01",
+    "stdout": "SET",
+    "ms": 1.62
+   },
+   {
+    "terminated": true,
+    "pid": 248,
+    "fatal": "FATAL:  57P01: terminating connection due to administrator command",
+    "location": "LOCATION:  ProcessInterrupts, postgres.c:3258",
+    "sqlstate_in_fatal": "57P01",
+    "stdout": "SET",
+    "ms": 1.58
+   }
+  ],
+  "terminated": true,
+  "fatal_lines": [
+   "FATAL:  57P01: terminating connection due to administrator command"
+  ],
+  "locations": [
+   "LOCATION:  ProcessInterrupts, postgres.c:3258"
+  ],
+  "sqlstates": [
+   "57P01"
+  ]
+ },
+ "terminate_backend": {
+  "runs": [
+   {
+    "terminated": true,
+    "pid_still_listed": 0,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed",
+     "ms": 0.03
+    },
+    "error_after_ms": 0.03,
+    "pid": 249
+   },
+   {
+    "terminated": true,
+    "pid_still_listed": 0,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed",
+     "ms": 0.02
+    },
+    "error_after_ms": 0.03,
+    "pid": 250
+   },
+   {
+    "terminated": true,
+    "pid_still_listed": 0,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed",
+     "ms": 0.02
+    },
+    "error_after_ms": 0.03,
+    "pid": 251
+   },
+   {
+    "terminated": true,
+    "pid_still_listed": 0,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed",
+     "ms": 0.02
+    },
+    "error_after_ms": 0.03,
+    "pid": 252
+   },
+   {
+    "terminated": true,
+    "pid_still_listed": 0,
+    "error": {
+     "class": "InterfaceError",
+     "sqlstate": null,
+     "message": "connection is closed",
+     "ms": 0.02
+    },
+    "error_after_ms": 0.03,
+    "pid": 253
+   }
+  ],
+  "terminated": true,
+  "pid_still_listed": {
+   "median": 0,
+   "min": 0,
+   "max": 0,
+   "n": 5
+  },
+  "error_classes": [
+   "InterfaceError"
+  ],
+  "error_sqlstates": [
+   "None"
+  ],
+  "error_messages": [
+   "connection is closed"
+  ],
+  "error_after_ms": {
+   "median": 0.03,
+   "min": 0.03,
+   "max": 0.03,
+   "n": 5
+  },
+  "server_log_lines": 15
+ },
+ "pool_terminate": {
+  "runs": [
+   {
+    "ok": true,
+    "new_pid": 255,
+    "replaced": true,
+    "ms": 1.85,
+    "first_pid": 254
+   },
+   {
+    "ok": true,
+    "new_pid": 257,
+    "replaced": true,
+    "ms": 2.62,
+    "first_pid": 256
+   },
+   {
+    "ok": true,
+    "new_pid": 259,
+    "replaced": true,
+    "ms": 1.44,
+    "first_pid": 258
+   },
+   {
+    "ok": true,
+    "new_pid": 261,
+    "replaced": true,
+    "ms": 1.59,
+    "first_pid": 260
+   },
+   {
+    "ok": true,
+    "new_pid": 263,
+    "replaced": true,
+    "ms": 1.66,
+    "first_pid": 262
+   }
+  ],
+  "ok": true,
+  "replaced": true,
+  "classes": [
+   "none"
+  ],
+  "ms": {
+   "median": 1.66,
+   "min": 1.44,
+   "max": 2.62,
+   "n": 5
+  }
+ }
+}
