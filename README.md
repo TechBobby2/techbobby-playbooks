@@ -90,7 +90,8 @@ its tests in the same commit.
         (cd "$p" && python3 -m pytest tests -q) || exit 1
     done
 
-That is the command `.github/workflows/tests.yml` runs on every push and pull request, on Python 3.12.
+`.github/workflows/tests.yml` runs that test run for each playbook in a matrix on every push and
+pull request, on Python 3.12, installing that playbook's `requirements.txt` first where it has one.
 A single playbook is the same line from its own directory:
 
     cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
