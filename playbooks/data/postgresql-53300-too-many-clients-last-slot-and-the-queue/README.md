@@ -3,47 +3,35 @@
 Eight probes against a private PostgreSQL 16.2 cluster on loopback: the three FATAL texts behind
 53300, the queue in front of a full pool, and which timeout leaves the connection usable.
 
-Article: <https://techbobby.com/postgresql-53300-too-many-clients-last-slot-and-the-queue/>
+## Short answer
 
-## Run it
+- **`53300` `sorry, too many clients already`** — the hard wall. Every slot the server has is in use,
+  the superuser's reserve included. Nothing about roles or permissions helps here: the next attempt
+  meets the same text until a backend goes away.
+- **`53300` `remaining connection slots are reserved for roles with the SUPERUSER attribute`** — a
+  reserved-slot wall, not `max_connections`. With `superuser_reserved_connections=3` on a 24-slot
+  cluster, the application role `app` got 21 slots and the superuser 3, and `app` was refused while
+  three slots sat free. A bigger pool fails at the same count.
+- **`53300` with `reserved_connections` set** — the reserve is a slot budget of its own. With
+  `reserved_connections=2` the application role stops at 19 and a member of
+  `pg_use_reserved_connections` takes those 2; with `reserved_connections=0` the member gets 0 and is
+  refused with the role text, because its missing privilege, not a count of free slots, is the answer.
+- **`TimeoutError` with an empty message** — three endings share the class and the message, and only
+  the stage of the call separates them: at `acquire` the pool queue ended the wait and no backend
+  was touched, at `query` the server had the statement and cancelled it, at `connect` no session
+  existed at all. The first is a requeue with a healthy pool; the second is a reusable connection with
+  an unknown outcome.
+- **`57014` and `55P03`** — `statement_timeout` and `lock_timeout` end the statement with a SQLSTATE
+  and leave the connection usable outside a transaction. Inside a transaction block both abort it,
+  and every later statement meets `25P02` until a `ROLLBACK`; the client-side command timeout is the
+  different case, where the same backend answers `SELECT 1` immediately afterwards.
+- **`57P01` and `InterfaceError: connection is closed`** — `pg_terminate_backend` reaches psql as the
+  FATAL 57P01 it prints, and an idle asyncpg caller only as `InterfaceError` with no SQLSTATE, so the
+  server's reason never arrives in the exception.
 
-    python3 -m pytest tests -q
-
-    50 passed in 0.12s
-
-The tests read the recorded JSON under `results/` and assert the verdict module against every
-recorded ending; they need no database and no network. `tests/test_sources.py` also checks each
-quoted PostgreSQL line against the file under `sources/` and its line number.
-
-The probes start their own cluster and need server binaries. Put PostgreSQL 16.2's `bin`
-directory in `$PG_BIN`, or have `pg_ctl` on `PATH`, or install the `pgserver` wheel, then:
-
-    python3 -m pip install -r requirements.txt
-    python3 probes/02_wall.py       # reserved_connections 0 and 2, five fill cycles each
-    python3 probes/03_poolcurve.py  # 24 tasks at pool sizes 2-16, and four pools of four
-    python3 probes/04_queue.py      # acquire timeout against command timeout
-    python3 probes/05_timeouts.py   # statement_timeout, lock_timeout, 57P01, pg_terminate_backend
-    python3 probes/06_idle.py       # idle_session_timeout and idle_in_transaction_session_timeout
-    python3 probes/07_slotcost.py   # connect time and per-backend memory, 32 connections
-
-## The module, on its own
-
-    $ python3 -c "import sys; sys.path.insert(0, 'sandbox')
-    import poolverdict
-    print(poolverdict.classify({'stage': 'acquire', 'class': 'TimeoutError'}).kind)
-    print(poolverdict.classify({'stage': 'query', 'class': 'TimeoutError'}).kind)
-    print(poolverdict.classify({'class': 'TimeoutError'}).kind)"
-
-    pool_queue_timeout
-    command_timeout
-    unknown_timeout
-
-`poolverdict.classify()` reads one observation (stage, exception class, SQLSTATE, message,
-transaction state) and returns the kind, whether the call reached the server, whether the same
-connection is usable afterwards, whether the outcome is settled, and what a retry would meet. A
-field the caller did not keep stays `None` in the module as well: a `TimeoutError` with no stage
-is `unknown_timeout` (`inspect_or_rollback`, no reusable connection), and a server timeout whose
-transaction state nobody reported takes `rollback_first` rather than `reuse`.
+What to do about it: size the pool to the slots the role can actually get, not to `max_connections`;
+keep the stage (`connect`, `acquire`, `query`) in the log line next to the exception class; and roll
+back before reusing a connection after any server-side timeout.
 
 ## What it measured
 
@@ -91,7 +79,57 @@ An 8-slot cluster (7 slots for the role) with `idle_session_timeout=1,000 ms` re
 slot at 986.5 ms and all 7 at 1,007.4 ms; the next pooled query then took 1.61 ms on a new
 backend. `idle_in_transaction_session_timeout=500 ms` removed the backend at 507.3 ms.
 
-## Limits
+## Classify your own error
+
+`poolverdict.classify()` reads one observation and returns five facts, not one: the kind, whether the
+call reached a server, whether the same connection is usable afterwards, whether the outcome is
+settled, and what a retry would meet. A field the caller did not keep stays `None` in the module as
+well, so a missing stage or SQLSTATE becomes an honest `unknown` rather than a guess. One line per
+case, run against this build:
+
+    $ python3 -c "import sys; sys.path.insert(0, 'sandbox'); import poolverdict
+    for obs in ({'stage': 'acquire', 'class': 'TimeoutError'},
+                {'stage': 'query', 'class': 'TimeoutError'},
+                {'class': 'TimeoutError'},
+                {'stage': 'connect', 'class': 'PostgresError', 'sqlstate': '53300', 'message': 'sorry, too many clients already'},
+                {'stage': 'query', 'class': 'PostgresError', 'sqlstate': '57014', 'in_transaction': True}):
+        print(poolverdict.classify(obs))"
+
+    Verdict(kind='pool_queue_timeout', reached_server=False, connection_usable=False, outcome_known=True, retry='requeue', reason='the pool queue ended the wait')
+    Verdict(kind='command_timeout', reached_server=True, connection_usable=True, outcome_known=False, retry='reuse', reason='the client cancelled a query the server had received')
+    Verdict(kind='unknown_timeout', reached_server=False, connection_usable=False, outcome_known=False, retry='inspect_or_rollback', reason='a TimeoutError with no stage: a queue wait, a connect and a command timeout all read this way')
+    Verdict(kind='refused_53300', reached_server=True, connection_usable=False, outcome_known=True, retry='backoff', reason='SQLSTATE 53300 at connect')
+    Verdict(kind='statement_timeout', reached_server=True, connection_usable=False, outcome_known=True, retry='rollback_first', reason='SQLSTATE 57014 inside a transaction')
+
+The first three are the same exception and the same empty message, read three ways by the stage alone:
+nothing reached a server and the pool is fine, the server had the statement and the connection
+survives with an unknown outcome, or nobody reported enough to say. The last two show the same
+`57014` taking `rollback_first` inside a transaction and `reuse` outside one, which is why the module
+asks for the transaction state instead of assuming it.
+
+## Run it
+
+    python3 -m pytest tests -q
+
+    50 passed in 0.12s
+
+The tests read the recorded JSON under `results/` and assert the verdict module against every
+recorded ending; they need no database and no network. `tests/test_sources.py` also checks each
+quoted PostgreSQL line against the file under `sources/` and its line number. The tests replay the
+records; running a probe is what measures a cluster again.
+
+The probes start their own cluster and need server binaries. Put PostgreSQL 16.2's `bin`
+directory in `$PG_BIN`, or have `pg_ctl` on `PATH`, or install the `pgserver` wheel, then:
+
+    python3 -m pip install -r requirements.txt
+    python3 probes/02_wall.py       # reserved_connections 0 and 2, five fill cycles each
+    python3 probes/03_poolcurve.py  # 24 tasks at pool sizes 2-16, and four pools of four
+    python3 probes/04_queue.py      # acquire timeout against command timeout
+    python3 probes/05_timeouts.py   # statement_timeout, lock_timeout, 57P01, pg_terminate_backend
+    python3 probes/06_idle.py       # idle_session_timeout and idle_in_transaction_session_timeout
+    python3 probes/07_slotcost.py   # connect time and per-backend memory, 32 connections
+
+## What it cannot tell you
 
 - One server version (16.2), one driver (asyncpg 0.32.0), loopback TCP with trust authentication,
   and one fixed query (`SELECT pg_sleep`). PgBouncer, psycopg, SQLAlchemy, TLS, replication
@@ -104,10 +142,11 @@ backend. `idle_in_transaction_session_timeout=500 ms` removed the backend at 507
   the reset a release runs. It is reported as an unexplained outlier, not folded into the median.
 - The memory figures include the `shared_buffers` mapping every backend touches, which is why
   VmRSS, Pss and Private_Dirty are reported side by side.
-
-## Records
+- It cannot tell you which statement was running on a backend you terminated, or why a role was
+  refused beyond the text it got: the SQLSTATE is the same 53300 for all three walls.
 
 `results/01_host.json` to `results/08_sources.json` are the probe outputs the tests read, and
 `sources/` holds the quoted PostgreSQL 16.2 files. The article's download has the same JSON with
-the probes and tests:
-<https://techbobby.com/wp-content/uploads/2026/12/postgres-53300-records-1.zip>.
+the probes and tests: <https://techbobby.com/wp-content/uploads/2026/12/postgres-53300-records-1.zip>.
+
+Article: <https://techbobby.com/postgresql-53300-too-many-clients-last-slot-and-the-queue/>
