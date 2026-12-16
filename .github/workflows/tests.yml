@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: ${{ matrix.playbook }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        playbook:
+          - playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
+          - playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body
+          - playbooks/http/websocket-close-code-1006-endings-not-a-close-frame
+          - playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest and the playbook's requirements
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+          if [ -f "${{ matrix.playbook }}/requirements.txt" ]; then
+            python -m pip install -r "${{ matrix.playbook }}/requirements.txt"
+          fi
+      - name: pytest
+        working-directory: ${{ matrix.playbook }}
+        run: python -m pytest tests -q
