@@ -1,5 +1,7 @@
 # techbobby-playbooks
 
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml)
+
 Reproducible Python playbooks for HTTP and PostgreSQL failures — measured on loopback, recorded, tested.
 
 Four playbooks, 198 tests. Each directory is the code behind one write-up at
