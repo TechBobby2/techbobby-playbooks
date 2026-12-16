@@ -50,9 +50,9 @@ PostgreSQL 16.2 with asyncpg 0.32.0.
 
 ## What the tests check
 
-The tests verify the record, not the libraries. `pytest` reads the JSON in `results/`, replays every
-recorded ending through the shipped classifier, and fails when a verdict and its record disagree. It
-does not call requests, httpx, aiohttp, websockets, asyncpg or nginx again, so a new library release
+The tests verify the record, not the libraries. `pytest` replays every recorded ending through the
+shipped module — the JSON under `results/` where a playbook ships one, the ending table and the proxy
+where the record is the code — and fails when a verdict and its record disagree. It does not call requests, httpx, aiohttp, websockets, asyncpg or nginx again, so a new library release
 is invisible to CI until a probe is rerun. Nothing here is a benchmark, and every figure was produced
 on that one loopback host; no number is quoted from a vendor's documentation.
 

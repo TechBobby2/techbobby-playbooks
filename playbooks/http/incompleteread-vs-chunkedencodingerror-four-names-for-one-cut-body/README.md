@@ -14,7 +14,7 @@ the exception class, message and byte count each one produced over 630 recorded 
 - **`RemoteProtocolError`** (httpx) — h11's error class for both a cut body and a broken chunk frame.
   A reset renames it to `ReadError`, so a handler on `RemoteProtocolError` never sees the reset case.
 - **`ClientPayloadError`** (aiohttp) — every cut body, every reset, and a body that stops after a
-  chunk: one class where the others use three. A bad chunk-size line arrives as
+  chunk: one class where the other stacks use two or three. A bad chunk-size line arrives as
   `ClientResponseError` instead.
 - **A short body and no exception** (`http.client` `read(64)` in a loop, or requests buffered) — the
   reader returns what it got and says nothing. Check `response.length` against the `Content-Length`
