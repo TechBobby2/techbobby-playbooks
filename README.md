@@ -4,7 +4,7 @@
 
 Reproducible Python playbooks for HTTP and PostgreSQL failures — measured on loopback, recorded, tested.
 
-Four playbooks, 198 tests. Each directory is the code behind one write-up at
+Four playbooks, 198 replay tests. Each directory is the code behind one write-up at
 [techbobby.com](https://techbobby.com): the smallest reproduction, the recorded output, a classifier
 you can import into your own handler, and the tests that keep the numbers from drifting.
 
@@ -59,26 +59,18 @@ on that one loopback host; no number is quoted from a vendor's documentation.
 The nginx playbook is a Python reverse proxy that runs the nginx 1.27.3 decision table over real
 sockets; no nginx binary was measured, and its README says so before the first table.
 
-## Roadmap (4 / 10)
+## Roadmap
 
-The four that are done, each with tests and a record:
+Done, each with tests and a record:
 
 - [x] nginx `499` vs `408` — which side ended the connection
 - [x] `IncompleteRead` vs `ChunkedEncodingError` — four names for one cut body
 - [x] WebSocket close code `1006` — the endings that are not a close frame
 - [x] PostgreSQL `53300` — the last slot and the queue
 
-The next six, in the order the write-ups are going:
-
-- [ ] Linux `ECONNRESET`, `EPIPE` and `ETIMEDOUT` on a socket write: three endings, one `OSError` family
-- [ ] TLS `close_notify` vs a `bad record mac` alert: which layer saw the end
-- [ ] `asyncio.TimeoutError` vs `CancelledError`: whether the call that moved money ran
-- [ ] `EMFILE` (too many open files) and where the count actually was
-- [ ] PgBouncer `server conn crashed?` vs a plain `53300`
-- [ ] HTTP/2 `RST_STREAM` codes in front of a `499`
-
-Watch or star the repository to get them as they land; each one arrives with its probes, its JSON and
-its tests in the same commit.
+Next: Linux `ECONNRESET` / `EPIPE` / `ETIMEDOUT` on a socket write, TLS `close_notify` vs a
+`bad record mac` alert, and `asyncio.TimeoutError` vs `CancelledError`. Each one lands with its
+probes, its JSON and its tests in the same commit.
 
 ## Running the tests
 
