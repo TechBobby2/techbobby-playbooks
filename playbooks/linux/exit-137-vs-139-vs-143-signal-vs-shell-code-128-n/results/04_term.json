@@ -1,0 +1,290 @@
+{
+ "runs_each": 5,
+ "cases": {
+  "default": {
+   "label": "No handler (default action: terminate)",
+   "code": "import sys; sys.stdout.write('READY\\n'); sys.stdout.flush(); sys.stdin.read()",
+   "runs": [
+    {
+     "ready": true,
+     "returncode": -15,
+     "survived_term": null,
+     "signal_to_reap_ms": 1.118,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -15,
+     "survived_term": null,
+     "signal_to_reap_ms": 1.103,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -15,
+     "survived_term": null,
+     "signal_to_reap_ms": 1.107,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -15,
+     "survived_term": null,
+     "signal_to_reap_ms": 1.109,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -15,
+     "survived_term": null,
+     "signal_to_reap_ms": 1.091,
+     "stderr_lines": 0,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    -15
+   ],
+   "signal_to_reap_ms": {
+    "median": 1.107,
+    "min": 1.091,
+    "max": 1.118,
+    "n": 5
+   },
+   "all_survived_term": null,
+   "stderr_lines": 0
+  },
+  "handler_exit0": {
+   "label": "Handler calls sys.exit(0)",
+   "code": "import signal, sys; signal.signal(signal.SIGTERM, lambda *a: sys.exit(0)); sys.stdout.write('READY\\n'); sys.stdout.flush(); sys.stdin.read()",
+   "runs": [
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.185,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.172,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.177,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.187,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.186,
+     "stderr_lines": 0,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    0
+   ],
+   "signal_to_reap_ms": {
+    "median": 3.185,
+    "min": 3.172,
+    "max": 3.187,
+    "n": 5
+   },
+   "all_survived_term": null,
+   "stderr_lines": 0
+  },
+  "handler_exit143": {
+   "label": "Handler calls sys.exit(143)",
+   "code": "import signal, sys; signal.signal(signal.SIGTERM, lambda *a: sys.exit(143)); sys.stdout.write('READY\\n'); sys.stdout.flush(); sys.stdin.read()",
+   "runs": [
+    {
+     "ready": true,
+     "returncode": 143,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.213,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 143,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.185,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 143,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.196,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 143,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.201,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 143,
+     "survived_term": null,
+     "signal_to_reap_ms": 3.186,
+     "stderr_lines": 0,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    143
+   ],
+   "signal_to_reap_ms": {
+    "median": 3.196,
+    "min": 3.185,
+    "max": 3.213,
+    "n": 5
+   },
+   "all_survived_term": null,
+   "stderr_lines": 0
+  },
+  "handler_cleanup": {
+   "label": "Handler sleeps 50 ms, then sys.exit(0)",
+   "code": "import signal, sys, time\ndef stop(signum, frame):\n    time.sleep(0.05)\n    sys.exit(0)\nsignal.signal(signal.SIGTERM, stop)\nsys.stdout.write('READY\\n'); sys.stdout.flush(); sys.stdin.read()",
+   "runs": [
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 63.545,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 63.547,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 63.583,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 63.682,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": 0,
+     "survived_term": null,
+     "signal_to_reap_ms": 63.676,
+     "stderr_lines": 0,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    0
+   ],
+   "signal_to_reap_ms": {
+    "median": 63.583,
+    "min": 63.545,
+    "max": 63.682,
+    "n": 5
+   },
+   "all_survived_term": null,
+   "stderr_lines": 0
+  },
+  "ignored": {
+   "label": "SIGTERM ignored; parent sends SIGKILL 200 ms later",
+   "code": "import signal, sys; signal.signal(signal.SIGTERM, signal.SIG_IGN); sys.stdout.write('READY\\n'); sys.stdout.flush(); sys.stdin.read()",
+   "runs": [
+    {
+     "ready": true,
+     "returncode": -9,
+     "survived_term": true,
+     "signal_to_reap_ms": 201.317,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -9,
+     "survived_term": true,
+     "signal_to_reap_ms": 201.318,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -9,
+     "survived_term": true,
+     "signal_to_reap_ms": 201.336,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -9,
+     "survived_term": true,
+     "signal_to_reap_ms": 201.326,
+     "stderr_lines": 0,
+     "stderr": ""
+    },
+    {
+     "ready": true,
+     "returncode": -9,
+     "survived_term": true,
+     "signal_to_reap_ms": 201.334,
+     "stderr_lines": 0,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    -9
+   ],
+   "signal_to_reap_ms": {
+    "median": 201.326,
+    "min": 201.317,
+    "max": 201.336,
+    "n": 5
+   },
+   "all_survived_term": true,
+   "stderr_lines": 0
+  }
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "runs_each": 5,
+ "with_faulthandler": {
+  "runs": [
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.076,
+    "stderr_lines": 5,
+    "stderr_head": [
+     "Fatal Python error: Segmentation fault",
+     "",
+     "Current thread 0x00007f6364f9a340 (most recent call first):"
+    ]
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.13,
+    "stderr_lines": 5,
+    "stderr_head": [
+     "Fatal Python error: Segmentation fault",
+     "",
+     "Current thread 0x00007f274082a340 (most recent call first):"
+    ]
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.124,
+    "stderr_lines": 5,
+    "stderr_head": [
+     "Fatal Python error: Segmentation fault",
+     "",
+     "Current thread 0x00007f82668c2340 (most recent call first):"
+    ]
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.122,
+    "stderr_lines": 5,
+    "stderr_head": [
+     "Fatal Python error: Segmentation fault",
+     "",
+     "Current thread 0x00007f3d3b173340 (most recent call first):"
+    ]
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.127,
+    "stderr_lines": 5,
+    "stderr_head": [
+     "Fatal Python error: Segmentation fault",
+     "",
+     "Current thread 0x00007f6ee5c37340 (most recent call first):"
+    ]
+   }
+  ],
+  "returncodes": [
+   -11
+  ],
+  "trigger_to_reap_ms": {
+   "median": 1.124,
+   "min": 1.076,
+   "max": 1.13,
+   "n": 5
+  },
+  "stderr_lines": [
+   5
+  ],
+  "stderr_head": [
+   "Fatal Python error: Segmentation fault",
+   "",
+   "Current thread 0x00007f6364f9a340 (most recent call first):"
+  ]
+ },
+ "without_faulthandler": {
+  "runs": [
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.137,
+    "stderr_lines": 0,
+    "stderr_head": []
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.124,
+    "stderr_lines": 0,
+    "stderr_head": []
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.12,
+    "stderr_lines": 0,
+    "stderr_head": []
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.124,
+    "stderr_lines": 0,
+    "stderr_head": []
+   },
+   {
+    "ready": true,
+    "returncode": -11,
+    "trigger_to_reap_ms": 1.112,
+    "stderr_lines": 0,
+    "stderr_head": []
+   }
+  ],
+  "returncodes": [
+   -11
+  ],
+  "trigger_to_reap_ms": {
+   "median": 1.124,
+   "min": 1.112,
+   "max": 1.137,
+   "n": 5
+  },
+  "stderr_lines": [
+   0
+  ],
+  "stderr_head": []
+ },
+ "core_files_after": [],
+ "raw_signals": {
+  "sigsegv": {
+   "runs": [
+    {
+     "status": 11,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 11,
+     "core_dumped": false,
+     "exitcode_api": -11
+    },
+    {
+     "status": 11,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 11,
+     "core_dumped": false,
+     "exitcode_api": -11
+    },
+    {
+     "status": 11,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 11,
+     "core_dumped": false,
+     "exitcode_api": -11
+    },
+    {
+     "status": 11,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 11,
+     "core_dumped": false,
+     "exitcode_api": -11
+    },
+    {
+     "status": 11,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 11,
+     "core_dumped": false,
+     "exitcode_api": -11
+    }
+   ],
+   "statuses": [
+    11
+   ],
+   "signals": [
+    11
+   ],
+   "core_dumped": [
+    false
+   ]
+  },
+  "sigquit": {
+   "runs": [
+    {
+     "status": 3,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 3,
+     "core_dumped": false,
+     "exitcode_api": -3
+    },
+    {
+     "status": 3,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 3,
+     "core_dumped": false,
+     "exitcode_api": -3
+    },
+    {
+     "status": 3,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 3,
+     "core_dumped": false,
+     "exitcode_api": -3
+    },
+    {
+     "status": 3,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 3,
+     "core_dumped": false,
+     "exitcode_api": -3
+    },
+    {
+     "status": 3,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 3,
+     "core_dumped": false,
+     "exitcode_api": -3
+    }
+   ],
+   "statuses": [
+    3
+   ],
+   "signals": [
+    3
+   ],
+   "core_dumped": [
+    false
+   ]
+  },
+  "sigabrt": {
+   "runs": [
+    {
+     "status": 6,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 6,
+     "core_dumped": false,
+     "exitcode_api": -6
+    },
+    {
+     "status": 6,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 6,
+     "core_dumped": false,
+     "exitcode_api": -6
+    },
+    {
+     "status": 6,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 6,
+     "core_dumped": false,
+     "exitcode_api": -6
+    },
+    {
+     "status": 6,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 6,
+     "core_dumped": false,
+     "exitcode_api": -6
+    },
+    {
+     "status": 6,
+     "kind": "signal",
+     "exit_code": null,
+     "signal": 6,
+     "core_dumped": false,
+     "exitcode_api": -6
+    }
+   ],
+   "statuses": [
+    6
+   ],
+   "signals": [
+    6
+   ],
+   "core_dumped": [
+    false
+   ]
+  }
+ },
+ "raise_core_limit": {
+  "stdout": "ValueError not allowed to raise maximum limit",
+  "returncode": 0
+ },
+ "sh_ulimit_c": {
+  "stderr": "/bin/sh: 1: ulimit: error setting limit (Operation not permitted)",
+  "returncode": 2
+ },
+ "core_pattern": "core",
+ "core_uses_pid": "0",
+ "dmesg_restrict": "1",
+ "dmesg_exit": 1,
+ "dmesg_stderr": "dmesg: read kernel buffer failed: Operation not permitted"
+}

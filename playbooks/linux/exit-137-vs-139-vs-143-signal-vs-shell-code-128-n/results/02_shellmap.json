@@ -1,0 +1,2367 @@
+{
+ "runs_each": 5,
+ "cases": {
+  "exit256": {
+   "label": "A program that calls exit(256)",
+   "code": "import sys; sys.exit(256)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": 0,
+   "raw_status": 0,
+   "raw_kind": "exit",
+   "raw_exit_code": 0,
+   "raw_signal": null,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": 0,
+   "shell_code": 0,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "",
+   "bash_code": 0,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "",
+   "system_status": 0,
+   "system_decoded": 0,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "exit257": {
+   "label": "A program that calls exit(257)",
+   "code": "import sys; sys.exit(257)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": 1,
+   "raw_status": 256,
+   "raw_kind": "exit",
+   "raw_exit_code": 1,
+   "raw_signal": null,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": 1,
+   "shell_code": 1,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "",
+   "bash_code": 1,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "",
+   "system_status": 256,
+   "system_decoded": 1,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "exit0": {
+   "label": "Normal exit, code 0",
+   "code": "import sys; sys.exit(0)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": 0,
+   "raw_status": 0,
+   "raw_kind": "exit",
+   "raw_exit_code": 0,
+   "raw_signal": null,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": 0,
+   "shell_code": 0,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "",
+   "bash_code": 0,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "",
+   "system_status": 0,
+   "system_decoded": 0,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "exit1": {
+   "label": "Normal exit, code 1",
+   "code": "import sys; sys.exit(1)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    },
+    {
+     "popen": {
+      "returncode": 1,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 256,
+      "kind": "exit",
+      "exit_code": 1,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 1
+     },
+     "shell": {
+      "shell_code": 1,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 1,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 256,
+      "decoded": 1
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": 1,
+   "raw_status": 256,
+   "raw_kind": "exit",
+   "raw_exit_code": 1,
+   "raw_signal": null,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": 1,
+   "shell_code": 1,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "",
+   "bash_code": 1,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "",
+   "system_status": 256,
+   "system_decoded": 1,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "exit137": {
+   "label": "A program that calls exit(137)",
+   "code": "import sys; sys.exit(137)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": 137,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 35072,
+      "kind": "exit",
+      "exit_code": 137,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 137
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": 137,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 35072,
+      "kind": "exit",
+      "exit_code": 137,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 137
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": 137,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 35072,
+      "kind": "exit",
+      "exit_code": 137,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 137
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": 137,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 35072,
+      "kind": "exit",
+      "exit_code": 137,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 137
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": 137,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 35072,
+      "kind": "exit",
+      "exit_code": 137,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 137
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": 137,
+   "raw_status": 35072,
+   "raw_kind": "exit",
+   "raw_exit_code": 137,
+   "raw_signal": null,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": 137,
+   "shell_code": 137,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "",
+   "bash_code": 137,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "",
+   "system_status": 35072,
+   "system_decoded": 137,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "sigkill": {
+   "label": "SIGKILL (signal 9), sent to itself",
+   "code": "import os, signal; os.kill(os.getpid(), signal.SIGKILL)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": -9,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 9,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 9,
+      "core_dumped": false,
+      "exitcode_api": -9
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": "Killed"
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   210 Killed                  /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": -9,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 9,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 9,
+      "core_dumped": false,
+      "exitcode_api": -9
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": "Killed"
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   218 Killed                  /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": -9,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 9,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 9,
+      "core_dumped": false,
+      "exitcode_api": -9
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": "Killed"
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   226 Killed                  /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": -9,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 9,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 9,
+      "core_dumped": false,
+      "exitcode_api": -9
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": "Killed"
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   234 Killed                  /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    },
+    {
+     "popen": {
+      "returncode": -9,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 9,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 9,
+      "core_dumped": false,
+      "exitcode_api": -9
+     },
+     "shell": {
+      "shell_code": 137,
+      "shell": "/bin/dash",
+      "stderr": "Killed"
+     },
+     "bash": {
+      "shell_code": 137,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   242 Killed                  /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35072,
+      "decoded": 137
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": -9,
+   "raw_status": 9,
+   "raw_kind": "signal",
+   "raw_exit_code": null,
+   "raw_signal": 9,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": -9,
+   "shell_code": 137,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "Killed",
+   "bash_code": 137,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "/bin/bash: line 1:   210 Killed                  /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+   "system_status": 35072,
+   "system_decoded": 137,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "sigterm": {
+   "label": "SIGTERM (signal 15), no handler",
+   "code": "import os, signal; os.kill(os.getpid(), signal.SIGTERM)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": -15,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 15,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 15,
+      "core_dumped": false,
+      "exitcode_api": -15
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": "Terminated"
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "Terminated",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": -15,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 15,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 15,
+      "core_dumped": false,
+      "exitcode_api": -15
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": "Terminated"
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "Terminated",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": -15,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 15,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 15,
+      "core_dumped": false,
+      "exitcode_api": -15
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": "Terminated"
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "Terminated",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": -15,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 15,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 15,
+      "core_dumped": false,
+      "exitcode_api": -15
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": "Terminated"
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "Terminated",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": -15,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 15,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 15,
+      "core_dumped": false,
+      "exitcode_api": -15
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": "Terminated"
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "Terminated",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": -15,
+   "raw_status": 15,
+   "raw_kind": "signal",
+   "raw_exit_code": null,
+   "raw_signal": 15,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": -15,
+   "shell_code": 143,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "Terminated",
+   "bash_code": 143,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "Terminated",
+   "system_status": 36608,
+   "system_decoded": 143,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "sigterm_exit0": {
+   "label": "SIGTERM, handler exits 0",
+   "code": "import os, signal, sys; signal.signal(signal.SIGTERM, lambda *a: sys.exit(0)); os.kill(os.getpid(), signal.SIGTERM)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    },
+    {
+     "popen": {
+      "returncode": 0,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 0,
+      "kind": "exit",
+      "exit_code": 0,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 0
+     },
+     "shell": {
+      "shell_code": 0,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 0,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 0,
+      "decoded": 0
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": 0,
+   "raw_status": 0,
+   "raw_kind": "exit",
+   "raw_exit_code": 0,
+   "raw_signal": null,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": 0,
+   "shell_code": 0,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "",
+   "bash_code": 0,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "",
+   "system_status": 0,
+   "system_decoded": 0,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "sigterm_exit143": {
+   "label": "SIGTERM, handler exits 143",
+   "code": "import os, signal, sys; signal.signal(signal.SIGTERM, lambda *a: sys.exit(143)); os.kill(os.getpid(), signal.SIGTERM)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": 143,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 36608,
+      "kind": "exit",
+      "exit_code": 143,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 143
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": 143,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 36608,
+      "kind": "exit",
+      "exit_code": 143,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 143
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": 143,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 36608,
+      "kind": "exit",
+      "exit_code": 143,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 143
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": 143,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 36608,
+      "kind": "exit",
+      "exit_code": 143,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 143
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    },
+    {
+     "popen": {
+      "returncode": 143,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 36608,
+      "kind": "exit",
+      "exit_code": 143,
+      "signal": null,
+      "core_dumped": false,
+      "exitcode_api": 143
+     },
+     "shell": {
+      "shell_code": 143,
+      "shell": "/bin/dash",
+      "stderr": ""
+     },
+     "bash": {
+      "shell_code": 143,
+      "shell": "/bin/bash",
+      "stderr": "",
+      "available": true
+     },
+     "system": {
+      "status": 36608,
+      "decoded": 143
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": 143,
+   "raw_status": 36608,
+   "raw_kind": "exit",
+   "raw_exit_code": 143,
+   "raw_signal": null,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": 143,
+   "shell_code": 143,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "",
+   "bash_code": 143,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "",
+   "system_status": 36608,
+   "system_decoded": 143,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "sigint": {
+   "label": "SIGINT (signal 2), Python default",
+   "code": "import os, signal; os.kill(os.getpid(), signal.SIGINT)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": -2,
+      "stderr_lines": 3,
+      "stderr_first": "Traceback (most recent call last):"
+     },
+     "raw": {
+      "status": 2,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 2,
+      "core_dumped": false,
+      "exitcode_api": -2
+     },
+     "shell": {
+      "shell_code": 130,
+      "shell": "/bin/dash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt"
+     },
+     "bash": {
+      "shell_code": 130,
+      "shell": "/bin/bash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt",
+      "available": true
+     },
+     "system": {
+      "status": 33280,
+      "decoded": 130
+     }
+    },
+    {
+     "popen": {
+      "returncode": -2,
+      "stderr_lines": 3,
+      "stderr_first": "Traceback (most recent call last):"
+     },
+     "raw": {
+      "status": 2,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 2,
+      "core_dumped": false,
+      "exitcode_api": -2
+     },
+     "shell": {
+      "shell_code": 130,
+      "shell": "/bin/dash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt"
+     },
+     "bash": {
+      "shell_code": 130,
+      "shell": "/bin/bash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt",
+      "available": true
+     },
+     "system": {
+      "status": 33280,
+      "decoded": 130
+     }
+    },
+    {
+     "popen": {
+      "returncode": -2,
+      "stderr_lines": 3,
+      "stderr_first": "Traceback (most recent call last):"
+     },
+     "raw": {
+      "status": 2,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 2,
+      "core_dumped": false,
+      "exitcode_api": -2
+     },
+     "shell": {
+      "shell_code": 130,
+      "shell": "/bin/dash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt"
+     },
+     "bash": {
+      "shell_code": 130,
+      "shell": "/bin/bash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt",
+      "available": true
+     },
+     "system": {
+      "status": 33280,
+      "decoded": 130
+     }
+    },
+    {
+     "popen": {
+      "returncode": -2,
+      "stderr_lines": 3,
+      "stderr_first": "Traceback (most recent call last):"
+     },
+     "raw": {
+      "status": 2,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 2,
+      "core_dumped": false,
+      "exitcode_api": -2
+     },
+     "shell": {
+      "shell_code": 130,
+      "shell": "/bin/dash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt"
+     },
+     "bash": {
+      "shell_code": 130,
+      "shell": "/bin/bash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt",
+      "available": true
+     },
+     "system": {
+      "status": 33280,
+      "decoded": 130
+     }
+    },
+    {
+     "popen": {
+      "returncode": -2,
+      "stderr_lines": 3,
+      "stderr_first": "Traceback (most recent call last):"
+     },
+     "raw": {
+      "status": 2,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 2,
+      "core_dumped": false,
+      "exitcode_api": -2
+     },
+     "shell": {
+      "shell_code": 130,
+      "shell": "/bin/dash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt"
+     },
+     "bash": {
+      "shell_code": 130,
+      "shell": "/bin/bash",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt",
+      "available": true
+     },
+     "system": {
+      "status": 33280,
+      "decoded": 130
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": -2,
+   "raw_status": 2,
+   "raw_kind": "signal",
+   "raw_exit_code": null,
+   "raw_signal": 2,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": -2,
+   "shell_code": 130,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt",
+   "bash_code": 130,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 1, in <module>\nKeyboardInterrupt",
+   "system_status": 33280,
+   "system_decoded": 130,
+   "stderr_lines": 3,
+   "stderr_first": "Traceback (most recent call last):"
+  },
+  "sigquit": {
+   "label": "SIGQUIT (signal 3), default",
+   "code": "import os, signal; os.kill(os.getpid(), signal.SIGQUIT)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": -3,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 3,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 3,
+      "core_dumped": false,
+      "exitcode_api": -3
+     },
+     "shell": {
+      "shell_code": 131,
+      "shell": "/bin/dash",
+      "stderr": "Quit"
+     },
+     "bash": {
+      "shell_code": 131,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   410 Quit                    /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdRVUlUKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 33536,
+      "decoded": 131
+     }
+    },
+    {
+     "popen": {
+      "returncode": -3,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 3,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 3,
+      "core_dumped": false,
+      "exitcode_api": -3
+     },
+     "shell": {
+      "shell_code": 131,
+      "shell": "/bin/dash",
+      "stderr": "Quit"
+     },
+     "bash": {
+      "shell_code": 131,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   418 Quit                    /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdRVUlUKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 33536,
+      "decoded": 131
+     }
+    },
+    {
+     "popen": {
+      "returncode": -3,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 3,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 3,
+      "core_dumped": false,
+      "exitcode_api": -3
+     },
+     "shell": {
+      "shell_code": 131,
+      "shell": "/bin/dash",
+      "stderr": "Quit"
+     },
+     "bash": {
+      "shell_code": 131,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   426 Quit                    /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdRVUlUKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 33536,
+      "decoded": 131
+     }
+    },
+    {
+     "popen": {
+      "returncode": -3,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 3,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 3,
+      "core_dumped": false,
+      "exitcode_api": -3
+     },
+     "shell": {
+      "shell_code": 131,
+      "shell": "/bin/dash",
+      "stderr": "Quit"
+     },
+     "bash": {
+      "shell_code": 131,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   434 Quit                    /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdRVUlUKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 33536,
+      "decoded": 131
+     }
+    },
+    {
+     "popen": {
+      "returncode": -3,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 3,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 3,
+      "core_dumped": false,
+      "exitcode_api": -3
+     },
+     "shell": {
+      "shell_code": 131,
+      "shell": "/bin/dash",
+      "stderr": "Quit"
+     },
+     "bash": {
+      "shell_code": 131,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   442 Quit                    /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdRVUlUKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 33536,
+      "decoded": 131
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": -3,
+   "raw_status": 3,
+   "raw_kind": "signal",
+   "raw_exit_code": null,
+   "raw_signal": 3,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": -3,
+   "shell_code": 131,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "Quit",
+   "bash_code": 131,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "/bin/bash: line 1:   410 Quit                    /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdRVUlUKQ==\"))'",
+   "system_status": 33536,
+   "system_decoded": 131,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "sigabrt": {
+   "label": "SIGABRT (signal 6), os.abort()",
+   "code": "import os; os.abort()",
+   "runs": [
+    {
+     "popen": {
+      "returncode": -6,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 6,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 6,
+      "core_dumped": false,
+      "exitcode_api": -6
+     },
+     "shell": {
+      "shell_code": 134,
+      "shell": "/bin/dash",
+      "stderr": "Aborted"
+     },
+     "bash": {
+      "shell_code": 134,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   450 Aborted                 /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zOyBvcy5hYm9ydCgp\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 34304,
+      "decoded": 134
+     }
+    },
+    {
+     "popen": {
+      "returncode": -6,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 6,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 6,
+      "core_dumped": false,
+      "exitcode_api": -6
+     },
+     "shell": {
+      "shell_code": 134,
+      "shell": "/bin/dash",
+      "stderr": "Aborted"
+     },
+     "bash": {
+      "shell_code": 134,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   458 Aborted                 /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zOyBvcy5hYm9ydCgp\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 34304,
+      "decoded": 134
+     }
+    },
+    {
+     "popen": {
+      "returncode": -6,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 6,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 6,
+      "core_dumped": false,
+      "exitcode_api": -6
+     },
+     "shell": {
+      "shell_code": 134,
+      "shell": "/bin/dash",
+      "stderr": "Aborted"
+     },
+     "bash": {
+      "shell_code": 134,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   466 Aborted                 /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zOyBvcy5hYm9ydCgp\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 34304,
+      "decoded": 134
+     }
+    },
+    {
+     "popen": {
+      "returncode": -6,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 6,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 6,
+      "core_dumped": false,
+      "exitcode_api": -6
+     },
+     "shell": {
+      "shell_code": 134,
+      "shell": "/bin/dash",
+      "stderr": "Aborted"
+     },
+     "bash": {
+      "shell_code": 134,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   474 Aborted                 /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zOyBvcy5hYm9ydCgp\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 34304,
+      "decoded": 134
+     }
+    },
+    {
+     "popen": {
+      "returncode": -6,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 6,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 6,
+      "core_dumped": false,
+      "exitcode_api": -6
+     },
+     "shell": {
+      "shell_code": 134,
+      "shell": "/bin/dash",
+      "stderr": "Aborted"
+     },
+     "bash": {
+      "shell_code": 134,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   482 Aborted                 /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zOyBvcy5hYm9ydCgp\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 34304,
+      "decoded": 134
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": -6,
+   "raw_status": 6,
+   "raw_kind": "signal",
+   "raw_exit_code": null,
+   "raw_signal": 6,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": -6,
+   "shell_code": 134,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "Aborted",
+   "bash_code": 134,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "/bin/bash: line 1:   450 Aborted                 /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zOyBvcy5hYm9ydCgp\"))'",
+   "system_status": 34304,
+   "system_decoded": 134,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  },
+  "sigsegv": {
+   "label": "SIGSEGV (signal 11), ctypes null deref",
+   "code": "import ctypes; ctypes.string_at(0)",
+   "runs": [
+    {
+     "popen": {
+      "returncode": -11,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 11,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 11,
+      "core_dumped": false,
+      "exitcode_api": -11
+     },
+     "shell": {
+      "shell_code": 139,
+      "shell": "/bin/dash",
+      "stderr": "Segmentation fault"
+     },
+     "bash": {
+      "shell_code": 139,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   490 Segmentation fault      /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IGN0eXBlczsgY3R5cGVzLnN0cmluZ19hdCgwKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35584,
+      "decoded": 139
+     }
+    },
+    {
+     "popen": {
+      "returncode": -11,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 11,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 11,
+      "core_dumped": false,
+      "exitcode_api": -11
+     },
+     "shell": {
+      "shell_code": 139,
+      "shell": "/bin/dash",
+      "stderr": "Segmentation fault"
+     },
+     "bash": {
+      "shell_code": 139,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   498 Segmentation fault      /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IGN0eXBlczsgY3R5cGVzLnN0cmluZ19hdCgwKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35584,
+      "decoded": 139
+     }
+    },
+    {
+     "popen": {
+      "returncode": -11,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 11,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 11,
+      "core_dumped": false,
+      "exitcode_api": -11
+     },
+     "shell": {
+      "shell_code": 139,
+      "shell": "/bin/dash",
+      "stderr": "Segmentation fault"
+     },
+     "bash": {
+      "shell_code": 139,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   506 Segmentation fault      /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IGN0eXBlczsgY3R5cGVzLnN0cmluZ19hdCgwKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35584,
+      "decoded": 139
+     }
+    },
+    {
+     "popen": {
+      "returncode": -11,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 11,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 11,
+      "core_dumped": false,
+      "exitcode_api": -11
+     },
+     "shell": {
+      "shell_code": 139,
+      "shell": "/bin/dash",
+      "stderr": "Segmentation fault"
+     },
+     "bash": {
+      "shell_code": 139,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   514 Segmentation fault      /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IGN0eXBlczsgY3R5cGVzLnN0cmluZ19hdCgwKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35584,
+      "decoded": 139
+     }
+    },
+    {
+     "popen": {
+      "returncode": -11,
+      "stderr_lines": 0,
+      "stderr_first": ""
+     },
+     "raw": {
+      "status": 11,
+      "kind": "signal",
+      "exit_code": null,
+      "signal": 11,
+      "core_dumped": false,
+      "exitcode_api": -11
+     },
+     "shell": {
+      "shell_code": 139,
+      "shell": "/bin/dash",
+      "stderr": "Segmentation fault"
+     },
+     "bash": {
+      "shell_code": 139,
+      "shell": "/bin/bash",
+      "stderr": "/bin/bash: line 1:   522 Segmentation fault      /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IGN0eXBlczsgY3R5cGVzLnN0cmluZ19hdCgwKQ==\"))'",
+      "available": true
+     },
+     "system": {
+      "status": 35584,
+      "decoded": 139
+     }
+    }
+   ],
+   "consistent": true,
+   "popen_returncode": -11,
+   "raw_status": 11,
+   "raw_kind": "signal",
+   "raw_exit_code": null,
+   "raw_signal": 11,
+   "raw_core_dumped": false,
+   "raw_exitcode_api": -11,
+   "shell_code": 139,
+   "shell_path": "/bin/dash",
+   "shell_stderr": "Segmentation fault",
+   "bash_code": 139,
+   "bash_path": "/bin/bash",
+   "bash_stderr": "/bin/bash: line 1:   490 Segmentation fault      /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IGN0eXBlczsgY3R5cGVzLnN0cmluZ19hdCgwKQ==\"))'",
+   "system_status": 35584,
+   "system_decoded": 139,
+   "stderr_lines": 0,
+   "stderr_first": ""
+  }
+ },
+ "naming": {
+  "2": {
+   "strsignal": "Interrupt",
+   "name": "SIGINT"
+  },
+  "3": {
+   "strsignal": "Quit",
+   "name": "SIGQUIT"
+  },
+  "6": {
+   "strsignal": "Aborted",
+   "name": "SIGABRT"
+  },
+  "9": {
+   "strsignal": "Killed",
+   "name": "SIGKILL"
+  },
+  "11": {
+   "strsignal": "Segmentation fault",
+   "name": "SIGSEGV"
+  },
+  "15": {
+   "strsignal": "Terminated",
+   "name": "SIGTERM"
+  }
+ },
+ "shell_exec": {
+  "sh_single": {
+   "shell": "/bin/dash",
+   "command": "/usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+   "statuses": [
+    35072,
+    35072,
+    35072,
+    35072,
+    35072
+   ],
+   "consistent": true,
+   "status": 35072,
+   "kind": "exit",
+   "exit_code": 137,
+   "signal": null,
+   "exitcode_api": 137,
+   "stderr": "Killed"
+  },
+  "sh_two_commands": {
+   "shell": "/bin/dash",
+   "command": "/usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))' ; true",
+   "statuses": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "consistent": true,
+   "status": 0,
+   "kind": "exit",
+   "exit_code": 0,
+   "signal": null,
+   "exitcode_api": 0,
+   "stderr": "Killed"
+  },
+  "bash_single": {
+   "shell": "/bin/bash",
+   "command": "/usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'",
+   "statuses": [
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "consistent": true,
+   "status": 9,
+   "kind": "signal",
+   "exit_code": null,
+   "signal": 9,
+   "exitcode_api": -9,
+   "stderr": ""
+  },
+  "bash_two_commands": {
+   "shell": "/bin/bash",
+   "command": "/usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))' ; true",
+   "statuses": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "consistent": true,
+   "status": 0,
+   "kind": "exit",
+   "exit_code": 0,
+   "signal": null,
+   "exitcode_api": 0,
+   "stderr": "/bin/bash: line 1:   566 Killed                  /usr/local/bin/python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IG9zLCBzaWduYWw7IG9zLmtpbGwob3MuZ2V0cGlkKCksIHNpZ25hbC5TSUdLSUxMKQ==\"))'"
+  }
+ }
+}

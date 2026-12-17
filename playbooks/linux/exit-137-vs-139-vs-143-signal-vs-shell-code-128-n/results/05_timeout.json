@@ -1,0 +1,423 @@
+{
+ "runs_each": 5,
+ "cases": {
+  "term_124": {
+   "label": "timeout -s TERM 0.2 (no --preserve-status)",
+   "command": "timeout -s TERM 0.2 /usr/local/bin/python3 -c 'import time; time.sleep(5)'",
+   "runs": [
+    {
+     "returncode": 124,
+     "elapsed_ms": 203.505,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 204.999,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 203.227,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 204.59,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 202.867,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    124
+   ],
+   "elapsed_ms": {
+    "median": 203.505,
+    "min": 202.867,
+    "max": 204.999,
+    "n": 5
+   },
+   "stderr_first": ""
+  },
+  "term_preserve_143": {
+   "label": "timeout --preserve-status -s TERM 0.2",
+   "command": "timeout --preserve-status -s TERM 0.2 /usr/local/bin/python3 -c 'import time; time.sleep(5)'",
+   "runs": [
+    {
+     "returncode": 143,
+     "elapsed_ms": 203.19,
+     "stderr": ""
+    },
+    {
+     "returncode": 143,
+     "elapsed_ms": 203.343,
+     "stderr": ""
+    },
+    {
+     "returncode": 143,
+     "elapsed_ms": 203.16,
+     "stderr": ""
+    },
+    {
+     "returncode": 143,
+     "elapsed_ms": 202.694,
+     "stderr": ""
+    },
+    {
+     "returncode": 143,
+     "elapsed_ms": 202.732,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    143
+   ],
+   "elapsed_ms": {
+    "median": 203.16,
+    "min": 202.694,
+    "max": 203.343,
+    "n": 5
+   },
+   "stderr_first": ""
+  },
+  "kill_137": {
+   "label": "timeout -s KILL 0.2",
+   "command": "timeout -s KILL 0.2 /usr/local/bin/python3 -c 'import time; time.sleep(5)'",
+   "runs": [
+    {
+     "returncode": 137,
+     "elapsed_ms": 202.551,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 202.362,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 203.32,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 203.145,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 202.63,
+     "stderr": "Killed"
+    }
+   ],
+   "returncodes": [
+    137
+   ],
+   "elapsed_ms": {
+    "median": 202.63,
+    "min": 202.362,
+    "max": 203.32,
+    "n": 5
+   },
+   "stderr_first": "Killed"
+  },
+  "kill_after_137": {
+   "label": "timeout -s TERM --kill-after=0.2 0.2, child ignores TERM",
+   "command": "timeout -s TERM --kill-after=0.2 0.2 /usr/local/bin/python3 -c 'import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(5)'",
+   "runs": [
+    {
+     "returncode": 137,
+     "elapsed_ms": 410.7,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 402.765,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 402.679,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 402.859,
+     "stderr": "Killed"
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 403.518,
+     "stderr": "Killed"
+    }
+   ],
+   "returncodes": [
+    137
+   ],
+   "elapsed_ms": {
+    "median": 402.859,
+    "min": 402.679,
+    "max": 410.7,
+    "n": 5
+   },
+   "stderr_first": "Killed"
+  },
+  "handler0_124": {
+   "label": "timeout -s TERM 0.2, child handles TERM and exits 0",
+   "command": "timeout -s TERM 0.2 /usr/local/bin/python3 -c 'import signal, sys, time; signal.signal(signal.SIGTERM, lambda *a: sys.exit(0)); time.sleep(5)'",
+   "runs": [
+    {
+     "returncode": 124,
+     "elapsed_ms": 206.625,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 206.558,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 209.405,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 209.493,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 207.314,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    124
+   ],
+   "elapsed_ms": {
+    "median": 207.314,
+    "min": 206.558,
+    "max": 209.493,
+    "n": 5
+   },
+   "stderr_first": ""
+  },
+  "handler0_preserve_0": {
+   "label": "timeout --preserve-status -s TERM 0.2, child exits 0",
+   "command": "timeout --preserve-status -s TERM 0.2 /usr/local/bin/python3 -c 'import signal, sys, time; signal.signal(signal.SIGTERM, lambda *a: sys.exit(0)); time.sleep(5)'",
+   "runs": [
+    {
+     "returncode": 0,
+     "elapsed_ms": 207.843,
+     "stderr": ""
+    },
+    {
+     "returncode": 0,
+     "elapsed_ms": 207.098,
+     "stderr": ""
+    },
+    {
+     "returncode": 0,
+     "elapsed_ms": 206.433,
+     "stderr": ""
+    },
+    {
+     "returncode": 0,
+     "elapsed_ms": 206.699,
+     "stderr": ""
+    },
+    {
+     "returncode": 0,
+     "elapsed_ms": 206.881,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    0
+   ],
+   "elapsed_ms": {
+    "median": 206.881,
+    "min": 206.433,
+    "max": 207.843,
+    "n": 5
+   },
+   "stderr_first": ""
+  }
+ },
+ "direct": {
+  "kill_direct": {
+   "label": "timeout -s KILL 0.2, spawned by the parent without a shell",
+   "argv": [
+    "timeout",
+    "-s",
+    "KILL",
+    "0.2"
+   ],
+   "runs": [
+    {
+     "returncode": -9,
+     "elapsed_ms": 202.462,
+     "stderr": ""
+    },
+    {
+     "returncode": -9,
+     "elapsed_ms": 202.452,
+     "stderr": ""
+    },
+    {
+     "returncode": -9,
+     "elapsed_ms": 202.508,
+     "stderr": ""
+    },
+    {
+     "returncode": -9,
+     "elapsed_ms": 202.728,
+     "stderr": ""
+    },
+    {
+     "returncode": -9,
+     "elapsed_ms": 202.547,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    -9
+   ],
+   "elapsed_ms": {
+    "median": 202.508,
+    "min": 202.452,
+    "max": 202.728,
+    "n": 5
+   },
+   "stderr_first": ""
+  },
+  "kill_foreground": {
+   "label": "timeout --foreground -s KILL 0.2, spawned without a shell",
+   "argv": [
+    "timeout",
+    "--foreground",
+    "-s",
+    "KILL",
+    "0.2"
+   ],
+   "runs": [
+    {
+     "returncode": 137,
+     "elapsed_ms": 203.02,
+     "stderr": ""
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 203.95,
+     "stderr": ""
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 203.039,
+     "stderr": ""
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 203.193,
+     "stderr": ""
+    },
+    {
+     "returncode": 137,
+     "elapsed_ms": 202.967,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    137
+   ],
+   "elapsed_ms": {
+    "median": 203.039,
+    "min": 202.967,
+    "max": 203.95,
+    "n": 5
+   },
+   "stderr_first": ""
+  },
+  "term_direct": {
+   "label": "timeout -s TERM 0.2, spawned without a shell",
+   "argv": [
+    "timeout",
+    "-s",
+    "TERM",
+    "0.2"
+   ],
+   "runs": [
+    {
+     "returncode": 124,
+     "elapsed_ms": 202.743,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 202.784,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 203.083,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 203.236,
+     "stderr": ""
+    },
+    {
+     "returncode": 124,
+     "elapsed_ms": 204.214,
+     "stderr": ""
+    }
+   ],
+   "returncodes": [
+    124
+   ],
+   "elapsed_ms": {
+    "median": 203.083,
+    "min": 202.743,
+    "max": 204.214,
+    "n": 5
+   },
+   "stderr_first": ""
+  }
+ },
+ "process_group": {
+  "without_foreground": {
+   "argv": [
+    "timeout",
+    "5",
+    "sleep",
+    "5"
+   ],
+   "timeout_pid": 126,
+   "timeout_pgrp": 126,
+   "child_pid": 127,
+   "child_pgrp": 126,
+   "own_group": true,
+   "child_in_that_group": true
+  },
+  "with_foreground": {
+   "argv": [
+    "timeout",
+    "--foreground",
+    "5",
+    "sleep",
+    "5"
+   ],
+   "timeout_pid": 128,
+   "timeout_pgrp": 0,
+   "child_pid": 129,
+   "child_pgrp": 0,
+   "own_group": false,
+   "child_in_that_group": false
+  }
+ }
+}

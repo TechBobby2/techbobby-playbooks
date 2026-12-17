@@ -1,0 +1,15 @@
+slug: exit-137-vs-139-vs-143-signal-vs-shell-code-128-n
+category: linux
+article_url: https://techbobby.com/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/
+date: 2026-12-17
+python: "3.12"
+tests_count: 43
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118-guest-1.2
+  cpus: 4
+  shell: /bin/dash
+  bash: 5.2.37
+  coreutils: timeout 9.7

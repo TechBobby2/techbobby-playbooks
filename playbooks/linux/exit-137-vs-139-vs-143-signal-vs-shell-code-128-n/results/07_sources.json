@@ -1,0 +1,214 @@
+{
+ "files": {
+  "bash.1.html": {
+   "sha256": "d170ad8ccdb9ec023e891541574e3c5112417f08605ae1796e8367196d36da08",
+   "bytes": 481286,
+   "url": "https://manpages.debian.org/bookworm/bash/bash.1.en.html"
+  },
+  "python-subprocess.html": {
+   "sha256": "805460566aa6d188a4c323a9bd2b727972707b7816b8ee3ae7df40137f9066f8",
+   "bytes": 208943,
+   "url": "https://docs.python.org/3/library/subprocess.html"
+  },
+  "python-os.html": {
+   "sha256": "8477c208599f82972c5e060cb9b31fc574c06904a623db2d1f63fba57408ad5b",
+   "bytes": 790788,
+   "url": "https://docs.python.org/3/library/os.html"
+  },
+  "signal.7.html": {
+   "sha256": "73890beb444dc3f3f7ca56f691370a33454fe9f6ee7b3c43ec1d8f076a441bf4",
+   "bytes": 56519,
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+  },
+  "core.5.html": {
+   "sha256": "e3c190152d545fb87bc9faaa06e88a58f7e87a08c95c80dbab0076f9ca204e19",
+   "bytes": 30553,
+   "url": "https://man7.org/linux/man-pages/man5/core.5.html"
+  },
+  "timeout.1.html": {
+   "sha256": "2c5e4a822b970a0d25147514519c0b96b90ee55619c86e956c9719d316386f79",
+   "bytes": 24841,
+   "url": "https://manpages.debian.org/bookworm/coreutils/timeout.1.en.html"
+  },
+  "cgroup-v2.rst": {
+   "sha256": "ad3bd37498a57cc249326fd5c2d609669b32611fe69d126df3c3abec1539f572",
+   "bytes": 122258,
+   "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+  },
+  "k8s-pod-lifecycle.html": {
+   "sha256": "632d2591dd9600c70c34997b22f0749a038183fb396749a9a5658737f28bc90f",
+   "bytes": 604185,
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+  },
+  "k8s-assign-memory.html": {
+   "sha256": "4c73b07c3cf74aba9a4d0b06ca3a08a5cc5fab486e31e1786f67a5eeed4843f8",
+   "bytes": 542412,
+   "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/"
+  }
+ },
+ "quotes": {
+  "bash_128n": {
+   "kind": "documentation",
+   "file": "bash.1.html",
+   "url": "https://manpages.debian.org/bookworm/bash/bash.1.en.html",
+   "quote": "When a command terminates on a fatal signal N, bash uses the value of 128+N as the exit status.",
+   "verified": true,
+   "offset": 141852
+  },
+  "bash_126_127": {
+   "kind": "documentation",
+   "file": "bash.1.html",
+   "url": "https://manpages.debian.org/bookworm/bash/bash.1.en.html",
+   "quote": "If a command is not found, the child process created to execute it returns a status of 127. If a command is found but is not executable, the return status is 126.",
+   "verified": true,
+   "offset": 141948
+  },
+  "py_returncode": {
+   "kind": "documentation",
+   "file": "python-subprocess.html",
+   "url": "https://docs.python.org/3/library/subprocess.html",
+   "quote": "A negative value -N indicates that the child was terminated by signal N (POSIX only).",
+   "verified": true,
+   "offset": 5970
+  },
+  "py_shell_note": {
+   "kind": "documentation",
+   "file": "python-subprocess.html",
+   "url": "https://docs.python.org/3/library/subprocess.html",
+   "quote": "When shell=True, the return code reflects the exit status of the shell itself (e.g. /bin/sh), which may map signals to codes such as 128+N.",
+   "verified": true,
+   "offset": 34768
+  },
+  "py_waitstatus": {
+   "kind": "documentation",
+   "file": "python-os.html",
+   "url": "https://docs.python.org/3/library/os.html",
+   "quote": "If the process was terminated by a signal (if WIFSIGNALED(status) is true), return -signum where signum is the number of the signal that caused the process to terminate (return -WTERMSIG(status)): result less than 0.",
+   "verified": true,
+   "offset": 168732
+  },
+  "signal_kill": {
+   "kind": "documentation",
+   "file": "signal.7.html",
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+   "quote": "The signals SIGKILL and SIGSTOP cannot be caught, blocked, or ignored.",
+   "verified": true,
+   "offset": 12384
+  },
+  "signal_sigsegv": {
+   "kind": "documentation",
+   "file": "signal.7.html",
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+   "quote": "SIGSEGV P1990 Core Invalid memory reference",
+   "verified": true,
+   "offset": 11537
+  },
+  "signal_sigterm": {
+   "kind": "documentation",
+   "file": "signal.7.html",
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+   "quote": "SIGTERM P1990 Term Termination signal",
+   "verified": true,
+   "offset": 11770
+  },
+  "signal_sigquit": {
+   "kind": "documentation",
+   "file": "signal.7.html",
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+   "quote": "SIGQUIT P1990 Core Quit from keyboard",
+   "verified": true,
+   "offset": 11499
+  },
+  "signal_sigabrt": {
+   "kind": "documentation",
+   "file": "signal.7.html",
+   "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+   "quote": "SIGABRT P1990 Core Abort signal from abort(3)",
+   "verified": true,
+   "offset": 10576
+  },
+  "core_rlimit": {
+   "kind": "documentation",
+   "file": "core.5.html",
+   "url": "https://man7.org/linux/man-pages/man5/core.5.html",
+   "quote": "A process can set its soft RLIMIT_CORE resource limit to place an upper limit on the size of the core dump file that will be produced if it receives a \"core dump\" signal",
+   "verified": true,
+   "offset": 653
+  },
+  "core_zero": {
+   "kind": "documentation",
+   "file": "core.5.html",
+   "url": "https://man7.org/linux/man-pages/man5/core.5.html",
+   "quote": "The RLIMIT_CORE (core file size) or RLIMIT_FSIZE (file size) resource limits for the process are set to zero; see getrlimit(2) and the documentation of the shell's ulimit command (limit in csh(1)).",
+   "verified": true,
+   "offset": 1808
+  },
+  "timeout_124": {
+   "kind": "documentation",
+   "file": "timeout.1.html",
+   "url": "https://manpages.debian.org/bookworm/coreutils/timeout.1.en.html",
+   "quote": "124 if COMMAND times out, and --preserve-status is not specified",
+   "verified": true,
+   "offset": 1990
+  },
+  "timeout_137": {
+   "kind": "documentation",
+   "file": "timeout.1.html",
+   "url": "https://manpages.debian.org/bookworm/coreutils/timeout.1.en.html",
+   "quote": "137 if COMMAND (or timeout itself) is sent the KILL (9) signal (128+9)",
+   "verified": true,
+   "offset": 2172
+  },
+  "timeout_preserve": {
+   "kind": "documentation",
+   "file": "timeout.1.html",
+   "url": "https://manpages.debian.org/bookworm/coreutils/timeout.1.en.html",
+   "quote": "--preserve-status exit with the same status as COMMAND, even when the command times out",
+   "verified": true,
+   "offset": 880
+  },
+  "cgroup_max": {
+   "kind": "documentation",
+   "file": "cgroup-v2.rst",
+   "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+   "quote": "Memory usage hard limit. This is the main mechanism to limit memory usage of a cgroup. If a cgroup's memory usage reaches this limit and can't be reduced, the OOM killer is invoked in the cgroup.",
+   "verified": true,
+   "line": 1300,
+   "lines": 4
+  },
+  "k8s_grace_default": {
+   "kind": "documentation",
+   "file": "k8s-pod-lifecycle.html",
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+   "quote": "A Pod is granted a term to terminate gracefully, which defaults to 30 seconds.",
+   "verified": true,
+   "offset": 31053
+  },
+  "k8s_kill_after_grace": {
+   "kind": "documentation",
+   "file": "k8s-pod-lifecycle.html",
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+   "quote": "Once the grace period has expired, the KILL signal is sent to any remaining processes",
+   "verified": true,
+   "offset": 63679
+  },
+  "k8s_describe": {
+   "kind": "documentation",
+   "file": "k8s-assign-memory.html",
+   "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+   "quote": "exitCode: 137 finishedAt: 2017-06-20T20:52:19Z reason: OOMKilled",
+   "verified": true,
+   "offset": 30089
+  },
+  "cgroup_oom_kill": {
+   "kind": "documentation",
+   "file": "cgroup-v2.rst",
+   "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+   "quote": "The number of processes belonging to this cgroup killed by any kind of OOM killer.",
+   "verified": true,
+   "line": 1412,
+   "lines": 2
+  }
+ },
+ "checked": 20
+}

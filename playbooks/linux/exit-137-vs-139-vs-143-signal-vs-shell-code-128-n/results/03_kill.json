@@ -1,0 +1,307 @@
+{
+ "runs_each": 5,
+ "blocker_code": "import sys; sys.stdout.write('READY\\n'); sys.stdout.flush(); sys.stdin.read()",
+ "sigkill": {
+  "runs": [
+   {
+    "ready": true,
+    "pid": 340,
+    "returncode": -9,
+    "vm_rss_kb": 8704,
+    "vm_hwm_kb": 8704,
+    "after_reap_rss_kb": null,
+    "startup_ms": 8.727,
+    "signal_to_reap_ms": 1.144,
+    "stderr": ""
+   },
+   {
+    "ready": true,
+    "pid": 341,
+    "returncode": -9,
+    "vm_rss_kb": 8716,
+    "vm_hwm_kb": 8716,
+    "after_reap_rss_kb": null,
+    "startup_ms": 8.766,
+    "signal_to_reap_ms": 1.12,
+    "stderr": ""
+   },
+   {
+    "ready": true,
+    "pid": 342,
+    "returncode": -9,
+    "vm_rss_kb": 8676,
+    "vm_hwm_kb": 8676,
+    "after_reap_rss_kb": null,
+    "startup_ms": 9.419,
+    "signal_to_reap_ms": 1.139,
+    "stderr": ""
+   },
+   {
+    "ready": true,
+    "pid": 343,
+    "returncode": -9,
+    "vm_rss_kb": 8844,
+    "vm_hwm_kb": 8844,
+    "after_reap_rss_kb": null,
+    "startup_ms": 8.465,
+    "signal_to_reap_ms": 1.126,
+    "stderr": ""
+   },
+   {
+    "ready": true,
+    "pid": 344,
+    "returncode": -9,
+    "vm_rss_kb": 8708,
+    "vm_hwm_kb": 8708,
+    "after_reap_rss_kb": null,
+    "startup_ms": 8.601,
+    "signal_to_reap_ms": 1.095,
+    "stderr": ""
+   }
+  ],
+  "all_ready": true,
+  "returncodes": [
+   -9
+  ],
+  "signal_to_reap_ms": {
+   "median": 1.126,
+   "min": 1.095,
+   "max": 1.144,
+   "n": 5
+  },
+  "vm_rss_kb": {
+   "median": 8708,
+   "min": 8676,
+   "max": 8844,
+   "n": 5
+  },
+  "vm_hwm_kb": {
+   "median": 8708,
+   "min": 8676,
+   "max": 8844,
+   "n": 5
+  },
+  "after_reap_rss_kb": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "stderr_lines": 0
+ },
+ "install_sigkill": {
+  "stdout": "OSError 22 Invalid argument",
+  "returncode": 0
+ },
+ "exit137_lookalike": {
+  "runs": [
+   {
+    "popen_returncode": 137,
+    "raw": {
+     "status": 35072,
+     "kind": "exit",
+     "exit_code": 137,
+     "signal": null,
+     "core_dumped": false,
+     "exitcode_api": 137
+    },
+    "shell": {
+     "shell_code": 137,
+     "shell": "/bin/dash"
+    }
+   },
+   {
+    "popen_returncode": 137,
+    "raw": {
+     "status": 35072,
+     "kind": "exit",
+     "exit_code": 137,
+     "signal": null,
+     "core_dumped": false,
+     "exitcode_api": 137
+    },
+    "shell": {
+     "shell_code": 137,
+     "shell": "/bin/dash"
+    }
+   },
+   {
+    "popen_returncode": 137,
+    "raw": {
+     "status": 35072,
+     "kind": "exit",
+     "exit_code": 137,
+     "signal": null,
+     "core_dumped": false,
+     "exitcode_api": 137
+    },
+    "shell": {
+     "shell_code": 137,
+     "shell": "/bin/dash"
+    }
+   },
+   {
+    "popen_returncode": 137,
+    "raw": {
+     "status": 35072,
+     "kind": "exit",
+     "exit_code": 137,
+     "signal": null,
+     "core_dumped": false,
+     "exitcode_api": 137
+    },
+    "shell": {
+     "shell_code": 137,
+     "shell": "/bin/dash"
+    }
+   },
+   {
+    "popen_returncode": 137,
+    "raw": {
+     "status": 35072,
+     "kind": "exit",
+     "exit_code": 137,
+     "signal": null,
+     "core_dumped": false,
+     "exitcode_api": 137
+    },
+    "shell": {
+     "shell_code": 137,
+     "shell": "/bin/dash"
+    }
+   }
+  ],
+  "popen_returncodes": [
+   137
+  ],
+  "raw_statuses": [
+   35072
+  ],
+  "raw_exit_codes": [
+   137
+  ],
+  "raw_signals": [
+   "None"
+  ],
+  "shell_codes": [
+   137
+  ]
+ },
+ "rlimit_as": {
+  "runs": [
+   {
+    "limit_bytes": 268435456,
+    "chunk_bytes": 16777216,
+    "chunks": 15,
+    "allocated_bytes": 251658240,
+    "VmPeak": 261092,
+    "VmSize": 261092,
+    "VmHWM": 256156,
+    "VmRSS": 256156,
+    "returncode": 1,
+    "stderr": ""
+   },
+   {
+    "limit_bytes": 268435456,
+    "chunk_bytes": 16777216,
+    "chunks": 15,
+    "allocated_bytes": 251658240,
+    "VmPeak": 261092,
+    "VmSize": 261092,
+    "VmHWM": 256008,
+    "VmRSS": 256008,
+    "returncode": 1,
+    "stderr": ""
+   },
+   {
+    "limit_bytes": 268435456,
+    "chunk_bytes": 16777216,
+    "chunks": 15,
+    "allocated_bytes": 251658240,
+    "VmPeak": 261092,
+    "VmSize": 261092,
+    "VmHWM": 256080,
+    "VmRSS": 256080,
+    "returncode": 1,
+    "stderr": ""
+   },
+   {
+    "limit_bytes": 268435456,
+    "chunk_bytes": 16777216,
+    "chunks": 15,
+    "allocated_bytes": 251658240,
+    "VmPeak": 261092,
+    "VmSize": 261092,
+    "VmHWM": 256104,
+    "VmRSS": 256104,
+    "returncode": 1,
+    "stderr": ""
+   },
+   {
+    "limit_bytes": 268435456,
+    "chunk_bytes": 16777216,
+    "chunks": 15,
+    "allocated_bytes": 251658240,
+    "VmPeak": 261092,
+    "VmSize": 261092,
+    "VmHWM": 256016,
+    "VmRSS": 256016,
+    "returncode": 1,
+    "stderr": ""
+   }
+  ],
+  "limit_bytes": 268435456,
+  "chunk_bytes": 16777216,
+  "chunks": {
+   "median": 15,
+   "min": 15,
+   "max": 15,
+   "n": 5
+  },
+  "allocated_bytes": {
+   "median": 251658240,
+   "min": 251658240,
+   "max": 251658240,
+   "n": 5
+  },
+  "vm_peak_kb": {
+   "median": 261092,
+   "min": 261092,
+   "max": 261092,
+   "n": 5
+  },
+  "vm_hwm_kb": {
+   "median": 256080,
+   "min": 256008,
+   "max": 256156,
+   "n": 5
+  },
+  "vm_rss_kb": {
+   "median": 256080,
+   "min": 256008,
+   "max": 256156,
+   "n": 5
+  },
+  "returncodes": [
+   1
+  ],
+  "stderr_lines": [
+   0
+  ]
+ },
+ "cgroup": {
+  "cgroup_path": "0::/shell",
+  "sys_fs_cgroup_exists": false,
+  "memory_max_read": "FileNotFoundError: No such file or directory",
+  "memory_events_read": "FileNotFoundError: No such file or directory",
+  "vmstat_oom_kill_at_end": {
+   "pgfault": 1097265,
+   "oom_kill": 0
+  },
+  "dmesg_restrict": "1",
+  "dev_kmsg_exists": false,
+  "dmesg_exit": 1,
+  "dmesg_stderr": "dmesg: read kernel buffer failed: Operation not permitted"
+ }
+}
