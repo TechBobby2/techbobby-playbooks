@@ -1,0 +1,120 @@
+{
+ "runs_each": 5,
+ "payload_hex": "6b65793d898a3b6e616d653deab0803b7461696c3dff",
+ "payload_bytes": 22,
+ "handlers": [
+  {
+   "handler": "strict",
+   "raised": "UnicodeDecodeError",
+   "message": "'utf-8' codec can't decode byte 0x89 in position 4: invalid start byte",
+   "chars": null,
+   "round_trips": null,
+   "replacement_chars": null,
+   "merged": null,
+   "text": null,
+   "write_strict": null,
+   "runs_identical": true
+  },
+  {
+   "handler": "replace",
+   "raised": null,
+   "message": null,
+   "chars": 20,
+   "round_trips": false,
+   "replacement_chars": 3,
+   "merged": true,
+   "text": "key=\\ufffd\\ufffd;name=\\uac00;tail=\\ufffd",
+   "write_strict": "ok",
+   "runs_identical": true
+  },
+  {
+   "handler": "ignore",
+   "raised": null,
+   "message": null,
+   "chars": 17,
+   "round_trips": false,
+   "replacement_chars": 0,
+   "merged": false,
+   "text": "key=;name=\\uac00;tail=",
+   "write_strict": "ok",
+   "runs_identical": true
+  },
+  {
+   "handler": "backslashreplace",
+   "raised": null,
+   "message": null,
+   "chars": 29,
+   "round_trips": false,
+   "replacement_chars": 0,
+   "merged": false,
+   "text": "key=\\\\x89\\\\x8a;name=\\uac00;tail=\\\\xff",
+   "write_strict": "ok",
+   "runs_identical": true
+  },
+  {
+   "handler": "namereplace",
+   "raised": "TypeError",
+   "message": "don't know how to handle UnicodeDecodeError in error callback",
+   "chars": null,
+   "round_trips": null,
+   "replacement_chars": null,
+   "merged": null,
+   "text": null,
+   "write_strict": null,
+   "runs_identical": true
+  },
+  {
+   "handler": "surrogateescape",
+   "raised": null,
+   "message": null,
+   "chars": 20,
+   "round_trips": true,
+   "replacement_chars": 0,
+   "merged": false,
+   "text": "key=\\udc89\\udc8a;name=\\uac00;tail=\\udcff",
+   "write_strict": "UnicodeEncodeError: surrogates not allowed",
+   "runs_identical": true
+  },
+  {
+   "handler": "xmlcharrefreplace",
+   "raised": "TypeError",
+   "message": "don't know how to handle UnicodeDecodeError in error callback",
+   "chars": null,
+   "round_trips": null,
+   "replacement_chars": null,
+   "merged": null,
+   "text": null,
+   "write_strict": null,
+   "runs_identical": true
+  }
+ ],
+ "collision": {
+  "left_hex": "757365723d89",
+  "right_hex": "757365723d8a",
+  "replace": {
+   "left": "user=\\ufffd",
+   "right": "user=\\ufffd",
+   "same_string": true,
+   "dict_len": 1
+  },
+  "ignore": {
+   "left": "user=",
+   "right": "user=",
+   "same_string": true,
+   "dict_len": 1
+  },
+  "backslashreplace": {
+   "left": "user=\\\\x89",
+   "right": "user=\\\\x8a",
+   "same_string": false,
+   "dict_len": 2
+  },
+  "surrogateescape": {
+   "left": "user=\\udc89",
+   "right": "user=\\udc8a",
+   "same_string": false,
+   "dict_len": 2
+  }
+ },
+ "consistent": true
+}

@@ -1,0 +1,307 @@
+{
+ "runs_each": 5,
+ "chunk_case": "flag_ascii_locale",
+ "cases": [
+  {
+   "warn_flag": 0,
+   "dev_mode": false,
+   "env_var": null,
+   "open_text": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_explicit": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_binary": {
+    "ok": true,
+    "value": "rb",
+    "warnings": []
+   },
+   "text_wrapper": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "preferred": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "preferred_quiet": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "case": "plain",
+   "label": "nothing set",
+   "args": [],
+   "env": {},
+   "returncode": 0,
+   "stderr_first": "",
+   "runs_identical": true
+  },
+  {
+   "warn_flag": 1,
+   "dev_mode": false,
+   "env_var": null,
+   "open_text": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: 'encoding' argument not specified"
+    ]
+   },
+   "open_explicit": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_binary": {
+    "ok": true,
+    "value": "rb",
+    "warnings": []
+   },
+   "text_wrapper": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: 'encoding' argument not specified"
+    ]
+   },
+   "preferred": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead."
+    ]
+   },
+   "preferred_quiet": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead."
+    ]
+   },
+   "case": "flag",
+   "label": "-X warn_default_encoding",
+   "args": [
+    "-X",
+    "warn_default_encoding"
+   ],
+   "env": {},
+   "returncode": 0,
+   "stderr_first": "",
+   "runs_identical": true
+  },
+  {
+   "warn_flag": 1,
+   "dev_mode": false,
+   "env_var": "1",
+   "open_text": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: 'encoding' argument not specified"
+    ]
+   },
+   "open_explicit": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_binary": {
+    "ok": true,
+    "value": "rb",
+    "warnings": []
+   },
+   "text_wrapper": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: 'encoding' argument not specified"
+    ]
+   },
+   "preferred": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead."
+    ]
+   },
+   "preferred_quiet": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": [
+     "EncodingWarning: UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead."
+    ]
+   },
+   "case": "env_var",
+   "label": "PYTHONWARNDEFAULTENCODING=1",
+   "args": [],
+   "env": {
+    "PYTHONWARNDEFAULTENCODING": "1"
+   },
+   "returncode": 0,
+   "stderr_first": "",
+   "runs_identical": true
+  },
+  {
+   "warn_flag": 1,
+   "dev_mode": false,
+   "env_var": null,
+   "open_text": {
+    "ok": false,
+    "error": "EncodingWarning",
+    "message": "'encoding' argument not specified",
+    "warnings": []
+   },
+   "open_explicit": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_binary": {
+    "ok": true,
+    "value": "rb",
+    "warnings": []
+   },
+   "text_wrapper": {
+    "ok": false,
+    "error": "EncodingWarning",
+    "message": "'encoding' argument not specified",
+    "warnings": []
+   },
+   "preferred": {
+    "ok": false,
+    "error": "EncodingWarning",
+    "message": "UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead.",
+    "warnings": []
+   },
+   "preferred_quiet": {
+    "ok": false,
+    "error": "EncodingWarning",
+    "message": "UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead.",
+    "warnings": []
+   },
+   "case": "flag_error",
+   "label": "-X warn_default_encoding, -W error::EncodingWarning",
+   "args": [
+    "-X",
+    "warn_default_encoding",
+    "-W",
+    "error::EncodingWarning"
+   ],
+   "env": {},
+   "returncode": 0,
+   "stderr_first": "",
+   "runs_identical": true
+  },
+  {
+   "warn_flag": 0,
+   "dev_mode": true,
+   "env_var": null,
+   "open_text": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_explicit": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_binary": {
+    "ok": true,
+    "value": "rb",
+    "warnings": []
+   },
+   "text_wrapper": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "preferred": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "preferred_quiet": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "case": "dev_mode",
+   "label": "-X dev",
+   "args": [
+    "-X",
+    "dev"
+   ],
+   "env": {},
+   "returncode": 0,
+   "stderr_first": "",
+   "runs_identical": true
+  },
+  {
+   "warn_flag": 1,
+   "dev_mode": false,
+   "env_var": null,
+   "open_text": {
+    "ok": true,
+    "value": "ANSI_X3.4-1968",
+    "warnings": [
+     "EncodingWarning: 'encoding' argument not specified"
+    ]
+   },
+   "open_explicit": {
+    "ok": true,
+    "value": "utf-8",
+    "warnings": []
+   },
+   "open_binary": {
+    "ok": true,
+    "value": "rb",
+    "warnings": []
+   },
+   "text_wrapper": {
+    "ok": true,
+    "value": "ANSI_X3.4-1968",
+    "warnings": [
+     "EncodingWarning: 'encoding' argument not specified"
+    ]
+   },
+   "preferred": {
+    "ok": true,
+    "value": "ANSI_X3.4-1968",
+    "warnings": [
+     "EncodingWarning: UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead."
+    ]
+   },
+   "preferred_quiet": {
+    "ok": true,
+    "value": "ANSI_X3.4-1968",
+    "warnings": [
+     "EncodingWarning: UTF-8 Mode affects locale.getpreferredencoding(). Consider locale.getencoding() instead."
+    ]
+   },
+   "case": "flag_ascii_locale",
+   "label": "LANG=C, coercion 0, PYTHONUTF8=0, -X warn_default_encoding",
+   "args": [
+    "-X",
+    "warn_default_encoding"
+   ],
+   "env": {
+    "LANG": "C",
+    "PYTHONCOERCECLOCALE": "0",
+    "PYTHONUTF8": "0"
+   },
+   "returncode": 0,
+   "stderr_first": "",
+   "runs_identical": true
+  }
+ ],
+ "consistent": true
+}

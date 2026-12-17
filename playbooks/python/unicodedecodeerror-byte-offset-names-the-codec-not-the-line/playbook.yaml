@@ -1,0 +1,12 @@
+slug: unicodedecodeerror-byte-offset-names-the-codec-not-the-line
+category: python
+article_url: https://techbobby.com/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/
+date: 2026-12-17
+python: "3.12"
+tests_count: 57
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118-guest-1.2
+  cpus: 4

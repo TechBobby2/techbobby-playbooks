@@ -1,0 +1,182 @@
+{
+ "files": {
+  "python-codecs.html": {
+   "sha256": "3caae2207c07e6fd1ee51db034b1e47395a075699cbb9f343c91511a1b233d22",
+   "bytes": 181610,
+   "url": "https://docs.python.org/3/library/codecs.html"
+  },
+  "python-exceptions.html": {
+   "sha256": "e89fb770681e50ed3ab70c0354e122b855f703ad8d2fa4b07d12bcd9d6233130",
+   "bytes": 145885,
+   "url": "https://docs.python.org/3/library/exceptions.html"
+  },
+  "python-functions.html": {
+   "sha256": "ed9e3b5383c566e8facc8f863a353414a024ca2fcc5c6dff97637b4b4c596f83",
+   "bytes": 330197,
+   "url": "https://docs.python.org/3/library/functions.html"
+  },
+  "python-io.html": {
+   "sha256": "c4cea4ca1219052a7d1a4614daec92cd577906a0935531d829cdd4101a5ac210",
+   "bytes": 180873,
+   "url": "https://docs.python.org/3/library/io.html"
+  },
+  "python-cmdline.html": {
+   "sha256": "0f35bad91a97a2a4d8c80047de8fcbf44697fd29a9643a1dca807dce31e432c3",
+   "bytes": 172478,
+   "url": "https://docs.python.org/3/using/cmdline.html"
+  },
+  "python-locale.html": {
+   "sha256": "aa98abf5d68491eca904b61d332a23dd77f68d7f791c96f294d4e55419bb5561",
+   "bytes": 100759,
+   "url": "https://docs.python.org/3/library/locale.html"
+  },
+  "pep-0686.html": {
+   "sha256": "fd72458a03c22033bf4120a5a32867c08648b8f5f0577f71645138bee43cedb8",
+   "bytes": 22186,
+   "url": "https://peps.python.org/pep-0686/"
+  },
+  "pep-0597.html": {
+   "sha256": "65d548e09eb08008abf8b14ef9d485087b953b2c69d1463cab2c43bdd7234276",
+   "bytes": 38285,
+   "url": "https://peps.python.org/pep-0597/"
+  }
+ },
+ "quotes": {
+  "codecs_replace": {
+   "kind": "documentation",
+   "file": "python-codecs.html",
+   "url": "https://docs.python.org/3/library/codecs.html",
+   "quote": "Replace with a replacement marker. On encoding, use ? (ASCII character).",
+   "verified": true,
+   "offset": 12087,
+   "line": 0
+  },
+  "codecs_ignore": {
+   "kind": "documentation",
+   "file": "python-codecs.html",
+   "url": "https://docs.python.org/3/library/codecs.html",
+   "quote": "Ignore the malformed data and continue without further notice.",
+   "verified": true,
+   "offset": 11982,
+   "line": 0
+  },
+  "codecs_surrogateescape": {
+   "kind": "documentation",
+   "file": "python-codecs.html",
+   "url": "https://docs.python.org/3/library/codecs.html",
+   "quote": "On decoding, replace byte with individual surrogate code ranging from U+DC80 to U+DCFF.",
+   "verified": true,
+   "offset": 12539,
+   "line": 593
+  },
+  "codecs_backslashreplace": {
+   "kind": "documentation",
+   "file": "python-codecs.html",
+   "url": "https://docs.python.org/3/library/codecs.html",
+   "quote": "Replace with backslashed escape sequences.",
+   "verified": true,
+   "offset": 12277,
+   "line": 0
+  },
+  "py_unicode_error": {
+   "kind": "documentation",
+   "file": "python-exceptions.html",
+   "url": "https://docs.python.org/3/library/exceptions.html",
+   "quote": "For example, err.object[err.start:err.end] gives the particular invalid input that the codec failed on.",
+   "verified": true,
+   "offset": 21102,
+   "line": 603
+  },
+  "py_start": {
+   "kind": "documentation",
+   "file": "python-exceptions.html",
+   "url": "https://docs.python.org/3/library/exceptions.html",
+   "quote": "The first index of invalid data in object.",
+   "verified": true,
+   "offset": 21390,
+   "line": 235
+  },
+  "open_default": {
+   "kind": "documentation",
+   "file": "python-functions.html",
+   "url": "https://docs.python.org/3/library/functions.html",
+   "quote": "In text mode, if encoding is not specified, UTF-8 is used by default; if Python UTF-8 Mode is disabled, locale.getencoding() is called to get the current locale encoding.",
+   "verified": true,
+   "offset": 45992,
+   "line": 465
+  },
+  "io_utf8_default": {
+   "kind": "documentation",
+   "file": "python-io.html",
+   "url": "https://docs.python.org/3/library/io.html",
+   "quote": "Python 3.15 made Python UTF-8 Mode the default.",
+   "verified": true,
+   "offset": 4457,
+   "line": 20
+  },
+  "io_utf8_forces": {
+   "kind": "documentation",
+   "file": "python-io.html",
+   "url": "https://docs.python.org/3/library/io.html",
+   "quote": "Python UTF-8 Mode ignores the locale encoding and forces the use of UTF-8.",
+   "verified": true,
+   "offset": 4375,
+   "line": 20
+  },
+  "cmd_ioencoding": {
+   "kind": "documentation",
+   "file": "python-cmdline.html",
+   "url": "https://docs.python.org/3/using/cmdline.html",
+   "quote": "If this is set before running the interpreter, it overrides the encoding used for stdin/stdout/stderr",
+   "verified": true,
+   "offset": 29072,
+   "line": 338
+  },
+  "cmd_coerce": {
+   "kind": "documentation",
+   "file": "python-cmdline.html",
+   "url": "https://docs.python.org/3/using/cmdline.html",
+   "quote": "If set to the value 0, causes the main Python command line application to skip coercing the legacy ASCII-based C and POSIX locales to a more capable UTF-8 based alternative.",
+   "verified": true,
+   "offset": 35890,
+   "line": 338
+  },
+  "locale_preferred": {
+   "kind": "documentation",
+   "file": "python-locale.html",
+   "url": "https://docs.python.org/3/library/locale.html",
+   "quote": "Return the locale encoding used for text data, according to user preferences.",
+   "verified": true,
+   "offset": 11205,
+   "line": 729
+  },
+  "pep686_abstract": {
+   "kind": "documentation",
+   "file": "pep-0686.html",
+   "url": "https://peps.python.org/pep-0686/",
+   "quote": "With this change, Python consistently uses UTF-8 for default encoding of files, stdio, and pipes.",
+   "verified": true,
+   "offset": 877,
+   "line": 0
+  },
+  "cmd_warn_encoding": {
+   "kind": "documentation",
+   "file": "python-cmdline.html",
+   "url": "https://docs.python.org/3/using/cmdline.html",
+   "quote": "EncodingWarning when the locale-specific default encoding is used for opening files",
+   "verified": true,
+   "offset": 17687,
+   "line": 0
+  },
+  "pep597_default": {
+   "kind": "documentation",
+   "file": "pep-0597.html",
+   "url": "https://peps.python.org/pep-0597/",
+   "quote": "The warning is disabled by default.",
+   "verified": true,
+   "offset": 1133,
+   "line": 222
+  }
+ },
+ "checked": 15
+}

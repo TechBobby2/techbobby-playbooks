@@ -1,0 +1,83 @@
+{
+ "runs_each": 5,
+ "lines": 4000,
+ "file_bytes": 200007,
+ "bad_offset": 123405,
+ "bad_line": 2468,
+ "text_reader": {
+  "lines_before": 2457,
+  "start": 525,
+  "end": 526,
+  "reason": "invalid start byte",
+  "object_len": 8192,
+  "buffer_size": 8192,
+  "cookie": "OSError: telling position disabled by next() call",
+  "lineno_attribute": false
+ },
+ "binary_locate": {
+  "start": 123405,
+  "end": 123406,
+  "reason": "invalid start byte",
+  "line": 2468,
+  "context": "7475733d6f6b206e6f74653d890a20323032362d31322d31",
+  "byte": 137,
+  "ms": {
+   "median": 0.082,
+   "min": 0.081,
+   "max": 0.25,
+   "n": 5
+  }
+ },
+ "scan": {
+  "bad_offsets": [
+   123405
+  ],
+  "count": 1,
+  "ms": 0.202
+ },
+ "carry": {
+  "chunk": 8192,
+  "path": "carry.log",
+  "rows": [
+   {
+    "carried": 0,
+    "object_len": 8192,
+    "start": 3,
+    "end": 4,
+    "reason": "invalid start byte",
+    "buffer_size": 8192,
+    "chunk_start": 8192,
+    "absolute": 8195,
+    "byte_at_absolute": 137,
+    "object_head": "eab08089",
+    "held_by_decoder": 0
+   },
+   {
+    "carried": 1,
+    "object_len": 8193,
+    "start": 3,
+    "end": 4,
+    "reason": "invalid start byte",
+    "buffer_size": 8192,
+    "chunk_start": 8191,
+    "absolute": 8194,
+    "byte_at_absolute": 137,
+    "object_head": "eab08089",
+    "held_by_decoder": 1
+   },
+   {
+    "carried": 2,
+    "object_len": 8194,
+    "start": 3,
+    "end": 4,
+    "reason": "invalid start byte",
+    "buffer_size": 8192,
+    "chunk_start": 8190,
+    "absolute": 8193,
+    "byte_at_absolute": 137,
+    "object_head": "eab08089",
+    "held_by_decoder": 2
+   }
+  ]
+ }
+}

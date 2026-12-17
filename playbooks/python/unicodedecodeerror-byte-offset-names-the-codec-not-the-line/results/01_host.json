@@ -1,0 +1,216 @@
+{
+ "platform": "Linux-6.12.118-guest-1.2-x86_64-with-glibc2.41",
+ "kernel": "6.12.118-guest-1.2",
+ "arch": "x86_64",
+ "cpus": 4,
+ "python": "3.12.16",
+ "python_build": "3.12.16",
+ "implementation": "CPython",
+ "openssl": null,
+ "libc": "glibc 2.41",
+ "prefix": "/usr/local",
+ "environment": {
+  "LANG": "C.UTF-8",
+  "LANGUAGE": null,
+  "LC_ALL": null,
+  "LC_CTYPE": null,
+  "PYTHONIOENCODING": null,
+  "PYTHONUTF8": null,
+  "PYTHONCOERCECLOCALE": null,
+  "PYTHONLEGACYWINDOWSSTDIO": null
+ },
+ "locale": {
+  "preferred": "UTF-8",
+  "getencoding": "UTF-8",
+  "filesystem": "utf-8",
+  "default": "utf-8",
+  "stdout": "utf-8",
+  "stdout_errors": "surrogateescape",
+  "utf8_mode": 0,
+  "locale_ctype": "C.UTF-8",
+  "nl_langinfo": "UTF-8",
+  "stdin": "utf-8"
+ },
+ "codecs": {
+  "utf-8": {
+   "canonical": "utf-8",
+   "text": true
+  },
+  "utf8": {
+   "canonical": "utf-8",
+   "text": true
+  },
+  "UTF-8": {
+   "canonical": "utf-8",
+   "text": true
+  },
+  "cp949": {
+   "canonical": "cp949",
+   "text": true
+  },
+  "uhc": {
+   "canonical": "cp949",
+   "text": true
+  },
+  "euc-kr": {
+   "canonical": "euc_kr",
+   "text": true
+  },
+  "ks_c_5601-1987": {
+   "canonical": "euc_kr",
+   "text": true
+  },
+  "cp1252": {
+   "canonical": "cp1252",
+   "text": true
+  },
+  "latin-1": {
+   "canonical": "iso8859-1",
+   "text": true
+  },
+  "iso-8859-1": {
+   "canonical": "iso8859-1",
+   "text": true
+  },
+  "utf-16": {
+   "canonical": "utf-16",
+   "text": true
+  },
+  "utf-8-sig": {
+   "canonical": "utf-8-sig",
+   "text": true
+  },
+  "gb18030": {
+   "canonical": "gb18030",
+   "text": true
+  },
+  "cp932": {
+   "canonical": "cp932",
+   "text": true
+  },
+  "ascii": {
+   "canonical": "ascii",
+   "text": true
+  },
+  "idna": {
+   "canonical": "idna",
+   "text": true
+  },
+  "punycode": {
+   "canonical": "punycode",
+   "text": true
+  }
+ },
+ "codec_reach": {
+  "cp949_only_bytes": "8c63b9e6",
+  "cp949": {
+   "text": "똠방"
+  },
+  "euc-kr": {
+   "reason": "illegal multibyte sequence",
+   "start": 0
+  },
+  "cp1252": {
+   "text": "Œc¹æ"
+  },
+  "latin-1": {
+   "text": "c¹æ"
+  }
+ },
+ "hangul": {
+  "가": {
+   "codepoint": "U+AC00",
+   "name": "HANGUL SYLLABLE GA"
+  },
+  "힣": {
+   "codepoint": "U+D7A3",
+   "name": "HANGUL SYLLABLE HIH"
+  },
+  "똠": {
+   "codepoint": "U+B620",
+   "name": "HANGUL SYLLABLE DDOM"
+  }
+ },
+ "payloads": {
+  "utf8_korean": {
+   "label": "Korean text written as UTF-8",
+   "bytes": "ec9588eb8595ed9598ec84b8ec9a942c20ebb098eab091ec8ab5eb8b88eb8ba42e0a",
+   "length": 34
+  },
+  "cp949_korean": {
+   "label": "The same sentence written as cp949",
+   "bytes": "bec8b3e7c7cfbcbcbfe42c20b9ddb0a9bdc0b4cfb4d92e0a",
+   "length": 24
+  },
+  "cp949_csv": {
+   "label": "A cp949 CSV export with a Korean header",
+   "bytes": "c0ccb8a72cbacebcad2cb1ddbed70ab1e8b9cebcf62cb9b0b7f92c3132303030300ac0ccbcadbfac2cc8b8b0e82c39383030300a",
+   "length": 52
+  },
+  "uhc_only": {
+   "label": "A cp949-only syllable (똠) and an ASCII tail",
+   "bytes": "8c63b9e6206f6b0a",
+   "length": 8
+  },
+  "cp1252_quote": {
+   "label": "Windows-1252 curly quotes around ASCII",
+   "bytes": "48652073616964209368656c6c6f940a",
+   "length": 16
+  },
+  "cp1252_undefined": {
+   "label": "The five bytes Windows-1252 leaves undefined",
+   "bytes": "818d8f909d",
+   "length": 5
+  },
+  "png_header": {
+   "label": "The first eight bytes of a PNG file",
+   "bytes": "89504e470d0a1a0a",
+   "length": 8
+  },
+  "truncated_utf8": {
+   "label": "A UTF-8 syllable cut before its last byte",
+   "bytes": "eab080eb82",
+   "length": 5
+  },
+  "overlong": {
+   "label": "An overlong two-byte encoding of '/'",
+   "bytes": "c0af",
+   "length": 2
+  },
+  "surrogate": {
+   "label": "A UTF-8 encoding of a lone surrogate",
+   "bytes": "eda080",
+   "length": 3
+  },
+  "five_byte": {
+   "label": "A five-byte sequence UTF-8 never allowed",
+   "bytes": "f888808080",
+   "length": 5
+  },
+  "utf8_bom": {
+   "label": "A UTF-8 BOM before an ASCII object",
+   "bytes": "efbbbf7b226f6b223a747275657d",
+   "length": 14
+  },
+  "utf16_bom": {
+   "label": "One syllable written as UTF-16 with a BOM",
+   "bytes": "fffe00ac",
+   "length": 4
+  },
+  "ascii_only": {
+   "label": "Plain ASCII, valid under every codec",
+   "bytes": "7b226f6b223a747275657d0a",
+   "length": 12
+  },
+  "mixed": {
+   "label": "A file written half as UTF-8 and half as cp949",
+   "bytes": "ec9588eb8595c7cfbcbcbfe4",
+   "length": 12
+  },
+  "offset_probe": {
+   "label": "Forty ASCII bytes, one 0x89, then ten more",
+   "bytes": "787878787878787878787878787878787878787878787878787878787878787878787878787878788979797979797979797979",
+   "length": 51
+  }
+ }
+}

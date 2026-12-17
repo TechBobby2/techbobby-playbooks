@@ -1,0 +1,1544 @@
+{
+ "runs_each": 5,
+ "codecs": [
+  "utf-8",
+  "cp949",
+  "euc-kr",
+  "cp1252",
+  "latin-1",
+  "utf-16",
+  "utf-8-sig"
+ ],
+ "payloads": {
+  "utf8_korean": {
+   "label": "Korean text written as UTF-8",
+   "hex": "ec9588eb8595ed9598ec84b8ec9a942c20ebb098eab091ec8ab5eb8b88eb8ba42e0a",
+   "length": 34,
+   "cells": {
+    "utf-8": {
+     "ok": true,
+     "chars": 14,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 34,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 34,
+     "message": "'cp949' codec can't decode byte 0xec in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 34,
+     "message": "'euc_kr' codec can't decode byte 0xec in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 34,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 34,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 34,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 34,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 17,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 34,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": true,
+     "chars": 14,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 34,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "utf-8",
+    "cp1252",
+    "latin-1",
+    "utf-16",
+    "utf-8-sig"
+   ],
+   "raises_in": [
+    "cp949",
+    "euc-kr"
+   ]
+  },
+  "cp949_korean": {
+   "label": "The same sentence written as cp949",
+   "hex": "bec8b3e7c7cfbcbcbfe42c20b9ddb0a9bdc0b4cfb4d92e0a",
+   "length": 24,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 24,
+     "message": "'utf-8' codec can't decode byte 0xbe in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": true,
+     "chars": 14,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 24,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": true,
+     "chars": 14,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 24,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 24,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 24,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 24,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 24,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": false,
+     "chars": null,
+     "start": 12,
+     "end": 14,
+     "reason": "illegal encoding",
+     "object_len": 24,
+     "message": "'utf-16-le' codec can't decode bytes in position 12-13: illegal encoding",
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 24,
+     "message": "'utf-8' codec can't decode byte 0xbe in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp949",
+    "euc-kr",
+    "cp1252",
+    "latin-1"
+   ],
+   "raises_in": [
+    "utf-8",
+    "utf-16",
+    "utf-8-sig"
+   ]
+  },
+  "cp949_csv": {
+   "label": "A cp949 CSV export with a Korean header",
+   "hex": "c0ccb8a72cbacebcad2cb1ddbed70ab1e8b9cebcf62cb9b0b7f92c3132303030300ac0ccbcadbfac2cc8b8b0e82c39383030300a",
+   "length": 52,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 52,
+     "message": "'utf-8' codec can't decode byte 0xc0 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": true,
+     "chars": 36,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 52,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": true,
+     "chars": 36,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 52,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 52,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 52,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 52,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 52,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": false,
+     "chars": null,
+     "start": 10,
+     "end": 12,
+     "reason": "illegal encoding",
+     "object_len": 52,
+     "message": "'utf-16-le' codec can't decode bytes in position 10-11: illegal encoding",
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 52,
+     "message": "'utf-8' codec can't decode byte 0xc0 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp949",
+    "euc-kr",
+    "cp1252",
+    "latin-1"
+   ],
+   "raises_in": [
+    "utf-8",
+    "utf-16",
+    "utf-8-sig"
+   ]
+  },
+  "uhc_only": {
+   "label": "A cp949-only syllable (똠) and an ASCII tail",
+   "hex": "8c63b9e6206f6b0a",
+   "length": 8,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 8,
+     "message": "'utf-8' codec can't decode byte 0x8c in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": true,
+     "chars": 6,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 8,
+     "message": "'euc_kr' codec can't decode byte 0x8c in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 8,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 8,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 4,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 8,
+     "message": "'utf-8' codec can't decode byte 0x8c in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp949",
+    "cp1252",
+    "latin-1",
+    "utf-16"
+   ],
+   "raises_in": [
+    "utf-8",
+    "euc-kr",
+    "utf-8-sig"
+   ]
+  },
+  "cp1252_quote": {
+   "label": "Windows-1252 curly quotes around ASCII",
+   "hex": "48652073616964209368656c6c6f940a",
+   "length": 16,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 8,
+     "end": 9,
+     "reason": "invalid start byte",
+     "object_len": 16,
+     "message": "'utf-8' codec can't decode byte 0x93 in position 8: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 14,
+     "end": 15,
+     "reason": "illegal multibyte sequence",
+     "object_len": 16,
+     "message": "'cp949' codec can't decode byte 0x94 in position 14: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 8,
+     "end": 9,
+     "reason": "illegal multibyte sequence",
+     "object_len": 16,
+     "message": "'euc_kr' codec can't decode byte 0x93 in position 8: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 16,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 16,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 16,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 16,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 8,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 16,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 8,
+     "end": 9,
+     "reason": "invalid start byte",
+     "object_len": 16,
+     "message": "'utf-8' codec can't decode byte 0x93 in position 8: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp1252",
+    "latin-1",
+    "utf-16"
+   ],
+   "raises_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "utf-8-sig"
+   ]
+  },
+  "cp1252_undefined": {
+   "label": "The five bytes Windows-1252 leaves undefined",
+   "hex": "818d8f909d",
+   "length": 5,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 5,
+     "message": "'utf-8' codec can't decode byte 0x81 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 4,
+     "end": 5,
+     "reason": "incomplete multibyte sequence",
+     "object_len": 5,
+     "message": "'cp949' codec can't decode byte 0x9d in position 4: incomplete multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 5,
+     "message": "'euc_kr' codec can't decode byte 0x81 in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "character maps to <undefined>",
+     "object_len": 5,
+     "message": "'charmap' codec can't decode byte 0x81 in position 0: character maps to <undefined>",
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 5,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 5,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": false,
+     "chars": null,
+     "start": 4,
+     "end": 5,
+     "reason": "truncated data",
+     "object_len": 5,
+     "message": "'utf-16-le' codec can't decode byte 0x9d in position 4: truncated data",
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 5,
+     "message": "'utf-8' codec can't decode byte 0x81 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "latin-1"
+   ],
+   "raises_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "cp1252",
+    "utf-16",
+    "utf-8-sig"
+   ]
+  },
+  "png_header": {
+   "label": "The first eight bytes of a PNG file",
+   "hex": "89504e470d0a1a0a",
+   "length": 8,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 8,
+     "message": "'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": true,
+     "chars": 7,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 8,
+     "message": "'euc_kr' codec can't decode byte 0x89 in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 8,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 8,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 4,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 8,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 8,
+     "message": "'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp949",
+    "cp1252",
+    "latin-1",
+    "utf-16"
+   ],
+   "raises_in": [
+    "utf-8",
+    "euc-kr",
+    "utf-8-sig"
+   ]
+  },
+  "truncated_utf8": {
+   "label": "A UTF-8 syllable cut before its last byte",
+   "hex": "eab080eb82",
+   "length": 5,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 3,
+     "end": 5,
+     "reason": "unexpected end of data",
+     "object_len": 5,
+     "message": "'utf-8' codec can't decode bytes in position 3-4: unexpected end of data",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 2,
+     "end": 3,
+     "reason": "illegal multibyte sequence",
+     "object_len": 5,
+     "message": "'cp949' codec can't decode byte 0x80 in position 2: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 2,
+     "end": 3,
+     "reason": "illegal multibyte sequence",
+     "object_len": 5,
+     "message": "'euc_kr' codec can't decode byte 0x80 in position 2: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 5,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 5,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 5,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 5,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": false,
+     "chars": null,
+     "start": 4,
+     "end": 5,
+     "reason": "truncated data",
+     "object_len": 5,
+     "message": "'utf-16-le' codec can't decode byte 0x82 in position 4: truncated data",
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 3,
+     "end": 5,
+     "reason": "unexpected end of data",
+     "object_len": 5,
+     "message": "'utf-8' codec can't decode bytes in position 3-4: unexpected end of data",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp1252",
+    "latin-1"
+   ],
+   "raises_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "utf-16",
+    "utf-8-sig"
+   ]
+  },
+  "overlong": {
+   "label": "An overlong two-byte encoding of '/'",
+   "hex": "c0af",
+   "length": 2,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 2,
+     "message": "'utf-8' codec can't decode byte 0xc0 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": true,
+     "chars": 1,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 2,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": true,
+     "chars": 1,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 2,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 2,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 2,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 2,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 2,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 1,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 2,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 2,
+     "message": "'utf-8' codec can't decode byte 0xc0 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp949",
+    "euc-kr",
+    "cp1252",
+    "latin-1",
+    "utf-16"
+   ],
+   "raises_in": [
+    "utf-8",
+    "utf-8-sig"
+   ]
+  },
+  "surrogate": {
+   "label": "A UTF-8 encoding of a lone surrogate",
+   "hex": "eda080",
+   "length": 3,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid continuation byte",
+     "object_len": 3,
+     "message": "'utf-8' codec can't decode byte 0xed in position 0: invalid continuation byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 3,
+     "message": "'cp949' codec can't decode byte 0xed in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 3,
+     "message": "'euc_kr' codec can't decode byte 0xed in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 3,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 3,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 3,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 3,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": false,
+     "chars": null,
+     "start": 2,
+     "end": 3,
+     "reason": "truncated data",
+     "object_len": 3,
+     "message": "'utf-16-le' codec can't decode byte 0x80 in position 2: truncated data",
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid continuation byte",
+     "object_len": 3,
+     "message": "'utf-8' codec can't decode byte 0xed in position 0: invalid continuation byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp1252",
+    "latin-1"
+   ],
+   "raises_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "utf-16",
+    "utf-8-sig"
+   ]
+  },
+  "five_byte": {
+   "label": "A five-byte sequence UTF-8 never allowed",
+   "hex": "f888808080",
+   "length": 5,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 5,
+     "message": "'utf-8' codec can't decode byte 0xf8 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 5,
+     "message": "'cp949' codec can't decode byte 0xf8 in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 5,
+     "message": "'euc_kr' codec can't decode byte 0xf8 in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 5,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 5,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 5,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 5,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": false,
+     "chars": null,
+     "start": 4,
+     "end": 5,
+     "reason": "truncated data",
+     "object_len": 5,
+     "message": "'utf-16-le' codec can't decode byte 0x80 in position 4: truncated data",
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 5,
+     "message": "'utf-8' codec can't decode byte 0xf8 in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp1252",
+    "latin-1"
+   ],
+   "raises_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "utf-16",
+    "utf-8-sig"
+   ]
+  },
+  "utf8_bom": {
+   "label": "A UTF-8 BOM before an ASCII object",
+   "hex": "efbbbf7b226f6b223a747275657d",
+   "length": 14,
+   "cells": {
+    "utf-8": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 14,
+     "message": null,
+     "bom": true,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 2,
+     "end": 3,
+     "reason": "illegal multibyte sequence",
+     "object_len": 14,
+     "message": "'cp949' codec can't decode byte 0xbf in position 2: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 2,
+     "end": 3,
+     "reason": "illegal multibyte sequence",
+     "object_len": 14,
+     "message": "'euc_kr' codec can't decode byte 0xbf in position 2: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 14,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 14,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 14,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 14,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 7,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 14,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": true,
+     "chars": 11,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 14,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "utf-8",
+    "cp1252",
+    "latin-1",
+    "utf-16",
+    "utf-8-sig"
+   ],
+   "raises_in": [
+    "cp949",
+    "euc-kr"
+   ]
+  },
+  "utf16_bom": {
+   "label": "One syllable written as UTF-16 with a BOM",
+   "hex": "fffe00ac",
+   "length": 4,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 4,
+     "message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 4,
+     "message": "'cp949' codec can't decode byte 0xff in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 4,
+     "message": "'euc_kr' codec can't decode byte 0xff in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 4,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 4,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 4,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 4,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 1,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 4,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "invalid start byte",
+     "object_len": 4,
+     "message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp1252",
+    "latin-1",
+    "utf-16"
+   ],
+   "raises_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "utf-8-sig"
+   ]
+  },
+  "ascii_only": {
+   "label": "Plain ASCII, valid under every codec",
+   "hex": "7b226f6b223a747275657d0a",
+   "length": 12,
+   "cells": {
+    "utf-8": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 6,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "cp1252",
+    "latin-1",
+    "utf-16",
+    "utf-8-sig"
+   ],
+   "raises_in": []
+  },
+  "mixed": {
+   "label": "A file written half as UTF-8 and half as cp949",
+   "hex": "ec9588eb8595c7cfbcbcbfe4",
+   "length": 12,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 6,
+     "end": 7,
+     "reason": "invalid continuation byte",
+     "object_len": 12,
+     "message": "'utf-8' codec can't decode byte 0xc7 in position 6: invalid continuation byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 12,
+     "message": "'cp949' codec can't decode byte 0xec in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 0,
+     "end": 1,
+     "reason": "illegal multibyte sequence",
+     "object_len": 12,
+     "message": "'euc_kr' codec can't decode byte 0xec in position 0: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 12,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": true,
+     "chars": 6,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 12,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 6,
+     "end": 7,
+     "reason": "invalid continuation byte",
+     "object_len": 12,
+     "message": "'utf-8' codec can't decode byte 0xc7 in position 6: invalid continuation byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp1252",
+    "latin-1",
+    "utf-16"
+   ],
+   "raises_in": [
+    "utf-8",
+    "cp949",
+    "euc-kr",
+    "utf-8-sig"
+   ]
+  },
+  "offset_probe": {
+   "label": "Forty ASCII bytes, one 0x89, then ten more",
+   "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878788979797979797979797979",
+   "length": 51,
+   "cells": {
+    "utf-8": {
+     "ok": false,
+     "chars": null,
+     "start": 40,
+     "end": 41,
+     "reason": "invalid start byte",
+     "object_len": 51,
+     "message": "'utf-8' codec can't decode byte 0x89 in position 40: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp949": {
+     "ok": true,
+     "chars": 50,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 51,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "euc-kr": {
+     "ok": false,
+     "chars": null,
+     "start": 40,
+     "end": 41,
+     "reason": "illegal multibyte sequence",
+     "object_len": 51,
+     "message": "'euc_kr' codec can't decode byte 0x89 in position 40: illegal multibyte sequence",
+     "bom": false,
+     "runs_identical": true
+    },
+    "cp1252": {
+     "ok": true,
+     "chars": 51,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 51,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "latin-1": {
+     "ok": true,
+     "chars": 51,
+     "start": null,
+     "end": null,
+     "reason": null,
+     "object_len": 51,
+     "message": null,
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-16": {
+     "ok": false,
+     "chars": null,
+     "start": 50,
+     "end": 51,
+     "reason": "truncated data",
+     "object_len": 51,
+     "message": "'utf-16-le' codec can't decode byte 0x79 in position 50: truncated data",
+     "bom": false,
+     "runs_identical": true
+    },
+    "utf-8-sig": {
+     "ok": false,
+     "chars": null,
+     "start": 40,
+     "end": 41,
+     "reason": "invalid start byte",
+     "object_len": 51,
+     "message": "'utf-8' codec can't decode byte 0x89 in position 40: invalid start byte",
+     "bom": false,
+     "runs_identical": true
+    }
+   },
+   "decodes_in": [
+    "cp949",
+    "cp1252",
+    "latin-1"
+   ],
+   "raises_in": [
+    "utf-8",
+    "euc-kr",
+    "utf-16",
+    "utf-8-sig"
+   ]
+  }
+ },
+ "consistent": true,
+ "reasons": {
+  "illegal multibyte sequence": 20,
+  "invalid start byte": 20,
+  "illegal encoding": 2,
+  "incomplete multibyte sequence": 1,
+  "character maps to <undefined>": 1,
+  "truncated data": 5,
+  "unexpected end of data": 2,
+  "invalid continuation byte": 4
+ }
+}
