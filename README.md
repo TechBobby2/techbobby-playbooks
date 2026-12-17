@@ -102,8 +102,8 @@ probes, its JSON and its tests in the same commit.
 
 `.github/workflows/tests.yml` runs that test run for each playbook in a matrix on every push and
 pull request, on Python 3.12, installing that playbook's `requirements.txt` first where it has one.
-The matrix lists the HTTP, the PostgreSQL and the Python playbooks; the Linux playbook until it
-joins the matrix is the same line from its own directory:
+The matrix lists the HTTP and the PostgreSQL playbooks; the Linux and Python playbooks, until they
+join the matrix, run the same line from their own directory:
 
     cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
     python3 -m pytest tests -q
