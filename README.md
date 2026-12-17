@@ -2,9 +2,9 @@
 
 [![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml)
 
-Reproducible playbooks for HTTP, PostgreSQL and Linux process endings — measured on loopback or on one host, recorded, tested.
+Reproducible playbooks for HTTP, PostgreSQL, Linux process endings and Python text decoding — measured on loopback or on one host, recorded, tested.
 
-Five playbooks, 241 replay tests. Each directory is the code behind one write-up at
+Six playbooks, 298 replay tests. Each directory is the code behind one write-up at
 [techbobby.com](https://techbobby.com): the smallest reproduction, the recorded output, a classifier
 you can import into your own handler, and the tests that keep the numbers from drifting.
 
@@ -28,6 +28,12 @@ you can import into your own handler, and the tests that keep the numbers from d
 | `139` from a crash, and no core file | SIGSEGV ended the process; whether a core is written depends on `RLIMIT_CORE` and the core pattern, so a core-dumping signal guarantees nothing. | Turn on `faulthandler` for the faulting line and thread, and read `RLIMIT_CORE` before hunting a core file. | [exit-137-vs-139-vs-143](playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/) |
 | `143` in the log although the SIGTERM handler calls `sys.exit(0)` | The handler never decided the status: the default disposition ran. A handler that calls `sys.exit(143)` leaves an ordinary exit that the shell also prints as 143, so the shell code cannot tell them apart. | Log one line from inside the handler and exit with a status you chose; keep the Python returncode beside the shell code. | [exit-137-vs-139-vs-143](playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/) |
 | `124` from a step whose command should have said `143` or `137` | GNU `timeout` replaced the command's ending with its own 124; `-s KILL` returns 137 through a shell but -9 to a parent that spawns timeout itself. | Add `--preserve-status` when the command's own ending matters, and `--kill-after` for a child that ignores TERM. | [exit-137-vs-139-vs-143](playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/) |
+| `'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte` | A byte that cannot begin a character in the codec that was asked. The bytes are the ones somebody wrote — cp949 and cp1252 both read them — so the reader guessed the writer's codec, not the reverse. | Identify the writer before touching the reader: decode the same bytes under the two or three codecs the source could have used. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
+| `illegal multibyte sequence` from cp949 or euc-kr | The two Korean tables differ: euc-kr refused the four bytes `8c63b9e6` that cp949 read as `똠방`. | Widen the codec to cp949, or name the encoding the writer used, instead of replacing bytes. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
+| `unexpected end of data` or `truncated data` | The payload was cut, not mis-encoded: the character began and its bytes stopped at the end of the data. | Refetch, or compare the byte count with the declared length; a codec change here re-reads a truncated file as plausible garbage. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
+| Text that decoded without an exception and reads as `Œc¹æ` | Acceptance is not correctness: cp1252 accepted 15 of the 16 payloads, Korean UTF-8 among them, and invented the characters. | Two accepting candidates is a failure to detect, not a success: name a codec only when exactly one candidate accepts the bytes. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
+| A traceback offset that does not match the file (`start` 525 for a byte at 123,405) | `start` indexes the object being decoded, and a text stream decodes 8,192-byte buffers; the reader's line count stops at the piece that failed, 11 lines short here. | Decode the bytes once and count newlines before the offset: `line_of()` in the playbook's module. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
+| `ascii` codec named in a `UnicodeDecodeError` or `UnicodeEncodeError` on Python 3.7 or later | The codec came from the environment, not the data: with the C-locale coercion and the UTF-8 mode both off, stdout was `ascii`, and `PYTHONIOENCODING=ascii` broke the print while the file write still worked. | Name the encoding at the call; `-X warn_default_encoding` with `-W error::EncodingWarning` finds every bare `open()`. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
 
 Each playbook README repeats the short answer for its own error strings, then the table the figure
 came from and the module call that reproduces it.
@@ -49,8 +55,8 @@ readers, the same cut, reset and stall on a loopback socket.
 ten distinct exception classes: a handler that switches on one class catches one of the five.
 
 Recorded with: CPython 3.12.16, glibc 2.41, Linux 6.12.118 (6.12.118-guest-1.2 for the WebSocket,
-PostgreSQL and signal runs), 4 vCPUs, loopback TCP, and the library versions each playbook's
-`playbook.yaml` lists — requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 3.14.5,
+PostgreSQL, signal and text-decoding runs), 4 vCPUs, loopback TCP, and the library versions each
+playbook's `playbook.yaml` lists — requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 3.14.5,
 websockets 17.4, PostgreSQL 16.2 with asyncpg 0.32.0, /bin/dash with bash 5.2.37 and coreutils
 timeout 9.7.
 
@@ -58,10 +64,11 @@ timeout 9.7.
 
 The tests verify the record, not the libraries. `pytest` replays every recorded ending through the
 shipped module — the JSON under `results/` where a playbook ships one, the ending table and the proxy
-where the record is the code — and fails when a verdict and its record disagree. It does not call requests, httpx, aiohttp, websockets, asyncpg or nginx again, so a new library release
-is invisible to CI until a probe is rerun. Nothing here is a benchmark, and every figure was produced
-on one host; the Linux playbook is the only one that also quotes vendor documentation, and each of
-its quotations sits in a blockquote with its source.
+where the record is the code — and fails when a verdict and its record disagree. It does not call
+requests, httpx, aiohttp, websockets, asyncpg, nginx or a decoder again, so a new library release is
+invisible to CI until a probe is rerun. Nothing here is a benchmark, and every figure was produced on
+one host; the Linux and Python playbooks also quote vendor documentation, and every quotation sits in
+a blockquote with its source and is re-checked against the downloaded page in `sources/`.
 
 The nginx playbook is a Python reverse proxy that runs the nginx 1.27.3 decision table over real
 sockets; no nginx binary was measured, and its README says so before the first table.
@@ -75,6 +82,7 @@ Done, each with tests and a record:
 - [x] WebSocket close code `1006` — the endings that are not a close frame
 - [x] PostgreSQL `53300` — the last slot and the queue
 - [x] Linux `137` / `139` / `143` — the kernel's signal against the shell's `128+n`
+- [x] `UnicodeDecodeError` — the byte offset, the cut payload and the handler that keeps a key
 
 Next: Linux `ECONNRESET` / `EPIPE` / `ETIMEDOUT` on a socket write, TLS `close_notify` vs a
 `bad record mac` alert, and `asyncio.TimeoutError` vs `CancelledError`. Each one lands with its
@@ -86,15 +94,16 @@ probes, its JSON and its tests in the same commit.
              playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body \
              playbooks/http/websocket-close-code-1006-endings-not-a-close-frame \
              playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue \
-             playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n
+             playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n \
+             playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line
     do
         (cd "$p" && python3 -m pytest tests -q) || exit 1
     done
 
 `.github/workflows/tests.yml` runs that test run for each playbook in a matrix on every push and
 pull request, on Python 3.12, installing that playbook's `requirements.txt` first where it has one.
-The matrix lists the HTTP and the PostgreSQL playbooks; the Linux playbook until it joins the matrix
-is the same line from its own directory:
+The matrix lists the HTTP, the PostgreSQL and the Python playbooks; the Linux playbook until it
+joins the matrix is the same line from its own directory:
 
     cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
     python3 -m pytest tests -q
@@ -118,7 +127,7 @@ downloaded file in `sources/`.
         tests/          pytest
         sources/        the quoted lines, with the script that fetches them
 
-Categories: `http`, `data`, `linux`.
+Categories: `http`, `data`, `linux`, `python`.
 
 ## Corrections
 
