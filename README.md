@@ -2,9 +2,9 @@
 
 [![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml)
 
-Reproducible playbooks for HTTP, PostgreSQL, Linux process endings and Python text decoding — measured on loopback or on one host, recorded, tested.
+Reproducible playbooks for HTTP, PostgreSQL, Linux process endings, Python text decoding and Redis memory policies — measured on loopback or on one host, recorded, tested.
 
-Six playbooks, 298 replay tests. Each directory is the code behind one write-up at
+Seven playbooks, 414 replay tests. Each directory is the code behind one write-up at
 [techbobby.com](https://techbobby.com): the smallest reproduction, the recorded output, a classifier
 you can import into your own handler, and the tests that keep the numbers from drifting.
 
@@ -34,6 +34,12 @@ you can import into your own handler, and the tests that keep the numbers from d
 | Text that decoded without an exception and reads as `Œc¹æ` | Acceptance is not correctness: cp1252 accepted 15 of the 16 payloads, Korean UTF-8 among them, and invented the characters. | Two accepting candidates is a failure to detect, not a success: name a codec only when exactly one candidate accepts the bytes. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
 | A traceback offset that does not match the file (`start` 525 for a byte at 123,405) | `start` indexes the object being decoded, and a text stream decodes 8,192-byte buffers; the reader's line count stops at the piece that failed, 11 lines short here. | Decode the bytes once and count newlines before the offset: `line_of()` in the playbook's module. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
 | `ascii` codec named in a `UnicodeDecodeError` or `UnicodeEncodeError` on Python 3.7 or later | The codec came from the environment, not the data: with the C-locale coercion and the UTF-8 mode both off, stdout was `ascii`, and `PYTHONIOENCODING=ascii` broke the print while the file write still worked. | Name the encoding at the call; `-X warn_default_encoding` with `-W error::EncodingWarning` finds every bare `open()`. | [unicodedecodeerror](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) |
+| `OOM command not allowed when used memory > 'maxmemory'` | The ceiling was reached, not a causal shortage: the policy found no key it may remove. With no TTL on any key, `noeviction` and all four `volatile-*` policies accepted 6,971 writes and refused the next; the three `allkeys-*` policies accepted all 15,000 and evicted 8,029. | Read `maxmemory_policy` and the TTL count in `INFO` before adding memory; a `volatile-*` policy with no TTL keys refuses exactly like `noeviction`. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
+| Reads answer at the ceiling, some writes still fail | Commands carrying `denyoom` are refused even when they only read: `SORT` without `STORE` answers with the OOM reply, while `GET`, `SCAN`, `DEL`, `EXPIRE` and `CONFIG SET` answered at the ceiling (14 of 36 commands). | Free keys with `DEL`/`UNLINK` or raise the ceiling with `CONFIG SET maxmemory`; `EXPIRE` is answered so a key can be given a TTL. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
+| A cache thrashes and the hit rate falls | An `allkeys-*` policy is evicting faster than the working set arrives; all three accepted 15,000 writes and evicted 8,029. `allkeys-lfu` kept all 600 hot keys under a scan where `allkeys-lru` kept a median of 410. | Compare `evicted_keys` with `keyspace_hits` before adding RAM; pick the eviction order by whether the workload scans or repeats. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
+| `noeviction` refuses while the process shows free memory | `maxmemory` is compared against `used_memory` (dataset plus 88.2 bytes of per-key overhead), not RSS and not `used_memory_dataset`. At the refusal the dataset was 88.8% of the ceiling; after `FLUSHALL`, used memory was 627,112 bytes while RSS was still 12,300,288. | Size the ceiling on `used_memory`, and budget the allocator separately: pages stay after a flush, and one 60,000-member `SADD` peaked 4,488,656 bytes past the ceiling. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
+| A replica holds more than its own `maxmemory` | `replica-ignore-maxmemory` defaults to `yes`, so the replica holds the master's dataset: 8,367,880 bytes against a 4 MiB ceiling with 0 evictions. With the flag off it evicted 2,821 keys and diverged from the master (2,177 against 5,001). | Remove `maxmemory` from replicas or keep it above the master's dataset; turning the flag off is a decision about what reads from a replica may miss. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
+| The process is killed with `used_memory` below `maxmemory` | The ceiling is checked before each command, not during it, so one large command's arguments take the process past the limit before the next check. | Leave margin below the container limit for the largest command's arguments and result, not only for the dataset. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
 
 Each playbook README repeats the short answer for its own error strings, then the table the figure
 came from and the module call that reproduces it.
@@ -55,20 +61,22 @@ readers, the same cut, reset and stall on a loopback socket.
 ten distinct exception classes: a handler that switches on one class catches one of the five.
 
 Recorded with: CPython 3.12.16, glibc 2.41, Linux 6.12.118 (6.12.118-guest-1.2 for the WebSocket,
-PostgreSQL, signal and text-decoding runs), 4 vCPUs, loopback TCP, and the library versions each
+PostgreSQL, signal, text-decoding and Redis runs), 4 vCPUs, loopback TCP, and the library versions each
 playbook's `playbook.yaml` lists — requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 3.14.5,
 websockets 17.4, PostgreSQL 16.2 with asyncpg 0.32.0, /bin/dash with bash 5.2.37 and coreutils
-timeout 9.7.
+timeout 9.7, and Redis 6.2.14 (the redislite 6.2.912183 wheel) with redis-py 8.1.0 over a unix socket.
 
 ## What the tests check
 
 The tests verify the record, not the libraries. `pytest` replays every recorded ending through the
 shipped module — the JSON under `results/` where a playbook ships one, the ending table and the proxy
 where the record is the code — and fails when a verdict and its record disagree. It does not call
-requests, httpx, aiohttp, websockets, asyncpg, nginx or a decoder again, so a new library release is
-invisible to CI until a probe is rerun. Nothing here is a benchmark, and every figure was produced on
-one host; the Linux and Python playbooks also quote vendor documentation, and every quotation sits in
-a blockquote with its source and is re-checked against the downloaded page in `sources/`.
+requests, httpx, aiohttp, websockets, asyncpg, nginx, Redis or a decoder again, except the Redis
+playbook's eight live tests, which start the recorded 6.2.14 binary to exercise `guard_write()`'s
+retry and no-candidate branches; a new library release is invisible to CI until a probe is rerun.
+Nothing here is a benchmark, and every figure was produced on one host; the Linux, Python and Redis
+playbooks also quote vendor documentation, and every quotation sits in a blockquote with its source
+and is re-checked against the downloaded page in `sources/`.
 
 The nginx playbook is a Python reverse proxy that runs the nginx 1.27.3 decision table over real
 sockets; no nginx binary was measured, and its README says so before the first table.
@@ -83,6 +91,7 @@ Done, each with tests and a record:
 - [x] PostgreSQL `53300` — the last slot and the queue
 - [x] Linux `137` / `139` / `143` — the kernel's signal against the shell's `128+n`
 - [x] `UnicodeDecodeError` — the byte offset, the cut payload and the handler that keeps a key
+- [x] Redis `OOM command not allowed` — the policy, the volatile pool and the five states
 
 Next: Linux `ECONNRESET` / `EPIPE` / `ETIMEDOUT` on a socket write, TLS `close_notify` vs a
 `bad record mac` alert, and `asyncio.TimeoutError` vs `CancelledError`. Each one lands with its
@@ -95,26 +104,29 @@ probes, its JSON and its tests in the same commit.
              playbooks/http/websocket-close-code-1006-endings-not-a-close-frame \
              playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue \
              playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n \
-             playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line
+             playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line \
+             playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does
     do
         (cd "$p" && python3 -m pytest tests -q) || exit 1
     done
 
 `.github/workflows/tests.yml` runs that test run for each playbook in a matrix on every push and
 pull request, on Python 3.12, installing that playbook's `requirements.txt` first where it has one.
-The matrix lists the HTTP and the PostgreSQL playbooks; the Linux and Python playbooks, until they
-join the matrix, run the same line from their own directory:
+The matrix lists the HTTP and the PostgreSQL playbooks; the Linux, Python and Redis playbooks, until
+they join the matrix, run the same line from their own directory:
 
     cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
     python3 -m pytest tests -q
 
-The truncation and websocket playbooks install their own `requirements.txt` first, because their tests
-drive requests, urllib3, httpx, aiohttp, websockets and h11. A playbook that opens sockets binds
-loopback ports and is meant for a throwaway machine. The PostgreSQL playbook's tests need no
-database; its probes start a private PostgreSQL 16.2 cluster from `$PG_BIN`, from `pg_ctl` on `PATH`,
-or from the `pgserver` wheel. The Linux playbook needs nothing beyond pytest: its tests replay the
-recorded endings, check the shell-code arithmetic and verify every quoted manual line against the
-downloaded file in `sources/`.
+The truncation, websocket and Redis playbooks install their own `requirements.txt` first, because
+their tests drive requests, urllib3, httpx, aiohttp, websockets, h11 and redis-py. A playbook that
+opens sockets binds loopback ports and is meant for a throwaway machine. The PostgreSQL playbook's
+tests need no database; its probes start a private PostgreSQL 16.2 cluster from `$PG_BIN`, from
+`pg_ctl` on `PATH`, or from the `pgserver` wheel. The Linux playbook needs nothing beyond pytest:
+its tests replay the recorded endings, check the shell-code arithmetic and verify every quoted
+manual line against the downloaded file in `sources/`. The Redis playbook needs `redis==8.1.0` and
+the bundled `vendor/pkg/redislite/bin/redis-server`; without that 6.2.14 binary its eight live tests
+are skipped and the other 108 pass.
 
 ## Layout
 
@@ -127,7 +139,7 @@ downloaded file in `sources/`.
         tests/          pytest
         sources/        the quoted lines, with the script that fetches them
 
-Categories: `http`, `data`, `linux`, `python`.
+Categories: `http`, `data`, `linux`, `python`, `redis`.
 
 ## Corrections
 
