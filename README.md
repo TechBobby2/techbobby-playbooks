@@ -2,9 +2,9 @@
 
 [![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml)
 
-Reproducible playbooks for HTTP, PostgreSQL, Linux process endings, Python text decoding and Redis memory policies — measured on loopback or on one host, recorded, tested.
+Reproducible playbooks for HTTP, PostgreSQL, Linux process endings, Python text decoding, Redis memory policies and TLS alert handling — measured on loopback or on one host, recorded, tested.
 
-Seven playbooks, 414 replay tests. Each directory is the code behind one write-up at
+Eight playbooks, 514 replay tests. Each directory is the code behind one write-up at
 [techbobby.com](https://techbobby.com): the smallest reproduction, the recorded output, a classifier
 you can import into your own handler, and the tests that keep the numbers from drifting.
 
@@ -40,6 +40,12 @@ you can import into your own handler, and the tests that keep the numbers from d
 | `noeviction` refuses while the process shows free memory | `maxmemory` is compared against `used_memory` (dataset plus 88.2 bytes of per-key overhead), not RSS and not `used_memory_dataset`. At the refusal the dataset was 88.8% of the ceiling; after `FLUSHALL`, used memory was 627,112 bytes while RSS was still 12,300,288. | Size the ceiling on `used_memory`, and budget the allocator separately: pages stay after a flush, and one 60,000-member `SADD` peaked 4,488,656 bytes past the ceiling. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
 | A replica holds more than its own `maxmemory` | `replica-ignore-maxmemory` defaults to `yes`, so the replica holds the master's dataset: 8,367,880 bytes against a 4 MiB ceiling with 0 evictions. With the flag off it evicted 2,821 keys and diverged from the master (2,177 against 5,001). | Remove `maxmemory` from replicas or keep it above the master's dataset; turning the flag off is a decision about what reads from a replica may miss. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
 | The process is killed with `used_memory` below `maxmemory` | The ceiling is checked before each command, not during it, so one large command's arguments take the process past the limit before the next check. | Leave margin below the container limit for the largest command's arguments and result, not only for the dataset. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
+| `ssl.SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure` | Alert 40 comes from five refusals — a TLS 1.2 cipher list, a TLS 1.3 ciphersuite list, a TLS 1.3 signature algorithm, a missing TLS 1.2 client certificate, or an SNI callback — and all five reach the client as the same alert 40 in six cells. | Read the server's own error string (`no shared cipher`, `no suitable signature algorithm`, `peer did not return a certificate`); the client's alert number does not separate them. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
+| `TLSV13_ALERT_CERTIFICATE_REQUIRED` or `TLSV1_ALERT_UNKNOWN_CA` on the first read after `connect()` returned | Under TLS 1.3 the server's client-certificate alert arrives encrypted (a 19-byte type 23 record) after the handshake returned: 116 for a missing certificate, 48 for an untrusted CA. The same settings under TLS 1.2 fail inside the handshake, the missing certificate as alert 40. | Treat the phase separately from the alert number: a first-read failure is a certificate the server rejected, not a connection that never opened. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
+| `CERTIFICATE_VERIFY_FAILED` (verify code 62) with `SSLV3_ALERT_BAD_CERTIFICATE` in the server log | A hostname mismatch is the client's own verdict: it sends alert 42 itself as a plaintext 7-byte record under Python's default middlebox-compatibility option (a 19-byte encrypted record once the option is cleared), and the server sends no alert. | Fix the certificate's names or the SNI, not the cipher list; an alert 42 the server received was sent by the client. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
+| `TLSV1_ALERT_PROTOCOL_VERSION` (alert 70) in either direction | The version ranges do not overlap; OpenSSL answers 70 instead of 40. | Align the client's and server's version ranges; no cipher list change helps. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
+| `TLSV1_UNRECOGNIZED_NAME` (alert 112) | The SNI callback rejected the name. The alert is a plaintext 7-byte record in both TLS versions, even under TLS 1.3, because the callback runs while the ClientHello is parsed. | Add the requested name to the certificate or the server's SNI configuration. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
+| handshake completed but the peer answered an empty stream or `WRONG_VERSION_NUMBER` | Not every look-alike is an alert: an ALPN mismatch completed the handshake with `selected_alpn_protocol()` returning `None`, a plain HTTP request to the TLS port got 0 bytes back (server `HTTP_REQUEST`), and a TLS ClientHello on a plain HTTP port got a 66-byte HTTP 400. | Check the port and the negotiated ALPN after connect: these send no alert from the server. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
 
 Each playbook README repeats the short answer for its own error strings, then the table the figure
 came from and the module call that reproduces it.
@@ -61,10 +67,11 @@ readers, the same cut, reset and stall on a loopback socket.
 ten distinct exception classes: a handler that switches on one class catches one of the five.
 
 Recorded with: CPython 3.12.16, glibc 2.41, Linux 6.12.118 (6.12.118-guest-1.2 for the WebSocket,
-PostgreSQL, signal, text-decoding and Redis runs), 4 vCPUs, loopback TCP, and the library versions each
+PostgreSQL, signal, text-decoding, Redis and TLS runs), 4 vCPUs, loopback TCP, and the library versions each
 playbook's `playbook.yaml` lists — requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 3.14.5,
 websockets 17.4, PostgreSQL 16.2 with asyncpg 0.32.0, /bin/dash with bash 5.2.37 and coreutils
-timeout 9.7, and Redis 6.2.14 (the redislite 6.2.912183 wheel) with redis-py 8.1.0 over a unix socket.
+timeout 9.7, Redis 6.2.14 (the redislite 6.2.912183 wheel) with redis-py 8.1.0 over a unix socket, and
+OpenSSL 3.5.7 through Python 3.12.16's `ssl` module and the OpenSSL command line client over loopback.
 
 ## What the tests check
 
@@ -73,10 +80,12 @@ shipped module — the JSON under `results/` where a playbook ships one, the end
 where the record is the code — and fails when a verdict and its record disagree. It does not call
 requests, httpx, aiohttp, websockets, asyncpg, nginx, Redis or a decoder again, except the Redis
 playbook's eight live tests, which start the recorded 6.2.14 binary to exercise `guard_write()`'s
-retry and no-candidate branches; a new library release is invisible to CI until a probe is rerun.
-Nothing here is a benchmark, and every figure was produced on one host; the Linux, Python and Redis
-playbooks also quote vendor documentation, and every quotation sits in a blockquote with its source
-and is re-checked against the downloaded page in `sources/`.
+retry and no-candidate branches, and the TLS playbook's live tests, which open loopback sockets
+with Python's `ssl` module against the test certificates in `certs/`; a new library release is
+invisible to CI until a probe is rerun.
+Nothing here is a benchmark, and every figure was produced on one host; the Linux, Python, Redis
+and TLS playbooks also quote vendor documentation, and every quotation sits in a blockquote with
+its source and is re-checked against the downloaded page in `sources/`.
 
 The nginx playbook is a Python reverse proxy that runs the nginx 1.27.3 decision table over real
 sockets; no nginx binary was measured, and its README says so before the first table.
@@ -92,6 +101,7 @@ Done, each with tests and a record:
 - [x] Linux `137` / `139` / `143` — the kernel's signal against the shell's `128+n`
 - [x] `UnicodeDecodeError` — the byte offset, the cut payload and the handler that keeps a key
 - [x] Redis `OOM command not allowed` — the policy, the volatile pool and the five states
+- [x] TLS alert 40 `SSLV3_ALERT_HANDSHAKE_FAILURE` — five causes, one name and the record on the wire
 
 Next: Linux `ECONNRESET` / `EPIPE` / `ETIMEDOUT` on a socket write, TLS `close_notify` vs a
 `bad record mac` alert, and `asyncio.TimeoutError` vs `CancelledError`. Each one lands with its
@@ -105,15 +115,16 @@ probes, its JSON and its tests in the same commit.
              playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue \
              playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n \
              playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line \
-             playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does
+             playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does \
+             playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes
     do
         (cd "$p" && python3 -m pytest tests -q) || exit 1
     done
 
 `.github/workflows/tests.yml` runs that test run for each playbook in a matrix on every push and
 pull request, on Python 3.12, installing that playbook's `requirements.txt` first where it has one.
-The matrix lists the HTTP and the PostgreSQL playbooks; the Linux, Python and Redis playbooks, until
-they join the matrix, run the same line from their own directory:
+The matrix lists the HTTP and the PostgreSQL playbooks; the Linux, Python, Redis and TLS playbooks,
+until they join the matrix, run the same line from their own directory:
 
     cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
     python3 -m pytest tests -q
@@ -126,7 +137,9 @@ tests need no database; its probes start a private PostgreSQL 16.2 cluster from 
 its tests replay the recorded endings, check the shell-code arithmetic and verify every quoted
 manual line against the downloaded file in `sources/`. The Redis playbook needs `redis==8.1.0` and
 the bundled `vendor/pkg/redislite/bin/redis-server`; without that 6.2.14 binary its eight live tests
-are skipped and the other 108 pass.
+are skipped and the other 108 pass. The TLS playbook's `requirements.txt` pins only pytest: its
+tests replay the recorded matrix and open loopback TLS sockets with the standard library's `ssl`
+module and the test certificates in `certs/`.
 
 ## Layout
 
@@ -139,7 +152,7 @@ are skipped and the other 108 pass.
         tests/          pytest
         sources/        the quoted lines, with the script that fetches them
 
-Categories: `http`, `data`, `linux`, `python`, `redis`.
+Categories: `http`, `data`, `linux`, `python`, `redis`, `tls`.
 
 ## Corrections
 
