@@ -1,0 +1,139 @@
+{
+ "sources": {
+  "rfc8446": {
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "bytes": 337736
+  },
+  "rfc5246": {
+   "url": "https://www.rfc-editor.org/rfc/rfc5246.txt",
+   "file": "rfc5246.txt",
+   "bytes": 222395
+  },
+  "py_ssl": {
+   "url": "https://docs.python.org/3/library/ssl.html",
+   "file": "python_ssl.html",
+   "bytes": 364261
+  },
+  "openssl": {
+   "url": "https://docs.openssl.org/3.0/man3/SSL_CTX_set_cipher_list/",
+   "file": "openssl_cipher_list.html",
+   "bytes": 933285
+  },
+  "nginx": {
+   "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+   "file": "nginx_ssl.html",
+   "bytes": 65817
+  }
+ },
+ "quotes": {
+  "hs8446": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "handshake_failure:  Receipt of a \"handshake_failure\" alert message indicates that the sender was unable to negotiate an acceptable set of security parameters given the options available.",
+   "found": true
+  },
+  "hs5246": {
+   "source": "rfc5246",
+   "url": "https://www.rfc-editor.org/rfc/rfc5246.txt",
+   "file": "rfc5246.txt",
+   "quote": "Reception of a handshake_failure alert message indicates that the sender was unable to negotiate an acceptable set of security parameters given the options available.  This is a fatal error.",
+   "found": true
+  },
+  "unknown_ca": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "unknown_ca:  A valid certificate chain or partial chain was received, but the certificate was not accepted because the CA certificate could not be located or could not be matched with a known trust anchor.",
+   "found": true
+  },
+  "protocol_version": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "protocol_version:  The protocol version the peer has attempted to negotiate is recognized but not supported (see Appendix D).",
+   "found": true
+  },
+  "certificate_required": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "certificate_required:  Sent by servers when a client certificate is desired but none was provided by the client.",
+   "found": true
+  },
+  "unrecognized_name": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "unrecognized_name:  Sent by servers when no server exists identified by the name provided by the client via the \"server_name\" extension (see [RFC6066]).",
+   "found": true
+  },
+  "no_application_protocol": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "no_application_protocol:  Sent by servers when a client \"application_layer_protocol_negotiation\" extension advertises only protocols that the server does not support (see [RFC7301]).",
+   "found": true
+  },
+  "after_finished": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "Any records following a Finished message MUST be encrypted under the appropriate application traffic key as described in Section 7.2.  In particular, this includes any alerts sent by the server in response to client Certificate and CertificateVerify messages.",
+   "found": true
+  },
+  "alert_fragments": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "Alert messages (Section 6) MUST NOT be fragmented across records, and multiple alert messages MUST NOT be coalesced into a single TLSPlaintext record.",
+   "found": true
+  },
+  "logging_alerts": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "The implementation SHOULD provide a way to facilitate logging the sending and receiving of alerts.",
+   "found": true
+  },
+  "insufficient_security": {
+   "source": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "file": "rfc8446.txt",
+   "quote": "insufficient_security:  Returned instead of \"handshake_failure\" when a negotiation has failed specifically because the server requires parameters more secure than those supported by the client.",
+   "found": true
+  },
+  "py_reason": {
+   "source": "py_ssl",
+   "url": "https://docs.python.org/3/library/ssl.html",
+   "file": "python_ssl.html",
+   "quote": "A string mnemonic designating the reason this error occurred, for example CERTIFICATE_VERIFY_FAILED.",
+   "found": true
+  },
+  "ossl_ciphersuites": {
+   "source": "openssl",
+   "url": "https://docs.openssl.org/3.0/man3/SSL_CTX_set_cipher_list/",
+   "file": "openssl_cipher_list.html",
+   "quote": "This function does not impact TLSv1.3 ciphersuites. Use SSL_CTX_set_ciphersuites() to configure those.",
+   "found": true
+  },
+  "nginx_reject": {
+   "source": "nginx",
+   "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+   "file": "nginx_ssl.html",
+   "quote": "If enabled, SSL handshakes in the server block will be rejected.",
+   "found": true
+  },
+  "nginx_verify_client": {
+   "source": "nginx",
+   "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+   "file": "nginx_ssl.html",
+   "quote": "Enables verification of client certificates.",
+   "found": true
+  }
+ },
+ "quote_count": 15,
+ "found_count": 15,
+ "missing": []
+}

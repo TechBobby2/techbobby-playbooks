@@ -1,0 +1,256 @@
+{
+ "runs_per_variant": 5,
+ "hostname": "wrong.example",
+ "option": "ssl.OP_ENABLE_MIDDLEBOX_COMPAT",
+ "default_context_option_set": true,
+ "variants": {
+  "default": {
+   "runs": [
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": {
+      "level": 2,
+      "description": 42,
+      "level_name": "fatal",
+      "record_length": 7,
+      "hex": "1503030002022a"
+     },
+     "client_to_server_types": [
+      22,
+      21
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 21,
+      "length": 2,
+      "raw_len": 7
+     },
+     "option_set": true
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": {
+      "level": 2,
+      "description": 42,
+      "level_name": "fatal",
+      "record_length": 7,
+      "hex": "1503030002022a"
+     },
+     "client_to_server_types": [
+      22,
+      21
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 21,
+      "length": 2,
+      "raw_len": 7
+     },
+     "option_set": true
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": {
+      "level": 2,
+      "description": 42,
+      "level_name": "fatal",
+      "record_length": 7,
+      "hex": "1503030002022a"
+     },
+     "client_to_server_types": [
+      22,
+      21
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 21,
+      "length": 2,
+      "raw_len": 7
+     },
+     "option_set": true
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": {
+      "level": 2,
+      "description": 42,
+      "level_name": "fatal",
+      "record_length": 7,
+      "hex": "1503030002022a"
+     },
+     "client_to_server_types": [
+      22,
+      21
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 21,
+      "length": 2,
+      "raw_len": 7
+     },
+     "option_set": true
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": {
+      "level": 2,
+      "description": 42,
+      "level_name": "fatal",
+      "record_length": 7,
+      "hex": "1503030002022a"
+     },
+     "client_to_server_types": [
+      22,
+      21
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 21,
+      "length": 2,
+      "raw_len": 7
+     },
+     "option_set": true
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "option_set": true,
+    "client_reason": "CERTIFICATE_VERIFY_FAILED",
+    "client_reason_consistent": true,
+    "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+    "server_reason_consistent": true,
+    "client_handshake_ok_runs": 0,
+    "client_alert_runs": 5,
+    "client_alert_number": 42,
+    "client_alert_hex": "1503030002022a",
+    "client_alert_record_len": 7,
+    "client_alert_consistent": true,
+    "client_last_record_type": 21,
+    "client_last_record_type_consistent": true,
+    "client_last_record_length": 2,
+    "client_last_record_length_consistent": true,
+    "client_last_record_raw_len": 7,
+    "client_last_record_raw_len_consistent": true
+   }
+  },
+  "cleared": {
+   "runs": [
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": null,
+     "client_to_server_types": [
+      22,
+      23
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 23,
+      "length": 19,
+      "raw_len": 24
+     },
+     "option_set": false
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": null,
+     "client_to_server_types": [
+      22,
+      23
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 23,
+      "length": 19,
+      "raw_len": 24
+     },
+     "option_set": false
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": null,
+     "client_to_server_types": [
+      22,
+      23
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 23,
+      "length": 19,
+      "raw_len": 24
+     },
+     "option_set": false
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": null,
+     "client_to_server_types": [
+      22,
+      23
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 23,
+      "length": 19,
+      "raw_len": 24
+     },
+     "option_set": false
+    },
+    {
+     "client_reason": "CERTIFICATE_VERIFY_FAILED",
+     "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+     "client_handshake_ok": false,
+     "client_alert": null,
+     "client_to_server_types": [
+      22,
+      23
+     ],
+     "client_to_server_record_count": 2,
+     "client_last_record": {
+      "type": 23,
+      "length": 19,
+      "raw_len": 24
+     },
+     "option_set": false
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "option_set": false,
+    "client_reason": "CERTIFICATE_VERIFY_FAILED",
+    "client_reason_consistent": true,
+    "server_reason": "SSLV3_ALERT_BAD_CERTIFICATE",
+    "server_reason_consistent": true,
+    "client_handshake_ok_runs": 0,
+    "client_alert_runs": 0,
+    "client_alert_number": null,
+    "client_alert_hex": null,
+    "client_alert_record_len": 0,
+    "client_alert_consistent": true,
+    "client_last_record_type": 23,
+    "client_last_record_type_consistent": true,
+    "client_last_record_length": 19,
+    "client_last_record_length_consistent": true,
+    "client_last_record_raw_len": 24,
+    "client_last_record_raw_len_consistent": true
+   }
+  }
+ }
+}

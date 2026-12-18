@@ -1,0 +1,118 @@
+{
+ "probe": "06_clienthello",
+ "runs_per_variant": 5,
+ "variants": {
+  "python_default": {
+   "runs": 5,
+   "summary": {
+    "record_len": 1478,
+    "handshake_len": 1469,
+    "extension_bytes": 1390,
+    "chosen_version_offer": [
+     "0304"
+    ],
+    "supported_groups": [
+     "11ec",
+     "001d",
+     "0017",
+     "001e",
+     "0018",
+     "0019",
+     "0100",
+     "0101"
+    ],
+    "key_shares": [
+     {
+      "group": "11ec",
+      "group_name": "X25519MLKEM768",
+      "key_len": 1216
+     },
+     {
+      "group": "001d",
+      "group_name": "X25519",
+      "key_len": 32
+     }
+    ]
+   },
+   "consistent": true
+  },
+  "openssl_default": {
+   "runs": 5,
+   "summary": {
+    "record_len": 1460,
+    "handshake_len": 1451,
+    "extension_bytes": 1372,
+    "chosen_version_offer": [
+     "0304"
+    ],
+    "supported_groups": [
+     "11ec",
+     "001d",
+     "0017",
+     "001e",
+     "0018",
+     "0019",
+     "0100",
+     "0101"
+    ],
+    "key_shares": [
+     {
+      "group": "11ec",
+      "group_name": "X25519MLKEM768",
+      "key_len": 1216
+     },
+     {
+      "group": "001d",
+      "group_name": "X25519",
+      "key_len": 32
+     }
+    ]
+   },
+   "consistent": true
+  },
+  "openssl_groups_X25519": {
+   "runs": 5,
+   "summary": {
+    "record_len": 226,
+    "handshake_len": 217,
+    "extension_bytes": 138,
+    "chosen_version_offer": [
+     "0304"
+    ],
+    "supported_groups": [
+     "001d"
+    ],
+    "key_shares": [
+     {
+      "group": "001d",
+      "group_name": "X25519",
+      "key_len": 32
+     }
+    ]
+   },
+   "consistent": true
+  },
+  "openssl_groups_X25519MLKEM768": {
+   "runs": 5,
+   "summary": {
+    "record_len": 1402,
+    "handshake_len": 1393,
+    "extension_bytes": 1314,
+    "chosen_version_offer": [
+     "0304"
+    ],
+    "supported_groups": [
+     "11ec"
+    ],
+    "key_shares": [
+     {
+      "group": "11ec",
+      "group_name": "X25519MLKEM768",
+      "key_len": 1216
+     }
+    ]
+   },
+   "consistent": true
+  }
+ }
+}

@@ -1,0 +1,13 @@
+slug: ssl-sslv3-alert-handshake-failure-alert-40-five-causes
+category: tls
+article_url: https://techbobby.com/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/
+date: 2026-12-18
+python: "3.12"
+tests_count: 100
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118-guest-1.2
+  cpus: 4
+  openssl: 3.5.7

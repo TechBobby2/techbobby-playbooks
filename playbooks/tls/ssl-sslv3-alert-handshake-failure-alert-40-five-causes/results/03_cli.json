@@ -1,0 +1,267 @@
+{
+ "runs_per_cell": 5,
+ "cells": {
+  "tls13_suite_mismatch": [
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_early_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:1858:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_early_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:1858:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_early_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:1858:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_early_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:1858:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_early_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:1858:",
+    "client_established": false
+   }
+  ],
+  "tls13_sigalg_mismatch": [
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A000076:SSL routines:tls_choose_sigalg:no suitable signature algorithm:../ssl/t1_lib.c:4688:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A000076:SSL routines:tls_choose_sigalg:no suitable signature algorithm:../ssl/t1_lib.c:4688:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A000076:SSL routines:tls_choose_sigalg:no suitable signature algorithm:../ssl/t1_lib.c:4688:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A000076:SSL routines:tls_choose_sigalg:no suitable signature algorithm:../ssl/t1_lib.c:4688:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A000076:SSL routines:tls_choose_sigalg:no suitable signature algorithm:../ssl/t1_lib.c:4688:",
+    "client_established": false
+   }
+  ],
+  "tls12_cipher_mismatch": [
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:2361:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:2361:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:2361:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:2361:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 40,
+    "alert_line": "Alert [length 0002], fatal handshake_failure",
+    "alert_level": "fatal",
+    "alert_name": "handshake_failure",
+    "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+    "server_error": "error:0A0000C1:SSL routines:tls_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:2361:",
+    "client_established": false
+   }
+  ],
+  "tls12_version_mismatch": [
+   {
+    "client_exit": 1,
+    "alert_number": 70,
+    "alert_line": "Alert [length 0002], fatal protocol_version",
+    "alert_level": "fatal",
+    "alert_name": "protocol_version",
+    "client_error": "error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70",
+    "server_error": "error:0A000102:SSL routines:tls_early_post_process_client_hello:unsupported protocol:../ssl/statem/statem_srvr.c:1780:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 70,
+    "alert_line": "Alert [length 0002], fatal protocol_version",
+    "alert_level": "fatal",
+    "alert_name": "protocol_version",
+    "client_error": "error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70",
+    "server_error": "error:0A000102:SSL routines:tls_early_post_process_client_hello:unsupported protocol:../ssl/statem/statem_srvr.c:1780:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 70,
+    "alert_line": "Alert [length 0002], fatal protocol_version",
+    "alert_level": "fatal",
+    "alert_name": "protocol_version",
+    "client_error": "error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70",
+    "server_error": "error:0A000102:SSL routines:tls_early_post_process_client_hello:unsupported protocol:../ssl/statem/statem_srvr.c:1780:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 70,
+    "alert_line": "Alert [length 0002], fatal protocol_version",
+    "alert_level": "fatal",
+    "alert_name": "protocol_version",
+    "client_error": "error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70",
+    "server_error": "error:0A000102:SSL routines:tls_early_post_process_client_hello:unsupported protocol:../ssl/statem/statem_srvr.c:1780:",
+    "client_established": false
+   },
+   {
+    "client_exit": 1,
+    "alert_number": 70,
+    "alert_line": "Alert [length 0002], fatal protocol_version",
+    "alert_level": "fatal",
+    "alert_name": "protocol_version",
+    "client_error": "error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70",
+    "server_error": "error:0A000102:SSL routines:tls_early_post_process_client_hello:unsupported protocol:../ssl/statem/statem_srvr.c:1780:",
+    "client_established": false
+   }
+  ]
+ },
+ "summary": {
+  "tls13_suite_mismatch": {
+   "runs": 5,
+   "alert_number": 40,
+   "alert_number_consistent": true,
+   "alert_line": "Alert [length 0002], fatal handshake_failure",
+   "alert_name": "handshake_failure",
+   "client_exit": 1,
+   "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+   "client_error_consistent": true,
+   "server_error": "error:0A0000C1:SSL routines:tls_early_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:1858:",
+   "server_error_consistent": true,
+   "established_runs": 0
+  },
+  "tls13_sigalg_mismatch": {
+   "runs": 5,
+   "alert_number": 40,
+   "alert_number_consistent": true,
+   "alert_line": "Alert [length 0002], fatal handshake_failure",
+   "alert_name": "handshake_failure",
+   "client_exit": 1,
+   "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+   "client_error_consistent": true,
+   "server_error": "error:0A000076:SSL routines:tls_choose_sigalg:no suitable signature algorithm:../ssl/t1_lib.c:4688:",
+   "server_error_consistent": true,
+   "established_runs": 0
+  },
+  "tls12_cipher_mismatch": {
+   "runs": 5,
+   "alert_number": 40,
+   "alert_number_consistent": true,
+   "alert_line": "Alert [length 0002], fatal handshake_failure",
+   "alert_name": "handshake_failure",
+   "client_exit": 1,
+   "client_error": "error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40",
+   "client_error_consistent": true,
+   "server_error": "error:0A0000C1:SSL routines:tls_post_process_client_hello:no shared cipher:../ssl/statem/statem_srvr.c:2361:",
+   "server_error_consistent": true,
+   "established_runs": 0
+  },
+  "tls12_version_mismatch": {
+   "runs": 5,
+   "alert_number": 70,
+   "alert_number_consistent": true,
+   "alert_line": "Alert [length 0002], fatal protocol_version",
+   "alert_name": "protocol_version",
+   "client_exit": 1,
+   "client_error": "error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70",
+   "client_error_consistent": true,
+   "server_error": "error:0A000102:SSL routines:tls_early_post_process_client_hello:unsupported protocol:../ssl/statem/statem_srvr.c:1780:",
+   "server_error_consistent": true,
+   "established_runs": 0
+  }
+ }
+}
