@@ -2,12 +2,13 @@ __pycache__/
 *.pyc
 .pytest_cache/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux and Python playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python and Redis playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
 !playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue/results/*.json
 !playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/results/*.json
 !playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/results/*.json
+!playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/results/*.json
 nginx-src/
 docs/
