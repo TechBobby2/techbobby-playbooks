@@ -1,0 +1,454 @@
+{
+ "runs_each": 5,
+ "maxmemory": "8mb",
+ "value_bytes": 1024,
+ "policy": "noeviction",
+ "runs": [
+  {
+   "written": 6971,
+   "error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "wire_reply": "-OOM command not allowed when used memory > 'maxmemory'.",
+   "dbsize_at_first_refusal": 6971,
+   "memory": {
+    "used_memory": 8388592,
+    "used_memory_human": "8.00M",
+    "used_memory_dataset": 7450672,
+    "used_memory_dataset_perc": "95.37%",
+    "used_memory_overhead": 937920,
+    "used_memory_startup": 576496,
+    "used_memory_peak": 8388592,
+    "maxmemory": 8388608,
+    "maxmemory_policy": "noeviction",
+    "mem_allocator": "libc",
+    "used_memory_rss": 7585792,
+    "mem_fragmentation_ratio": 2.01,
+    "mem_not_counted_for_evict": 0,
+    "allocator_frag_ratio": 2.0,
+    "total_system_memory": 4120367104
+   },
+   "overshoot_bytes": -16,
+   "dataset_share_pct": 88.82,
+   "overhead_share_pct": 11.18,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 2
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2596,
+    "usec_per_call": 0.37,
+    "rejected_calls": 2,
+    "failed_calls": 0
+   },
+   "one_key_freed": [
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    }
+   ],
+   "writes_allowed_after_one_delete": 5
+  },
+  {
+   "written": 6971,
+   "error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "wire_reply": "-OOM command not allowed when used memory > 'maxmemory'.",
+   "dbsize_at_first_refusal": 6971,
+   "memory": {
+    "used_memory": 8388592,
+    "used_memory_human": "8.00M",
+    "used_memory_dataset": 7450672,
+    "used_memory_dataset_perc": "95.37%",
+    "used_memory_overhead": 937920,
+    "used_memory_startup": 576496,
+    "used_memory_peak": 8388592,
+    "maxmemory": 8388608,
+    "maxmemory_policy": "noeviction",
+    "mem_allocator": "libc",
+    "used_memory_rss": 8507392,
+    "mem_fragmentation_ratio": 1.74,
+    "mem_not_counted_for_evict": 0,
+    "allocator_frag_ratio": 1.73,
+    "total_system_memory": 4120367104
+   },
+   "overshoot_bytes": -16,
+   "dataset_share_pct": 88.82,
+   "overhead_share_pct": 11.18,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 2
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2084,
+    "usec_per_call": 0.3,
+    "rejected_calls": 2,
+    "failed_calls": 0
+   },
+   "one_key_freed": [
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    }
+   ],
+   "writes_allowed_after_one_delete": 5
+  },
+  {
+   "written": 6971,
+   "error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "wire_reply": "-OOM command not allowed when used memory > 'maxmemory'.",
+   "dbsize_at_first_refusal": 6971,
+   "memory": {
+    "used_memory": 8388592,
+    "used_memory_human": "8.00M",
+    "used_memory_dataset": 7450672,
+    "used_memory_dataset_perc": "95.37%",
+    "used_memory_overhead": 937920,
+    "used_memory_startup": 576496,
+    "used_memory_peak": 8388592,
+    "maxmemory": 8388608,
+    "maxmemory_policy": "noeviction",
+    "mem_allocator": "libc",
+    "used_memory_rss": 8376320,
+    "mem_fragmentation_ratio": 1.8,
+    "mem_not_counted_for_evict": 0,
+    "allocator_frag_ratio": 1.8,
+    "total_system_memory": 4120367104
+   },
+   "overshoot_bytes": -16,
+   "dataset_share_pct": 88.82,
+   "overhead_share_pct": 11.18,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 2
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2643,
+    "usec_per_call": 0.38,
+    "rejected_calls": 2,
+    "failed_calls": 0
+   },
+   "one_key_freed": [
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    }
+   ],
+   "writes_allowed_after_one_delete": 5
+  },
+  {
+   "written": 6971,
+   "error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "wire_reply": "-OOM command not allowed when used memory > 'maxmemory'.",
+   "dbsize_at_first_refusal": 6971,
+   "memory": {
+    "used_memory": 8388608,
+    "used_memory_human": "8.00M",
+    "used_memory_dataset": 7450688,
+    "used_memory_dataset_perc": "95.37%",
+    "used_memory_overhead": 937920,
+    "used_memory_startup": 576496,
+    "used_memory_peak": 8388608,
+    "maxmemory": 8388608,
+    "maxmemory_policy": "noeviction",
+    "mem_allocator": "libc",
+    "used_memory_rss": 8503296,
+    "mem_fragmentation_ratio": 1.78,
+    "mem_not_counted_for_evict": 0,
+    "allocator_frag_ratio": 1.77,
+    "total_system_memory": 4120367104
+   },
+   "overshoot_bytes": 0,
+   "dataset_share_pct": 88.82,
+   "overhead_share_pct": 11.18,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 2
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2395,
+    "usec_per_call": 0.34,
+    "rejected_calls": 2,
+    "failed_calls": 0
+   },
+   "one_key_freed": [
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388608,
+     "used_memory_after_delete": 8387504,
+     "used_memory_after_write": 8388608
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388608,
+     "used_memory_after_delete": 8387504,
+     "used_memory_after_write": 8388608
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388608,
+     "used_memory_after_delete": 8387504,
+     "used_memory_after_write": 8388608
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388608,
+     "used_memory_after_delete": 8387504,
+     "used_memory_after_write": 8388608
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388608,
+     "used_memory_after_delete": 8387504,
+     "used_memory_after_write": 8388608
+    }
+   ],
+   "writes_allowed_after_one_delete": 5
+  },
+  {
+   "written": 6971,
+   "error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "wire_reply": "-OOM command not allowed when used memory > 'maxmemory'.",
+   "dbsize_at_first_refusal": 6971,
+   "memory": {
+    "used_memory": 8388592,
+    "used_memory_human": "8.00M",
+    "used_memory_dataset": 7450672,
+    "used_memory_dataset_perc": "95.37%",
+    "used_memory_overhead": 937920,
+    "used_memory_startup": 576496,
+    "used_memory_peak": 8388592,
+    "maxmemory": 8388608,
+    "maxmemory_policy": "noeviction",
+    "mem_allocator": "libc",
+    "used_memory_rss": 7815168,
+    "mem_fragmentation_ratio": 1.87,
+    "mem_not_counted_for_evict": 0,
+    "allocator_frag_ratio": 1.86,
+    "total_system_memory": 4120367104
+   },
+   "overshoot_bytes": -16,
+   "dataset_share_pct": 88.82,
+   "overhead_share_pct": 11.18,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 2
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 3629,
+    "usec_per_call": 0.52,
+    "rejected_calls": 2,
+    "failed_calls": 0
+   },
+   "one_key_freed": [
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    },
+    {
+     "freed_bytes": 1104,
+     "write_allowed": true,
+     "error": null,
+     "used_memory_before": 8388592,
+     "used_memory_after_delete": 8387488,
+     "used_memory_after_write": 8388592
+    }
+   ],
+   "writes_allowed_after_one_delete": 5
+  }
+ ],
+ "summary": {
+  "written": {
+   "median": 6971,
+   "min": 6971,
+   "max": 6971
+  },
+  "overshoot_bytes": {
+   "median": -16,
+   "min": -16,
+   "max": 0
+  },
+  "dataset_share_pct": {
+   "median": 88.82,
+   "min": 88.82,
+   "max": 88.82
+  },
+  "overhead_share_pct": {
+   "median": 11.18,
+   "min": 11.18,
+   "max": 11.18
+  },
+  "writes_allowed_after_one_delete": {
+   "median": 5,
+   "min": 5,
+   "max": 5
+  },
+  "freed_bytes": {
+   "median": 1104,
+   "min": 1104,
+   "max": 1104
+  }
+ },
+ "wire_reply_all_runs": [
+  "-OOM command not allowed when used memory > 'maxmemory'."
+ ],
+ "client_message_all_runs": [
+  "command not allowed when used memory > 'maxmemory'."
+ ],
+ "client_class_all_runs": [
+  "OutOfMemoryError"
+ ]
+}

@@ -1,0 +1,1911 @@
+{
+ "runs_each": {
+  "set": 5,
+  "sadd": 5
+ },
+ "room_margin": 65536,
+ "policy": "noeviction",
+ "set_over_ceiling": {
+  "runs": [
+   {
+    "shape": "set_over_ceiling",
+    "members": null,
+    "keys_written": 378,
+    "fill_error": "command not allowed when used memory > 'maxmemory'.",
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 1048544,
+    "headroom_before": 32,
+    "used_memory_immediate": 3117000,
+    "headroom_immediate": -2068424,
+    "headroom_after_150ms": -2068600,
+    "headroom_settled": -144,
+    "used_memory_peak": 4165536,
+    "peak_over_ceiling": 3116960,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)"
+    },
+    "state_settled": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 1048544,
+      "used_memory_rss": 4374528,
+      "used_memory_peak": 1048544,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 452752,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.59,
+      "mem_fragmentation_bytes": 3797952,
+      "allocator_allocated": 576576,
+      "allocator_active": 4343808,
+      "allocator_resident": 4343808,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 3117000,
+      "used_memory_rss": 4374528,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 2521208,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.59,
+      "mem_fragmentation_bytes": 3797952,
+      "allocator_allocated": 576576,
+      "allocator_active": 4343808,
+      "allocator_resident": 4343808,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 3117176,
+      "used_memory_rss": 4878336,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 2714048,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 403128,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 1.57,
+      "mem_fragmentation_bytes": 1761248,
+      "allocator_allocated": 3117088,
+      "allocator_active": 4847616,
+      "allocator_resident": 4847616,
+      "mem_clients_normal": 2118256,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 1048720,
+      "used_memory_rss": 4878336,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 612840,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 435880,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 4.8,
+      "mem_fragmentation_bytes": 3862456,
+      "allocator_allocated": 1015880,
+      "allocator_active": 4847616,
+      "allocator_resident": 4847616,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_over_ceiling",
+    "members": null,
+    "keys_written": 378,
+    "fill_error": "command not allowed when used memory > 'maxmemory'.",
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 1048544,
+    "headroom_before": 32,
+    "used_memory_immediate": 3117000,
+    "headroom_immediate": -2068424,
+    "headroom_after_150ms": -2068600,
+    "headroom_settled": -144,
+    "used_memory_peak": 4165536,
+    "peak_over_ceiling": 3116960,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)"
+    },
+    "state_settled": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 1048544,
+      "used_memory_rss": 4308992,
+      "used_memory_peak": 1048544,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 452752,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.47,
+      "mem_fragmentation_bytes": 3732416,
+      "allocator_allocated": 576576,
+      "allocator_active": 4278272,
+      "allocator_resident": 4278272,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 3117000,
+      "used_memory_rss": 4308992,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 2521208,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.47,
+      "mem_fragmentation_bytes": 3732416,
+      "allocator_allocated": 576576,
+      "allocator_active": 4278272,
+      "allocator_resident": 4278272,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 3117176,
+      "used_memory_rss": 4808704,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 2714048,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 403128,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 1.54,
+      "mem_fragmentation_bytes": 1691616,
+      "allocator_allocated": 3117088,
+      "allocator_active": 4777984,
+      "allocator_resident": 4777984,
+      "mem_clients_normal": 2118256,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 1048720,
+      "used_memory_rss": 4808704,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 612840,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 435880,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 4.73,
+      "mem_fragmentation_bytes": 3792824,
+      "allocator_allocated": 1015880,
+      "allocator_active": 4777984,
+      "allocator_resident": 4777984,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_over_ceiling",
+    "members": null,
+    "keys_written": 378,
+    "fill_error": "command not allowed when used memory > 'maxmemory'.",
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 1048544,
+    "headroom_before": 32,
+    "used_memory_immediate": 3117000,
+    "headroom_immediate": -2068424,
+    "headroom_after_150ms": -2068600,
+    "headroom_settled": -144,
+    "used_memory_peak": 4165536,
+    "peak_over_ceiling": 3116960,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)"
+    },
+    "state_settled": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 1048544,
+      "used_memory_rss": 4386816,
+      "used_memory_peak": 1048544,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 452752,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.61,
+      "mem_fragmentation_bytes": 3810240,
+      "allocator_allocated": 576576,
+      "allocator_active": 4356096,
+      "allocator_resident": 4356096,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 3117000,
+      "used_memory_rss": 4386816,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 2521208,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.61,
+      "mem_fragmentation_bytes": 3810240,
+      "allocator_allocated": 576576,
+      "allocator_active": 4356096,
+      "allocator_resident": 4356096,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 3117176,
+      "used_memory_rss": 4874240,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 2714048,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 403128,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 1.56,
+      "mem_fragmentation_bytes": 1757152,
+      "allocator_allocated": 3117088,
+      "allocator_active": 4843520,
+      "allocator_resident": 4843520,
+      "mem_clients_normal": 2118256,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 1048720,
+      "used_memory_rss": 4874240,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 612840,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 435880,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 4.8,
+      "mem_fragmentation_bytes": 3858360,
+      "allocator_allocated": 1015880,
+      "allocator_active": 4843520,
+      "allocator_resident": 4843520,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_over_ceiling",
+    "members": null,
+    "keys_written": 378,
+    "fill_error": "command not allowed when used memory > 'maxmemory'.",
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 1048544,
+    "headroom_before": 32,
+    "used_memory_immediate": 3117000,
+    "headroom_immediate": -2068424,
+    "headroom_after_150ms": -2068600,
+    "headroom_settled": -144,
+    "used_memory_peak": 4165536,
+    "peak_over_ceiling": 3116960,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)"
+    },
+    "state_settled": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 1048544,
+      "used_memory_rss": 4292608,
+      "used_memory_peak": 1048544,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 452752,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.44,
+      "mem_fragmentation_bytes": 3716032,
+      "allocator_allocated": 576576,
+      "allocator_active": 4261888,
+      "allocator_resident": 4261888,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 3117000,
+      "used_memory_rss": 4292608,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 2521208,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.44,
+      "mem_fragmentation_bytes": 3716032,
+      "allocator_allocated": 576576,
+      "allocator_active": 4261888,
+      "allocator_resident": 4261888,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 3117176,
+      "used_memory_rss": 4816896,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 2714048,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 403128,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 1.55,
+      "mem_fragmentation_bytes": 1699808,
+      "allocator_allocated": 3117088,
+      "allocator_active": 4786176,
+      "allocator_resident": 4786176,
+      "mem_clients_normal": 2118256,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 1048720,
+      "used_memory_rss": 4816896,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 612840,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 435880,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 4.74,
+      "mem_fragmentation_bytes": 3801016,
+      "allocator_allocated": 1015880,
+      "allocator_active": 4786176,
+      "allocator_resident": 4786176,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_over_ceiling",
+    "members": null,
+    "keys_written": 378,
+    "fill_error": "command not allowed when used memory > 'maxmemory'.",
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 1048544,
+    "headroom_before": 32,
+    "used_memory_immediate": 3117000,
+    "headroom_immediate": -2068424,
+    "headroom_after_150ms": -2068600,
+    "headroom_settled": -144,
+    "used_memory_peak": 4165536,
+    "peak_over_ceiling": 3116960,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,000 of 1,048,576 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 297.3% of the ceiling (3,117,176 of 1,048,576 bytes)"
+    },
+    "state_settled": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 100.0% of the ceiling (1,048,720 of 1,048,576 bytes)"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 1048544,
+      "used_memory_rss": 4243456,
+      "used_memory_peak": 1048544,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 452752,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.36,
+      "mem_fragmentation_bytes": 3666880,
+      "allocator_allocated": 576576,
+      "allocator_active": 4212736,
+      "allocator_resident": 4212736,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 3117000,
+      "used_memory_rss": 4243456,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 595792,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 2521208,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 7.36,
+      "mem_fragmentation_bytes": 3666880,
+      "allocator_allocated": 576576,
+      "allocator_active": 4212736,
+      "allocator_resident": 4212736,
+      "mem_clients_normal": 0,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 3117176,
+      "used_memory_rss": 4743168,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 2714048,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 403128,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 1.52,
+      "mem_fragmentation_bytes": 1626080,
+      "allocator_allocated": 3117088,
+      "allocator_active": 4712448,
+      "allocator_resident": 4712448,
+      "mem_clients_normal": 2118256,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 1048720,
+      "used_memory_rss": 4743168,
+      "used_memory_peak": 4165536,
+      "used_memory_overhead": 612840,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 435880,
+      "maxmemory": 1048576,
+      "mem_fragmentation_ratio": 4.67,
+      "mem_fragmentation_bytes": 3727288,
+      "allocator_allocated": 1015880,
+      "allocator_active": 4712448,
+      "allocator_resident": 4712448,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "keys_written": {
+    "median": 378,
+    "min": 378,
+    "max": 378
+   },
+   "write_bytes": {
+    "median": 2097152,
+    "min": 2097152,
+    "max": 2097152
+   },
+   "headroom_before": {
+    "median": 32,
+    "min": 32,
+    "max": 32
+   },
+   "headroom_immediate": {
+    "median": -2068424,
+    "min": -2068424,
+    "max": -2068424
+   },
+   "headroom_after_150ms": {
+    "median": -2068600,
+    "min": -2068600,
+    "max": -2068600
+   },
+   "headroom_settled": {
+    "median": -144,
+    "min": -144,
+    "max": -144
+   },
+   "used_memory_immediate": {
+    "median": 3117000,
+    "min": 3117000,
+    "max": 3117000
+   },
+   "used_memory_peak": {
+    "median": 4165536,
+    "min": 4165536,
+    "max": 4165536
+   },
+   "peak_over_ceiling": {
+    "median": 3116960,
+    "min": 3116960,
+    "max": 3116960
+   }
+  }
+ },
+ "set_with_room": {
+  "runs": [
+   {
+    "shape": "set_with_room",
+    "members": null,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316576,
+    "headroom_before": 1072032,
+    "used_memory_immediate": 9385128,
+    "headroom_immediate": -996520,
+    "headroom_after_150ms": 1071760,
+    "headroom_settled": 1071760,
+    "used_memory_peak": 10433568,
+    "peak_over_ceiling": 2044960,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,128 of 8,388,608 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,128 of 8,388,608 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,760 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,848 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,760 bytes under the ceiling are not room that write could use"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,760 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,848 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,760 bytes under the ceiling are not room that write could use"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316576,
+      "used_memory_rss": 9142272,
+      "used_memory_peak": 7316576,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417416,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.71,
+      "mem_fragmentation_bytes": 3785704,
+      "allocator_allocated": 5356568,
+      "allocator_active": 9111552,
+      "allocator_resident": 9111552,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 9385128,
+      "used_memory_rss": 9142272,
+      "used_memory_peak": 10433568,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 8485968,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.71,
+      "mem_fragmentation_bytes": 3785704,
+      "allocator_allocated": 5356568,
+      "allocator_active": 9111552,
+      "allocator_resident": 9111552,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316848,
+      "used_memory_rss": 11231232,
+      "used_memory_peak": 10433568,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417688,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.2,
+      "mem_fragmentation_bytes": 1846016,
+      "allocator_allocated": 9385216,
+      "allocator_active": 11200512,
+      "allocator_resident": 11200512,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316848,
+      "used_memory_rss": 11231232,
+      "used_memory_peak": 10433568,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417688,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.54,
+      "mem_fragmentation_bytes": 3947224,
+      "allocator_allocated": 7284008,
+      "allocator_active": 11200512,
+      "allocator_resident": 11200512,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_with_room",
+    "members": null,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316592,
+    "headroom_before": 1072016,
+    "used_memory_immediate": 9385144,
+    "headroom_immediate": -996536,
+    "headroom_after_150ms": 1071744,
+    "headroom_settled": 1071744,
+    "used_memory_peak": 10433584,
+    "peak_over_ceiling": 2044976,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,144 of 8,388,608 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,144 of 8,388,608 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,744 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,864 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,744 bytes under the ceiling are not room that write could use"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,744 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,864 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,744 bytes under the ceiling are not room that write could use"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316592,
+      "used_memory_rss": 9027584,
+      "used_memory_peak": 7316592,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417432,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.67,
+      "mem_fragmentation_bytes": 3610280,
+      "allocator_allocated": 5417304,
+      "allocator_active": 8996864,
+      "allocator_resident": 8996864,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 9385144,
+      "used_memory_rss": 9027584,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 8485984,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.67,
+      "mem_fragmentation_bytes": 3610280,
+      "allocator_allocated": 5417304,
+      "allocator_active": 8996864,
+      "allocator_resident": 8996864,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316864,
+      "used_memory_rss": 11087872,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417704,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.18,
+      "mem_fragmentation_bytes": 1702640,
+      "allocator_allocated": 9385232,
+      "allocator_active": 11057152,
+      "allocator_resident": 11057152,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316864,
+      "used_memory_rss": 11087872,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417704,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.52,
+      "mem_fragmentation_bytes": 3803848,
+      "allocator_allocated": 7284024,
+      "allocator_active": 11057152,
+      "allocator_resident": 11057152,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_with_room",
+    "members": null,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316592,
+    "headroom_before": 1072016,
+    "used_memory_immediate": 9385144,
+    "headroom_immediate": -996536,
+    "headroom_after_150ms": 1071744,
+    "headroom_settled": 1071744,
+    "used_memory_peak": 10433584,
+    "peak_over_ceiling": 2044976,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,144 of 8,388,608 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,144 of 8,388,608 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,744 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,864 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,744 bytes under the ceiling are not room that write could use"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,744 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,864 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,744 bytes under the ceiling are not room that write could use"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316592,
+      "used_memory_rss": 8699904,
+      "used_memory_peak": 7316592,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417432,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.69,
+      "mem_fragmentation_bytes": 3552400,
+      "allocator_allocated": 5147504,
+      "allocator_active": 8669184,
+      "allocator_resident": 8669184,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 9385144,
+      "used_memory_rss": 8699904,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 8485984,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.69,
+      "mem_fragmentation_bytes": 3552400,
+      "allocator_allocated": 5147504,
+      "allocator_active": 8669184,
+      "allocator_resident": 8669184,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316864,
+      "used_memory_rss": 11071488,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417704,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.18,
+      "mem_fragmentation_bytes": 1686256,
+      "allocator_allocated": 9385232,
+      "allocator_active": 11040768,
+      "allocator_resident": 11040768,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316864,
+      "used_memory_rss": 11071488,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417704,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.52,
+      "mem_fragmentation_bytes": 3787464,
+      "allocator_allocated": 7284024,
+      "allocator_active": 11040768,
+      "allocator_resident": 11040768,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_with_room",
+    "members": null,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316592,
+    "headroom_before": 1072016,
+    "used_memory_immediate": 9385144,
+    "headroom_immediate": -996536,
+    "headroom_after_150ms": 1071744,
+    "headroom_settled": 1071744,
+    "used_memory_peak": 10433584,
+    "peak_over_ceiling": 2044976,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,144 of 8,388,608 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,144 of 8,388,608 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,744 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,864 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,744 bytes under the ceiling are not room that write could use"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,744 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,864 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,744 bytes under the ceiling are not room that write could use"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316592,
+      "used_memory_rss": 9285632,
+      "used_memory_peak": 7316592,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417432,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.65,
+      "mem_fragmentation_bytes": 3645320,
+      "allocator_allocated": 5640312,
+      "allocator_active": 9254912,
+      "allocator_resident": 9254912,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 9385144,
+      "used_memory_rss": 9285632,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 8485984,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.65,
+      "mem_fragmentation_bytes": 3645320,
+      "allocator_allocated": 5640312,
+      "allocator_active": 9254912,
+      "allocator_resident": 9254912,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316864,
+      "used_memory_rss": 11112448,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417704,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.18,
+      "mem_fragmentation_bytes": 1727216,
+      "allocator_allocated": 9385232,
+      "allocator_active": 11081728,
+      "allocator_resident": 11081728,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316864,
+      "used_memory_rss": 11112448,
+      "used_memory_peak": 10433584,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417704,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.53,
+      "mem_fragmentation_bytes": 3828424,
+      "allocator_allocated": 7284024,
+      "allocator_active": 11081728,
+      "allocator_resident": 11081728,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "set_with_room",
+    "members": null,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 2097152,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316576,
+    "headroom_before": 1072032,
+    "used_memory_immediate": 9385128,
+    "headroom_immediate": -996520,
+    "headroom_after_150ms": 1071760,
+    "headroom_settled": 1071760,
+    "used_memory_peak": 10433568,
+    "peak_over_ceiling": 2044960,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "2101196",
+     "argv-mem": "10",
+     "tot-mem": "2118266",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "refusing",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,128 of 8,388,608 bytes)",
+     "diagnose_with_size": "noeviction refuses writes at 111.9% of the ceiling (9,385,128 of 8,388,608 bytes)"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,760 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,848 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,760 bytes under the ceiling are not room that write could use"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "refusing",
+     "diagnose_no_size": "1,071,760 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "noeviction refuses writes at 87.2% of the ceiling (7,316,848 of 8,388,608 bytes); the 2,097,152-byte command was counted against the ceiling when the check ran and its input buffer was released before this read, so the 1,071,760 bytes under the ceiling are not room that write could use"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316576,
+      "used_memory_rss": 9269248,
+      "used_memory_peak": 7316576,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417416,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.72,
+      "mem_fragmentation_bytes": 3883976,
+      "allocator_allocated": 5385272,
+      "allocator_active": 9238528,
+      "allocator_resident": 9238528,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 9385128,
+      "used_memory_rss": 9269248,
+      "used_memory_peak": 10433568,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 8485968,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.72,
+      "mem_fragmentation_bytes": 3883976,
+      "allocator_allocated": 5385272,
+      "allocator_active": 9238528,
+      "allocator_resident": 9238528,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316848,
+      "used_memory_rss": 11440128,
+      "used_memory_peak": 10433568,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417688,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.22,
+      "mem_fragmentation_bytes": 2054912,
+      "allocator_allocated": 9385216,
+      "allocator_active": 11409408,
+      "allocator_resident": 11409408,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316848,
+      "used_memory_rss": 11440128,
+      "used_memory_peak": 10433568,
+      "used_memory_overhead": 899160,
+      "used_memory_startup": 576576,
+      "used_memory_dataset": 6417688,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.57,
+      "mem_fragmentation_bytes": 4156120,
+      "allocator_allocated": 7284008,
+      "allocator_active": 11409408,
+      "allocator_resident": 11409408,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "keys_written": {
+    "median": 6000,
+    "min": 6000,
+    "max": 6000
+   },
+   "write_bytes": {
+    "median": 2097152,
+    "min": 2097152,
+    "max": 2097152
+   },
+   "headroom_before": {
+    "median": 1072016,
+    "min": 1072016,
+    "max": 1072032
+   },
+   "headroom_immediate": {
+    "median": -996536,
+    "min": -996536,
+    "max": -996520
+   },
+   "headroom_after_150ms": {
+    "median": 1071744,
+    "min": 1071744,
+    "max": 1071760
+   },
+   "headroom_settled": {
+    "median": 1071744,
+    "min": 1071744,
+    "max": 1071760
+   },
+   "used_memory_immediate": {
+    "median": 9385144,
+    "min": 9385128,
+    "max": 9385144
+   },
+   "used_memory_peak": {
+    "median": 10433584,
+    "min": 10433568,
+    "max": 10433584
+   },
+   "peak_over_ceiling": {
+    "median": 2044976,
+    "min": 2044960,
+    "max": 2044976
+   }
+  }
+ },
+ "sadd": {
+  "runs": [
+   {
+    "shape": "sadd",
+    "members": 60000,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 828916,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316576,
+    "headroom_before": 1072032,
+    "used_memory_immediate": 7316672,
+    "headroom_immediate": 1071936,
+    "headroom_after_150ms": 1071792,
+    "headroom_settled": 1071792,
+    "used_memory_peak": 10147240,
+    "peak_over_ceiling": 1758632,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,936 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,936 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,792 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,792 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,792 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,792 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316576,
+      "used_memory_rss": 9224192,
+      "used_memory_peak": 7316576,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417432,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.69,
+      "mem_fragmentation_bytes": 3752808,
+      "allocator_allocated": 5471384,
+      "allocator_active": 9193472,
+      "allocator_resident": 9193472,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 7316672,
+      "used_memory_rss": 11059200,
+      "used_memory_peak": 10147240,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417528,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.51,
+      "mem_fragmentation_bytes": 3742712,
+      "allocator_allocated": 7316488,
+      "allocator_active": 11028480,
+      "allocator_resident": 11028480,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316816,
+      "used_memory_rss": 14045184,
+      "used_memory_peak": 10147240,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.93,
+      "mem_fragmentation_bytes": 6761208,
+      "allocator_allocated": 7283976,
+      "allocator_active": 14014464,
+      "allocator_resident": 14014464,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316816,
+      "used_memory_rss": 14045184,
+      "used_memory_peak": 10147240,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.93,
+      "mem_fragmentation_bytes": 6761208,
+      "allocator_allocated": 7283976,
+      "allocator_active": 14014464,
+      "allocator_resident": 14014464,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "sadd",
+    "members": 60000,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 828916,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316560,
+    "headroom_before": 1072048,
+    "used_memory_immediate": 7316656,
+    "headroom_immediate": 1071952,
+    "headroom_after_150ms": 1071808,
+    "headroom_settled": 1071808,
+    "used_memory_peak": 10136704,
+    "peak_over_ceiling": 1748096,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,952 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,952 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,808 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,808 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,808 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,808 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316560,
+      "used_memory_rss": 9617408,
+      "used_memory_peak": 7316560,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417416,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.68,
+      "mem_fragmentation_bytes": 3897640,
+      "allocator_allocated": 5719768,
+      "allocator_active": 9586688,
+      "allocator_resident": 9586688,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 7316656,
+      "used_memory_rss": 11190272,
+      "used_memory_peak": 10136704,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417512,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.53,
+      "mem_fragmentation_bytes": 3873800,
+      "allocator_allocated": 7316472,
+      "allocator_active": 11159552,
+      "allocator_resident": 11159552,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316800,
+      "used_memory_rss": 14176256,
+      "used_memory_peak": 10136704,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417656,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.94,
+      "mem_fragmentation_bytes": 6859544,
+      "allocator_allocated": 7316712,
+      "allocator_active": 14145536,
+      "allocator_resident": 14145536,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316800,
+      "used_memory_rss": 14176256,
+      "used_memory_peak": 10136704,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417656,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.95,
+      "mem_fragmentation_bytes": 6892296,
+      "allocator_allocated": 7283960,
+      "allocator_active": 14145536,
+      "allocator_resident": 14145536,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "sadd",
+    "members": 60000,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 828916,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316576,
+    "headroom_before": 1072032,
+    "used_memory_immediate": 7316672,
+    "headroom_immediate": 1071936,
+    "headroom_after_150ms": 1071792,
+    "headroom_settled": 1071792,
+    "used_memory_peak": 10136200,
+    "peak_over_ceiling": 1747592,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,936 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,936 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,792 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,792 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,792 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,792 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316576,
+      "used_memory_rss": 9154560,
+      "used_memory_peak": 7316576,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417432,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.7,
+      "mem_fragmentation_bytes": 3757144,
+      "allocator_allocated": 5397416,
+      "allocator_active": 9123840,
+      "allocator_resident": 9123840,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 7316672,
+      "used_memory_rss": 11120640,
+      "used_memory_peak": 10136200,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417528,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.52,
+      "mem_fragmentation_bytes": 3804152,
+      "allocator_allocated": 7316488,
+      "allocator_active": 11089920,
+      "allocator_resident": 11089920,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316816,
+      "used_memory_rss": 14163968,
+      "used_memory_peak": 10136200,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.94,
+      "mem_fragmentation_bytes": 6879992,
+      "allocator_allocated": 7283976,
+      "allocator_active": 14133248,
+      "allocator_resident": 14133248,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316816,
+      "used_memory_rss": 14163968,
+      "used_memory_peak": 10136200,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.94,
+      "mem_fragmentation_bytes": 6879992,
+      "allocator_allocated": 7283976,
+      "allocator_active": 14133248,
+      "allocator_resident": 14133248,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "sadd",
+    "members": 60000,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 828916,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316560,
+    "headroom_before": 1072048,
+    "used_memory_immediate": 7316656,
+    "headroom_immediate": 1071952,
+    "headroom_after_150ms": 1071808,
+    "headroom_settled": 1071808,
+    "used_memory_peak": 10183784,
+    "peak_over_ceiling": 1795176,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,952 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,952 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,808 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,808 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,808 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,808 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316560,
+      "used_memory_rss": 9547776,
+      "used_memory_peak": 7316560,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417416,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.66,
+      "mem_fragmentation_bytes": 3809240,
+      "allocator_allocated": 5738536,
+      "allocator_active": 9517056,
+      "allocator_resident": 9517056,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 7316656,
+      "used_memory_rss": 11120640,
+      "used_memory_peak": 10183784,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417512,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.52,
+      "mem_fragmentation_bytes": 3804168,
+      "allocator_allocated": 7316472,
+      "allocator_active": 11089920,
+      "allocator_resident": 11089920,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316800,
+      "used_memory_rss": 14102528,
+      "used_memory_peak": 10183784,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417656,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.93,
+      "mem_fragmentation_bytes": 6785816,
+      "allocator_allocated": 7316712,
+      "allocator_active": 14071808,
+      "allocator_resident": 14071808,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316800,
+      "used_memory_rss": 14102528,
+      "used_memory_peak": 10183784,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417656,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.94,
+      "mem_fragmentation_bytes": 6818568,
+      "allocator_allocated": 7283960,
+      "allocator_active": 14071808,
+      "allocator_resident": 14071808,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "shape": "sadd",
+    "members": 60000,
+    "keys_written": 6000,
+    "fill_error": null,
+    "write_bytes": 828916,
+    "accepted": false,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": 0,
+    "used_memory_before": 7316576,
+    "headroom_before": 1072032,
+    "used_memory_immediate": 7316672,
+    "headroom_immediate": 1071936,
+    "headroom_after_150ms": 1071792,
+    "headroom_settled": 1071792,
+    "used_memory_peak": 10169120,
+    "peak_over_ceiling": 1780512,
+    "buffers_at_read": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "buffers_settled": {
+     "qbuf": "26",
+     "qbuf-free": "32744",
+     "argv-mem": "10",
+     "tot-mem": "49810",
+     "omem": "0"
+    },
+    "state_immediate": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,936 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,936 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_after_150ms": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,792 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,792 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "state_settled": {
+     "passing_no_size": "room",
+     "passing_the_size": "room",
+     "diagnose_no_size": "1,071,792 bytes of room under 8,388,608, wider than the 65,536 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check",
+     "diagnose_with_size": "1,071,792 bytes of room under 8,388,608, wider than the 894,452 bytes a refusal of this write can leave behind; this reply did not come from this server's ceiling check"
+    },
+    "raw": {
+     "before": {
+      "used_memory": 7316576,
+      "used_memory_rss": 9142272,
+      "used_memory_peak": 7316576,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417432,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.72,
+      "mem_fragmentation_bytes": 3828760,
+      "allocator_allocated": 5313512,
+      "allocator_active": 9111552,
+      "allocator_resident": 9111552,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "immediate": {
+      "used_memory": 7316672,
+      "used_memory_rss": 11108352,
+      "used_memory_peak": 10169120,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417528,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.52,
+      "mem_fragmentation_bytes": 3791864,
+      "allocator_allocated": 7316488,
+      "allocator_active": 11077632,
+      "allocator_resident": 11077632,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_150ms": {
+      "used_memory": 7316816,
+      "used_memory_rss": 14094336,
+      "used_memory_peak": 10169120,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.93,
+      "mem_fragmentation_bytes": 6777608,
+      "allocator_allocated": 7316728,
+      "allocator_active": 14063616,
+      "allocator_resident": 14063616,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 7316816,
+      "used_memory_rss": 14094336,
+      "used_memory_peak": 10169120,
+      "used_memory_overhead": 899144,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 6417672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.93,
+      "mem_fragmentation_bytes": 6810360,
+      "allocator_allocated": 7283976,
+      "allocator_active": 14063616,
+      "allocator_resident": 14063616,
+      "mem_clients_normal": 17048,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "keys_written": {
+    "median": 6000,
+    "min": 6000,
+    "max": 6000
+   },
+   "write_bytes": {
+    "median": 828916,
+    "min": 828916,
+    "max": 828916
+   },
+   "headroom_before": {
+    "median": 1072032,
+    "min": 1072032,
+    "max": 1072048
+   },
+   "headroom_immediate": {
+    "median": 1071936,
+    "min": 1071936,
+    "max": 1071952
+   },
+   "headroom_after_150ms": {
+    "median": 1071792,
+    "min": 1071792,
+    "max": 1071808
+   },
+   "headroom_settled": {
+    "median": 1071792,
+    "min": 1071792,
+    "max": 1071808
+   },
+   "used_memory_immediate": {
+    "median": 7316672,
+    "min": 7316656,
+    "max": 7316672
+   },
+   "used_memory_peak": {
+    "median": 10147240,
+    "min": 10136200,
+    "max": 10183784
+   },
+   "peak_over_ceiling": {
+    "median": 1758632,
+    "min": 1747592,
+    "max": 1795176
+   }
+  }
+ },
+ "accepted_all_runs": [
+  false
+ ],
+ "error_all_runs": [
+  "command not allowed when used memory > 'maxmemory'."
+ ],
+ "buffers_at_read_all_runs": [
+  "{\"argv-mem\": \"10\", \"omem\": \"0\", \"qbuf\": \"26\", \"qbuf-free\": \"2101196\", \"tot-mem\": \"2118266\"}",
+  "{\"argv-mem\": \"10\", \"omem\": \"0\", \"qbuf\": \"26\", \"qbuf-free\": \"32744\", \"tot-mem\": \"49810\"}"
+ ]
+}

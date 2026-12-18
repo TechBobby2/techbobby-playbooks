@@ -1,0 +1,313 @@
+{
+ "runs_each": 5,
+ "master_maxmemory": "8mb",
+ "replica_maxmemory": "4mb",
+ "extra_writes": 200,
+ "runs": [
+  {
+   "master_keys": 5001,
+   "master_used_memory": 8420688,
+   "master_maxmemory": 8388608,
+   "replica_keys": 2183,
+   "replica_used_memory": 8376312,
+   "replica_maxmemory": 4194304,
+   "replica_over_ceiling": 4182008,
+   "replica_evicted_keys": 0,
+   "replica_ignore_maxmemory": "yes",
+   "link_status": "up",
+   "replica_read_only": null,
+   "master_mem_not_counted_for_evict": 0,
+   "master_replication_backlog": 1052656,
+   "master_mem_clients_slaves": 17048,
+   "master_mem_aof_buffer": 0,
+   "master_mem_clients_normal": 17048,
+   "master_repl_backlog_size_config": "1048576",
+   "replica_client_omem": 0,
+   "replica_client_tot_mem": 49800,
+   "replica_client_count": 1,
+   "replica_client_fields": [
+    {
+     "id": "4",
+     "flags": "S",
+     "omem": "0",
+     "tot-mem": "49800",
+     "qbuf": "0",
+     "qbuf-free": "32770"
+    }
+   ],
+   "master_used_memory_after_free": 7284016,
+   "keys_deleted_on_master": 1200,
+   "direct_write_refused": true,
+   "direct_write_error": "You can't write against a read only replica.",
+   "extra_writes_accepted_on_master": 200,
+   "extra_write_error_on_master": null,
+   "replica_keys_after_flag_off": 2183,
+   "replica_used_memory_after_flag_off": 4161288,
+   "replica_evicted_after_flag_off": 2818,
+   "replica_keyspace_over_ceiling_after_flag_off": -33016,
+   "master_keys_written_before": 6001
+  },
+  {
+   "master_keys": 5001,
+   "master_used_memory": 8387968,
+   "master_maxmemory": 8388608,
+   "replica_keys": 2180,
+   "replica_used_memory": 8365784,
+   "replica_maxmemory": 4194304,
+   "replica_over_ceiling": 4171480,
+   "replica_evicted_keys": 0,
+   "replica_ignore_maxmemory": "yes",
+   "link_status": "up",
+   "replica_read_only": null,
+   "master_mem_not_counted_for_evict": 0,
+   "master_replication_backlog": 1052656,
+   "master_mem_clients_slaves": 17048,
+   "master_mem_aof_buffer": 0,
+   "master_mem_clients_normal": 17048,
+   "master_repl_backlog_size_config": "1048576",
+   "replica_client_omem": 0,
+   "replica_client_tot_mem": 17048,
+   "replica_client_count": 1,
+   "replica_client_fields": [
+    {
+     "id": "4",
+     "flags": "S",
+     "omem": "0",
+     "tot-mem": "17048",
+     "qbuf": "0",
+     "qbuf-free": "0"
+    }
+   ],
+   "master_used_memory_after_free": 7316784,
+   "keys_deleted_on_master": 1200,
+   "direct_write_refused": true,
+   "direct_write_error": "You can't write against a read only replica.",
+   "extra_writes_accepted_on_master": 200,
+   "extra_write_error_on_master": null,
+   "replica_keys_after_flag_off": 2180,
+   "replica_used_memory_after_flag_off": 4161112,
+   "replica_evicted_after_flag_off": 2821,
+   "replica_keyspace_over_ceiling_after_flag_off": -33192,
+   "master_keys_written_before": 6001
+  },
+  {
+   "master_keys": 4985,
+   "master_used_memory": 8387872,
+   "master_maxmemory": 8388608,
+   "replica_keys": 2164,
+   "replica_used_memory": 8357272,
+   "replica_maxmemory": 4194304,
+   "replica_over_ceiling": 4162968,
+   "replica_evicted_keys": 0,
+   "replica_ignore_maxmemory": "yes",
+   "link_status": "up",
+   "replica_read_only": null,
+   "master_mem_not_counted_for_evict": 0,
+   "master_replication_backlog": 1052656,
+   "master_mem_clients_slaves": 17048,
+   "master_mem_aof_buffer": 0,
+   "master_mem_clients_normal": 34096,
+   "master_repl_backlog_size_config": "1048576",
+   "replica_client_omem": 0,
+   "replica_client_tot_mem": 17048,
+   "replica_client_count": 1,
+   "replica_client_fields": [
+    {
+     "id": "4",
+     "flags": "S",
+     "omem": "0",
+     "tot-mem": "17048",
+     "qbuf": "0",
+     "qbuf-free": "0"
+    }
+   ],
+   "master_used_memory_after_free": 7316736,
+   "keys_deleted_on_master": 1200,
+   "direct_write_refused": true,
+   "direct_write_error": "You can't write against a read only replica.",
+   "extra_writes_accepted_on_master": 200,
+   "extra_write_error_on_master": null,
+   "replica_keys_after_flag_off": 2164,
+   "replica_used_memory_after_flag_off": 4161000,
+   "replica_evicted_after_flag_off": 2821,
+   "replica_keyspace_over_ceiling_after_flag_off": -33304,
+   "master_keys_written_before": 5985
+  },
+  {
+   "master_keys": 5001,
+   "master_used_memory": 8387936,
+   "master_maxmemory": 8388608,
+   "replica_keys": 2164,
+   "replica_used_memory": 8379112,
+   "replica_maxmemory": 4194304,
+   "replica_over_ceiling": 4184808,
+   "replica_evicted_keys": 0,
+   "replica_ignore_maxmemory": "yes",
+   "link_status": "up",
+   "replica_read_only": null,
+   "master_mem_not_counted_for_evict": 0,
+   "master_replication_backlog": 1052656,
+   "master_mem_clients_slaves": 17048,
+   "master_mem_aof_buffer": 0,
+   "master_mem_clients_normal": 17048,
+   "master_repl_backlog_size_config": "1048576",
+   "replica_client_omem": 0,
+   "replica_client_tot_mem": 17048,
+   "replica_client_count": 1,
+   "replica_client_fields": [
+    {
+     "id": "4",
+     "flags": "S",
+     "omem": "0",
+     "tot-mem": "17048",
+     "qbuf": "0",
+     "qbuf-free": "0"
+    }
+   ],
+   "master_used_memory_after_free": 7284048,
+   "keys_deleted_on_master": 1200,
+   "direct_write_refused": true,
+   "direct_write_error": "You can't write against a read only replica.",
+   "extra_writes_accepted_on_master": 200,
+   "extra_write_error_on_master": null,
+   "replica_keys_after_flag_off": 2164,
+   "replica_used_memory_after_flag_off": 4161016,
+   "replica_evicted_after_flag_off": 2837,
+   "replica_keyspace_over_ceiling_after_flag_off": -33288,
+   "master_keys_written_before": 6001
+  },
+  {
+   "master_keys": 5001,
+   "master_used_memory": 8387952,
+   "master_maxmemory": 8388608,
+   "replica_keys": 2177,
+   "replica_used_memory": 8367880,
+   "replica_maxmemory": 4194304,
+   "replica_over_ceiling": 4173576,
+   "replica_evicted_keys": 0,
+   "replica_ignore_maxmemory": "yes",
+   "link_status": "up",
+   "replica_read_only": null,
+   "master_mem_not_counted_for_evict": 0,
+   "master_replication_backlog": 1052656,
+   "master_mem_clients_slaves": 17048,
+   "master_mem_aof_buffer": 0,
+   "master_mem_clients_normal": 17048,
+   "master_repl_backlog_size_config": "1048576",
+   "replica_client_omem": 0,
+   "replica_client_tot_mem": 17048,
+   "replica_client_count": 1,
+   "replica_client_fields": [
+    {
+     "id": "4",
+     "flags": "S",
+     "omem": "0",
+     "tot-mem": "17048",
+     "qbuf": "0",
+     "qbuf-free": "0"
+    }
+   ],
+   "master_used_memory_after_free": 7284032,
+   "keys_deleted_on_master": 1200,
+   "direct_write_refused": true,
+   "direct_write_error": "You can't write against a read only replica.",
+   "extra_writes_accepted_on_master": 200,
+   "extra_write_error_on_master": null,
+   "replica_keys_after_flag_off": 2177,
+   "replica_used_memory_after_flag_off": 4161096,
+   "replica_evicted_after_flag_off": 2824,
+   "replica_keyspace_over_ceiling_after_flag_off": -33208,
+   "master_keys_written_before": 6001
+  }
+ ],
+ "summary": {
+  "master_keys": {
+   "median": 5001,
+   "min": 4985,
+   "max": 5001
+  },
+  "master_used_memory": {
+   "median": 8387952,
+   "min": 8387872,
+   "max": 8420688
+  },
+  "replica_keys": {
+   "median": 2177,
+   "min": 2164,
+   "max": 2183
+  },
+  "replica_used_memory": {
+   "median": 8367880,
+   "min": 8357272,
+   "max": 8379112
+  },
+  "replica_over_ceiling": {
+   "median": 4173576,
+   "min": 4162968,
+   "max": 4184808
+  },
+  "replica_evicted_keys": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "replica_ignore_maxmemory": "yes",
+  "link_status": "up",
+  "master_mem_not_counted_for_evict": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "master_replication_backlog": {
+   "median": 1052656,
+   "min": 1052656,
+   "max": 1052656
+  },
+  "master_repl_backlog_size_config": {
+   "median": "1048576",
+   "min": "1048576",
+   "max": "1048576"
+  },
+  "master_mem_aof_buffer": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "master_mem_clients_slaves": {
+   "median": 17048,
+   "min": 17048,
+   "max": 17048
+  },
+  "replica_client_omem": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "replica_client_tot_mem": {
+   "median": 17048,
+   "min": 17048,
+   "max": 49800
+  },
+  "direct_write_error": "You can't write against a read only replica.",
+  "extra_writes_accepted_on_master": {
+   "median": 200,
+   "min": 200,
+   "max": 200
+  },
+  "replica_keys_after_flag_off": {
+   "median": 2177,
+   "min": 2164,
+   "max": 2183
+  },
+  "replica_keyspace_over_ceiling_after_flag_off": {
+   "median": -33208,
+   "min": -33304,
+   "max": -33016
+  },
+  "replica_evicted_after_flag_off": {
+   "median": 2821,
+   "min": 2818,
+   "max": 2837
+  }
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "source_record": "06_memory.json",
+ "formula": "object.c 6.2: mh->total_frag = (float)server.cron_malloc_stats.process_rss / server.cron_malloc_stats.zmalloc_used",
+ "sampling": "server.c 6.2: cronUpdateMemoryStats() samples process_rss, zmalloc_used and the allocator figures together every 100 ms; INFO prints those cached values",
+ "runs": [
+  {
+   "run": 1,
+   "at_refusal": {
+    "used_memory": 8388640,
+    "used_memory_rss": 12107776,
+    "allocator_allocated": 8226192,
+    "printed_ratio": 1.47,
+    "rss_over_used": 1.44,
+    "rss_over_allocated": 1.47,
+    "implied_denominator": 8236582,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "after_flush": {
+    "used_memory": 627112,
+    "used_memory_rss": 12107776,
+    "allocator_allocated": 8226192,
+    "printed_ratio": 1.47,
+    "rss_over_used": 19.31,
+    "rss_over_allocated": 1.47,
+    "implied_denominator": 8236582,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "settled": {
+    "used_memory": 627112,
+    "used_memory_rss": 12107776,
+    "allocator_allocated": 627024,
+    "printed_ratio": 19.31,
+    "rss_over_used": 19.31,
+    "rss_over_allocated": 19.31,
+    "implied_denominator": 627021,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": true
+   }
+  },
+  {
+   "run": 2,
+   "at_refusal": {
+    "used_memory": 8388640,
+    "used_memory_rss": 11513856,
+    "allocator_allocated": 7818816,
+    "printed_ratio": 1.47,
+    "rss_over_used": 1.37,
+    "rss_over_allocated": 1.47,
+    "implied_denominator": 7832555,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "after_flush": {
+    "used_memory": 627112,
+    "used_memory_rss": 11513856,
+    "allocator_allocated": 7818816,
+    "printed_ratio": 1.47,
+    "rss_over_used": 18.36,
+    "rss_over_allocated": 1.47,
+    "implied_denominator": 7832555,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "settled": {
+    "used_memory": 627112,
+    "used_memory_rss": 12169216,
+    "allocator_allocated": 627024,
+    "printed_ratio": 19.41,
+    "rss_over_used": 19.41,
+    "rss_over_allocated": 19.41,
+    "implied_denominator": 626956,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": true
+   }
+  },
+  {
+   "run": 3,
+   "at_refusal": {
+    "used_memory": 8388656,
+    "used_memory_rss": 12369920,
+    "allocator_allocated": 8381872,
+    "printed_ratio": 1.48,
+    "rss_over_used": 1.47,
+    "rss_over_allocated": 1.48,
+    "implied_denominator": 8358054,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "after_flush": {
+    "used_memory": 627112,
+    "used_memory_rss": 12369920,
+    "allocator_allocated": 8381872,
+    "printed_ratio": 1.48,
+    "rss_over_used": 19.73,
+    "rss_over_allocated": 1.48,
+    "implied_denominator": 8358054,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "settled": {
+    "used_memory": 627112,
+    "used_memory_rss": 12369920,
+    "allocator_allocated": 627024,
+    "printed_ratio": 19.73,
+    "rss_over_used": 19.73,
+    "rss_over_allocated": 19.73,
+    "implied_denominator": 626960,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": true
+   }
+  },
+  {
+   "run": 4,
+   "at_refusal": {
+    "used_memory": 8388656,
+    "used_memory_rss": 9547776,
+    "allocator_allocated": 5693288,
+    "printed_ratio": 1.68,
+    "rss_over_used": 1.14,
+    "rss_over_allocated": 1.68,
+    "implied_denominator": 5683200,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "after_flush": {
+    "used_memory": 627112,
+    "used_memory_rss": 12300288,
+    "allocator_allocated": 627048,
+    "printed_ratio": 19.62,
+    "rss_over_used": 19.61,
+    "rss_over_allocated": 19.62,
+    "implied_denominator": 626926,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "settled": {
+    "used_memory": 627112,
+    "used_memory_rss": 12300288,
+    "allocator_allocated": 627024,
+    "printed_ratio": 19.62,
+    "rss_over_used": 19.61,
+    "rss_over_allocated": 19.62,
+    "implied_denominator": 626926,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   }
+  },
+  {
+   "run": 5,
+   "at_refusal": {
+    "used_memory": 8388640,
+    "used_memory_rss": 11382784,
+    "allocator_allocated": 7562688,
+    "printed_ratio": 1.51,
+    "rss_over_used": 1.36,
+    "rss_over_allocated": 1.51,
+    "implied_denominator": 7538268,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "after_flush": {
+    "used_memory": 627112,
+    "used_memory_rss": 11382784,
+    "allocator_allocated": 7562688,
+    "printed_ratio": 1.51,
+    "rss_over_used": 18.15,
+    "rss_over_allocated": 1.51,
+    "implied_denominator": 7538268,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   },
+   "settled": {
+    "used_memory": 627112,
+    "used_memory_rss": 12300288,
+    "allocator_allocated": 627024,
+    "printed_ratio": 19.62,
+    "rss_over_used": 19.61,
+    "rss_over_allocated": 19.62,
+    "implied_denominator": 626926,
+    "printed_equals_rss_over_allocated": true,
+    "printed_equals_rss_over_used": false
+   }
+  }
+ ],
+ "replies_checked": 15,
+ "printed_equals_rss_over_allocated": 15,
+ "printed_equals_rss_over_used": 3,
+ "phases": {
+  "after_flush": {
+   "rss": 12107776,
+   "allocated": 7818816,
+   "used": 627112,
+   "printed_ratio_median": 1.48
+  },
+  "settled": {
+   "rss": 12300288,
+   "allocated": 627024,
+   "used": 627112,
+   "printed_ratio_median": 19.62
+  }
+ }
+}

@@ -1,0 +1,1764 @@
+{
+ "runs_each": 5,
+ "maxmemory": "8mb",
+ "value_bytes": 1024,
+ "bands": {
+  "runs": [
+   {
+    "sample_size": 3,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1409,
+     "mid": 1693,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 70.5,
+     "mid": 84.7,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 3,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1419,
+     "mid": 1684,
+     "new": 2967
+    },
+    "survivor_pct": {
+     "old": 71.0,
+     "mid": 84.2,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 3,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1363,
+     "mid": 1740,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 68.2,
+     "mid": 87.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 3,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1407,
+     "mid": 1696,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 70.3,
+     "mid": 84.8,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 3,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1414,
+     "mid": 1688,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 70.7,
+     "mid": 84.4,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 5,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1149,
+     "mid": 1954,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 57.5,
+     "mid": 97.7,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 5,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1153,
+     "mid": 1950,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 57.6,
+     "mid": 97.5,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 5,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1162,
+     "mid": 1941,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 58.1,
+     "mid": 97.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 5,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1116,
+     "mid": 1986,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.8,
+     "mid": 99.3,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 5,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1169,
+     "mid": 1934,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 58.5,
+     "mid": 96.7,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 10,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 10,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1103,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 10,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 10,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 10,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1103,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 50,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1103,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 50,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1103,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 50,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 50,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1103,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 50,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1103,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 200,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 200,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 200,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 1
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 200,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 2,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   },
+   {
+    "sample_size": 200,
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 3,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": 1102,
+     "mid": 2000,
+     "new": 2968
+    },
+    "survivor_pct": {
+     "old": 55.1,
+     "mid": 100.0,
+     "new": 100.0
+    },
+    "scan_survivors": 900,
+    "evicted_keys": 898
+   }
+  ],
+  "summary": {
+   "3": {
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": {
+      "median": 1409,
+      "min": 1363,
+      "max": 1419
+     },
+     "mid": {
+      "median": 1693,
+      "min": 1684,
+      "max": 1740
+     },
+     "new": {
+      "median": 2968,
+      "min": 2967,
+      "max": 2968
+     }
+    },
+    "evicted_keys": {
+     "median": 898,
+     "min": 898,
+     "max": 898
+    },
+    "mid_killed_each_run": [
+     307,
+     316,
+     260,
+     304,
+     312
+    ]
+   },
+   "5": {
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": {
+      "median": 1153,
+      "min": 1116,
+      "max": 1169
+     },
+     "mid": {
+      "median": 1950,
+      "min": 1934,
+      "max": 1986
+     },
+     "new": {
+      "median": 2968,
+      "min": 2968,
+      "max": 2968
+     }
+    },
+    "evicted_keys": {
+     "median": 898,
+     "min": 898,
+     "max": 898
+    },
+    "mid_killed_each_run": [
+     46,
+     50,
+     59,
+     14,
+     66
+    ]
+   },
+   "10": {
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": {
+      "median": 1102,
+      "min": 1102,
+      "max": 1103
+     },
+     "mid": {
+      "median": 2000,
+      "min": 2000,
+      "max": 2000
+     },
+     "new": {
+      "median": 2968,
+      "min": 2968,
+      "max": 2968
+     }
+    },
+    "evicted_keys": {
+     "median": 898,
+     "min": 898,
+     "max": 898
+    },
+    "mid_killed_each_run": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "50": {
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": {
+      "median": 1103,
+      "min": 1102,
+      "max": 1103
+     },
+     "mid": {
+      "median": 2000,
+      "min": 2000,
+      "max": 2000
+     },
+     "new": {
+      "median": 2968,
+      "min": 2968,
+      "max": 2968
+     }
+    },
+    "evicted_keys": {
+     "median": 898,
+     "min": 898,
+     "max": 898
+    },
+    "mid_killed_each_run": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "200": {
+    "keys_written": 6968,
+    "group_sizes": {
+     "old": 2000,
+     "mid": 2000,
+     "new": 2968
+    },
+    "idle_seconds_first_key": {
+     "old": 2,
+     "mid": 1,
+     "new": 0
+    },
+    "burst": 900,
+    "survivors": {
+     "old": {
+      "median": 1102,
+      "min": 1102,
+      "max": 1102
+     },
+     "mid": {
+      "median": 2000,
+      "min": 2000,
+      "max": 2000
+     },
+     "new": {
+      "median": 2968,
+      "min": 2968,
+      "max": 2968
+     }
+    },
+    "evicted_keys": {
+     "median": 898,
+     "min": 898,
+     "max": 898
+    },
+    "mid_killed_each_run": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "ttl": {
+  "runs": [
+   {
+    "sample_size": 3,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 18,
+    "near_evicted": 2,
+    "far_survivors": 6346,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 3,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 16,
+    "near_evicted": 4,
+    "far_survivors": 6348,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 3,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 17,
+    "near_evicted": 3,
+    "far_survivors": 6347,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 3,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 18,
+    "near_evicted": 2,
+    "far_survivors": 6346,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 3,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 15,
+    "near_evicted": 5,
+    "far_survivors": 6349,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 5,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 18,
+    "near_evicted": 2,
+    "far_survivors": 6346,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 5,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 12,
+    "near_evicted": 8,
+    "far_survivors": 6352,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 5,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 17,
+    "near_evicted": 3,
+    "far_survivors": 6347,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 5,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 11,
+    "near_evicted": 9,
+    "far_survivors": 6353,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 5,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 17,
+    "near_evicted": 3,
+    "far_survivors": 6347,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 10,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 9,
+    "near_evicted": 11,
+    "far_survivors": 6355,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 10,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 15,
+    "near_evicted": 5,
+    "far_survivors": 6349,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 10,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 9,
+    "near_evicted": 11,
+    "far_survivors": 6355,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 10,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 9,
+    "near_evicted": 11,
+    "far_survivors": 6355,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 10,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 7,
+    "near_evicted": 13,
+    "far_survivors": 6357,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 50,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 4,
+    "near_evicted": 16,
+    "far_survivors": 6360,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 50,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 1,
+    "near_evicted": 19,
+    "far_survivors": 6363,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 50,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 0,
+    "near_evicted": 20,
+    "far_survivors": 6364,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 50,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 1,
+    "near_evicted": 19,
+    "far_survivors": 6363,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 50,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 1,
+    "near_evicted": 19,
+    "far_survivors": 6363,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 200,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 0,
+    "near_evicted": 20,
+    "far_survivors": 6364,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 200,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 0,
+    "near_evicted": 20,
+    "far_survivors": 6364,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 200,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 0,
+    "near_evicted": 20,
+    "far_survivors": 6364,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 200,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411696,
+    "near_survivors": 0,
+    "near_evicted": 20,
+    "far_survivors": 6364,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   },
+   {
+    "sample_size": 200,
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": 0,
+    "near_evicted": 20,
+    "far_survivors": 6364,
+    "burst_survivors": 400,
+    "evicted_keys": 421
+   }
+  ],
+  "summary": {
+   "3": {
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": {
+     "median": 17,
+     "min": 15,
+     "max": 18
+    },
+    "near_evicted": {
+     "median": 3,
+     "min": 2,
+     "max": 5
+    },
+    "near_survivors_each_run": [
+     18,
+     16,
+     17,
+     18,
+     15
+    ],
+    "near_evicted_each_run": [
+     2,
+     4,
+     3,
+     2,
+     5
+    ],
+    "far_survivors": {
+     "median": 6347,
+     "min": 6346,
+     "max": 6349
+    },
+    "burst_survivors": {
+     "median": 400,
+     "min": 400,
+     "max": 400
+    },
+    "evicted_keys": {
+     "median": 421,
+     "min": 421,
+     "max": 421
+    }
+   },
+   "5": {
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": {
+     "median": 17,
+     "min": 11,
+     "max": 18
+    },
+    "near_evicted": {
+     "median": 3,
+     "min": 2,
+     "max": 9
+    },
+    "near_survivors_each_run": [
+     18,
+     12,
+     17,
+     11,
+     17
+    ],
+    "near_evicted_each_run": [
+     2,
+     8,
+     3,
+     9,
+     3
+    ],
+    "far_survivors": {
+     "median": 6347,
+     "min": 6346,
+     "max": 6353
+    },
+    "burst_survivors": {
+     "median": 400,
+     "min": 400,
+     "max": 400
+    },
+    "evicted_keys": {
+     "median": 421,
+     "min": 421,
+     "max": 421
+    }
+   },
+   "10": {
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": {
+     "median": 9,
+     "min": 7,
+     "max": 15
+    },
+    "near_evicted": {
+     "median": 11,
+     "min": 5,
+     "max": 13
+    },
+    "near_survivors_each_run": [
+     9,
+     15,
+     9,
+     9,
+     7
+    ],
+    "near_evicted_each_run": [
+     11,
+     5,
+     11,
+     11,
+     13
+    ],
+    "far_survivors": {
+     "median": 6355,
+     "min": 6349,
+     "max": 6357
+    },
+    "burst_survivors": {
+     "median": 400,
+     "min": 400,
+     "max": 400
+    },
+    "evicted_keys": {
+     "median": 421,
+     "min": 421,
+     "max": 421
+    }
+   },
+   "50": {
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": {
+     "median": 1,
+     "min": 0,
+     "max": 4
+    },
+    "near_evicted": {
+     "median": 19,
+     "min": 16,
+     "max": 20
+    },
+    "near_survivors_each_run": [
+     4,
+     1,
+     0,
+     1,
+     1
+    ],
+    "near_evicted_each_run": [
+     16,
+     19,
+     20,
+     19,
+     19
+    ],
+    "far_survivors": {
+     "median": 6363,
+     "min": 6360,
+     "max": 6364
+    },
+    "burst_survivors": {
+     "median": 400,
+     "min": 400,
+     "max": 400
+    },
+    "evicted_keys": {
+     "median": 421,
+     "min": 421,
+     "max": 421
+    }
+   },
+   "200": {
+    "far_keys": 6765,
+    "near_keys": 20,
+    "near_ttl_seconds": 60,
+    "far_ttl_seconds": 70,
+    "burst": 400,
+    "used_memory_before_ceiling": 8411712,
+    "near_survivors": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "near_evicted": {
+     "median": 20,
+     "min": 20,
+     "max": 20
+    },
+    "near_survivors_each_run": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "near_evicted_each_run": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "far_survivors": {
+     "median": 6364,
+     "min": 6364,
+     "max": 6364
+    },
+    "burst_survivors": {
+     "median": 400,
+     "min": 400,
+     "max": 400
+    },
+    "evicted_keys": {
+     "median": 421,
+     "min": 421,
+     "max": 421
+    }
+   }
+  }
+ },
+ "scan": {
+  "runs": [
+   {
+    "policy": "allkeys-lru",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 502,
+    "hot_survivor_pct": 83.7,
+    "cold_survivors": 5178,
+    "scan_survivors": 1290,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [],
+    "freq_error": "An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust."
+   },
+   {
+    "policy": "allkeys-lru",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 409,
+    "hot_survivor_pct": 68.2,
+    "cold_survivors": 5061,
+    "scan_survivors": 1500,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [],
+    "freq_error": "An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust."
+   },
+   {
+    "policy": "allkeys-lru",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 273,
+    "hot_survivor_pct": 45.5,
+    "cold_survivors": 5217,
+    "scan_survivors": 1480,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [],
+    "freq_error": "An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust."
+   },
+   {
+    "policy": "allkeys-lru",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 498,
+    "hot_survivor_pct": 83.0,
+    "cold_survivors": 5177,
+    "scan_survivors": 1295,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [],
+    "freq_error": "An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust."
+   },
+   {
+    "policy": "allkeys-lru",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 410,
+    "hot_survivor_pct": 68.3,
+    "cold_survivors": 5060,
+    "scan_survivors": 1500,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [],
+    "freq_error": "An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust."
+   },
+   {
+    "policy": "allkeys-lfu",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 600,
+    "hot_survivor_pct": 100.0,
+    "cold_survivors": 5086,
+    "scan_survivors": 1284,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [
+     6,
+     7,
+     6,
+     6,
+     6
+    ],
+    "freq_error": null
+   },
+   {
+    "policy": "allkeys-lfu",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 600,
+    "hot_survivor_pct": 100.0,
+    "cold_survivors": 5090,
+    "scan_survivors": 1280,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [
+     7,
+     7,
+     8,
+     9,
+     7
+    ],
+    "freq_error": null
+   },
+   {
+    "policy": "allkeys-lfu",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 600,
+    "hot_survivor_pct": 100.0,
+    "cold_survivors": 5102,
+    "scan_survivors": 1268,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [
+     7,
+     8,
+     7,
+     7,
+     7
+    ],
+    "freq_error": null
+   },
+   {
+    "policy": "allkeys-lfu",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 600,
+    "hot_survivor_pct": 100.0,
+    "cold_survivors": 5074,
+    "scan_survivors": 1296,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "freq_error": null
+   },
+   {
+    "policy": "allkeys-lfu",
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": 6368,
+    "burst": 1500,
+    "hot_survivors": 600,
+    "hot_survivor_pct": 100.0,
+    "cold_survivors": 5106,
+    "scan_survivors": 1264,
+    "evicted_keys": 1498,
+    "freq_of_five_hot_keys": [
+     8,
+     7,
+     7,
+     8,
+     8
+    ],
+    "freq_error": null
+   }
+  ],
+  "summary": {
+   "allkeys-lru": {
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": {
+     "median": 6368,
+     "min": 6368,
+     "max": 6368
+    },
+    "hot_survivors": {
+     "median": 410,
+     "min": 273,
+     "max": 502
+    },
+    "hot_survivor_pct": {
+     "median": 68.3,
+     "min": 45.5,
+     "max": 83.7
+    },
+    "cold_survivors": {
+     "median": 5177,
+     "min": 5060,
+     "max": 5217
+    },
+    "evicted_keys": {
+     "median": 1498,
+     "min": 1498,
+     "max": 1498
+    },
+    "freq_of_five_hot_keys": [],
+    "freq_error": "An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust.",
+    "hot_survivors_each_run": [
+     502,
+     409,
+     273,
+     498,
+     410
+    ],
+    "hot_survivor_pct_each_run": [
+     83.7,
+     68.2,
+     45.5,
+     83.0,
+     68.3
+    ]
+   },
+   "allkeys-lfu": {
+    "hot_keys": 600,
+    "reads_per_hot_key": 20,
+    "cold_keys": {
+     "median": 6368,
+     "min": 6368,
+     "max": 6368
+    },
+    "hot_survivors": {
+     "median": 600,
+     "min": 600,
+     "max": 600
+    },
+    "hot_survivor_pct": {
+     "median": 100.0,
+     "min": 100.0,
+     "max": 100.0
+    },
+    "cold_survivors": {
+     "median": 5090,
+     "min": 5074,
+     "max": 5106
+    },
+    "evicted_keys": {
+     "median": 1498,
+     "min": 1498,
+     "max": 1498
+    },
+    "freq_of_five_hot_keys": [
+     6,
+     7,
+     6,
+     6,
+     6
+    ],
+    "freq_error": null,
+    "hot_survivors_each_run": [
+     600,
+     600,
+     600,
+     600,
+     600
+    ],
+    "hot_survivor_pct_each_run": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ]
+   }
+  }
+ }
+}

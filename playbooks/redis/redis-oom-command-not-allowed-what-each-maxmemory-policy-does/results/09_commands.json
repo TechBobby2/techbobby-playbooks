@@ -1,0 +1,3435 @@
+{
+ "runs_each": 5,
+ "maxmemory": "8mb",
+ "value_bytes": 1024,
+ "fill_keys": 7000,
+ "lowered": "7mb",
+ "sort_flags": [
+  "denyoom",
+  "movablekeys",
+  "write"
+ ],
+ "refusal_breakdown": [
+  {
+   "fill": 1,
+   "direct": 20,
+   "queued": 2,
+   "errorstats_oom": 23,
+   "errorstats_execabort": 1,
+   "errorstats_err": 5,
+   "script_error_class": "ResponseError"
+  },
+  {
+   "fill": 1,
+   "direct": 20,
+   "queued": 2,
+   "errorstats_oom": 23,
+   "errorstats_execabort": 1,
+   "errorstats_err": 5,
+   "script_error_class": "ResponseError"
+  },
+  {
+   "fill": 1,
+   "direct": 20,
+   "queued": 2,
+   "errorstats_oom": 23,
+   "errorstats_execabort": 1,
+   "errorstats_err": 5,
+   "script_error_class": "ResponseError"
+  },
+  {
+   "fill": 1,
+   "direct": 20,
+   "queued": 2,
+   "errorstats_oom": 23,
+   "errorstats_execabort": 1,
+   "errorstats_err": 5,
+   "script_error_class": "ResponseError"
+  },
+  {
+   "fill": 1,
+   "direct": 20,
+   "queued": 2,
+   "errorstats_oom": 23,
+   "errorstats_execabort": 1,
+   "errorstats_err": 5,
+   "script_error_class": "ResponseError"
+  }
+ ],
+ "runs": [
+  {
+   "policy": "noeviction",
+   "keys_before_commands": 6968,
+   "fill_error": "command not allowed when used memory > 'maxmemory'.",
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": 1048296,
+   "used_memory_at_end": 8388152,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SET existing XX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETNX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "APPEND",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETRANGE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR existing",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "LPUSH",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "HSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "ZADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "XADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "PFADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETEX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "MSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "COPY",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT STORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT read",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "BITFIELD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "EVAL writing",
+     "refused": true,
+     "reply": null,
+     "error": "Error running script (call to f_219bb33e7c6773035c720850383aa2ebb63d9904): @user_script:1: @user_script: 1: -OOM command not allowed when used memory > 'maxmemory'.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k1595'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "8388632",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'a'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": true,
+     "reply": "None",
+     "queue_error": "command not allowed when used memory > 'maxmemory'.",
+     "queue_errors": [
+      "command not allowed when used memory > 'maxmemory'.",
+      "command not allowed when used memory > 'maxmemory'."
+     ],
+     "exec_error": "Transaction discarded because of previous errors.",
+     "error": "Transaction discarded because of previous errors.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 5,
+    "EXECABORT": 1,
+    "OOM": 23
+   },
+   "commandstats": {
+    "set": {
+     "calls": 6971,
+     "usec": 5295,
+     "usec_per_call": 0.76,
+     "rejected_calls": 5,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 85,
+     "usec_per_call": 85.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    }
+   }
+  },
+  {
+   "policy": "noeviction",
+   "keys_before_commands": 6968,
+   "fill_error": "command not allowed when used memory > 'maxmemory'.",
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": 1048296,
+   "used_memory_at_end": 8388152,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SET existing XX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETNX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "APPEND",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETRANGE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR existing",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "LPUSH",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "HSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "ZADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "XADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "PFADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETEX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "MSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "COPY",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT STORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT read",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "BITFIELD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "EVAL writing",
+     "refused": true,
+     "reply": null,
+     "error": "Error running script (call to f_219bb33e7c6773035c720850383aa2ebb63d9904): @user_script:1: @user_script: 1: -OOM command not allowed when used memory > 'maxmemory'.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k5599'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "8388632",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'a'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": true,
+     "reply": "None",
+     "queue_error": "command not allowed when used memory > 'maxmemory'.",
+     "queue_errors": [
+      "command not allowed when used memory > 'maxmemory'.",
+      "command not allowed when used memory > 'maxmemory'."
+     ],
+     "exec_error": "Transaction discarded because of previous errors.",
+     "error": "Transaction discarded because of previous errors.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 5,
+    "EXECABORT": 1,
+    "OOM": 23
+   },
+   "commandstats": {
+    "set": {
+     "calls": 6971,
+     "usec": 10150,
+     "usec_per_call": 1.46,
+     "rejected_calls": 5,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 115,
+     "usec_per_call": 115.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    }
+   }
+  },
+  {
+   "policy": "noeviction",
+   "keys_before_commands": 6968,
+   "fill_error": "command not allowed when used memory > 'maxmemory'.",
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": 1048296,
+   "used_memory_at_end": 8388152,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SET existing XX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETNX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "APPEND",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETRANGE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR existing",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "LPUSH",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "HSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "ZADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "XADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "PFADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETEX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "MSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "COPY",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT STORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT read",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "BITFIELD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "EVAL writing",
+     "refused": true,
+     "reply": null,
+     "error": "Error running script (call to f_219bb33e7c6773035c720850383aa2ebb63d9904): @user_script:1: @user_script: 1: -OOM command not allowed when used memory > 'maxmemory'.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k6928'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "8388632",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'a'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": true,
+     "reply": "None",
+     "queue_error": "command not allowed when used memory > 'maxmemory'.",
+     "queue_errors": [
+      "command not allowed when used memory > 'maxmemory'.",
+      "command not allowed when used memory > 'maxmemory'."
+     ],
+     "exec_error": "Transaction discarded because of previous errors.",
+     "error": "Transaction discarded because of previous errors.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 5,
+    "EXECABORT": 1,
+    "OOM": 23
+   },
+   "commandstats": {
+    "set": {
+     "calls": 6971,
+     "usec": 5760,
+     "usec_per_call": 0.83,
+     "rejected_calls": 5,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 48,
+     "usec_per_call": 48.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    }
+   }
+  },
+  {
+   "policy": "noeviction",
+   "keys_before_commands": 6968,
+   "fill_error": "command not allowed when used memory > 'maxmemory'.",
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": 1048312,
+   "used_memory_at_end": 8388168,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SET existing XX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETNX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "APPEND",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETRANGE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR existing",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "LPUSH",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "HSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "ZADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "XADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "PFADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETEX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "MSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "COPY",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT STORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT read",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "BITFIELD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "EVAL writing",
+     "refused": true,
+     "reply": null,
+     "error": "Error running script (call to f_219bb33e7c6773035c720850383aa2ebb63d9904): @user_script:1: @user_script: 1: -OOM command not allowed when used memory > 'maxmemory'.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k4971'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "8388648",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'a'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": true,
+     "reply": "None",
+     "queue_error": "command not allowed when used memory > 'maxmemory'.",
+     "queue_errors": [
+      "command not allowed when used memory > 'maxmemory'.",
+      "command not allowed when used memory > 'maxmemory'."
+     ],
+     "exec_error": "Transaction discarded because of previous errors.",
+     "error": "Transaction discarded because of previous errors.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 5,
+    "EXECABORT": 1,
+    "OOM": 23
+   },
+   "commandstats": {
+    "set": {
+     "calls": 6971,
+     "usec": 5913,
+     "usec_per_call": 0.85,
+     "rejected_calls": 5,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 55,
+     "usec_per_call": 55.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    }
+   }
+  },
+  {
+   "policy": "noeviction",
+   "keys_before_commands": 6968,
+   "fill_error": "command not allowed when used memory > 'maxmemory'.",
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": 1048296,
+   "used_memory_at_end": 8388152,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SET existing XX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETNX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "APPEND",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETRANGE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR new key",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "INCR existing",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "LPUSH",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "HSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "ZADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "XADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "PFADD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SETEX",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "MSET",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "COPY",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT STORE",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "SORT read",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "BITFIELD",
+     "refused": true,
+     "reply": null,
+     "error": "command not allowed when used memory > 'maxmemory'.",
+     "error_class": "OutOfMemoryError"
+    },
+    {
+     "command": "EVAL writing",
+     "refused": true,
+     "reply": null,
+     "error": "Error running script (call to f_219bb33e7c6773035c720850383aa2ebb63d9904): @user_script:1: @user_script: 1: -OOM command not allowed when used memory > 'maxmemory'.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k1947'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "8388632",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'a'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": true,
+     "reply": "None",
+     "queue_error": "command not allowed when used memory > 'maxmemory'.",
+     "queue_errors": [
+      "command not allowed when used memory > 'maxmemory'.",
+      "command not allowed when used memory > 'maxmemory'."
+     ],
+     "exec_error": "Transaction discarded because of previous errors.",
+     "error": "Transaction discarded because of previous errors.",
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 5,
+    "EXECABORT": 1,
+    "OOM": 23
+   },
+   "commandstats": {
+    "set": {
+     "calls": 6971,
+     "usec": 5765,
+     "usec_per_call": 0.83,
+     "rejected_calls": 5,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 2,
+     "usec_per_call": 2.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 53,
+     "usec_per_call": 53.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 1
+    }
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "keys_before_commands": 7000,
+   "fill_error": null,
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": -576,
+   "used_memory_at_end": 7339312,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SET existing XX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETNX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "APPEND",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETRANGE",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR new key",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR existing",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPUSH",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "HSET",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "ZADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "XADD",
+     "refused": false,
+     "reply": "b'1797563371585-0'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PFADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETEX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MSET",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "COPY",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT STORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT read",
+     "refused": false,
+     "reply": "[b'b', b'a']",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "BITFIELD",
+     "refused": false,
+     "reply": "[0]",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EVAL writing",
+     "refused": false,
+     "reply": "b'OK'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k5516'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "7339496",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'b'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member2'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": false,
+     "reply": "[b'OK', b'OK']",
+     "queue_error": null,
+     "queue_errors": [
+      null,
+      null
+     ],
+     "exec_error": null,
+     "error": null,
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 4
+   },
+   "commandstats": {
+    "set": {
+     "calls": 7008,
+     "usec": 4837,
+     "usec_per_call": 0.69,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 0,
+     "usec_per_call": 0.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 37,
+     "usec_per_call": 37.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 2,
+     "usec_per_call": 2.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    }
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "keys_before_commands": 7000,
+   "fill_error": null,
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": -576,
+   "used_memory_at_end": 7339280,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SET existing XX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETNX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "APPEND",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETRANGE",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR new key",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR existing",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPUSH",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "HSET",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "ZADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "XADD",
+     "refused": false,
+     "reply": "b'1797563372036-0'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PFADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETEX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MSET",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "COPY",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT STORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT read",
+     "refused": false,
+     "reply": "[b'b', b'a']",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "BITFIELD",
+     "refused": false,
+     "reply": "[0]",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EVAL writing",
+     "refused": false,
+     "reply": "b'OK'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k3466'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "7339464",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'b'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": false,
+     "reply": "[b'OK', b'OK']",
+     "queue_error": null,
+     "queue_errors": [
+      null,
+      null
+     ],
+     "exec_error": null,
+     "error": null,
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 4
+   },
+   "commandstats": {
+    "set": {
+     "calls": 7008,
+     "usec": 4709,
+     "usec_per_call": 0.67,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 1,
+     "usec_per_call": 1.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 37,
+     "usec_per_call": 37.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 2,
+     "usec_per_call": 2.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    }
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "keys_before_commands": 7000,
+   "fill_error": null,
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": -560,
+   "used_memory_at_end": 7339328,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SET existing XX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETNX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "APPEND",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETRANGE",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR new key",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR existing",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPUSH",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "HSET",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "ZADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "XADD",
+     "refused": false,
+     "reply": "b'1797563372501-0'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PFADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETEX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MSET",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "COPY",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT STORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT read",
+     "refused": false,
+     "reply": "[b'b', b'a']",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "BITFIELD",
+     "refused": false,
+     "reply": "[0]",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EVAL writing",
+     "refused": false,
+     "reply": "b'OK'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k4601'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "7339512",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'b'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member2'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": false,
+     "reply": "[b'OK', b'OK']",
+     "queue_error": null,
+     "queue_errors": [
+      null,
+      null
+     ],
+     "exec_error": null,
+     "error": null,
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 4
+   },
+   "commandstats": {
+    "set": {
+     "calls": 7008,
+     "usec": 4824,
+     "usec_per_call": 0.69,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 0,
+     "usec_per_call": 0.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 38,
+     "usec_per_call": 38.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 2,
+     "usec_per_call": 2.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    }
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "keys_before_commands": 7000,
+   "fill_error": null,
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": -648,
+   "used_memory_at_end": 7339280,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SET existing XX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETNX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "APPEND",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETRANGE",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR new key",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR existing",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPUSH",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "HSET",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "ZADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "XADD",
+     "refused": false,
+     "reply": "b'1797563372896-0'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PFADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETEX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MSET",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "COPY",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT STORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT read",
+     "refused": false,
+     "reply": "[b'b', b'a']",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "BITFIELD",
+     "refused": false,
+     "reply": "[0]",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EVAL writing",
+     "refused": false,
+     "reply": "b'OK'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k5731'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "7339464",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'b'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": false,
+     "reply": "[b'OK', b'OK']",
+     "queue_error": null,
+     "queue_errors": [
+      null,
+      null
+     ],
+     "exec_error": null,
+     "error": null,
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 4
+   },
+   "commandstats": {
+    "set": {
+     "calls": 7008,
+     "usec": 5156,
+     "usec_per_call": 0.74,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 0,
+     "usec_per_call": 0.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 37,
+     "usec_per_call": 37.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 2,
+     "usec_per_call": 2.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    }
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "keys_before_commands": 7000,
+   "fill_error": null,
+   "sort_flags": [
+    "denyoom",
+    "movablekeys",
+    "write"
+   ],
+   "lowered_to": "8388608",
+   "bytes_over_ceiling_at_start": -576,
+   "used_memory_at_end": 7339280,
+   "rows": [
+    {
+     "command": "SET new key",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SET existing XX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETNX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "APPEND",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETRANGE",
+     "refused": false,
+     "reply": "1028",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR new key",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INCR existing",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPUSH",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "HSET",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "ZADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "XADD",
+     "refused": false,
+     "reply": "b'1797563373349-0'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PFADD",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SETEX",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MSET",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "COPY",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "RENAME",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SUNIONSTORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT STORE",
+     "refused": false,
+     "reply": "2",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SORT read",
+     "refused": false,
+     "reply": "[b'b', b'a']",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "BITFIELD",
+     "refused": false,
+     "reply": "[0]",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EVAL writing",
+     "refused": false,
+     "reply": "b'OK'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "GET",
+     "refused": false,
+     "reply": "None",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MGET",
+     "refused": false,
+     "reply": "[b'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXISTS",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "TTL",
+     "refused": false,
+     "reply": "600",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SCAN",
+     "refused": false,
+     "reply": "b'k6622'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "INFO",
+     "refused": false,
+     "reply": "7339464",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "EXPIRE",
+     "refused": false,
+     "reply": "False",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "PERSIST",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "LPOP",
+     "refused": false,
+     "reply": "b'b'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "SPOP",
+     "refused": false,
+     "reply": "b'member'",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "MULTI + SET +EXEC",
+     "refused": false,
+     "reply": "[b'OK', b'OK']",
+     "queue_error": null,
+     "queue_errors": [
+      null,
+      null
+     ],
+     "exec_error": null,
+     "error": null,
+     "error_class": "ResponseError"
+    },
+    {
+     "command": "CONFIG SET maxmemory",
+     "refused": false,
+     "reply": "True",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "DEL",
+     "refused": false,
+     "reply": "0",
+     "error": null,
+     "error_class": null
+    },
+    {
+     "command": "UNLINK",
+     "refused": false,
+     "reply": "1",
+     "error": null,
+     "error_class": null
+    }
+   ],
+   "errorstats": {
+    "ERR": 4
+   },
+   "commandstats": {
+    "set": {
+     "calls": 7008,
+     "usec": 5579,
+     "usec_per_call": 0.8,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "get": {
+     "calls": 1,
+     "usec": 0,
+     "usec_per_call": 0.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "incr": {},
+    "eval": {
+     "calls": 1,
+     "usec": 38,
+     "usec_per_call": 38.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    },
+    "exec": {
+     "calls": 1,
+     "usec": 3,
+     "usec_per_call": 3.0,
+     "rejected_calls": 0,
+     "failed_calls": 0
+    }
+   }
+  }
+ ],
+ "summary": {
+  "SET new key": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "SET existing XX": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "SETNX": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "APPEND": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "SETRANGE": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "INCR new key": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "INCR existing": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "LPUSH": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "HSET": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "SADD": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "ZADD": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "XADD": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "PFADD": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "SETEX": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "MSET": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "COPY": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "RENAME": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "SUNIONSTORE": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "SORT STORE": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "SORT read": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "BITFIELD": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError"
+  },
+  "EVAL writing": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "Error running script (call to f_219bb33e7c6773035c720850383aa2ebb63d9904): @user_script:1: @user_script: 1: -OOM command not allowed when used memory > 'maxmemory'.",
+   "error_class": "ResponseError"
+  },
+  "GET": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "MGET": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "EXISTS": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "TTL": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "SCAN": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "INFO": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "EXPIRE": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "PERSIST": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "LPOP": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "SPOP": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "MULTI + SET +EXEC": {
+   "refused_noeviction": true,
+   "refused_noeviction_any": true,
+   "refused_allkeys": false,
+   "error_noeviction": "Transaction discarded because of previous errors.",
+   "error_class": "ResponseError"
+  },
+  "CONFIG SET maxmemory": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "DEL": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  },
+  "UNLINK": {
+   "refused_noeviction": false,
+   "refused_noeviction_any": false,
+   "refused_allkeys": false,
+   "error_noeviction": null,
+   "error_class": null
+  }
+ },
+ "refused_list": [
+  "SET new key",
+  "SET existing XX",
+  "SETNX",
+  "APPEND",
+  "SETRANGE",
+  "INCR new key",
+  "INCR existing",
+  "LPUSH",
+  "HSET",
+  "SADD",
+  "ZADD",
+  "XADD",
+  "PFADD",
+  "SETEX",
+  "MSET",
+  "COPY",
+  "SUNIONSTORE",
+  "SORT STORE",
+  "SORT read",
+  "BITFIELD",
+  "EVAL writing",
+  "MULTI + SET +EXEC"
+ ],
+ "allowed_list": [
+  "RENAME",
+  "GET",
+  "MGET",
+  "EXISTS",
+  "TTL",
+  "SCAN",
+  "INFO",
+  "EXPIRE",
+  "PERSIST",
+  "LPOP",
+  "SPOP",
+  "CONFIG SET maxmemory",
+  "DEL",
+  "UNLINK"
+ ]
+}

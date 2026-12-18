@@ -1,0 +1,1274 @@
+{
+ "runs_each": 5,
+ "cost": {
+  "runs": [
+   {
+    "value_bytes": 64,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 931296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 1235680
+     },
+     {
+      "keys": 8000,
+      "used_memory": 1844464
+     },
+     {
+      "keys": 16000,
+      "used_memory": 3066072
+     }
+    ],
+    "bytes_per_key": 152.196,
+    "overhead_per_key": 88.196
+   },
+   {
+    "value_bytes": 64,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 931296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 1235680
+     },
+     {
+      "keys": 8000,
+      "used_memory": 1844464
+     },
+     {
+      "keys": 16000,
+      "used_memory": 3066072
+     }
+    ],
+    "bytes_per_key": 152.196,
+    "overhead_per_key": 88.196
+   },
+   {
+    "value_bytes": 64,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 931296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 1235680
+     },
+     {
+      "keys": 8000,
+      "used_memory": 1844464
+     },
+     {
+      "keys": 16000,
+      "used_memory": 3066088
+     }
+    ],
+    "bytes_per_key": 152.196,
+    "overhead_per_key": 88.196
+   },
+   {
+    "value_bytes": 64,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 931280
+     },
+     {
+      "keys": 4000,
+      "used_memory": 1235664
+     },
+     {
+      "keys": 8000,
+      "used_memory": 1844448
+     },
+     {
+      "keys": 16000,
+      "used_memory": 3066056
+     }
+    ],
+    "bytes_per_key": 152.196,
+    "overhead_per_key": 88.196
+   },
+   {
+    "value_bytes": 64,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 931312
+     },
+     {
+      "keys": 4000,
+      "used_memory": 1235696
+     },
+     {
+      "keys": 8000,
+      "used_memory": 1844480
+     },
+     {
+      "keys": 16000,
+      "used_memory": 3066088
+     }
+    ],
+    "bytes_per_key": 152.196,
+    "overhead_per_key": 88.196
+   },
+   {
+    "value_bytes": 1024,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 2851296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 5075696
+     },
+     {
+      "keys": 8000,
+      "used_memory": 9524464
+     },
+     {
+      "keys": 16000,
+      "used_memory": 18426072
+     }
+    ],
+    "bytes_per_key": 1112.2,
+    "overhead_per_key": 88.20000000000005
+   },
+   {
+    "value_bytes": 1024,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 2851296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 5075680
+     },
+     {
+      "keys": 8000,
+      "used_memory": 9524448
+     },
+     {
+      "keys": 16000,
+      "used_memory": 18426056
+     }
+    ],
+    "bytes_per_key": 1112.192,
+    "overhead_per_key": 88.19200000000001
+   },
+   {
+    "value_bytes": 1024,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 2851296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 5075696
+     },
+     {
+      "keys": 8000,
+      "used_memory": 9524464
+     },
+     {
+      "keys": 16000,
+      "used_memory": 18426072
+     }
+    ],
+    "bytes_per_key": 1112.2,
+    "overhead_per_key": 88.20000000000005
+   },
+   {
+    "value_bytes": 1024,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 2851296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 5075680
+     },
+     {
+      "keys": 8000,
+      "used_memory": 9524448
+     },
+     {
+      "keys": 16000,
+      "used_memory": 18426056
+     }
+    ],
+    "bytes_per_key": 1112.192,
+    "overhead_per_key": 88.19200000000001
+   },
+   {
+    "value_bytes": 1024,
+    "steps": [
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "marks": [
+     {
+      "keys": 2000,
+      "used_memory": 2851296
+     },
+     {
+      "keys": 4000,
+      "used_memory": 5075696
+     },
+     {
+      "keys": 8000,
+      "used_memory": 9524464
+     },
+     {
+      "keys": 16000,
+      "used_memory": 18426072
+     }
+    ],
+    "bytes_per_key": 1112.2,
+    "overhead_per_key": 88.20000000000005
+   },
+   {
+    "value_bytes": 10240,
+    "steps": [
+     500,
+     1000,
+     2000,
+     4000
+    ],
+    "marks": [
+     {
+      "keys": 500,
+      "used_memory": 5791024
+     },
+     {
+      "keys": 1000,
+      "used_memory": 10955136
+     },
+     {
+      "keys": 2000,
+      "used_memory": 21283344
+     },
+     {
+      "keys": 4000,
+      "used_memory": 41939728
+     }
+    ],
+    "bytes_per_key": 10328.208,
+    "overhead_per_key": 88.20800000000054
+   },
+   {
+    "value_bytes": 10240,
+    "steps": [
+     500,
+     1000,
+     2000,
+     4000
+    ],
+    "marks": [
+     {
+      "keys": 500,
+      "used_memory": 5791024
+     },
+     {
+      "keys": 1000,
+      "used_memory": 10955120
+     },
+     {
+      "keys": 2000,
+      "used_memory": 21283328
+     },
+     {
+      "keys": 4000,
+      "used_memory": 41939712
+     }
+    ],
+    "bytes_per_key": 10328.192,
+    "overhead_per_key": 88.1919999999991
+   },
+   {
+    "value_bytes": 10240,
+    "steps": [
+     500,
+     1000,
+     2000,
+     4000
+    ],
+    "marks": [
+     {
+      "keys": 500,
+      "used_memory": 5791008
+     },
+     {
+      "keys": 1000,
+      "used_memory": 10955120
+     },
+     {
+      "keys": 2000,
+      "used_memory": 21283328
+     },
+     {
+      "keys": 4000,
+      "used_memory": 41939712
+     }
+    ],
+    "bytes_per_key": 10328.208,
+    "overhead_per_key": 88.20800000000054
+   },
+   {
+    "value_bytes": 10240,
+    "steps": [
+     500,
+     1000,
+     2000,
+     4000
+    ],
+    "marks": [
+     {
+      "keys": 500,
+      "used_memory": 5791024
+     },
+     {
+      "keys": 1000,
+      "used_memory": 10955120
+     },
+     {
+      "keys": 2000,
+      "used_memory": 21283328
+     },
+     {
+      "keys": 4000,
+      "used_memory": 41939712
+     }
+    ],
+    "bytes_per_key": 10328.192,
+    "overhead_per_key": 88.1919999999991
+   },
+   {
+    "value_bytes": 10240,
+    "steps": [
+     500,
+     1000,
+     2000,
+     4000
+    ],
+    "marks": [
+     {
+      "keys": 500,
+      "used_memory": 5791024
+     },
+     {
+      "keys": 1000,
+      "used_memory": 10955136
+     },
+     {
+      "keys": 2000,
+      "used_memory": 21283328
+     },
+     {
+      "keys": 4000,
+      "used_memory": 41939712
+     }
+    ],
+    "bytes_per_key": 10328.192,
+    "overhead_per_key": 88.1919999999991
+   }
+  ],
+  "summary": {
+   "64": {
+    "bytes_per_key": {
+     "median": 152.196,
+     "min": 152.196,
+     "max": 152.196
+    },
+    "overhead_per_key": {
+     "median": 88.196,
+     "min": 88.196,
+     "max": 88.196
+    }
+   },
+   "1024": {
+    "bytes_per_key": {
+     "median": 1112.2,
+     "min": 1112.192,
+     "max": 1112.2
+    },
+    "overhead_per_key": {
+     "median": 88.20000000000005,
+     "min": 88.19200000000001,
+     "max": 88.20000000000005
+    }
+   },
+   "10240": {
+    "bytes_per_key": {
+     "median": 10328.192,
+     "min": 10328.192,
+     "max": 10328.208
+    },
+    "overhead_per_key": {
+     "median": 88.1919999999991,
+     "min": 88.1919999999991,
+     "max": 88.20800000000054
+    }
+   }
+  }
+ },
+ "floor": {
+  "runs": [
+   {
+    "maxmemory": 1048576,
+    "startup_bytes": 576560,
+    "used_memory_before_keys": 627016,
+    "keys_written": 378,
+    "used_memory_at_refusal": 1048528,
+    "dataset_at_refusal": 452752,
+    "overhead_at_refusal": 595776,
+    "dataset_share_pct": 43.18,
+    "startup_share_pct": 54.99,
+    "overhead_share_pct": 56.82,
+    "baseline_bytes": 50456,
+    "key_table_overhead_bytes": 19216,
+    "dataset_perc_reported": "95.93%",
+    "allocator_allocated": 576560,
+    "allocator_active": 4401152,
+    "allocator_resident": 4401152,
+    "mem_fragmentation_ratio": 7.69
+   },
+   {
+    "maxmemory": 1048576,
+    "startup_bytes": 576560,
+    "used_memory_before_keys": 627016,
+    "keys_written": 378,
+    "used_memory_at_refusal": 1048528,
+    "dataset_at_refusal": 452752,
+    "overhead_at_refusal": 595776,
+    "dataset_share_pct": 43.18,
+    "startup_share_pct": 54.99,
+    "overhead_share_pct": 56.82,
+    "baseline_bytes": 50456,
+    "key_table_overhead_bytes": 19216,
+    "dataset_perc_reported": "95.93%",
+    "allocator_allocated": 576560,
+    "allocator_active": 4261888,
+    "allocator_resident": 4261888,
+    "mem_fragmentation_ratio": 7.45
+   },
+   {
+    "maxmemory": 1048576,
+    "startup_bytes": 576560,
+    "used_memory_before_keys": 627016,
+    "keys_written": 378,
+    "used_memory_at_refusal": 1048528,
+    "dataset_at_refusal": 452752,
+    "overhead_at_refusal": 595776,
+    "dataset_share_pct": 43.18,
+    "startup_share_pct": 54.99,
+    "overhead_share_pct": 56.82,
+    "baseline_bytes": 50456,
+    "key_table_overhead_bytes": 19216,
+    "dataset_perc_reported": "95.93%",
+    "allocator_allocated": 576560,
+    "allocator_active": 4343808,
+    "allocator_resident": 4343808,
+    "mem_fragmentation_ratio": 7.59
+   },
+   {
+    "maxmemory": 1048576,
+    "startup_bytes": 576560,
+    "used_memory_before_keys": 627016,
+    "keys_written": 378,
+    "used_memory_at_refusal": 1048528,
+    "dataset_at_refusal": 452752,
+    "overhead_at_refusal": 595776,
+    "dataset_share_pct": 43.18,
+    "startup_share_pct": 54.99,
+    "overhead_share_pct": 56.82,
+    "baseline_bytes": 50456,
+    "key_table_overhead_bytes": 19216,
+    "dataset_perc_reported": "95.93%",
+    "allocator_allocated": 576560,
+    "allocator_active": 4212736,
+    "allocator_resident": 4212736,
+    "mem_fragmentation_ratio": 7.36
+   },
+   {
+    "maxmemory": 1048576,
+    "startup_bytes": 576560,
+    "used_memory_before_keys": 627016,
+    "keys_written": 378,
+    "used_memory_at_refusal": 1048528,
+    "dataset_at_refusal": 452752,
+    "overhead_at_refusal": 595776,
+    "dataset_share_pct": 43.18,
+    "startup_share_pct": 54.99,
+    "overhead_share_pct": 56.82,
+    "baseline_bytes": 50456,
+    "key_table_overhead_bytes": 19216,
+    "dataset_perc_reported": "95.93%",
+    "allocator_allocated": 576560,
+    "allocator_active": 4388864,
+    "allocator_resident": 4388864,
+    "mem_fragmentation_ratio": 7.67
+   }
+  ],
+  "summary": {
+   "maxmemory": 1048576,
+   "startup_bytes": 576560,
+   "keys_written": {
+    "median": 378,
+    "min": 378,
+    "max": 378
+   },
+   "dataset_at_refusal": {
+    "median": 452752,
+    "min": 452752,
+    "max": 452752
+   },
+   "dataset_share_pct": {
+    "median": 43.18,
+    "min": 43.18,
+    "max": 43.18
+   },
+   "startup_share_pct": {
+    "median": 54.99,
+    "min": 54.99,
+    "max": 54.99
+   }
+  }
+ },
+ "shrink": {
+  "runs": [
+   {
+    "policy": "noeviction",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316528,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": 3122224,
+    "write_refused": true,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "used_memory_after_write": 7316624,
+    "evicted_keys": 0,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "noeviction",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316528,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": 3122224,
+    "write_refused": true,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "used_memory_after_write": 7316624,
+    "evicted_keys": 0,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "noeviction",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316528,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": 3122224,
+    "write_refused": true,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "used_memory_after_write": 7316624,
+    "evicted_keys": 0,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "noeviction",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316528,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": 3122224,
+    "write_refused": true,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "used_memory_after_write": 7316624,
+    "evicted_keys": 0,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "noeviction",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316528,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": 3122224,
+    "write_refused": true,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "used_memory_after_write": 7316624,
+    "evicted_keys": 0,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "allkeys-lru",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316560,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": -904,
+    "write_refused": false,
+    "error": null,
+    "used_memory_after_write": 4193328,
+    "evicted_keys": 2830,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "allkeys-lru",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316544,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": -904,
+    "write_refused": false,
+    "error": null,
+    "used_memory_after_write": 4193328,
+    "evicted_keys": 2830,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "allkeys-lru",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316544,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": -904,
+    "write_refused": false,
+    "error": null,
+    "used_memory_after_write": 4193328,
+    "evicted_keys": 2830,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "allkeys-lru",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316560,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": -904,
+    "write_refused": false,
+    "error": null,
+    "used_memory_after_write": 4193328,
+    "evicted_keys": 2830,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   },
+   {
+    "policy": "allkeys-lru",
+    "keys": 6000,
+    "used_memory_before_lowering": 7316560,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": -904,
+    "write_refused": false,
+    "error": null,
+    "used_memory_after_write": 4193328,
+    "evicted_keys": 2830,
+    "write_allowed_after_raise": true,
+    "raise_error": null
+   }
+  ],
+  "summary": {
+   "noeviction": {
+    "keys": 6000,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": {
+     "median": 3122224,
+     "min": 3122224,
+     "max": 3122224
+    },
+    "write_refused": true,
+    "error": "command not allowed when used memory > 'maxmemory'.",
+    "evicted_keys": {
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "write_allowed_after_raise": true
+   },
+   "allkeys-lru": {
+    "keys": 6000,
+    "maxmemory_after_lowering": 4194304,
+    "used_memory_over_new_ceiling": {
+     "median": -904,
+     "min": -904,
+     "max": -904
+    },
+    "write_refused": false,
+    "error": null,
+    "evicted_keys": {
+     "median": 2830,
+     "min": 2830,
+     "max": 2830
+    },
+    "write_allowed_after_raise": true
+   }
+  }
+ },
+ "rss": {
+  "runs": [
+   {
+    "keys_written": 6971,
+    "used_memory_start": 627016,
+    "rss_start": 4243456,
+    "used_memory_at_refusal": 8388640,
+    "rss_at_refusal": 12107776,
+    "fragmentation_at_refusal": 1.47,
+    "used_memory_after_flush": 627112,
+    "rss_after_flush": 12107776,
+    "fragmentation_after_flush": 1.47,
+    "fragmentation_bytes_after_flush": 3881584,
+    "allocator_allocated_after_flush": 8226192,
+    "ratio_rss_over_live_used_after_flush": 19.31,
+    "used_memory_settled": 627112,
+    "rss_settled": 12107776,
+    "fragmentation_settled": 19.31,
+    "fragmentation_bytes_settled": 11480752,
+    "allocator_allocated_settled": 627024,
+    "ratio_rss_over_live_used_settled": 19.31,
+    "dbsize_after_flush": 0,
+    "raw": {
+     "at_refusal": {
+      "used_memory": 8388640,
+      "used_memory_rss": 12107776,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 937984,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 7450656,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.47,
+      "mem_fragmentation_bytes": 3881584,
+      "allocator_allocated": 8226192,
+      "allocator_active": 12077056,
+      "allocator_resident": 12077056,
+      "allocator_frag_ratio": 1.47,
+      "allocator_frag_bytes": 3850864,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_flush": {
+      "used_memory": 627112,
+      "used_memory_rss": 12107776,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.47,
+      "mem_fragmentation_bytes": 3881584,
+      "allocator_allocated": 8226192,
+      "allocator_active": 12077056,
+      "allocator_resident": 12077056,
+      "allocator_frag_ratio": 1.47,
+      "allocator_frag_bytes": 3850864,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 627112,
+      "used_memory_rss": 12107776,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 19.31,
+      "mem_fragmentation_bytes": 11480752,
+      "allocator_allocated": 627024,
+      "allocator_active": 12077056,
+      "allocator_resident": 12077056,
+      "allocator_frag_ratio": 19.26,
+      "allocator_frag_bytes": 11450032,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "keys_written": 6971,
+    "used_memory_start": 627016,
+    "rss_start": 4173824,
+    "used_memory_at_refusal": 8388640,
+    "rss_at_refusal": 11513856,
+    "fragmentation_at_refusal": 1.47,
+    "used_memory_after_flush": 627112,
+    "rss_after_flush": 11513856,
+    "fragmentation_after_flush": 1.47,
+    "fragmentation_bytes_after_flush": 3695040,
+    "allocator_allocated_after_flush": 7818816,
+    "ratio_rss_over_live_used_after_flush": 18.36,
+    "used_memory_settled": 627112,
+    "rss_settled": 12169216,
+    "fragmentation_settled": 19.41,
+    "fragmentation_bytes_settled": 11542192,
+    "allocator_allocated_settled": 627024,
+    "ratio_rss_over_live_used_settled": 19.41,
+    "dbsize_after_flush": 0,
+    "raw": {
+     "at_refusal": {
+      "used_memory": 8388640,
+      "used_memory_rss": 11513856,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 937984,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 7450656,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.47,
+      "mem_fragmentation_bytes": 3695040,
+      "allocator_allocated": 7818816,
+      "allocator_active": 11483136,
+      "allocator_resident": 11483136,
+      "allocator_frag_ratio": 1.47,
+      "allocator_frag_bytes": 3664320,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_flush": {
+      "used_memory": 627112,
+      "used_memory_rss": 11513856,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.47,
+      "mem_fragmentation_bytes": 3695040,
+      "allocator_allocated": 7818816,
+      "allocator_active": 11483136,
+      "allocator_resident": 11483136,
+      "allocator_frag_ratio": 1.47,
+      "allocator_frag_bytes": 3664320,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 627112,
+      "used_memory_rss": 12169216,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 19.41,
+      "mem_fragmentation_bytes": 11542192,
+      "allocator_allocated": 627024,
+      "allocator_active": 12138496,
+      "allocator_resident": 12138496,
+      "allocator_frag_ratio": 19.36,
+      "allocator_frag_bytes": 11511472,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "keys_written": 6971,
+    "used_memory_start": 627016,
+    "rss_start": 4374528,
+    "used_memory_at_refusal": 8388656,
+    "rss_at_refusal": 12369920,
+    "fragmentation_at_refusal": 1.48,
+    "used_memory_after_flush": 627112,
+    "rss_after_flush": 12369920,
+    "fragmentation_after_flush": 1.48,
+    "fragmentation_bytes_after_flush": 3988048,
+    "allocator_allocated_after_flush": 8381872,
+    "ratio_rss_over_live_used_after_flush": 19.73,
+    "used_memory_settled": 627112,
+    "rss_settled": 12369920,
+    "fragmentation_settled": 19.73,
+    "fragmentation_bytes_settled": 11742896,
+    "allocator_allocated_settled": 627024,
+    "ratio_rss_over_live_used_settled": 19.73,
+    "dbsize_after_flush": 0,
+    "raw": {
+     "at_refusal": {
+      "used_memory": 8388656,
+      "used_memory_rss": 12369920,
+      "used_memory_peak": 8388656,
+      "used_memory_overhead": 937984,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 7450672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.48,
+      "mem_fragmentation_bytes": 3988048,
+      "allocator_allocated": 8381872,
+      "allocator_active": 12339200,
+      "allocator_resident": 12339200,
+      "allocator_frag_ratio": 1.47,
+      "allocator_frag_bytes": 3957328,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_flush": {
+      "used_memory": 627112,
+      "used_memory_rss": 12369920,
+      "used_memory_peak": 8388656,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.48,
+      "mem_fragmentation_bytes": 3988048,
+      "allocator_allocated": 8381872,
+      "allocator_active": 12339200,
+      "allocator_resident": 12339200,
+      "allocator_frag_ratio": 1.47,
+      "allocator_frag_bytes": 3957328,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 627112,
+      "used_memory_rss": 12369920,
+      "used_memory_peak": 8388656,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 19.73,
+      "mem_fragmentation_bytes": 11742896,
+      "allocator_allocated": 627024,
+      "allocator_active": 12339200,
+      "allocator_resident": 12339200,
+      "allocator_frag_ratio": 19.68,
+      "allocator_frag_bytes": 11712176,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "keys_written": 6971,
+    "used_memory_start": 627016,
+    "rss_start": 4304896,
+    "used_memory_at_refusal": 8388656,
+    "rss_at_refusal": 9547776,
+    "fragmentation_at_refusal": 1.68,
+    "used_memory_after_flush": 627112,
+    "rss_after_flush": 12300288,
+    "fragmentation_after_flush": 19.62,
+    "fragmentation_bytes_after_flush": 11673240,
+    "allocator_allocated_after_flush": 627048,
+    "ratio_rss_over_live_used_after_flush": 19.61,
+    "used_memory_settled": 627112,
+    "rss_settled": 12300288,
+    "fragmentation_settled": 19.62,
+    "fragmentation_bytes_settled": 11673264,
+    "allocator_allocated_settled": 627024,
+    "ratio_rss_over_live_used_settled": 19.61,
+    "dbsize_after_flush": 0,
+    "raw": {
+     "at_refusal": {
+      "used_memory": 8388656,
+      "used_memory_rss": 9547776,
+      "used_memory_peak": 8388656,
+      "used_memory_overhead": 937984,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 7450672,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.68,
+      "mem_fragmentation_bytes": 3854488,
+      "allocator_allocated": 5693288,
+      "allocator_active": 9517056,
+      "allocator_resident": 9517056,
+      "allocator_frag_ratio": 1.67,
+      "allocator_frag_bytes": 3823768,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_flush": {
+      "used_memory": 627112,
+      "used_memory_rss": 12300288,
+      "used_memory_peak": 8388656,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 19.62,
+      "mem_fragmentation_bytes": 11673240,
+      "allocator_allocated": 627048,
+      "allocator_active": 12269568,
+      "allocator_resident": 12269568,
+      "allocator_frag_ratio": 19.57,
+      "allocator_frag_bytes": 11642520,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 627112,
+      "used_memory_rss": 12300288,
+      "used_memory_peak": 8388656,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 19.62,
+      "mem_fragmentation_bytes": 11673264,
+      "allocator_allocated": 627024,
+      "allocator_active": 12269568,
+      "allocator_resident": 12269568,
+      "allocator_frag_ratio": 19.57,
+      "allocator_frag_bytes": 11642544,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   },
+   {
+    "keys_written": 6971,
+    "used_memory_start": 627016,
+    "rss_start": 4304896,
+    "used_memory_at_refusal": 8388640,
+    "rss_at_refusal": 11382784,
+    "fragmentation_at_refusal": 1.51,
+    "used_memory_after_flush": 627112,
+    "rss_after_flush": 11382784,
+    "fragmentation_after_flush": 1.51,
+    "fragmentation_bytes_after_flush": 3820096,
+    "allocator_allocated_after_flush": 7562688,
+    "ratio_rss_over_live_used_after_flush": 18.15,
+    "used_memory_settled": 627112,
+    "rss_settled": 12300288,
+    "fragmentation_settled": 19.62,
+    "fragmentation_bytes_settled": 11673264,
+    "allocator_allocated_settled": 627024,
+    "ratio_rss_over_live_used_settled": 19.61,
+    "dbsize_after_flush": 0,
+    "raw": {
+     "at_refusal": {
+      "used_memory": 8388640,
+      "used_memory_rss": 11382784,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 937984,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 7450656,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.51,
+      "mem_fragmentation_bytes": 3820096,
+      "allocator_allocated": 7562688,
+      "allocator_active": 11352064,
+      "allocator_resident": 11352064,
+      "allocator_frag_ratio": 1.5,
+      "allocator_frag_bytes": 3789376,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "after_flush": {
+      "used_memory": 627112,
+      "used_memory_rss": 11382784,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 1.51,
+      "mem_fragmentation_bytes": 3820096,
+      "allocator_allocated": 7562688,
+      "allocator_active": 11352064,
+      "allocator_resident": 11352064,
+      "allocator_frag_ratio": 1.5,
+      "allocator_frag_bytes": 3789376,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     },
+     "settled": {
+      "used_memory": 627112,
+      "used_memory_rss": 12300288,
+      "used_memory_peak": 8388640,
+      "used_memory_overhead": 593608,
+      "used_memory_startup": 576560,
+      "used_memory_dataset": 33504,
+      "maxmemory": 8388608,
+      "mem_fragmentation_ratio": 19.62,
+      "mem_fragmentation_bytes": 11673264,
+      "allocator_allocated": 627024,
+      "allocator_active": 12269568,
+      "allocator_resident": 12269568,
+      "allocator_frag_ratio": 19.57,
+      "allocator_frag_bytes": 11642544,
+      "allocator_rss_ratio": 1.0,
+      "rss_overhead_ratio": 1.0,
+      "rss_overhead_bytes": 30720,
+      "mem_not_counted_for_evict": 0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "keys_written": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "used_memory_at_refusal": {
+    "median": 8388640,
+    "min": 8388640,
+    "max": 8388656
+   },
+   "rss_at_refusal": {
+    "median": 11513856,
+    "min": 9547776,
+    "max": 12369920
+   },
+   "fragmentation_at_refusal": {
+    "median": 1.48,
+    "min": 1.47,
+    "max": 1.68
+   },
+   "used_memory_after_flush": {
+    "median": 627112,
+    "min": 627112,
+    "max": 627112
+   },
+   "rss_after_flush": {
+    "median": 12107776,
+    "min": 11382784,
+    "max": 12369920
+   },
+   "fragmentation_after_flush": {
+    "median": 1.48,
+    "min": 1.47,
+    "max": 19.62
+   },
+   "fragmentation_bytes_after_flush": {
+    "median": 3881584,
+    "min": 3695040,
+    "max": 11673240
+   },
+   "allocator_allocated_after_flush": {
+    "median": 7818816,
+    "min": 627048,
+    "max": 8381872
+   },
+   "ratio_rss_over_live_used_after_flush": {
+    "median": 19.31,
+    "min": 18.15,
+    "max": 19.73
+   },
+   "used_memory_settled": {
+    "median": 627112,
+    "min": 627112,
+    "max": 627112
+   },
+   "rss_settled": {
+    "median": 12300288,
+    "min": 12107776,
+    "max": 12369920
+   },
+   "fragmentation_settled": {
+    "median": 19.62,
+    "min": 19.31,
+    "max": 19.73
+   },
+   "fragmentation_bytes_settled": {
+    "median": 11673264,
+    "min": 11480752,
+    "max": 11742896
+   },
+   "allocator_allocated_settled": {
+    "median": 627024,
+    "min": 627024,
+    "max": 627024
+   },
+   "ratio_rss_over_live_used_settled": {
+    "median": 19.61,
+    "min": 19.31,
+    "max": 19.73
+   }
+  }
+ }
+}

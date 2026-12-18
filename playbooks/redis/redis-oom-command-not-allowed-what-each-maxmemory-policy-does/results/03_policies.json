@@ -1,0 +1,1159 @@
+{
+ "runs_each": 5,
+ "maxmemory": "8mb",
+ "value_bytes": 1024,
+ "writes_attempted": 15000,
+ "runs": [
+  {
+   "policy": "noeviction",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 3406,
+    "usec_per_call": 0.49,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "noeviction",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 3438,
+    "usec_per_call": 0.49,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "noeviction",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2214,
+    "usec_per_call": 0.32,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "noeviction",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2222,
+    "usec_per_call": 0.32,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "noeviction",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2521,
+    "usec_per_call": 0.36,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388592,
+   "used_memory_peak": 8388592,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 3607,
+    "usec_per_call": 0.24,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388576,
+   "used_memory_peak": 8388592,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4193,
+    "usec_per_call": 0.28,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388576,
+   "used_memory_peak": 8388592,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4095,
+    "usec_per_call": 0.27,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388560,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4034,
+    "usec_per_call": 0.27,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lru",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388576,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 3099,
+    "usec_per_call": 0.21,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lfu",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388576,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4580,
+    "usec_per_call": 0.31,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lfu",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388576,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4000,
+    "usec_per_call": 0.27,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lfu",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388576,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4572,
+    "usec_per_call": 0.3,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lfu",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388576,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 3243,
+    "usec_per_call": 0.22,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-lfu",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388592,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4004,
+    "usec_per_call": 0.27,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-random",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388576,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 3893,
+    "usec_per_call": 0.26,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-random",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388576,
+   "used_memory_peak": 8388592,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4139,
+    "usec_per_call": 0.28,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-random",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388576,
+   "used_memory_peak": 8388592,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4680,
+    "usec_per_call": 0.31,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-random",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388576,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4629,
+    "usec_per_call": 0.31,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "allkeys-random",
+   "accepted_writes": 15000,
+   "first_error": null,
+   "error_class": null,
+   "stored_keys": 6971,
+   "evicted_keys": 8029,
+   "used_memory": 8388560,
+   "used_memory_peak": 8388592,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4
+   },
+   "set_commandstats": {
+    "calls": 15000,
+    "usec": 4582,
+    "usec_per_call": 0.31,
+    "rejected_calls": 0,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lru",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2656,
+    "usec_per_call": 0.38,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lru",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 1973,
+    "usec_per_call": 0.28,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lru",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 1908,
+    "usec_per_call": 0.27,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lru",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2840,
+    "usec_per_call": 0.41,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lru",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2170,
+    "usec_per_call": 0.31,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lfu",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2146,
+    "usec_per_call": 0.31,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lfu",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2068,
+    "usec_per_call": 0.3,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lfu",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388656,
+   "used_memory_peak": 8388656,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2105,
+    "usec_per_call": 0.3,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lfu",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2467,
+    "usec_per_call": 0.35,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-lfu",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2988,
+    "usec_per_call": 0.43,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-random",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 1945,
+    "usec_per_call": 0.28,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-random",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 1958,
+    "usec_per_call": 0.28,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-random",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2249,
+    "usec_per_call": 0.32,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-random",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2256,
+    "usec_per_call": 0.32,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-random",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2625,
+    "usec_per_call": 0.38,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-ttl",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388688,
+   "used_memory_peak": 8388688,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2943,
+    "usec_per_call": 0.42,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-ttl",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388656,
+   "used_memory_peak": 8388656,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2226,
+    "usec_per_call": 0.32,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-ttl",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 1960,
+    "usec_per_call": 0.28,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-ttl",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2860,
+    "usec_per_call": 0.41,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  },
+  {
+   "policy": "volatile-ttl",
+   "accepted_writes": 6971,
+   "first_error": "command not allowed when used memory > 'maxmemory'.",
+   "error_class": "OutOfMemoryError",
+   "stored_keys": 6971,
+   "evicted_keys": 0,
+   "used_memory": 8388672,
+   "used_memory_peak": 8388672,
+   "dataset_share_pct": 88.82,
+   "errorstats": {
+    "ERR": 4,
+    "OOM": 1
+   },
+   "set_commandstats": {
+    "calls": 6971,
+    "usec": 2856,
+    "usec_per_call": 0.41,
+    "rejected_calls": 1,
+    "failed_calls": 0
+   }
+  }
+ ],
+ "summary": {
+  "noeviction": {
+   "accepted_writes": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "refused": true,
+   "error_class": "OutOfMemoryError",
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388688,
+    "min": 8388672,
+    "max": 8388688
+   },
+   "used_memory_peak": {
+    "median": 8388688,
+    "min": 8388672,
+    "max": 8388688
+   }
+  },
+  "allkeys-lru": {
+   "accepted_writes": {
+    "median": 15000,
+    "min": 15000,
+    "max": 15000
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 8029,
+    "min": 8029,
+    "max": 8029
+   },
+   "refused": false,
+   "error_class": null,
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388576,
+    "min": 8388560,
+    "max": 8388592
+   },
+   "used_memory_peak": {
+    "median": 8388592,
+    "min": 8388560,
+    "max": 8388592
+   }
+  },
+  "allkeys-lfu": {
+   "accepted_writes": {
+    "median": 15000,
+    "min": 15000,
+    "max": 15000
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 8029,
+    "min": 8029,
+    "max": 8029
+   },
+   "refused": false,
+   "error_class": null,
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388560,
+    "min": 8388560,
+    "max": 8388560
+   },
+   "used_memory_peak": {
+    "median": 8388576,
+    "min": 8388576,
+    "max": 8388592
+   }
+  },
+  "allkeys-random": {
+   "accepted_writes": {
+    "median": 15000,
+    "min": 15000,
+    "max": 15000
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 8029,
+    "min": 8029,
+    "max": 8029
+   },
+   "refused": false,
+   "error_class": null,
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388560,
+    "min": 8388560,
+    "max": 8388576
+   },
+   "used_memory_peak": {
+    "median": 8388592,
+    "min": 8388576,
+    "max": 8388592
+   }
+  },
+  "volatile-lru": {
+   "accepted_writes": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "refused": true,
+   "error_class": "OutOfMemoryError",
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388688,
+    "min": 8388672,
+    "max": 8388688
+   },
+   "used_memory_peak": {
+    "median": 8388688,
+    "min": 8388672,
+    "max": 8388688
+   }
+  },
+  "volatile-lfu": {
+   "accepted_writes": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "refused": true,
+   "error_class": "OutOfMemoryError",
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388672,
+    "min": 8388656,
+    "max": 8388688
+   },
+   "used_memory_peak": {
+    "median": 8388672,
+    "min": 8388656,
+    "max": 8388688
+   }
+  },
+  "volatile-random": {
+   "accepted_writes": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "refused": true,
+   "error_class": "OutOfMemoryError",
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388688,
+    "min": 8388672,
+    "max": 8388688
+   },
+   "used_memory_peak": {
+    "median": 8388688,
+    "min": 8388672,
+    "max": 8388688
+   }
+  },
+  "volatile-ttl": {
+   "accepted_writes": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "stored_keys": {
+    "median": 6971,
+    "min": 6971,
+    "max": 6971
+   },
+   "evicted_keys": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "refused": true,
+   "error_class": "OutOfMemoryError",
+   "dataset_share_pct": {
+    "median": 88.82,
+    "min": 88.82,
+    "max": 88.82
+   },
+   "used_memory": {
+    "median": 8388672,
+    "min": 8388656,
+    "max": 8388688
+   },
+   "used_memory_peak": {
+    "median": 8388672,
+    "min": 8388656,
+    "max": 8388688
+   }
+  }
+ },
+ "refusing_policies": [
+  "noeviction",
+  "volatile-lru",
+  "volatile-lfu",
+  "volatile-random",
+  "volatile-ttl"
+ ],
+ "evicting_policies": [
+  "allkeys-lru",
+  "allkeys-lfu",
+  "allkeys-random"
+ ]
+}

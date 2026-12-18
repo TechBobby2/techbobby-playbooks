@@ -1,0 +1,14 @@
+slug: redis-oom-command-not-allowed-what-each-maxmemory-policy-does
+category: redis
+article_url: https://techbobby.com/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/
+date: 2026-12-18
+python: "3.12"
+tests_count: 116
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118-guest-1.2
+  cpus: 4
+  redis: 6.2.14
+  redis_py: 8.1.0

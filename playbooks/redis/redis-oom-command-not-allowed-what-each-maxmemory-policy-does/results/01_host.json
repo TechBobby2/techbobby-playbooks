@@ -1,0 +1,120 @@
+{
+ "runs_each": 5,
+ "config_runs": 1,
+ "host": {
+  "kernel": "6.12.118-guest-1.2",
+  "machine": "x86_64",
+  "os_release": "Linux-6.12.118-guest-1.2-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "redis_py": "8.1.0",
+  "cpus": 4
+ },
+ "server": {
+  "redis_version": "6.2.14",
+  "redis_git_sha1": 40305114,
+  "mode": "standalone",
+  "arch_bits": 64,
+  "os": "Linux 6.12.118-guest-1.2 x86_64",
+  "process_id": 6,
+  "executable": "vendor/pkg/redislite/bin/redis-server",
+  "binary_bytes": 6744216
+ },
+ "config": {
+  "maxmemory_at_start": "0",
+  "maxmemory_policy_at_start": "noeviction",
+  "maxmemory_samples": "5",
+  "replica_ignore_maxmemory": "yes",
+  "maxmemory_clients": {},
+  "appendonly": "no",
+  "save": ""
+ },
+ "policy_acceptance": {
+  "noeviction": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "allkeys-lru": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "allkeys-lfu": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "allkeys-random": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "volatile-lru": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "volatile-lfu": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "volatile-random": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "volatile-ttl": {
+   "accepted": true,
+   "message": "OK"
+  },
+  "allkeys-lrm": {
+   "accepted": false,
+   "message": "Invalid argument 'allkeys-lrm' for CONFIG SET 'maxmemory-policy' - argument must be one of the following: volatile-lru, volatile-lfu, volatile-random, volatile-ttl, allkeys-lru, allkeys-lfu, allkeys-random, noeviction"
+  },
+  "volatile-lrm": {
+   "accepted": false,
+   "message": "Invalid argument 'volatile-lrm' for CONFIG SET 'maxmemory-policy' - argument must be one of the following: volatile-lru, volatile-lfu, volatile-random, volatile-ttl, allkeys-lru, allkeys-lfu, allkeys-random, noeviction"
+  }
+ },
+ "policies_accepted": [
+  "noeviction",
+  "allkeys-lru",
+  "allkeys-lfu",
+  "allkeys-random",
+  "volatile-lru",
+  "volatile-lfu",
+  "volatile-random",
+  "volatile-ttl"
+ ],
+ "policies_in_docs": [
+  "noeviction",
+  "allkeys-lru",
+  "allkeys-lfu",
+  "allkeys-random",
+  "volatile-lru",
+  "volatile-lfu",
+  "volatile-random",
+  "volatile-ttl",
+  "allkeys-lrm",
+  "volatile-lrm"
+ ],
+ "policies_rejected": [
+  "allkeys-lrm",
+  "volatile-lrm"
+ ],
+ "policy_rejection_message": "Invalid argument 'allkeys-lrm' for CONFIG SET 'maxmemory-policy' - argument must be one of the following: volatile-lru, volatile-lfu, volatile-random, volatile-ttl, allkeys-lru, allkeys-lfu, allkeys-random, noeviction",
+ "memory_at_start": {
+  "used_memory": 626824,
+  "used_memory_human": "612.13K",
+  "used_memory_dataset": 50456,
+  "used_memory_dataset_perc": "100.00%",
+  "used_memory_overhead": 576368,
+  "used_memory_startup": 576368,
+  "used_memory_peak": 643312,
+  "maxmemory": 0,
+  "maxmemory_policy": "noeviction",
+  "mem_allocator": "libc",
+  "used_memory_rss": 4198400,
+  "mem_fragmentation_ratio": 7.28,
+  "mem_not_counted_for_evict": 0,
+  "allocator_frag_ratio": 7.23,
+  "total_system_memory": 4120367104
+ },
+ "errorstats_at_start": {
+  "ERR": 6
+ }
+}
