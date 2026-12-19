@@ -1,0 +1,14 @@
+slug: postgresql-deadlock-detected-deadlock-timeout-picks-the-victim
+category: data
+article_url: https://techbobby.com/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/
+date: 2026-12-19
+python: "3.12"
+tests_count: 74
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118-guest-1.2
+  cpus: 4
+  postgresql: 16.2
+  asyncpg: 0.32.0
