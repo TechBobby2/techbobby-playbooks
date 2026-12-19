@@ -9,9 +9,10 @@ lock probe.
 
 - **PostgreSQL reports a deadlock when its detector runs, not when the cycle forms.** On
   PostgreSQL 16.2 the blocked backend whose `deadlock_timeout` check comes due first is aborted
-  with SQLSTATE `40P01`, `deadlock detected`. In the opposite-order cell that was 1,000.8 ms
-  (1,000.7 to 1,016.4) after the first wait began, 100 ms after the second session closed the
-  cycle: the setting is a sampling interval, not a deadline.
+  with SQLSTATE `40P01`, `deadlock detected`. In the opposite-order cell the abort came
+  1,000.8 ms (1,000.7 to 1,016.4) after the first wait began, 900.5 ms after the second
+  session closed the cycle (100 ms into the wait): the setting is a sampling interval, not a
+  deadline.
 - **The waiter whose check fires first is the usual victim.** The session that started waiting
   first was aborted in 5 of 5 runs; with both waits sent together either side won (b 4, a 1 in
   5 runs; a 13, b 17 in a 30-run sample at 1,000.7 ms median). With a 50 ms setting and the
@@ -112,15 +113,16 @@ waiting lines in 5 runs. With it on, the still-waiting line arrived at 1,000.1 m
   a transaction, rolls back after every failure and before a `BaseException` leaves the
   function, and retries only `Exception` on 40P01/40001 (and the timeouts when asked).
 
-    $ python3 -c "import sys; sys.path.insert(0, 'sandbox'); import lockguard as lg
-    class E(Exception):
-        def __init__(self, message, sqlstate): super().__init__(message); self.sqlstate = sqlstate
-    for state, message in (('40P01', 'deadlock detected'),
-                           ('55P03', 'canceling statement due to lock timeout')):
-        print(lg.classify(E(message, state)).kind, lg.classify(E(message, state)).retry)"
-
-    deadlock True
-    lock_timeout False
+```
+$ python3 -c "import sys; sys.path.insert(0, 'sandbox'); import lockguard as lg
+class E(Exception):
+    def __init__(self, message, sqlstate): super().__init__(message); self.sqlstate = sqlstate
+for state, message in (('40P01', 'deadlock detected'),
+                       ('55P03', 'canceling statement due to lock timeout')):
+    print(lg.classify(E(message, state)).kind, lg.classify(E(message, state)).retry)"
+deadlock True
+lock_timeout False
+```
 
 `sandbox/example_retry.py` wraps one transfer in `retry_transaction`: the body updates two rows
 and raises nothing; the server's 40P01 ends the transaction and the wrapper runs the whole body
