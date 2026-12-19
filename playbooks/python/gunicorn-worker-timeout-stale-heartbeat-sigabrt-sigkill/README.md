@@ -95,8 +95,8 @@ The same timeout, five different SIGABRT handlers and one deploy signal, 5 runs 
 
 | What the worker does | Arbiter log lines after `WORKER TIMEOUT` | Exit status | Client sees |
 |---|---|---|---|
-| Stock sync worker, headers not sent | `Error handling request GET /sleep?ms=3000` and a traceback ending `SystemExit: 1`, then `Worker exiting (pid: N)` | exit status 0; no code line | `500 Internal Server Error`, 244 bytes read |
-| Stock sync worker, headers already sent | `Error handling request` without a URI, then `Worker exiting (pid: N)` | exit status 0 | 200 headers plus 10 body bytes, then EOF (151 bytes) |
+| Stock sync worker, headers not sent | `Error handling request GET /sleep?ms=3000` and a traceback ending `SystemExit: 1`, then `Worker exiting (pid: N)` | worker traceback: `SystemExit: 1`; worker process exit status: 0 (master prints no exit-code line) | `500 Internal Server Error`, 244 bytes read |
+| Stock sync worker, headers already sent | `Error handling request` without a URI, then `Worker exiting (pid: N)` | worker traceback: `SystemExit: 1`; worker process exit status: 0 | 200 headers plus 10 body bytes, then EOF (151 bytes) |
 | Sync worker ignores SIGABRT | `Worker (pid: N) was sent SIGKILL! Perhaps out of memory?` 1,001.6 ms later | killed by SIGKILL | connection closed without a response |
 | Handler catches SIGABRT, exits 42 | `Worker (pid: N) exited with code 42.` | exit code 42 | connection closed without a response |
 | UvicornWorker blocks the event loop | `Worker (pid: N) was sent SIGABRT!` | killed by SIGABRT | connection closed without a response |
@@ -104,9 +104,10 @@ The same timeout, five different SIGABRT handlers and one deploy signal, 5 runs 
 
 The stock handler is `handle_abort` in `gunicorn/workers/base.py`: it sets `self.alive =
 False`, calls the `worker_abort` hook and calls `sys.exit(1)` (lines 197 to 200). The request
-handler catches `SystemExit` (`gunicorn/workers/sync.py` line 200), so the process leaves with status
-0, the master prints no `exited with code` line, and `handle_error` writes the 500 when the
-headers are still unsent. UvicornWorker's `init_signals` resets gunicorn's handlers to
+handler catches `SystemExit` (`gunicorn/workers/sync.py` line 200), so the worker process leaves
+with exit status 0 even though its traceback says `SystemExit: 1`; the master prints no
+`exited with code` line, and `handle_error` writes the 500 when the headers are still unsent.
+UvicornWorker's `init_signals` resets gunicorn's handlers to
 `SIG_DFL` for every signal it lists except SIGUSR1, so SIGABRT kills the process and the
 master logs the WARNING. The custom handler wrote signum 6 to a file in all five runs and
 called `os._exit(42)`; the master logged the exit code about 2 ms after the timeout line.

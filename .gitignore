@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
 # the truncation, websocket, PostgreSQL, Linux, Python, Redis and TLS playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json

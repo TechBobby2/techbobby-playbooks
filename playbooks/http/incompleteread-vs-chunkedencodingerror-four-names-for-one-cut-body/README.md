@@ -104,8 +104,9 @@ a container.
 
 `tests/test_truncation.py` reads `results/02_matrix.json` and `results/07_findings.json`: the last
 test re-classifies all 126 recorded cells with the shipped rule, so a change to the module that no
-longer matches the record fails there. The tests replay the record; they do not call requests, httpx
-or aiohttp against a live body again. Rerunning a probe is what re-measures.
+longer matches the record fails there. Thirty of the 48 tests use a loopback Origin server and call
+http.client, requests, httpx and aiohttp against it with the pinned versions; the other 18 tests
+replay the record and pure functions. Rerunning a probe is what re-measures the matrix.
 
 ## What it cannot tell you
 

@@ -6,6 +6,11 @@ against the run that produced them, with a module that turns them into a finding
 
 ## Short answer
 
+- **A `0x89` at offset 0 is the first byte of the PNG signature.** The most common cause of
+  `'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte` is opening a PNG or
+  another binary file as text; check the file signature before blaming the codec. Once the input
+  is text, an `invalid start byte` or `illegal multibyte sequence` means the declared codec and
+  the writer's encoding differ.
 - **The reason decides the repair, not the codec.** Eight reason strings over the 55 refusals in the
   corpus: `invalid start byte` and `illegal multibyte sequence` say the bytes came from another
   encoder (identify the writer), `unexpected end of data` and `truncated data` say the payload was

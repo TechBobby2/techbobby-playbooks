@@ -71,10 +71,12 @@ page recommends (`$request_time` and `$upstream_response_time` included), and `v
     the client did not finish sending, or stopped reading, inside the timeout
     raise client_header_timeout or client_body_timeout for this route
 
-The two lines that separate a useful answer from a guess are `rt` and `urt`: an `urt` of a second or
-more sends `499` and `408` down the "the client gave up waiting" branch, and no `urt` sends them down
-the "the client stopped sending or reading" branch. A log without those two fields can tell you the
-status but not which side of the wait it came from.
+The two fields that separate a useful answer from a guess are `rt` (`$request_time`) and `urt`
+(`$upstream_response_time`), the aliases this playbook's `LOG_FORMAT` adds to the access line. An
+upstream response time (`urt`, `$upstream_response_time`) of a second or more sends `499` and `408`
+down the "the client gave up waiting" branch, and `-` sends them down the "the client stopped sending
+or reading" branch. A log without those two fields can tell you the status but not which side of
+the wait it came from.
 
 ## Run it
 
