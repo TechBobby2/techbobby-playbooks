@@ -4,7 +4,7 @@
 
 Reproducible playbooks for HTTP, PostgreSQL, Linux process endings, Python text decoding, Redis memory policies and TLS alert handling — measured on loopback or on one host, recorded, tested.
 
-Eight playbooks, 514 replay tests. Each directory is the code behind one write-up at
+Nine playbooks, 588 replay tests. Each directory is the code behind one write-up at
 [techbobby.com](https://techbobby.com): the smallest reproduction, the recorded output, a classifier
 you can import into your own handler, and the tests that keep the numbers from drifting.
 
@@ -23,6 +23,11 @@ you can import into your own handler, and the tests that keep the numbers from d
 | `53300` with `sorry, too many clients already` | The hard wall: the superuser reserve was in use as well, which is the last text anyone gets. | Cut idle backends or add slots; the reserve is already spent, so a permission change buys nothing here. | [postgresql-53300](playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue/) |
 | `TimeoutError` with an empty message from a pool call | Two endings look identical: the pool queue (nothing reached a backend) and a query the client cancelled (the server had it). Only the stage the call was in separates them. | Keep the stage in the log line: `acquire` is a requeue with the pool healthy, `query` is a reusable connection with an unknown outcome. | [postgresql-53300](playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue/) |
 | `57014` or `55P03` inside a transaction | The server aborted the statement. `statement_timeout` and `lock_timeout` both leave a failed transaction behind, and every later statement meets `25P02` until a rollback. | `ROLLBACK` before reusing the connection. The client-side command timeout in the same playbook is the other case: that connection stays usable. | [postgresql-53300](playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue/) |
+| `ERROR: deadlock detected` (SQLSTATE `40P01`) | The server reports the deadlock only when a blocked backend's `deadlock_timeout` check fires (1s default, median 1,000.8 ms in the opposite-order cell). The waiter whose check fires first is aborted, usually the one that started waiting first; simultaneous starts split between both sides. | `ROLLBACK` and rerun the whole transaction with backoff; taking locks in one order prevents the cycle. | [postgresql-deadlock](playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/) |
+| The deadlock is reported about a second after the cycle closed | `deadlock_timeout` times the check, not the cycle: a 50 ms setting aborted the victim at 50.7 ms and 200 ms at 200.7 ms; a wait past the setting with no cycle completed with no error. | Lower `deadlock_timeout` for the session only if the delay matters; it needs superuser or SET privilege and does not prevent deadlocks. | [postgresql-deadlock](playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/) |
+| `canceling statement due to lock timeout` (`55P03`) or `could not obtain lock on row in relation "accounts"` (NOWAIT) | Not a deadlock: `lock_timeout` fired at its own 200.7 ms deadline and NOWAIT at 0.3 ms. Both leave the transaction aborted (`25P02`) until `ROLLBACK`. | `ROLLBACK`, then decide whether to retry; the server did not roll the transaction back for you. | [postgresql-deadlock](playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/) |
+| `could not serialize access due to concurrent update` (`40001`) in REPEATABLE READ | REPEATABLE READ waited for the other transaction's COMMIT and then refused the update at 301.1 ms; no cycle was involved. | Retry the whole transaction the same way as `40P01`; the same timing in READ COMMITTED waited and succeeded. | [postgresql-deadlock](playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/) |
+| `current transaction is aborted` (`25P02`) after a lock error, with or without a savepoint | Every lock error above leaves the transaction aborted until `ROLLBACK`. Inside a savepoint only the subtransaction is aborted, and locks taken before the savepoint stay held. | `ROLLBACK` before reusing the connection; a savepoint is not a way to retry in place. | [postgresql-deadlock](playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/) |
 | exit status `137` with no other trace | A shell writes 128+9 for a kill, and a program that calls `exit(137)` writes the same 137. Python keeps `-9` and `+137` apart, the raw wait status keeps `9` and `35,072` apart, and `os.system()` returns the shell code shifted left eight bits because `/bin/sh` forked and waited. | Read the returncode or the raw wait status before naming a signal; a shell code alone names none. | [exit-137-vs-139-vs-143](playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/) |
 | `-9` with a flat cgroup `memory.events` `oom_kill` | The SIGKILL came from a manual kill, an eviction, or an OOM outside this cgroup. The status cannot name the sender; a counter that did not move rules the cgroup OOM killer out. | Record the returncode, the cgroup path and `memory.events` before and after; a rise in `oom_kill` names the killer, a flat counter sends you to whoever sent the signal. | [exit-137-vs-139-vs-143](playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/) |
 | `139` from a crash, and no core file | SIGSEGV ended the process; whether a core is written depends on `RLIMIT_CORE` and the core pattern, so a core-dumping signal guarantees nothing. | Turn on `faulthandler` for the faulting line and thread, and read `RLIMIT_CORE` before hunting a core file. | [exit-137-vs-139-vs-143](playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/) |
@@ -80,9 +85,11 @@ shipped module — the JSON under `results/` where a playbook ships one, the end
 where the record is the code — and fails when a verdict and its record disagree. It does not call
 requests, httpx, aiohttp, websockets, asyncpg, nginx, Redis or a decoder again, except the Redis
 playbook's eight live tests, which start the recorded 6.2.14 binary to exercise `guard_write()`'s
-retry and no-candidate branches, and the TLS playbook's live tests, which open loopback sockets
-with Python's `ssl` module against the test certificates in `certs/`; a new library release is
-invisible to CI until a probe is rerun.
+retry and no-candidate branches, the TLS playbook's live tests, which open loopback sockets
+with Python's `ssl` module against the test certificates in `certs/`, and the PostgreSQL
+deadlock playbook's five live tests, which start a private PostgreSQL 16.2 cluster to exercise
+`lockguard.retry_transaction` on a deadlock, an ordered control, the retry pair, a lock timeout
+and a cancellation; a new library release is invisible to CI until a probe is rerun.
 Nothing here is a benchmark, and every figure was produced on one host; the Linux, Python, Redis
 and TLS playbooks also quote vendor documentation, and every quotation sits in a blockquote with
 its source and is re-checked against the downloaded page in `sources/`.
@@ -98,6 +105,7 @@ Done, each with tests and a record:
 - [x] `IncompleteRead` vs `ChunkedEncodingError` — four names for one cut body
 - [x] WebSocket close code `1006` — the endings that are not a close frame
 - [x] PostgreSQL `53300` — the last slot and the queue
+- [x] PostgreSQL deadlock `40P01` — `deadlock_timeout` times the abort, the four look-alikes and the savepoint lock rule
 - [x] Linux `137` / `139` / `143` — the kernel's signal against the shell's `128+n`
 - [x] `UnicodeDecodeError` — the byte offset, the cut payload and the handler that keeps a key
 - [x] Redis `OOM command not allowed` — the policy, the volatile pool and the five states
@@ -113,6 +121,7 @@ probes, its JSON and its tests in the same commit.
              playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body \
              playbooks/http/websocket-close-code-1006-endings-not-a-close-frame \
              playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue \
+             playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim \
              playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n \
              playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line \
              playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does \
@@ -123,17 +132,21 @@ probes, its JSON and its tests in the same commit.
 
 `.github/workflows/tests.yml` runs that test run for each playbook in a matrix on every push and
 pull request, on Python 3.12, installing that playbook's `requirements.txt` first where it has one.
-The matrix lists the HTTP and the PostgreSQL playbooks; the Linux, Python, Redis and TLS playbooks,
-until they join the matrix, run the same line from their own directory:
+The matrix lists the nginx, truncation, WebSocket and PostgreSQL 53300 playbooks; the Linux,
+Python, Redis, TLS and PostgreSQL deadlock playbooks, until they join the matrix, run the same
+line from their own directory:
 
     cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
     python3 -m pytest tests -q
 
 The truncation, websocket and Redis playbooks install their own `requirements.txt` first, because
 their tests drive requests, urllib3, httpx, aiohttp, websockets, h11 and redis-py. A playbook that
-opens sockets binds loopback ports and is meant for a throwaway machine. The PostgreSQL playbook's
-tests need no database; its probes start a private PostgreSQL 16.2 cluster from `$PG_BIN`, from
-`pg_ctl` on `PATH`, or from the `pgserver` wheel. The Linux playbook needs nothing beyond pytest:
+opens sockets binds loopback ports and is meant for a throwaway machine. The PostgreSQL 53300
+playbook's tests need no database; its probes start a private PostgreSQL 16.2 cluster from
+`$PG_BIN`, from `pg_ctl` on `PATH`, or from the `pgserver` wheel. The PostgreSQL deadlock
+playbook's tests include five live cases that start the same kind of private cluster, so its
+`requirements.txt` pins `asyncpg==0.32.0`, `pgserver==0.1.4` and `pytest==8.3.4`. The Linux
+playbook needs nothing beyond pytest:
 its tests replay the recorded endings, check the shell-code arithmetic and verify every quoted
 manual line against the downloaded file in `sources/`. The Redis playbook needs `redis==8.1.0` and
 the bundled `vendor/pkg/redislite/bin/redis-server`; without that 6.2.14 binary its eight live tests
