@@ -1,0 +1,1502 @@
+{
+ "probe": "timeout matrix (sync worker)",
+ "written": "2026-12-19T12:12:30.063420+00:00",
+ "runs_each": 5,
+ "cells": {
+  "ok_t1_200": {
+   "spec": {
+    "timeout_s": 1,
+    "sleep_ms": 200,
+    "expectation": "ok"
+   },
+   "runs": [
+    {
+     "pid_before": 9,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 201.4,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [
+      {
+       "ms": -7.7,
+       "line": "[2026-12-19 21:10:57 +0900] [7] [INFO] Starting gunicorn 27.0.1"
+      },
+      {
+       "ms": -7.6,
+       "line": "[2026-12-19 21:10:57 +0900] [7] [INFO] Listening at: http://127.0.0.1:38139 (7)"
+      },
+      {
+       "ms": -7.6,
+       "line": "[2026-12-19 21:10:57 +0900] [7] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -3.4,
+       "line": "[2026-12-19 21:10:57 +0900] [9] [INFO] Booting worker with pid: 9"
+      },
+      {
+       "ms": 59.2,
+       "line": "[2026-12-19 21:10:57 +0900] [7] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.0
+    },
+    {
+     "pid_before": 13,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 201.7,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.2
+    },
+    {
+     "pid_before": 17,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 202.1,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.4
+    },
+    {
+     "pid_before": 21,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 202.0,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.6
+    },
+    {
+     "pid_before": 25,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 201.6,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.8
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_runs": 0,
+    "timeout_ms": null,
+    "overhead_ms": null,
+    "respawn_gap_ms": null,
+    "exit_gap_ms": null,
+    "elapsed_ms": {
+     "median": 201.7,
+     "min": 201.4,
+     "max": 202.1,
+     "n": 5,
+     "values": [
+      201.4,
+      201.7,
+      202.1,
+      202.0,
+      201.6
+     ]
+    },
+    "error_line_ms": null,
+    "reap_lines": []
+   }
+  },
+  "under_t1_900": {
+   "spec": {
+    "timeout_s": 1,
+    "sleep_ms": 900,
+    "expectation": "ok"
+   },
+   "runs": [
+    {
+     "pid_before": 29,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 901.1,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [
+      {
+       "ms": -5.9,
+       "line": "[2026-12-19 21:11:03 +0900] [27] [INFO] Starting gunicorn 27.0.1"
+      },
+      {
+       "ms": -5.7,
+       "line": "[2026-12-19 21:11:03 +0900] [27] [INFO] Listening at: http://127.0.0.1:35515 (27)"
+      },
+      {
+       "ms": -5.7,
+       "line": "[2026-12-19 21:11:03 +0900] [27] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -3.6,
+       "line": "[2026-12-19 21:11:03 +0900] [29] [INFO] Booting worker with pid: 29"
+      },
+      {
+       "ms": 59.8,
+       "line": "[2026-12-19 21:11:03 +0900] [27] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.0
+    },
+    {
+     "pid_before": 33,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 902.0,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.2
+    },
+    {
+     "pid_before": 37,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 901.8,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.4
+    },
+    {
+     "pid_before": 41,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 902.0,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.6
+    },
+    {
+     "pid_before": 45,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 901.9,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.8
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_runs": 0,
+    "timeout_ms": null,
+    "overhead_ms": null,
+    "respawn_gap_ms": null,
+    "exit_gap_ms": null,
+    "elapsed_ms": {
+     "median": 901.9,
+     "min": 901.1,
+     "max": 902.0,
+     "n": 5,
+     "values": [
+      901.1,
+      902.0,
+      901.8,
+      902.0,
+      901.9
+     ]
+    },
+    "error_line_ms": null,
+    "reap_lines": []
+   }
+  },
+  "over_t1_1100": {
+   "spec": {
+    "timeout_s": 1,
+    "sleep_ms": 1100,
+    "expectation": "timeout"
+   },
+   "runs": [
+    {
+     "pid_before": 49,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1058.3,
+     "timeout_ms": 1056.6,
+     "error_line_ms": 1057.8,
+     "worker_exiting_ms": 1058.4,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 1081.7,
+     "respawn_pid": 51,
+     "lines": [
+      {
+       "ms": -6.0,
+       "line": "[2026-12-19 21:11:13 +0900] [47] [INFO] Starting gunicorn 27.0.1"
+      },
+      {
+       "ms": -6.0,
+       "line": "[2026-12-19 21:11:13 +0900] [47] [INFO] Listening at: http://127.0.0.1:43237 (47)"
+      },
+      {
+       "ms": -6.0,
+       "line": "[2026-12-19 21:11:13 +0900] [47] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -4.6,
+       "line": "[2026-12-19 21:11:13 +0900] [49] [INFO] Booting worker with pid: 49"
+      },
+      {
+       "ms": 56.5,
+       "line": "[2026-12-19 21:11:13 +0900] [47] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      },
+      {
+       "ms": 1056.6,
+       "line": "[2026-12-19 21:11:14 +0900] [47] [CRITICAL] WORKER TIMEOUT (pid:49)"
+      },
+      {
+       "ms": 1057.8,
+       "line": "[2026-12-19 21:11:14 +0900] [49] [ERROR] Error handling request GET /sleep?ms=1100"
+      },
+      {
+       "ms": 1058.4,
+       "line": "[2026-12-19 21:11:14 +0900] [49] [INFO] Worker exiting (pid: 49)"
+      },
+      {
+       "ms": 1081.7,
+       "line": "[2026-12-19 21:11:14 +0900] [51] [INFO] Booting worker with pid: 51"
+      },
+      {
+       "ms": 1082.0,
+       "line": "[2026-12-19 21:11:14 +0900] [47] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.0
+    },
+    {
+     "pid_before": 55,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 1101.7,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.2
+    },
+    {
+     "pid_before": 59,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 1102.0,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.4
+    },
+    {
+     "pid_before": 63,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 1101.8,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.6
+    },
+    {
+     "pid_before": 67,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 1101.8,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.8
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200",
+     "500"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_runs": 1,
+    "timeout_ms": {
+     "median": 1056.6,
+     "min": 1056.6,
+     "max": 1056.6,
+     "n": 1,
+     "values": [
+      1056.6
+     ]
+    },
+    "overhead_ms": {
+     "median": 56.6,
+     "min": 56.6,
+     "max": 56.6,
+     "n": 1,
+     "values": [
+      56.6
+     ]
+    },
+    "respawn_gap_ms": {
+     "median": 25.1,
+     "min": 25.1,
+     "max": 25.1,
+     "n": 1,
+     "values": [
+      25.1
+     ]
+    },
+    "exit_gap_ms": {
+     "median": 1.8,
+     "min": 1.8,
+     "max": 1.8,
+     "n": 1,
+     "values": [
+      1.8
+     ]
+    },
+    "elapsed_ms": {
+     "median": 1101.8,
+     "min": 1058.3,
+     "max": 1102.0,
+     "n": 5,
+     "values": [
+      1058.3,
+      1101.7,
+      1102.0,
+      1101.8,
+      1101.8
+     ]
+    },
+    "error_line_ms": {
+     "median": 1057.8,
+     "min": 1057.8,
+     "max": 1057.8,
+     "n": 1,
+     "values": [
+      1057.8,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "reap_lines": []
+   }
+  },
+  "over_t1_3000": {
+   "spec": {
+    "timeout_s": 1,
+    "sleep_ms": 3000,
+    "expectation": "timeout"
+   },
+   "runs": [
+    {
+     "pid_before": 71,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1067.4,
+     "timeout_ms": 1065.5,
+     "error_line_ms": 1066.9,
+     "worker_exiting_ms": 1067.5,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 1090.3,
+     "respawn_pid": 73,
+     "lines": [
+      {
+       "ms": -4.5,
+       "line": "[2026-12-19 21:11:23 +0900] [69] [INFO] Starting gunicorn 27.0.1"
+      },
+      {
+       "ms": -4.4,
+       "line": "[2026-12-19 21:11:23 +0900] [69] [INFO] Listening at: http://127.0.0.1:38395 (69)"
+      },
+      {
+       "ms": -4.4,
+       "line": "[2026-12-19 21:11:23 +0900] [69] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -2.5,
+       "line": "[2026-12-19 21:11:23 +0900] [71] [INFO] Booting worker with pid: 71"
+      },
+      {
+       "ms": 65.4,
+       "line": "[2026-12-19 21:11:23 +0900] [69] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      },
+      {
+       "ms": 1065.5,
+       "line": "[2026-12-19 21:11:24 +0900] [69] [CRITICAL] WORKER TIMEOUT (pid:71)"
+      },
+      {
+       "ms": 1066.9,
+       "line": "[2026-12-19 21:11:24 +0900] [71] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1067.5,
+       "line": "[2026-12-19 21:11:24 +0900] [71] [INFO] Worker exiting (pid: 71)"
+      },
+      {
+       "ms": 1090.3,
+       "line": "[2026-12-19 21:11:24 +0900] [73] [INFO] Booting worker with pid: 73"
+      },
+      {
+       "ms": 1090.7,
+       "line": "[2026-12-19 21:11:24 +0900] [69] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.0
+    },
+    {
+     "pid_before": 77,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1907.3,
+     "timeout_ms": 1905.6,
+     "error_line_ms": 1906.8,
+     "worker_exiting_ms": 1907.4,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 1927.5,
+     "respawn_pid": 79,
+     "lines": [
+      {
+       "ms": -94.7,
+       "line": "[2026-12-19 21:11:25 +0900] [75] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      },
+      {
+       "ms": 1905.6,
+       "line": "[2026-12-19 21:11:27 +0900] [75] [CRITICAL] WORKER TIMEOUT (pid:77)"
+      },
+      {
+       "ms": 1906.8,
+       "line": "[2026-12-19 21:11:27 +0900] [77] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1907.4,
+       "line": "[2026-12-19 21:11:27 +0900] [77] [INFO] Worker exiting (pid: 77)"
+      },
+      {
+       "ms": 1927.5,
+       "line": "[2026-12-19 21:11:27 +0900] [79] [INFO] Booting worker with pid: 79"
+      },
+      {
+       "ms": 1927.8,
+       "line": "[2026-12-19 21:11:27 +0900] [75] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.2
+    },
+    {
+     "pid_before": 83,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1671.9,
+     "timeout_ms": 1670.3,
+     "error_line_ms": 1671.3,
+     "worker_exiting_ms": 1672.0,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 1690.7,
+     "respawn_pid": 85,
+     "lines": [
+      {
+       "ms": 1670.3,
+       "line": "[2026-12-19 21:11:29 +0900] [81] [CRITICAL] WORKER TIMEOUT (pid:83)"
+      },
+      {
+       "ms": 1671.3,
+       "line": "[2026-12-19 21:11:29 +0900] [83] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1672.0,
+       "line": "[2026-12-19 21:11:29 +0900] [83] [INFO] Worker exiting (pid: 83)"
+      },
+      {
+       "ms": 1690.7,
+       "line": "[2026-12-19 21:11:29 +0900] [85] [INFO] Booting worker with pid: 85"
+      },
+      {
+       "ms": 1691.1,
+       "line": "[2026-12-19 21:11:29 +0900] [81] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.4
+    },
+    {
+     "pid_before": 89,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1460.8,
+     "timeout_ms": 1459.0,
+     "error_line_ms": 1460.1,
+     "worker_exiting_ms": 1460.8,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 1480.6,
+     "respawn_pid": 91,
+     "lines": [
+      {
+       "ms": 1459.0,
+       "line": "[2026-12-19 21:11:32 +0900] [87] [CRITICAL] WORKER TIMEOUT (pid:89)"
+      },
+      {
+       "ms": 1460.1,
+       "line": "[2026-12-19 21:11:32 +0900] [89] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1460.8,
+       "line": "[2026-12-19 21:11:32 +0900] [89] [INFO] Worker exiting (pid: 89)"
+      },
+      {
+       "ms": 1480.6,
+       "line": "[2026-12-19 21:11:32 +0900] [91] [INFO] Booting worker with pid: 91"
+      }
+     ],
+     "stagger_s": 0.6
+    },
+    {
+     "pid_before": 95,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1294.2,
+     "timeout_ms": 1292.6,
+     "error_line_ms": 1293.8,
+     "worker_exiting_ms": 1294.3,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 1315.0,
+     "respawn_pid": 97,
+     "lines": [
+      {
+       "ms": 1292.6,
+       "line": "[2026-12-19 21:11:34 +0900] [93] [CRITICAL] WORKER TIMEOUT (pid:95)"
+      },
+      {
+       "ms": 1293.8,
+       "line": "[2026-12-19 21:11:34 +0900] [95] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1294.3,
+       "line": "[2026-12-19 21:11:34 +0900] [95] [INFO] Worker exiting (pid: 95)"
+      },
+      {
+       "ms": 1315.0,
+       "line": "[2026-12-19 21:11:34 +0900] [97] [INFO] Booting worker with pid: 97"
+      },
+      {
+       "ms": 1315.4,
+       "line": "[2026-12-19 21:11:34 +0900] [93] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.8
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "500"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_runs": 5,
+    "timeout_ms": {
+     "median": 1459.0,
+     "min": 1065.5,
+     "max": 1905.6,
+     "n": 5,
+     "values": [
+      1065.5,
+      1905.6,
+      1670.3,
+      1459.0,
+      1292.6
+     ]
+    },
+    "overhead_ms": {
+     "median": 459.0,
+     "min": 65.5,
+     "max": 905.6,
+     "n": 5,
+     "values": [
+      65.5,
+      905.6,
+      670.3,
+      459.0,
+      292.6
+     ]
+    },
+    "respawn_gap_ms": {
+     "median": 21.9,
+     "min": 20.4,
+     "max": 24.8,
+     "n": 5,
+     "values": [
+      24.8,
+      21.9,
+      20.4,
+      21.6,
+      22.4
+     ]
+    },
+    "exit_gap_ms": {
+     "median": 1.8,
+     "min": 1.7,
+     "max": 2.0,
+     "n": 5,
+     "values": [
+      2.0,
+      1.8,
+      1.7,
+      1.8,
+      1.7
+     ]
+    },
+    "elapsed_ms": {
+     "median": 1460.8,
+     "min": 1067.4,
+     "max": 1907.3,
+     "n": 5,
+     "values": [
+      1067.4,
+      1907.3,
+      1671.9,
+      1460.8,
+      1294.2
+     ]
+    },
+    "error_line_ms": {
+     "median": 1460.1,
+     "min": 1066.9,
+     "max": 1906.8,
+     "n": 5,
+     "values": [
+      1066.9,
+      1906.8,
+      1671.3,
+      1460.1,
+      1293.8
+     ]
+    },
+    "reap_lines": []
+   }
+  },
+  "over_t2_5000": {
+   "spec": {
+    "timeout_s": 2,
+    "sleep_ms": 5000,
+    "expectation": "timeout"
+   },
+   "runs": [
+    {
+     "pid_before": 101,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 2012.9,
+     "timeout_ms": 2011.1,
+     "error_line_ms": 2012.2,
+     "worker_exiting_ms": 2013.0,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 2033.2,
+     "respawn_pid": 103,
+     "lines": [
+      {
+       "ms": -4.4,
+       "line": "[2026-12-19 21:11:35 +0900] [99] [INFO] Starting gunicorn 27.0.1"
+      },
+      {
+       "ms": -4.2,
+       "line": "[2026-12-19 21:11:35 +0900] [99] [INFO] Listening at: http://127.0.0.1:42641 (99)"
+      },
+      {
+       "ms": -4.2,
+       "line": "[2026-12-19 21:11:35 +0900] [99] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -2.5,
+       "line": "[2026-12-19 21:11:35 +0900] [101] [INFO] Booting worker with pid: 101"
+      },
+      {
+       "ms": 10.6,
+       "line": "[2026-12-19 21:11:35 +0900] [99] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      },
+      {
+       "ms": 2011.1,
+       "line": "[2026-12-19 21:11:37 +0900] [99] [CRITICAL] WORKER TIMEOUT (pid:101)"
+      },
+      {
+       "ms": 2012.2,
+       "line": "[2026-12-19 21:11:37 +0900] [101] [ERROR] Error handling request GET /sleep?ms=5000"
+      },
+      {
+       "ms": 2013.0,
+       "line": "[2026-12-19 21:11:37 +0900] [101] [INFO] Worker exiting (pid: 101)"
+      },
+      {
+       "ms": 2033.2,
+       "line": "[2026-12-19 21:11:37 +0900] [103] [INFO] Booting worker with pid: 103"
+      },
+      {
+       "ms": 2034.0,
+       "line": "[2026-12-19 21:11:37 +0900] [99] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.0
+    },
+    {
+     "pid_before": 107,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 2808.2,
+     "timeout_ms": 2806.2,
+     "error_line_ms": 2807.5,
+     "worker_exiting_ms": 2808.3,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 2828.7,
+     "respawn_pid": 109,
+     "lines": [
+      {
+       "ms": 2806.2,
+       "line": "[2026-12-19 21:11:40 +0900] [105] [CRITICAL] WORKER TIMEOUT (pid:107)"
+      },
+      {
+       "ms": 2807.5,
+       "line": "[2026-12-19 21:11:40 +0900] [107] [ERROR] Error handling request GET /sleep?ms=5000"
+      },
+      {
+       "ms": 2808.3,
+       "line": "[2026-12-19 21:11:40 +0900] [107] [INFO] Worker exiting (pid: 107)"
+      },
+      {
+       "ms": 2828.7,
+       "line": "[2026-12-19 21:11:40 +0900] [109] [INFO] Booting worker with pid: 109"
+      },
+      {
+       "ms": 2829.6,
+       "line": "[2026-12-19 21:11:40 +0900] [105] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.2
+    },
+    {
+     "pid_before": 113,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 2702.6,
+     "timeout_ms": 2701.0,
+     "error_line_ms": 2702.0,
+     "worker_exiting_ms": 2702.7,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 2719.2,
+     "respawn_pid": 115,
+     "lines": [
+      {
+       "ms": 2701.0,
+       "line": "[2026-12-19 21:11:43 +0900] [111] [CRITICAL] WORKER TIMEOUT (pid:113)"
+      },
+      {
+       "ms": 2702.0,
+       "line": "[2026-12-19 21:11:43 +0900] [113] [ERROR] Error handling request GET /sleep?ms=5000"
+      },
+      {
+       "ms": 2702.7,
+       "line": "[2026-12-19 21:11:43 +0900] [113] [INFO] Worker exiting (pid: 113)"
+      },
+      {
+       "ms": 2719.2,
+       "line": "[2026-12-19 21:11:43 +0900] [115] [INFO] Booting worker with pid: 115"
+      },
+      {
+       "ms": 2719.6,
+       "line": "[2026-12-19 21:11:43 +0900] [111] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.4
+    },
+    {
+     "pid_before": 119,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 2458.4,
+     "timeout_ms": 2456.7,
+     "error_line_ms": 2458.0,
+     "worker_exiting_ms": 2458.5,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 2475.3,
+     "respawn_pid": 121,
+     "lines": [
+      {
+       "ms": 2456.7,
+       "line": "[2026-12-19 21:11:47 +0900] [117] [CRITICAL] WORKER TIMEOUT (pid:119)"
+      },
+      {
+       "ms": 2458.0,
+       "line": "[2026-12-19 21:11:47 +0900] [119] [ERROR] Error handling request GET /sleep?ms=5000"
+      },
+      {
+       "ms": 2458.5,
+       "line": "[2026-12-19 21:11:47 +0900] [119] [INFO] Worker exiting (pid: 119)"
+      },
+      {
+       "ms": 2475.3,
+       "line": "[2026-12-19 21:11:47 +0900] [121] [INFO] Booting worker with pid: 121"
+      },
+      {
+       "ms": 2476.3,
+       "line": "[2026-12-19 21:11:47 +0900] [117] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.6
+    },
+    {
+     "pid_before": 125,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 2216.3,
+     "timeout_ms": 2214.3,
+     "error_line_ms": 2215.5,
+     "worker_exiting_ms": 2216.4,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 2234.6,
+     "respawn_pid": 127,
+     "lines": [
+      {
+       "ms": 2214.3,
+       "line": "[2026-12-19 21:11:50 +0900] [123] [CRITICAL] WORKER TIMEOUT (pid:125)"
+      },
+      {
+       "ms": 2215.5,
+       "line": "[2026-12-19 21:11:50 +0900] [125] [ERROR] Error handling request GET /sleep?ms=5000"
+      },
+      {
+       "ms": 2216.4,
+       "line": "[2026-12-19 21:11:50 +0900] [125] [INFO] Worker exiting (pid: 125)"
+      },
+      {
+       "ms": 2234.6,
+       "line": "[2026-12-19 21:11:50 +0900] [127] [INFO] Booting worker with pid: 127"
+      },
+      {
+       "ms": 2235.4,
+       "line": "[2026-12-19 21:11:50 +0900] [123] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.8
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "500"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_runs": 5,
+    "timeout_ms": {
+     "median": 2456.7,
+     "min": 2011.1,
+     "max": 2806.2,
+     "n": 5,
+     "values": [
+      2011.1,
+      2806.2,
+      2701.0,
+      2456.7,
+      2214.3
+     ]
+    },
+    "overhead_ms": {
+     "median": 456.7,
+     "min": 11.1,
+     "max": 806.2,
+     "n": 5,
+     "values": [
+      11.1,
+      806.2,
+      701.0,
+      456.7,
+      214.3
+     ]
+    },
+    "respawn_gap_ms": {
+     "median": 20.3,
+     "min": 18.2,
+     "max": 22.5,
+     "n": 5,
+     "values": [
+      22.1,
+      22.5,
+      18.2,
+      18.6,
+      20.3
+     ]
+    },
+    "exit_gap_ms": {
+     "median": 1.9,
+     "min": 1.7,
+     "max": 2.1,
+     "n": 5,
+     "values": [
+      1.9,
+      2.1,
+      1.7,
+      1.8,
+      2.1
+     ]
+    },
+    "elapsed_ms": {
+     "median": 2458.4,
+     "min": 2012.9,
+     "max": 2808.2,
+     "n": 5,
+     "values": [
+      2012.9,
+      2808.2,
+      2702.6,
+      2458.4,
+      2216.3
+     ]
+    },
+    "error_line_ms": {
+     "median": 2458.0,
+     "min": 2012.2,
+     "max": 2807.5,
+     "n": 5,
+     "values": [
+      2012.2,
+      2807.5,
+      2702.0,
+      2458.0,
+      2215.5
+     ]
+    },
+    "reap_lines": []
+   }
+  },
+  "over_t3_6000": {
+   "spec": {
+    "timeout_s": 3,
+    "sleep_ms": 6000,
+    "expectation": "timeout"
+   },
+   "runs": [
+    {
+     "pid_before": 131,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 3102.9,
+     "timeout_ms": 3101.3,
+     "error_line_ms": 3102.4,
+     "worker_exiting_ms": 3102.9,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 3122.1,
+     "respawn_pid": 133,
+     "lines": [
+      {
+       "ms": -4.7,
+       "line": "[2026-12-19 21:11:51 +0900] [129] [INFO] Starting gunicorn 27.0.1"
+      },
+      {
+       "ms": -4.6,
+       "line": "[2026-12-19 21:11:51 +0900] [129] [INFO] Listening at: http://127.0.0.1:41395 (129)"
+      },
+      {
+       "ms": -4.5,
+       "line": "[2026-12-19 21:11:51 +0900] [129] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -2.6,
+       "line": "[2026-12-19 21:11:51 +0900] [131] [INFO] Booting worker with pid: 131"
+      },
+      {
+       "ms": 100.8,
+       "line": "[2026-12-19 21:11:51 +0900] [129] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      },
+      {
+       "ms": 3101.3,
+       "line": "[2026-12-19 21:11:54 +0900] [129] [CRITICAL] WORKER TIMEOUT (pid:131)"
+      },
+      {
+       "ms": 3102.4,
+       "line": "[2026-12-19 21:11:54 +0900] [131] [ERROR] Error handling request GET /sleep?ms=6000"
+      },
+      {
+       "ms": 3102.9,
+       "line": "[2026-12-19 21:11:54 +0900] [131] [INFO] Worker exiting (pid: 131)"
+      },
+      {
+       "ms": 3122.1,
+       "line": "[2026-12-19 21:11:54 +0900] [133] [INFO] Booting worker with pid: 133"
+      },
+      {
+       "ms": 3122.8,
+       "line": "[2026-12-19 21:11:54 +0900] [129] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.0
+    },
+    {
+     "pid_before": 137,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 3893.3,
+     "timeout_ms": 3891.7,
+     "error_line_ms": 3892.7,
+     "worker_exiting_ms": 3893.4,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 3910.9,
+     "respawn_pid": 139,
+     "lines": [
+      {
+       "ms": 3891.7,
+       "line": "[2026-12-19 21:11:58 +0900] [135] [CRITICAL] WORKER TIMEOUT (pid:137)"
+      },
+      {
+       "ms": 3892.7,
+       "line": "[2026-12-19 21:11:58 +0900] [137] [ERROR] Error handling request GET /sleep?ms=6000"
+      },
+      {
+       "ms": 3893.4,
+       "line": "[2026-12-19 21:11:58 +0900] [137] [INFO] Worker exiting (pid: 137)"
+      },
+      {
+       "ms": 3910.9,
+       "line": "[2026-12-19 21:11:58 +0900] [139] [INFO] Booting worker with pid: 139"
+      },
+      {
+       "ms": 3911.7,
+       "line": "[2026-12-19 21:11:58 +0900] [135] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.2
+    },
+    {
+     "pid_before": 143,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 3618.6,
+     "timeout_ms": 3617.1,
+     "error_line_ms": 3618.0,
+     "worker_exiting_ms": 3618.7,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 3640.4,
+     "respawn_pid": 145,
+     "lines": [
+      {
+       "ms": 3617.1,
+       "line": "[2026-12-19 21:12:03 +0900] [141] [CRITICAL] WORKER TIMEOUT (pid:143)"
+      },
+      {
+       "ms": 3618.0,
+       "line": "[2026-12-19 21:12:03 +0900] [143] [ERROR] Error handling request GET /sleep?ms=6000"
+      },
+      {
+       "ms": 3618.7,
+       "line": "[2026-12-19 21:12:03 +0900] [143] [INFO] Worker exiting (pid: 143)"
+      },
+      {
+       "ms": 3640.4,
+       "line": "[2026-12-19 21:12:03 +0900] [145] [INFO] Booting worker with pid: 145"
+      },
+      {
+       "ms": 3640.7,
+       "line": "[2026-12-19 21:12:03 +0900] [141] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.4
+    },
+    {
+     "pid_before": 149,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 3412.9,
+     "timeout_ms": 3411.1,
+     "error_line_ms": 3412.2,
+     "worker_exiting_ms": 3413.0,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 3430.3,
+     "respawn_pid": 151,
+     "lines": [
+      {
+       "ms": 3411.1,
+       "line": "[2026-12-19 21:12:07 +0900] [147] [CRITICAL] WORKER TIMEOUT (pid:149)"
+      },
+      {
+       "ms": 3412.2,
+       "line": "[2026-12-19 21:12:07 +0900] [149] [ERROR] Error handling request GET /sleep?ms=6000"
+      },
+      {
+       "ms": 3413.0,
+       "line": "[2026-12-19 21:12:07 +0900] [149] [INFO] Worker exiting (pid: 149)"
+      },
+      {
+       "ms": 3430.3,
+       "line": "[2026-12-19 21:12:07 +0900] [151] [INFO] Booting worker with pid: 151"
+      },
+      {
+       "ms": 3430.9,
+       "line": "[2026-12-19 21:12:07 +0900] [147] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.6
+    },
+    {
+     "pid_before": 155,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 3291.5,
+     "timeout_ms": 3289.7,
+     "error_line_ms": 3291.1,
+     "worker_exiting_ms": 3291.7,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": 3314.5,
+     "respawn_pid": 157,
+     "lines": [
+      {
+       "ms": 3289.7,
+       "line": "[2026-12-19 21:12:12 +0900] [153] [CRITICAL] WORKER TIMEOUT (pid:155)"
+      },
+      {
+       "ms": 3291.1,
+       "line": "[2026-12-19 21:12:12 +0900] [155] [ERROR] Error handling request GET /sleep?ms=6000"
+      },
+      {
+       "ms": 3291.7,
+       "line": "[2026-12-19 21:12:12 +0900] [155] [INFO] Worker exiting (pid: 155)"
+      },
+      {
+       "ms": 3314.5,
+       "line": "[2026-12-19 21:12:12 +0900] [157] [INFO] Booting worker with pid: 157"
+      },
+      {
+       "ms": 3314.6,
+       "line": "[2026-12-19 21:12:12 +0900] [153] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.8
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "500"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_runs": 5,
+    "timeout_ms": {
+     "median": 3411.1,
+     "min": 3101.3,
+     "max": 3891.7,
+     "n": 5,
+     "values": [
+      3101.3,
+      3891.7,
+      3617.1,
+      3411.1,
+      3289.7
+     ]
+    },
+    "overhead_ms": {
+     "median": 411.1,
+     "min": 101.3,
+     "max": 891.7,
+     "n": 5,
+     "values": [
+      101.3,
+      891.7,
+      617.1,
+      411.1,
+      289.7
+     ]
+    },
+    "respawn_gap_ms": {
+     "median": 20.8,
+     "min": 19.2,
+     "max": 24.8,
+     "n": 5,
+     "values": [
+      20.8,
+      19.2,
+      23.3,
+      19.2,
+      24.8
+     ]
+    },
+    "exit_gap_ms": {
+     "median": 1.7,
+     "min": 1.6,
+     "max": 2.0,
+     "n": 5,
+     "values": [
+      1.6,
+      1.7,
+      1.6,
+      1.9,
+      2.0
+     ]
+    },
+    "elapsed_ms": {
+     "median": 3412.9,
+     "min": 3102.9,
+     "max": 3893.3,
+     "n": 5,
+     "values": [
+      3102.9,
+      3893.3,
+      3618.6,
+      3412.9,
+      3291.5
+     ]
+    },
+    "error_line_ms": {
+     "median": 3412.2,
+     "min": 3102.4,
+     "max": 3892.7,
+     "n": 5,
+     "values": [
+      3102.4,
+      3892.7,
+      3618.0,
+      3412.2,
+      3291.1
+     ]
+    },
+    "reap_lines": []
+   }
+  },
+  "zero_t0_2500": {
+   "spec": {
+    "timeout_s": 0,
+    "sleep_ms": 2500,
+    "expectation": "ok"
+   },
+   "runs": [
+    {
+     "pid_before": 161,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 2501.3,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [
+      {
+       "ms": -5.2,
+       "line": "[2026-12-19 21:12:12 +0900] [159] [INFO] Starting gunicorn 27.0.1"
+      },
+      {
+       "ms": -5.1,
+       "line": "[2026-12-19 21:12:12 +0900] [159] [INFO] Listening at: http://127.0.0.1:36587 (159)"
+      },
+      {
+       "ms": -5.1,
+       "line": "[2026-12-19 21:12:12 +0900] [159] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -3.2,
+       "line": "[2026-12-19 21:12:12 +0900] [161] [INFO] Booting worker with pid: 161"
+      },
+      {
+       "ms": 28.6,
+       "line": "[2026-12-19 21:12:12 +0900] [159] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ],
+     "stagger_s": 0.0
+    },
+    {
+     "pid_before": 165,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 2501.7,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.2
+    },
+    {
+     "pid_before": 169,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 2501.7,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.4
+    },
+    {
+     "pid_before": 173,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 2501.6,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.6
+    },
+    {
+     "pid_before": 177,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 2501.9,
+     "timeout_ms": null,
+     "error_line_ms": null,
+     "worker_exiting_ms": null,
+     "reap_ms": null,
+     "reap_line": null,
+     "respawn_ms": null,
+     "respawn_pid": null,
+     "lines": [],
+     "stagger_s": 0.8
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_runs": 0,
+    "timeout_ms": null,
+    "overhead_ms": null,
+    "respawn_gap_ms": null,
+    "exit_gap_ms": null,
+    "elapsed_ms": {
+     "median": 2501.7,
+     "min": 2501.3,
+     "max": 2501.9,
+     "n": 5,
+     "values": [
+      2501.3,
+      2501.7,
+      2501.7,
+      2501.6,
+      2501.9
+     ]
+    },
+    "error_line_ms": null,
+    "reap_lines": []
+   }
+  }
+ }
+}

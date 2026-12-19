@@ -1,0 +1,623 @@
+{
+ "probe": "uvicorn notify cadence at scale",
+ "written": "2026-12-19T13:16:28.625486+00:00",
+ "runs_each": {
+  "uvicorn_async_t1_30": 30,
+  "uvicorn_async_t2_10": 10
+ },
+ "cells": {
+  "uvicorn_async_t1_30": {
+   "spec": {
+    "timeout_s": 1,
+    "app": "asgi_app:app",
+    "worker_class": "uvicorn.workers.UvicornWorker",
+    "path": "/async-sleep?ms=3000",
+    "staggers_s": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ]
+   },
+   "runs": [
+    {
+     "stagger_s": 0.0,
+     "pid": 7,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.9,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.1,
+     "pid": 12,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.6,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.2,
+     "pid": 17,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.0,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.3,
+     "pid": 22,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.4,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.4,
+     "pid": 27,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.3,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.5,
+     "pid": 32,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.1,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.6,
+     "pid": 37,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.4,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.7,
+     "pid": 42,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.5,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.8,
+     "pid": 47,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3000.8,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.9,
+     "pid": 52,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.4,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.0,
+     "pid": 57,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.3,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.1,
+     "pid": 62,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.2,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.2,
+     "pid": 67,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.0,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.3,
+     "pid": 72,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.0,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.4,
+     "pid": 77,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.8,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.5,
+     "pid": 82,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.2,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.6,
+     "pid": 87,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.9,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.7,
+     "pid": 92,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2309.7,
+     "timeout_ms": 2308.8,
+     "stale_at_timeout_ms": 1003.4,
+     "killed": true,
+     "notify_total": 3
+    },
+    {
+     "stagger_s": 0.8,
+     "pid": 99,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.7,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.9,
+     "pid": 104,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.3,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.0,
+     "pid": 109,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.9,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.1,
+     "pid": 114,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.6,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.2,
+     "pid": 119,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3000.8,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.3,
+     "pid": 124,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.8,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.4,
+     "pid": 129,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.6,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.5,
+     "pid": 134,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.7,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.6,
+     "pid": 139,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.1,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.7,
+     "pid": 144,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 302.4,
+     "timeout_ms": 301.4,
+     "stale_at_timeout_ms": 1002.1,
+     "killed": true,
+     "notify_total": 1
+    },
+    {
+     "stagger_s": 0.8,
+     "pid": 151,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3000.7,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.9,
+     "pid": 156,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.6,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    }
+   ],
+   "summary": {
+    "runs": 30,
+    "killed": 2,
+    "survived": 28,
+    "kill_pct": 6.7,
+    "statuses": [
+     "200",
+     "None"
+    ],
+    "errors": [
+     "None",
+     "RemoteDisconnected"
+    ],
+    "timeout_ms": {
+     "median": 1305.1,
+     "min": 301.4,
+     "max": 2308.8,
+     "n": 2,
+     "values": [
+      2308.8,
+      301.4
+     ]
+    },
+    "stale_at_timeout_ms": {
+     "median": 1002.8,
+     "min": 1002.1,
+     "max": 1003.4,
+     "n": 2,
+     "values": [
+      1003.4,
+      1002.1
+     ]
+    },
+    "elapsed_ms": {
+     "median": 3001.4,
+     "min": 302.4,
+     "max": 3002.6,
+     "n": 30,
+     "values": [
+      3001.9,
+      3001.6,
+      3002.0,
+      3001.4,
+      3001.3,
+      3002.1,
+      3002.4,
+      3001.5,
+      3000.8,
+      3001.4,
+      3001.3,
+      3001.2,
+      3001.0,
+      3001.0,
+      3001.8,
+      3001.2,
+      3001.9,
+      2309.7,
+      3001.7,
+      3001.3,
+      3001.9,
+      3001.6,
+      3000.8,
+      3001.8,
+      3001.6,
+      3001.7,
+      3001.1,
+      302.4,
+      3000.7,
+      3002.6
+     ]
+    },
+    "killer_staggers": [
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "uvicorn_async_t2_10": {
+   "spec": {
+    "timeout_s": 2,
+    "app": "asgi_app:app",
+    "worker_class": "uvicorn.workers.UvicornWorker",
+    "path": "/async-sleep?ms=3000",
+    "staggers_s": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ]
+   },
+   "runs": [
+    {
+     "stagger_s": 0.0,
+     "pid": 161,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3000.7,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.1,
+     "pid": 166,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.8,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.2,
+     "pid": 171,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.5,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.3,
+     "pid": 176,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.4,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.4,
+     "pid": 181,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.5,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.5,
+     "pid": 186,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.4,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.6,
+     "pid": 191,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.0,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.7,
+     "pid": 196,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.8,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.8,
+     "pid": 201,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.9,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    },
+    {
+     "stagger_s": 0.9,
+     "pid": 206,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.1,
+     "timeout_ms": null,
+     "stale_at_timeout_ms": null,
+     "killed": false,
+     "notify_total": 4
+    }
+   ],
+   "summary": {
+    "runs": 10,
+    "killed": 0,
+    "survived": 10,
+    "kill_pct": 0.0,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_ms": null,
+    "stale_at_timeout_ms": null,
+    "elapsed_ms": {
+     "median": 3001.5,
+     "min": 3000.7,
+     "max": 3002.0,
+     "n": 10,
+     "values": [
+      3000.7,
+      3001.8,
+      3001.5,
+      3001.4,
+      3001.5,
+      3001.4,
+      3002.0,
+      3001.8,
+      3001.9,
+      3001.1
+     ]
+    },
+    "killer_staggers": []
+   }
+  }
+ }
+}

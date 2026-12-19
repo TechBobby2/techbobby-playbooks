@@ -1,0 +1,452 @@
+{
+ "probe": "gthread limits",
+ "written": "2026-12-19T13:20:55.399428+00:00",
+ "runs_each": 5,
+ "c_call_ms": {
+  "median": 3817.6,
+  "min": 3777.9,
+  "max": 3836.8,
+  "n": 3,
+  "values": [
+   3777.9,
+   3817.6,
+   3836.8
+  ]
+ },
+ "cells": {
+  "gthread_c_block_t1": {
+   "spec": {
+    "timeout_s": 1,
+    "worker": "gthread",
+    "threads": 2,
+    "path": "/c-block?n=27",
+    "subject": "27 a's and a b against (a+)+$",
+    "c_call_ms": {
+     "median": 3817.6,
+     "min": 3777.9,
+     "max": 3836.8,
+     "n": 3,
+     "values": [
+      3777.9,
+      3817.6,
+      3836.8
+     ]
+    }
+   },
+   "runs": [
+    {
+     "pid_before": 7,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2817.4,
+     "timeout_ms": 1816.7,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2818.2,
+     "worker_exiting_ms": null,
+     "respawn_ms": 2821.3,
+     "notify_total": 2,
+     "notify_count_while_busy": 0,
+     "stale_at_timeout_ms": 1815.4,
+     "lines": [
+      {
+       "ms": 1816.7,
+       "line": "[2026-12-19 22:20:20 +0900] [5] [CRITICAL] WORKER TIMEOUT (pid:7)"
+      },
+      {
+       "ms": 2818.2,
+       "line": "[2026-12-19 22:20:21 +0900] [5] [ERROR] Worker (pid:7) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2821.3,
+       "line": "[2026-12-19 22:20:21 +0900] [11] [INFO] Booting worker with pid: 11"
+      }
+     ]
+    },
+    {
+     "pid_before": 15,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2870.6,
+     "timeout_ms": 1869.4,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2871.3,
+     "worker_exiting_ms": null,
+     "respawn_ms": 2874.8,
+     "notify_total": 2,
+     "notify_count_while_busy": 0,
+     "stale_at_timeout_ms": 1868.4,
+     "lines": [
+      {
+       "ms": 1869.4,
+       "line": "[2026-12-19 22:20:24 +0900] [13] [CRITICAL] WORKER TIMEOUT (pid:15)"
+      },
+      {
+       "ms": 2871.3,
+       "line": "[2026-12-19 22:20:25 +0900] [13] [ERROR] Worker (pid:15) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2874.8,
+       "line": "[2026-12-19 22:20:25 +0900] [19] [INFO] Booting worker with pid: 19"
+      }
+     ]
+    },
+    {
+     "pid_before": 23,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2827.4,
+     "timeout_ms": 1826.6,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2827.9,
+     "worker_exiting_ms": null,
+     "respawn_ms": 2831.1,
+     "notify_total": 2,
+     "notify_count_while_busy": 0,
+     "stale_at_timeout_ms": 1825.8,
+     "lines": [
+      {
+       "ms": 1826.6,
+       "line": "[2026-12-19 22:20:27 +0900] [21] [CRITICAL] WORKER TIMEOUT (pid:23)"
+      },
+      {
+       "ms": 2827.9,
+       "line": "[2026-12-19 22:20:28 +0900] [21] [ERROR] Worker (pid:23) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2831.1,
+       "line": "[2026-12-19 22:20:28 +0900] [27] [INFO] Booting worker with pid: 27"
+      }
+     ]
+    },
+    {
+     "pid_before": 31,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2823.3,
+     "timeout_ms": 1822.0,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2823.8,
+     "worker_exiting_ms": null,
+     "respawn_ms": 2827.0,
+     "notify_total": 2,
+     "notify_count_while_busy": 0,
+     "stale_at_timeout_ms": 1821.2,
+     "lines": [
+      {
+       "ms": 1822.0,
+       "line": "[2026-12-19 22:20:31 +0900] [29] [CRITICAL] WORKER TIMEOUT (pid:31)"
+      },
+      {
+       "ms": 2823.8,
+       "line": "[2026-12-19 22:20:32 +0900] [29] [ERROR] Worker (pid:31) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2827.0,
+       "line": "[2026-12-19 22:20:32 +0900] [35] [INFO] Booting worker with pid: 35"
+      }
+     ]
+    },
+    {
+     "pid_before": 39,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2838.9,
+     "timeout_ms": 1837.9,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2839.7,
+     "worker_exiting_ms": null,
+     "respawn_ms": 2842.0,
+     "notify_total": 2,
+     "notify_count_while_busy": 0,
+     "stale_at_timeout_ms": 1836.9,
+     "lines": [
+      {
+       "ms": 1837.9,
+       "line": "[2026-12-19 22:20:35 +0900] [37] [CRITICAL] WORKER TIMEOUT (pid:39)"
+      },
+      {
+       "ms": 2839.7,
+       "line": "[2026-12-19 22:20:36 +0900] [37] [ERROR] Worker (pid:39) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2842.0,
+       "line": "[2026-12-19 22:20:36 +0900] [43] [INFO] Booting worker with pid: 43"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "RemoteDisconnected"
+    ],
+    "elapsed_ms": {
+     "median": 2827.4,
+     "min": 2817.4,
+     "max": 2870.6,
+     "n": 5,
+     "values": [
+      2817.4,
+      2870.6,
+      2827.4,
+      2823.3,
+      2838.9
+     ]
+    },
+    "timeout_ms": {
+     "median": 1826.6,
+     "min": 1816.7,
+     "max": 1869.4,
+     "n": 5,
+     "values": [
+      1816.7,
+      1869.4,
+      1826.6,
+      1822.0,
+      1837.9
+     ]
+    },
+    "sigkill_line_ms": {
+     "median": 2827.9,
+     "min": 2818.2,
+     "max": 2871.3,
+     "n": 5,
+     "values": [
+      2818.2,
+      2871.3,
+      2827.9,
+      2823.8,
+      2839.7
+     ]
+    },
+    "respawn_ms": {
+     "median": 2831.1,
+     "min": 2821.3,
+     "max": 2874.8,
+     "n": 5,
+     "values": [
+      2821.3,
+      2874.8,
+      2831.1,
+      2827.0,
+      2842.0
+     ]
+    },
+    "sigabrt_lines": 0,
+    "sigkill_lines": 5,
+    "sigkill_gaps_ms": {
+     "median": 1001.8,
+     "min": 1001.3,
+     "max": 1001.9,
+     "n": 5,
+     "values": [
+      1001.5,
+      1001.9,
+      1001.3,
+      1001.8,
+      1001.8
+     ]
+    },
+    "worker_exiting_lines": 0,
+    "kill_pct": 100.0,
+    "notify_count_while_busy": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "stale_at_timeout_ms": {
+     "median": 1825.8,
+     "min": 1815.4,
+     "max": 1868.4,
+     "n": 5,
+     "values": [
+      1815.4,
+      1868.4,
+      1825.8,
+      1821.2,
+      1836.9
+     ]
+    }
+   }
+  },
+  "gthread_pool_saturation_t1": {
+   "spec": {
+    "timeout_s": 1,
+    "worker": "gthread",
+    "threads": 2,
+    "paths": [
+     "/sleep?ms=3000",
+     "/sleep?ms=3000",
+     "/ok"
+    ],
+    "queued_after_s": 0.2
+   },
+   "runs": [
+    {
+     "pid_before": 47,
+     "pid_after": 47,
+     "queued_status": 200,
+     "queued_error": null,
+     "queued_elapsed_ms": 2802.6,
+     "slow_statuses": [
+      200,
+      200
+     ],
+     "slow_errors": [
+      null,
+      null
+     ],
+     "slow_elapsed_ms": [
+      3002.5,
+      3002.3
+     ],
+     "timeout_lines": 0,
+     "respawn_lines": 0,
+     "lines": []
+    },
+    {
+     "pid_before": 55,
+     "pid_after": 55,
+     "queued_status": 200,
+     "queued_error": null,
+     "queued_elapsed_ms": 2803.4,
+     "slow_statuses": [
+      200,
+      200
+     ],
+     "slow_errors": [
+      null,
+      null
+     ],
+     "slow_elapsed_ms": [
+      3002.1,
+      3002.2
+     ],
+     "timeout_lines": 0,
+     "respawn_lines": 0,
+     "lines": []
+    },
+    {
+     "pid_before": 63,
+     "pid_after": 63,
+     "queued_status": 200,
+     "queued_error": null,
+     "queued_elapsed_ms": 2802.8,
+     "slow_statuses": [
+      200,
+      200
+     ],
+     "slow_errors": [
+      null,
+      null
+     ],
+     "slow_elapsed_ms": [
+      3002.7,
+      3002.6
+     ],
+     "timeout_lines": 0,
+     "respawn_lines": 0,
+     "lines": []
+    },
+    {
+     "pid_before": 71,
+     "pid_after": 71,
+     "queued_status": 200,
+     "queued_error": null,
+     "queued_elapsed_ms": 2802.9,
+     "slow_statuses": [
+      200,
+      200
+     ],
+     "slow_errors": [
+      null,
+      null
+     ],
+     "slow_elapsed_ms": [
+      3002.1,
+      3001.9
+     ],
+     "timeout_lines": 0,
+     "respawn_lines": 0,
+     "lines": []
+    },
+    {
+     "pid_before": 79,
+     "pid_after": 79,
+     "queued_status": 200,
+     "queued_error": null,
+     "queued_elapsed_ms": 2802.3,
+     "slow_statuses": [
+      200,
+      200
+     ],
+     "slow_errors": [
+      null,
+      null
+     ],
+     "slow_elapsed_ms": [
+      3002.3,
+      3002.1
+     ],
+     "timeout_lines": 0,
+     "respawn_lines": 0,
+     "lines": []
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "queued_statuses": [
+     "200"
+    ],
+    "queued_elapsed_ms": {
+     "median": 2802.8,
+     "min": 2802.3,
+     "max": 2803.4,
+     "n": 5,
+     "values": [
+      2802.6,
+      2803.4,
+      2802.8,
+      2802.9,
+      2802.3
+     ]
+    },
+    "slow_elapsed_ms": {
+     "median": 3002.2,
+     "min": 3001.9,
+     "max": 3002.7,
+     "n": 10,
+     "values": [
+      3002.5,
+      3002.3,
+      3002.1,
+      3002.2,
+      3002.7,
+      3002.6,
+      3002.1,
+      3001.9,
+      3002.3,
+      3002.1
+     ]
+    },
+    "slow_statuses": [
+     "200"
+    ],
+    "timeout_lines_max": 0,
+    "respawn_lines_max": 0,
+    "worker_unchanged": 5
+   }
+  }
+ }
+}

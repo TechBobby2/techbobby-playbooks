@@ -1,0 +1,1655 @@
+{
+ "probe": "extra",
+ "written": "2026-12-19T12:22:32.405269+00:00",
+ "runs_each": 5,
+ "cells": {
+  "client_timeout_500": {
+   "spec": {
+    "timeout_s": 1,
+    "path": "/sleep?ms=3000"
+   },
+   "runs": [
+    {
+     "status_line": "HTTP/1.1 500 Internal Server Error",
+     "bytes": 244,
+     "ending": "eof",
+     "elapsed_ms": 1890.8,
+     "timeout_ms": 1889.1,
+     "has_error_page": true,
+     "lines": [
+      {
+       "ms": 1889.1,
+       "line": "[2026-12-19 21:20:35 +0900] [6] [CRITICAL] WORKER TIMEOUT (pid:8)"
+      },
+      {
+       "ms": 1890.6,
+       "line": "[2026-12-19 21:20:35 +0900] [8] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1891.0,
+       "line": "[2026-12-19 21:20:35 +0900] [8] [INFO] Worker exiting (pid: 8)"
+      },
+      {
+       "ms": 1912.5,
+       "line": "[2026-12-19 21:20:35 +0900] [10] [INFO] Booting worker with pid: 10"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 500 Internal Server Error",
+     "bytes": 244,
+     "ending": "eof",
+     "elapsed_ms": 1897.2,
+     "timeout_ms": 1896.0,
+     "has_error_page": true,
+     "lines": [
+      {
+       "ms": 1896.0,
+       "line": "[2026-12-19 21:20:37 +0900] [12] [CRITICAL] WORKER TIMEOUT (pid:14)"
+      },
+      {
+       "ms": 1897.0,
+       "line": "[2026-12-19 21:20:37 +0900] [14] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1897.4,
+       "line": "[2026-12-19 21:20:37 +0900] [14] [INFO] Worker exiting (pid: 14)"
+      },
+      {
+       "ms": 1916.1,
+       "line": "[2026-12-19 21:20:37 +0900] [16] [INFO] Booting worker with pid: 16"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 500 Internal Server Error",
+     "bytes": 244,
+     "ending": "eof",
+     "elapsed_ms": 1826.3,
+     "timeout_ms": 1825.2,
+     "has_error_page": true,
+     "lines": [
+      {
+       "ms": 1825.2,
+       "line": "[2026-12-19 21:20:40 +0900] [18] [CRITICAL] WORKER TIMEOUT (pid:20)"
+      },
+      {
+       "ms": 1826.1,
+       "line": "[2026-12-19 21:20:40 +0900] [20] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1826.4,
+       "line": "[2026-12-19 21:20:40 +0900] [20] [INFO] Worker exiting (pid: 20)"
+      },
+      {
+       "ms": 1844.1,
+       "line": "[2026-12-19 21:20:40 +0900] [22] [INFO] Booting worker with pid: 22"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 500 Internal Server Error",
+     "bytes": 244,
+     "ending": "eof",
+     "elapsed_ms": 1875.7,
+     "timeout_ms": 1874.6,
+     "has_error_page": true,
+     "lines": [
+      {
+       "ms": 1874.6,
+       "line": "[2026-12-19 21:20:43 +0900] [24] [CRITICAL] WORKER TIMEOUT (pid:26)"
+      },
+      {
+       "ms": 1875.6,
+       "line": "[2026-12-19 21:20:43 +0900] [26] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1875.8,
+       "line": "[2026-12-19 21:20:43 +0900] [26] [INFO] Worker exiting (pid: 26)"
+      },
+      {
+       "ms": 1892.6,
+       "line": "[2026-12-19 21:20:43 +0900] [28] [INFO] Booting worker with pid: 28"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 500 Internal Server Error",
+     "bytes": 244,
+     "ending": "eof",
+     "elapsed_ms": 1872.1,
+     "timeout_ms": 1870.6,
+     "has_error_page": true,
+     "lines": [
+      {
+       "ms": 1870.6,
+       "line": "[2026-12-19 21:20:45 +0900] [30] [CRITICAL] WORKER TIMEOUT (pid:32)"
+      },
+      {
+       "ms": 1871.9,
+       "line": "[2026-12-19 21:20:45 +0900] [32] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1872.3,
+       "line": "[2026-12-19 21:20:45 +0900] [32] [INFO] Worker exiting (pid: 32)"
+      },
+      {
+       "ms": 1893.8,
+       "line": "[2026-12-19 21:20:45 +0900] [34] [INFO] Booting worker with pid: 34"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "None"
+    ],
+    "bytes": {
+     "median": 244,
+     "min": 244,
+     "max": 244,
+     "n": 5,
+     "values": [
+      244,
+      244,
+      244,
+      244,
+      244
+     ]
+    },
+    "elapsed_ms": {
+     "median": 1875.7,
+     "min": 1826.3,
+     "max": 1897.2,
+     "n": 5,
+     "values": [
+      1890.8,
+      1897.2,
+      1826.3,
+      1875.7,
+      1872.1
+     ]
+    },
+    "timeout_ms": {
+     "median": 1874.6,
+     "min": 1825.2,
+     "max": 1896.0,
+     "n": 5,
+     "values": [
+      1889.1,
+      1896.0,
+      1825.2,
+      1874.6,
+      1870.6
+     ]
+    }
+   }
+  },
+  "client_partial_200": {
+   "spec": {
+    "timeout_s": 1,
+    "path": "/partial"
+   },
+   "runs": [
+    {
+     "status_line": "HTTP/1.1 200 OK",
+     "bytes": 151,
+     "ending": "eof",
+     "elapsed_ms": 1892.9,
+     "timeout_ms": 1891.5,
+     "has_error_page": false,
+     "lines": [
+      {
+       "ms": 1891.5,
+       "line": "[2026-12-19 21:20:48 +0900] [36] [CRITICAL] WORKER TIMEOUT (pid:38)"
+      },
+      {
+       "ms": 1892.6,
+       "line": "[2026-12-19 21:20:48 +0900] [38] [ERROR] Error handling request"
+      },
+      {
+       "ms": 1893.2,
+       "line": "[2026-12-19 21:20:48 +0900] [38] [INFO] Worker exiting (pid: 38)"
+      },
+      {
+       "ms": 1914.5,
+       "line": "[2026-12-19 21:20:48 +0900] [40] [INFO] Booting worker with pid: 40"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 200 OK",
+     "bytes": 151,
+     "ending": "eof",
+     "elapsed_ms": 1873.5,
+     "timeout_ms": 1872.1,
+     "has_error_page": false,
+     "lines": [
+      {
+       "ms": 1872.1,
+       "line": "[2026-12-19 21:20:51 +0900] [42] [CRITICAL] WORKER TIMEOUT (pid:44)"
+      },
+      {
+       "ms": 1873.3,
+       "line": "[2026-12-19 21:20:51 +0900] [44] [ERROR] Error handling request"
+      },
+      {
+       "ms": 1873.8,
+       "line": "[2026-12-19 21:20:51 +0900] [44] [INFO] Worker exiting (pid: 44)"
+      },
+      {
+       "ms": 1893.8,
+       "line": "[2026-12-19 21:20:51 +0900] [46] [INFO] Booting worker with pid: 46"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 200 OK",
+     "bytes": 151,
+     "ending": "eof",
+     "elapsed_ms": 1816.4,
+     "timeout_ms": 1815.2,
+     "has_error_page": false,
+     "lines": [
+      {
+       "ms": 1815.2,
+       "line": "[2026-12-19 21:20:53 +0900] [48] [CRITICAL] WORKER TIMEOUT (pid:50)"
+      },
+      {
+       "ms": 1816.3,
+       "line": "[2026-12-19 21:20:53 +0900] [50] [ERROR] Error handling request"
+      },
+      {
+       "ms": 1816.6,
+       "line": "[2026-12-19 21:20:53 +0900] [50] [INFO] Worker exiting (pid: 50)"
+      },
+      {
+       "ms": 1835.8,
+       "line": "[2026-12-19 21:20:53 +0900] [52] [INFO] Booting worker with pid: 52"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 200 OK",
+     "bytes": 151,
+     "ending": "eof",
+     "elapsed_ms": 1889.6,
+     "timeout_ms": 1888.3,
+     "has_error_page": false,
+     "lines": [
+      {
+       "ms": 1888.3,
+       "line": "[2026-12-19 21:20:56 +0900] [54] [CRITICAL] WORKER TIMEOUT (pid:56)"
+      },
+      {
+       "ms": 1889.5,
+       "line": "[2026-12-19 21:20:56 +0900] [56] [ERROR] Error handling request"
+      },
+      {
+       "ms": 1889.8,
+       "line": "[2026-12-19 21:20:56 +0900] [56] [INFO] Worker exiting (pid: 56)"
+      },
+      {
+       "ms": 1909.4,
+       "line": "[2026-12-19 21:20:56 +0900] [58] [INFO] Booting worker with pid: 58"
+      }
+     ]
+    },
+    {
+     "status_line": "HTTP/1.1 200 OK",
+     "bytes": 151,
+     "ending": "eof",
+     "elapsed_ms": 1866.9,
+     "timeout_ms": 1865.6,
+     "has_error_page": false,
+     "lines": [
+      {
+       "ms": 1865.6,
+       "line": "[2026-12-19 21:20:59 +0900] [60] [CRITICAL] WORKER TIMEOUT (pid:62)"
+      },
+      {
+       "ms": 1866.7,
+       "line": "[2026-12-19 21:20:59 +0900] [62] [ERROR] Error handling request"
+      },
+      {
+       "ms": 1867.2,
+       "line": "[2026-12-19 21:20:59 +0900] [62] [INFO] Worker exiting (pid: 62)"
+      },
+      {
+       "ms": 1889.3,
+       "line": "[2026-12-19 21:20:59 +0900] [64] [INFO] Booting worker with pid: 64"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "None"
+    ],
+    "bytes": {
+     "median": 151,
+     "min": 151,
+     "max": 151,
+     "n": 5,
+     "values": [
+      151,
+      151,
+      151,
+      151,
+      151
+     ]
+    },
+    "elapsed_ms": {
+     "median": 1873.5,
+     "min": 1816.4,
+     "max": 1892.9,
+     "n": 5,
+     "values": [
+      1892.9,
+      1873.5,
+      1816.4,
+      1889.6,
+      1866.9
+     ]
+    },
+    "timeout_ms": {
+     "median": 1872.1,
+     "min": 1815.2,
+     "max": 1891.5,
+     "n": 5,
+     "values": [
+      1891.5,
+      1872.1,
+      1815.2,
+      1888.3,
+      1865.6
+     ]
+    }
+   }
+  },
+  "gthread_sleep": {
+   "spec": {
+    "timeout_s": 1,
+    "worker": "gthread",
+    "threads": 2,
+    "path": "/sleep?ms=3000"
+   },
+   "runs": [
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.2,
+     "pid_before": 68,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.0,
+     "pid_before": 73,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.9,
+     "pid_before": 78,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.0,
+     "pid_before": 83,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.9,
+     "pid_before": 88,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "elapsed_ms": {
+     "median": 3002.0,
+     "min": 3001.9,
+     "max": 3002.2,
+     "n": 5,
+     "values": [
+      3002.2,
+      3002.0,
+      3001.9,
+      3002.0,
+      3001.9
+     ]
+    },
+    "timeout_ms": null,
+    "respawn_ms": null
+   }
+  },
+  "uvicorn_async_t2": {
+   "spec": {
+    "timeout_s": 2,
+    "worker": "uvicorn",
+    "path": "/async-sleep?ms=3000"
+   },
+   "runs": [
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.0,
+     "pid_before": 93,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3000.9,
+     "pid_before": 97,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.2,
+     "pid_before": 101,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.2,
+     "pid_before": 105,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    },
+    {
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.6,
+     "pid_before": 109,
+     "timeout_ms": null,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": null,
+     "lines": []
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "elapsed_ms": {
+     "median": 3001.2,
+     "min": 3000.9,
+     "max": 3002.0,
+     "n": 5,
+     "values": [
+      3002.0,
+      3000.9,
+      3001.2,
+      3001.2,
+      3001.6
+     ]
+    },
+    "timeout_ms": null,
+    "respawn_ms": null
+   }
+  },
+  "uvicorn_block_t2": {
+   "spec": {
+    "timeout_s": 2,
+    "worker": "uvicorn",
+    "path": "/block-sleep?ms=3500"
+   },
+   "runs": [
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1781.7,
+     "pid_before": 113,
+     "timeout_ms": 1780.2,
+     "sigabrt_line_ms": 1781.8,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": 1785.4,
+     "lines": [
+      {
+       "ms": 1780.2,
+       "line": "[2026-12-19 21:21:41 +0900] [111] [CRITICAL] WORKER TIMEOUT (pid:113)"
+      },
+      {
+       "ms": 1781.8,
+       "line": "[2026-12-19 21:21:41 +0900] [111] [WARNING] Worker (pid:113) was sent SIGABRT!"
+      },
+      {
+       "ms": 1785.4,
+       "line": "[2026-12-19 21:21:41 +0900] [115] [INFO] Booting worker with pid: 115"
+      },
+      {
+       "ms": 1802.4,
+       "line": "[2026-12-19 21:21:41 +0900] [115] [INFO] Application startup complete."
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1777.8,
+     "pid_before": 119,
+     "timeout_ms": 1776.2,
+     "sigabrt_line_ms": 1777.8,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": 1781.8,
+     "lines": [
+      {
+       "ms": 1776.2,
+       "line": "[2026-12-19 21:21:44 +0900] [117] [CRITICAL] WORKER TIMEOUT (pid:119)"
+      },
+      {
+       "ms": 1777.8,
+       "line": "[2026-12-19 21:21:44 +0900] [117] [WARNING] Worker (pid:119) was sent SIGABRT!"
+      },
+      {
+       "ms": 1781.8,
+       "line": "[2026-12-19 21:21:44 +0900] [121] [INFO] Booting worker with pid: 121"
+      },
+      {
+       "ms": 1798.5,
+       "line": "[2026-12-19 21:21:44 +0900] [121] [INFO] Application startup complete."
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1778.7,
+     "pid_before": 125,
+     "timeout_ms": 1777.2,
+     "sigabrt_line_ms": 1778.8,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": 1782.6,
+     "lines": [
+      {
+       "ms": 1777.2,
+       "line": "[2026-12-19 21:21:46 +0900] [123] [CRITICAL] WORKER TIMEOUT (pid:125)"
+      },
+      {
+       "ms": 1778.8,
+       "line": "[2026-12-19 21:21:46 +0900] [123] [WARNING] Worker (pid:125) was sent SIGABRT!"
+      },
+      {
+       "ms": 1782.6,
+       "line": "[2026-12-19 21:21:46 +0900] [127] [INFO] Booting worker with pid: 127"
+      },
+      {
+       "ms": 1798.5,
+       "line": "[2026-12-19 21:21:46 +0900] [127] [INFO] Application startup complete."
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1800.6,
+     "pid_before": 131,
+     "timeout_ms": 1799.2,
+     "sigabrt_line_ms": 1800.7,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": 1803.5,
+     "lines": [
+      {
+       "ms": 1799.2,
+       "line": "[2026-12-19 21:21:49 +0900] [129] [CRITICAL] WORKER TIMEOUT (pid:131)"
+      },
+      {
+       "ms": 1800.7,
+       "line": "[2026-12-19 21:21:49 +0900] [129] [WARNING] Worker (pid:131) was sent SIGABRT!"
+      },
+      {
+       "ms": 1803.5,
+       "line": "[2026-12-19 21:21:49 +0900] [133] [INFO] Booting worker with pid: 133"
+      },
+      {
+       "ms": 1819.8,
+       "line": "[2026-12-19 21:21:49 +0900] [133] [INFO] Application startup complete."
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1828.5,
+     "pid_before": 137,
+     "timeout_ms": 1827.1,
+     "sigabrt_line_ms": 1828.6,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "respawn_ms": 1831.3,
+     "lines": [
+      {
+       "ms": 1827.1,
+       "line": "[2026-12-19 21:21:52 +0900] [135] [CRITICAL] WORKER TIMEOUT (pid:137)"
+      },
+      {
+       "ms": 1828.6,
+       "line": "[2026-12-19 21:21:52 +0900] [135] [WARNING] Worker (pid:137) was sent SIGABRT!"
+      },
+      {
+       "ms": 1831.3,
+       "line": "[2026-12-19 21:21:52 +0900] [139] [INFO] Booting worker with pid: 139"
+      },
+      {
+       "ms": 1847.8,
+       "line": "[2026-12-19 21:21:52 +0900] [139] [INFO] Application startup complete."
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "RemoteDisconnected"
+    ],
+    "elapsed_ms": {
+     "median": 1781.7,
+     "min": 1777.8,
+     "max": 1828.5,
+     "n": 5,
+     "values": [
+      1781.7,
+      1777.8,
+      1778.7,
+      1800.6,
+      1828.5
+     ]
+    },
+    "timeout_ms": {
+     "median": 1780.2,
+     "min": 1776.2,
+     "max": 1827.1,
+     "n": 5,
+     "values": [
+      1780.2,
+      1776.2,
+      1777.2,
+      1799.2,
+      1827.1
+     ]
+    },
+    "sigabrt_line_ms": {
+     "median": 1781.8,
+     "min": 1777.8,
+     "max": 1828.6,
+     "n": 5,
+     "values": [
+      1781.8,
+      1777.8,
+      1778.8,
+      1800.7,
+      1828.6
+     ]
+    },
+    "respawn_ms": {
+     "median": 1785.4,
+     "min": 1781.8,
+     "max": 1831.3,
+     "n": 5,
+     "values": [
+      1785.4,
+      1781.8,
+      1782.6,
+      1803.5,
+      1831.3
+     ]
+    }
+   }
+  },
+  "boot_slow_t1": {
+   "spec": {
+    "timeout_s": 1,
+    "boot_ms": 2500,
+    "preload": false
+   },
+   "runs": [
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 56.1,
+     "listen_ms": 56.2,
+     "boot_line_ms": 58.3,
+     "first_notify_ms": null,
+     "pre_notify_age_s": 1797670296.4,
+     "ready_ms": 2561.7,
+     "request_elapsed_ms": 2500.4,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 56.2,
+       "line": "[2026-12-19 21:21:53 +0900] [141] [INFO] Listening at: http://127.0.0.1:44665 (141)"
+      },
+      {
+       "ms": 56.2,
+       "line": "[2026-12-19 21:21:53 +0900] [141] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 58.3,
+       "line": "[2026-12-19 21:21:53 +0900] [144] [INFO] Booting worker with pid: 144"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 56.6,
+     "listen_ms": 56.7,
+     "boot_line_ms": 58.2,
+     "first_notify_ms": null,
+     "pre_notify_age_s": 1797670296.4,
+     "ready_ms": 2561.0,
+     "request_elapsed_ms": 2499.9,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 56.7,
+       "line": "[2026-12-19 21:21:56 +0900] [146] [INFO] Listening at: http://127.0.0.1:40469 (146)"
+      },
+      {
+       "ms": 56.7,
+       "line": "[2026-12-19 21:21:56 +0900] [146] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 58.2,
+       "line": "[2026-12-19 21:21:56 +0900] [149] [INFO] Booting worker with pid: 149"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 52.4,
+     "listen_ms": 52.6,
+     "boot_line_ms": 54.8,
+     "first_notify_ms": null,
+     "pre_notify_age_s": 1797670296.4,
+     "ready_ms": 2558.2,
+     "request_elapsed_ms": 2496.6,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 52.6,
+       "line": "[2026-12-19 21:21:59 +0900] [151] [INFO] Listening at: http://127.0.0.1:45897 (151)"
+      },
+      {
+       "ms": 52.6,
+       "line": "[2026-12-19 21:21:59 +0900] [151] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 54.8,
+       "line": "[2026-12-19 21:21:59 +0900] [154] [INFO] Booting worker with pid: 154"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 53.1,
+     "listen_ms": 53.2,
+     "boot_line_ms": 55.2,
+     "first_notify_ms": null,
+     "pre_notify_age_s": 1797670296.4,
+     "ready_ms": 2557.9,
+     "request_elapsed_ms": 2496.6,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 53.2,
+       "line": "[2026-12-19 21:22:02 +0900] [156] [INFO] Listening at: http://127.0.0.1:45009 (156)"
+      },
+      {
+       "ms": 53.2,
+       "line": "[2026-12-19 21:22:02 +0900] [156] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 55.2,
+       "line": "[2026-12-19 21:22:02 +0900] [159] [INFO] Booting worker with pid: 159"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 52.9,
+     "listen_ms": 53.0,
+     "boot_line_ms": 54.5,
+     "first_notify_ms": null,
+     "pre_notify_age_s": 1797670296.4,
+     "ready_ms": 2557.1,
+     "request_elapsed_ms": 2495.3,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 53.0,
+       "line": "[2026-12-19 21:22:05 +0900] [161] [INFO] Listening at: http://127.0.0.1:33967 (161)"
+      },
+      {
+       "ms": 53.0,
+       "line": "[2026-12-19 21:22:05 +0900] [161] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 54.5,
+       "line": "[2026-12-19 21:22:05 +0900] [164] [INFO] Booting worker with pid: 164"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "start_line_ms": {
+     "median": 53.1,
+     "min": 52.4,
+     "max": 56.6,
+     "n": 5,
+     "values": [
+      56.1,
+      56.6,
+      52.4,
+      53.1,
+      52.9
+     ]
+    },
+    "boot_line_ms": {
+     "median": 55.2,
+     "min": 54.5,
+     "max": 58.3,
+     "n": 5,
+     "values": [
+      58.3,
+      58.2,
+      54.8,
+      55.2,
+      54.5
+     ]
+    },
+    "first_notify_ms": null,
+    "pre_notify_age_s": {
+     "median": 1797670296.4,
+     "min": 1797670296.4,
+     "max": 1797670296.4,
+     "n": 5,
+     "values": [
+      1797670296.4,
+      1797670296.4,
+      1797670296.4,
+      1797670296.4,
+      1797670296.4
+     ]
+    },
+    "ready_ms": {
+     "median": 2558.2,
+     "min": 2557.1,
+     "max": 2561.7,
+     "n": 5,
+     "values": [
+      2561.7,
+      2561.0,
+      2558.2,
+      2557.9,
+      2557.1
+     ]
+    },
+    "timeout_lines": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "boot_preload_t1": {
+   "spec": {
+    "timeout_s": 1,
+    "boot_ms": 2500,
+    "preload": true
+   },
+   "runs": [
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 2554.0,
+     "listen_ms": 2554.2,
+     "boot_line_ms": 2556.6,
+     "first_notify_ms": null,
+     "pre_notify_age_s": null,
+     "ready_ms": 2566.1,
+     "request_elapsed_ms": 2.0,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 2554.2,
+       "line": "[2026-12-19 21:22:10 +0900] [166] [INFO] Listening at: http://127.0.0.1:40369 (166)"
+      },
+      {
+       "ms": 2554.2,
+       "line": "[2026-12-19 21:22:10 +0900] [166] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 2556.6,
+       "line": "[2026-12-19 21:22:10 +0900] [169] [INFO] Booting worker with pid: 169"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 2555.0,
+     "listen_ms": 2555.2,
+     "boot_line_ms": 2557.8,
+     "first_notify_ms": null,
+     "pre_notify_age_s": null,
+     "ready_ms": 2567.2,
+     "request_elapsed_ms": 2.1,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 2555.2,
+       "line": "[2026-12-19 21:22:13 +0900] [171] [INFO] Listening at: http://127.0.0.1:38115 (171)"
+      },
+      {
+       "ms": 2555.2,
+       "line": "[2026-12-19 21:22:13 +0900] [171] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 2557.8,
+       "line": "[2026-12-19 21:22:13 +0900] [174] [INFO] Booting worker with pid: 174"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 2557.6,
+     "listen_ms": 2557.9,
+     "boot_line_ms": 2559.6,
+     "first_notify_ms": null,
+     "pre_notify_age_s": null,
+     "ready_ms": 2561.7,
+     "request_elapsed_ms": 1.6,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 2557.9,
+       "line": "[2026-12-19 21:22:16 +0900] [176] [INFO] Listening at: http://127.0.0.1:41359 (176)"
+      },
+      {
+       "ms": 2557.9,
+       "line": "[2026-12-19 21:22:16 +0900] [176] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 2559.6,
+       "line": "[2026-12-19 21:22:16 +0900] [179] [INFO] Booting worker with pid: 179"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 2557.3,
+     "listen_ms": 2557.5,
+     "boot_line_ms": 2560.3,
+     "first_notify_ms": null,
+     "pre_notify_age_s": null,
+     "ready_ms": 2569.0,
+     "request_elapsed_ms": 2.4,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 2557.5,
+       "line": "[2026-12-19 21:22:19 +0900] [181] [INFO] Listening at: http://127.0.0.1:45323 (181)"
+      },
+      {
+       "ms": 2557.5,
+       "line": "[2026-12-19 21:22:19 +0900] [181] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 2560.3,
+       "line": "[2026-12-19 21:22:20 +0900] [184] [INFO] Booting worker with pid: 184"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "error": null,
+     "start_line_ms": 2559.3,
+     "listen_ms": 2559.6,
+     "boot_line_ms": 2561.5,
+     "first_notify_ms": null,
+     "pre_notify_age_s": null,
+     "ready_ms": 2564.0,
+     "request_elapsed_ms": 1.5,
+     "timeout_lines": 0,
+     "lines": [
+      {
+       "ms": 2559.6,
+       "line": "[2026-12-19 21:22:23 +0900] [186] [INFO] Listening at: http://127.0.0.1:39205 (186)"
+      },
+      {
+       "ms": 2559.6,
+       "line": "[2026-12-19 21:22:23 +0900] [186] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 2561.5,
+       "line": "[2026-12-19 21:22:23 +0900] [189] [INFO] Booting worker with pid: 189"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "start_line_ms": {
+     "median": 2557.3,
+     "min": 2554.0,
+     "max": 2559.3,
+     "n": 5,
+     "values": [
+      2554.0,
+      2555.0,
+      2557.6,
+      2557.3,
+      2559.3
+     ]
+    },
+    "boot_line_ms": {
+     "median": 2559.6,
+     "min": 2556.6,
+     "max": 2561.5,
+     "n": 5,
+     "values": [
+      2556.6,
+      2557.8,
+      2559.6,
+      2560.3,
+      2561.5
+     ]
+    },
+    "first_notify_ms": null,
+    "ready_ms": {
+     "median": 2566.1,
+     "min": 2561.7,
+     "max": 2569.0,
+     "n": 5,
+     "values": [
+      2566.1,
+      2567.2,
+      2561.7,
+      2569.0,
+      2564.0
+     ]
+    },
+    "timeout_lines": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "boot_crash": {
+   "spec": {
+    "timeout_s": 1,
+    "app": "broken_app:app"
+   },
+   "runs": [
+    {
+     "master_exit_code": 3,
+     "exit_after_ms": 214.4,
+     "lines": [
+      {
+       "ms": 61.3,
+       "line": "[2026-12-19 21:22:23 +0900] [191] [INFO] Listening at: http://127.0.0.1:37565 (191)"
+      },
+      {
+       "ms": 61.3,
+       "line": "[2026-12-19 21:22:23 +0900] [191] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 63.1,
+       "line": "[2026-12-19 21:22:23 +0900] [193] [INFO] Booting worker with pid: 193"
+      },
+      {
+       "ms": 65.0,
+       "line": "[2026-12-19 21:22:23 +0900] [193] [INFO] Worker exiting (pid: 193)"
+      },
+      {
+       "ms": 170.8,
+       "line": "[2026-12-19 21:22:23 +0900] [191] [ERROR] Worker (pid:193) exited with code 3."
+      },
+      {
+       "ms": 171.5,
+       "line": "[2026-12-19 21:22:23 +0900] [191] [ERROR] Shutting down: Master"
+      },
+      {
+       "ms": 171.5,
+       "line": "[2026-12-19 21:22:23 +0900] [191] [ERROR] Reason: Worker failed to boot."
+      }
+     ]
+    },
+    {
+     "master_exit_code": 3,
+     "exit_after_ms": 114.5,
+     "lines": [
+      {
+       "ms": 54.7,
+       "line": "[2026-12-19 21:22:23 +0900] [195] [INFO] Listening at: http://127.0.0.1:45205 (195)"
+      },
+      {
+       "ms": 54.7,
+       "line": "[2026-12-19 21:22:23 +0900] [195] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 56.9,
+       "line": "[2026-12-19 21:22:23 +0900] [197] [INFO] Booting worker with pid: 197"
+      },
+      {
+       "ms": 59.4,
+       "line": "[2026-12-19 21:22:23 +0900] [197] [INFO] Worker exiting (pid: 197)"
+      },
+      {
+       "ms": 85.6,
+       "line": "[2026-12-19 21:22:23 +0900] [195] [ERROR] Worker (pid:197) exited with code 3."
+      },
+      {
+       "ms": 86.7,
+       "line": "[2026-12-19 21:22:23 +0900] [195] [ERROR] Shutting down: Master"
+      },
+      {
+       "ms": 86.7,
+       "line": "[2026-12-19 21:22:23 +0900] [195] [ERROR] Reason: Worker failed to boot."
+      }
+     ]
+    },
+    {
+     "master_exit_code": 3,
+     "exit_after_ms": 114.6,
+     "lines": [
+      {
+       "ms": 55.5,
+       "line": "[2026-12-19 21:22:23 +0900] [199] [INFO] Listening at: http://127.0.0.1:42293 (199)"
+      },
+      {
+       "ms": 55.5,
+       "line": "[2026-12-19 21:22:23 +0900] [199] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 57.3,
+       "line": "[2026-12-19 21:22:23 +0900] [201] [INFO] Booting worker with pid: 201"
+      },
+      {
+       "ms": 59.3,
+       "line": "[2026-12-19 21:22:23 +0900] [201] [INFO] Worker exiting (pid: 201)"
+      },
+      {
+       "ms": 79.7,
+       "line": "[2026-12-19 21:22:23 +0900] [199] [ERROR] Worker (pid:201) exited with code 3."
+      },
+      {
+       "ms": 80.3,
+       "line": "[2026-12-19 21:22:23 +0900] [199] [ERROR] Shutting down: Master"
+      },
+      {
+       "ms": 80.4,
+       "line": "[2026-12-19 21:22:23 +0900] [199] [ERROR] Reason: Worker failed to boot."
+      }
+     ]
+    },
+    {
+     "master_exit_code": 3,
+     "exit_after_ms": 164.7,
+     "lines": [
+      {
+       "ms": 54.8,
+       "line": "[2026-12-19 21:22:24 +0900] [203] [INFO] Listening at: http://127.0.0.1:40577 (203)"
+      },
+      {
+       "ms": 54.8,
+       "line": "[2026-12-19 21:22:24 +0900] [203] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 56.4,
+       "line": "[2026-12-19 21:22:24 +0900] [205] [INFO] Booting worker with pid: 205"
+      },
+      {
+       "ms": 58.2,
+       "line": "[2026-12-19 21:22:24 +0900] [205] [INFO] Worker exiting (pid: 205)"
+      },
+      {
+       "ms": 103.1,
+       "line": "[2026-12-19 21:22:24 +0900] [203] [ERROR] Worker (pid:205) exited with code 3."
+      },
+      {
+       "ms": 103.7,
+       "line": "[2026-12-19 21:22:24 +0900] [203] [ERROR] Shutting down: Master"
+      },
+      {
+       "ms": 103.7,
+       "line": "[2026-12-19 21:22:24 +0900] [203] [ERROR] Reason: Worker failed to boot."
+      }
+     ]
+    },
+    {
+     "master_exit_code": 3,
+     "exit_after_ms": 114.8,
+     "lines": [
+      {
+       "ms": 65.6,
+       "line": "[2026-12-19 21:22:24 +0900] [207] [INFO] Listening at: http://127.0.0.1:45343 (207)"
+      },
+      {
+       "ms": 65.6,
+       "line": "[2026-12-19 21:22:24 +0900] [207] [INFO] Using worker: sync"
+      },
+      {
+       "ms": 67.7,
+       "line": "[2026-12-19 21:22:24 +0900] [209] [INFO] Booting worker with pid: 209"
+      },
+      {
+       "ms": 70.1,
+       "line": "[2026-12-19 21:22:24 +0900] [209] [INFO] Worker exiting (pid: 209)"
+      },
+      {
+       "ms": 91.1,
+       "line": "[2026-12-19 21:22:24 +0900] [207] [ERROR] Worker (pid:209) exited with code 3."
+      },
+      {
+       "ms": 92.2,
+       "line": "[2026-12-19 21:22:24 +0900] [207] [ERROR] Shutting down: Master"
+      },
+      {
+       "ms": 92.2,
+       "line": "[2026-12-19 21:22:24 +0900] [207] [ERROR] Reason: Worker failed to boot."
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "None"
+    ],
+    "master_exit_code": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 5,
+     "values": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "exit_after_ms": {
+     "median": 114.8,
+     "min": 114.5,
+     "max": 214.4,
+     "n": 5,
+     "values": [
+      214.4,
+      114.5,
+      114.6,
+      164.7,
+      114.8
+     ]
+    }
+   }
+  },
+  "graceful_shutdown": {
+   "spec": {
+    "timeout_s": 1,
+    "graceful_timeout": 1,
+    "in_flight_ms": 3000
+   },
+   "runs": [
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "client_after_sigterm_ms": 1004.0,
+     "elapsed_ms": 1304.3,
+     "graceful_ms": 1066.7,
+     "master_exit_code": 0,
+     "sigterm_line_ms": null,
+     "shutdown_line_ms": 1003.3,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "worker_state_after": "Z",
+     "lines": [
+      {
+       "ms": -11.3,
+       "line": "[2026-12-19 21:22:24 +0900] [211] [INFO] Listening at: http://127.0.0.1:35197 (211)"
+      },
+      {
+       "ms": -11.3,
+       "line": "[2026-12-19 21:22:24 +0900] [211] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -9.6,
+       "line": "[2026-12-19 21:22:24 +0900] [213] [INFO] Booting worker with pid: 213"
+      },
+      {
+       "ms": 300.7,
+       "line": "[2026-12-19 21:22:24 +0900] [211] [INFO] Handling signal: term"
+      },
+      {
+       "ms": 1303.4,
+       "line": "[2026-12-19 21:22:25 +0900] [211] [INFO] Shutting down: Master"
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "client_after_sigterm_ms": 1004.1,
+     "elapsed_ms": 1304.4,
+     "graceful_ms": 1066.9,
+     "master_exit_code": 0,
+     "sigterm_line_ms": null,
+     "shutdown_line_ms": 1003.3,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "worker_state_after": "Z",
+     "lines": [
+      {
+       "ms": -6.6,
+       "line": "[2026-12-19 21:22:25 +0900] [216] [INFO] Listening at: http://127.0.0.1:37295 (216)"
+      },
+      {
+       "ms": -6.5,
+       "line": "[2026-12-19 21:22:25 +0900] [216] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -4.5,
+       "line": "[2026-12-19 21:22:25 +0900] [218] [INFO] Booting worker with pid: 218"
+      },
+      {
+       "ms": 300.7,
+       "line": "[2026-12-19 21:22:26 +0900] [216] [INFO] Handling signal: term"
+      },
+      {
+       "ms": 1303.5,
+       "line": "[2026-12-19 21:22:27 +0900] [216] [INFO] Shutting down: Master"
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "client_after_sigterm_ms": 1004.6,
+     "elapsed_ms": 1304.9,
+     "graceful_ms": 1066.6,
+     "master_exit_code": 0,
+     "sigterm_line_ms": null,
+     "shutdown_line_ms": 1003.2,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "worker_state_after": "Z",
+     "lines": [
+      {
+       "ms": -6.8,
+       "line": "[2026-12-19 21:22:27 +0900] [221] [INFO] Listening at: http://127.0.0.1:34711 (221)"
+      },
+      {
+       "ms": -6.7,
+       "line": "[2026-12-19 21:22:27 +0900] [221] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -4.4,
+       "line": "[2026-12-19 21:22:27 +0900] [223] [INFO] Booting worker with pid: 223"
+      },
+      {
+       "ms": 300.7,
+       "line": "[2026-12-19 21:22:27 +0900] [221] [INFO] Handling signal: term"
+      },
+      {
+       "ms": 1303.3,
+       "line": "[2026-12-19 21:22:28 +0900] [221] [INFO] Shutting down: Master"
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "client_after_sigterm_ms": 1004.5,
+     "elapsed_ms": 1304.8,
+     "graceful_ms": 1066.3,
+     "master_exit_code": 0,
+     "sigterm_line_ms": null,
+     "shutdown_line_ms": 1003.3,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "worker_state_after": "Z",
+     "lines": [
+      {
+       "ms": -9.3,
+       "line": "[2026-12-19 21:22:29 +0900] [226] [INFO] Listening at: http://127.0.0.1:41865 (226)"
+      },
+      {
+       "ms": -9.3,
+       "line": "[2026-12-19 21:22:29 +0900] [226] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -7.3,
+       "line": "[2026-12-19 21:22:29 +0900] [228] [INFO] Booting worker with pid: 228"
+      },
+      {
+       "ms": 300.7,
+       "line": "[2026-12-19 21:22:29 +0900] [226] [INFO] Handling signal: term"
+      },
+      {
+       "ms": 1303.5,
+       "line": "[2026-12-19 21:22:30 +0900] [226] [INFO] Shutting down: Master"
+      }
+     ]
+    },
+    {
+     "status": null,
+     "error": "RemoteDisconnected",
+     "client_after_sigterm_ms": 1003.6,
+     "elapsed_ms": 1303.8,
+     "graceful_ms": 1066.2,
+     "master_exit_code": 0,
+     "sigterm_line_ms": null,
+     "shutdown_line_ms": 1002.9,
+     "sigkill_line_ms": null,
+     "worker_exiting_ms": null,
+     "worker_state_after": "Z",
+     "lines": [
+      {
+       "ms": -7.3,
+       "line": "[2026-12-19 21:22:30 +0900] [231] [INFO] Listening at: http://127.0.0.1:40095 (231)"
+      },
+      {
+       "ms": -7.3,
+       "line": "[2026-12-19 21:22:30 +0900] [231] [INFO] Using worker: sync"
+      },
+      {
+       "ms": -5.7,
+       "line": "[2026-12-19 21:22:30 +0900] [233] [INFO] Booting worker with pid: 233"
+      },
+      {
+       "ms": 300.5,
+       "line": "[2026-12-19 21:22:31 +0900] [231] [INFO] Handling signal: term"
+      },
+      {
+       "ms": 1303.0,
+       "line": "[2026-12-19 21:22:32 +0900] [231] [INFO] Shutting down: Master"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "RemoteDisconnected"
+    ],
+    "client_after_sigterm_ms": {
+     "median": 1004.1,
+     "min": 1003.6,
+     "max": 1004.6,
+     "n": 5,
+     "values": [
+      1004.0,
+      1004.1,
+      1004.6,
+      1004.5,
+      1003.6
+     ]
+    },
+    "graceful_ms": {
+     "median": 1066.6,
+     "min": 1066.2,
+     "max": 1066.9,
+     "n": 5,
+     "values": [
+      1066.7,
+      1066.9,
+      1066.6,
+      1066.3,
+      1066.2
+     ]
+    },
+    "master_exit_code": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "shutdown_line_ms": {
+     "median": 1003.3,
+     "min": 1002.9,
+     "max": 1003.3,
+     "n": 5,
+     "values": [
+      1003.3,
+      1003.3,
+      1003.2,
+      1003.3,
+      1002.9
+     ]
+    },
+    "sigkill_line_ms": null
+   }
+  }
+ }
+}

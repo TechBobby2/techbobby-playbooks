@@ -1,0 +1,881 @@
+{
+ "probe": "signals",
+ "written": "2026-12-19T12:17:34.281329+00:00",
+ "runs_each": 5,
+ "cells": {
+  "sig_default": {
+   "spec": {
+    "path": "/sleep?ms=3000",
+    "timeout_s": 1
+   },
+   "runs": [
+    {
+     "pid": 8,
+     "rss_kb": 19616,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1821.4,
+     "timeout_ms": 1819.1,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": null,
+     "worker_exiting_ms": 1821.5,
+     "error_line_ms": 1820.9,
+     "respawn_ms": 1848.3,
+     "reap_gap_ms": null,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1819.1,
+       "line": "[2026-12-19 21:16:50 +0900] [6] [CRITICAL] WORKER TIMEOUT (pid:8)"
+      },
+      {
+       "ms": 1820.9,
+       "line": "[2026-12-19 21:16:50 +0900] [8] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1821.5,
+       "line": "[2026-12-19 21:16:50 +0900] [8] [INFO] Worker exiting (pid: 8)"
+      },
+      {
+       "ms": 1848.3,
+       "line": "[2026-12-19 21:16:50 +0900] [10] [INFO] Booting worker with pid: 10"
+      },
+      {
+       "ms": 1849.1,
+       "line": "[2026-12-19 21:16:50 +0900] [6] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 14,
+     "rss_kb": 19836,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1881.3,
+     "timeout_ms": 1879.3,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": null,
+     "worker_exiting_ms": 1881.4,
+     "error_line_ms": 1880.7,
+     "respawn_ms": 1903.3,
+     "reap_gap_ms": null,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1879.3,
+       "line": "[2026-12-19 21:16:53 +0900] [12] [CRITICAL] WORKER TIMEOUT (pid:14)"
+      },
+      {
+       "ms": 1880.7,
+       "line": "[2026-12-19 21:16:53 +0900] [14] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1881.4,
+       "line": "[2026-12-19 21:16:53 +0900] [14] [INFO] Worker exiting (pid: 14)"
+      },
+      {
+       "ms": 1903.3,
+       "line": "[2026-12-19 21:16:53 +0900] [16] [INFO] Booting worker with pid: 16"
+      },
+      {
+       "ms": 1904.0,
+       "line": "[2026-12-19 21:16:53 +0900] [12] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 20,
+     "rss_kb": 19536,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1880.4,
+     "timeout_ms": 1878.6,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": null,
+     "worker_exiting_ms": 1880.5,
+     "error_line_ms": 1879.8,
+     "respawn_ms": 1899.7,
+     "reap_gap_ms": null,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1878.6,
+       "line": "[2026-12-19 21:16:55 +0900] [18] [CRITICAL] WORKER TIMEOUT (pid:20)"
+      },
+      {
+       "ms": 1879.8,
+       "line": "[2026-12-19 21:16:55 +0900] [20] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1880.5,
+       "line": "[2026-12-19 21:16:55 +0900] [20] [INFO] Worker exiting (pid: 20)"
+      },
+      {
+       "ms": 1899.7,
+       "line": "[2026-12-19 21:16:55 +0900] [22] [INFO] Booting worker with pid: 22"
+      },
+      {
+       "ms": 1900.4,
+       "line": "[2026-12-19 21:16:55 +0900] [18] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 26,
+     "rss_kb": 19688,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1844.1,
+     "timeout_ms": 1842.1,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": null,
+     "worker_exiting_ms": 1844.2,
+     "error_line_ms": 1843.5,
+     "respawn_ms": 1867.5,
+     "reap_gap_ms": null,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1842.1,
+       "line": "[2026-12-19 21:16:58 +0900] [24] [CRITICAL] WORKER TIMEOUT (pid:26)"
+      },
+      {
+       "ms": 1843.5,
+       "line": "[2026-12-19 21:16:58 +0900] [26] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1844.2,
+       "line": "[2026-12-19 21:16:58 +0900] [26] [INFO] Worker exiting (pid: 26)"
+      },
+      {
+       "ms": 1867.5,
+       "line": "[2026-12-19 21:16:58 +0900] [28] [INFO] Booting worker with pid: 28"
+      },
+      {
+       "ms": 1867.5,
+       "line": "[2026-12-19 21:16:58 +0900] [24] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 32,
+     "rss_kb": 19760,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1838.7,
+     "timeout_ms": 1836.8,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": null,
+     "worker_exiting_ms": 1838.8,
+     "error_line_ms": 1838.1,
+     "respawn_ms": 1866.5,
+     "reap_gap_ms": null,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1836.8,
+       "line": "[2026-12-19 21:17:01 +0900] [30] [CRITICAL] WORKER TIMEOUT (pid:32)"
+      },
+      {
+       "ms": 1838.1,
+       "line": "[2026-12-19 21:17:01 +0900] [32] [ERROR] Error handling request GET /sleep?ms=3000"
+      },
+      {
+       "ms": 1838.8,
+       "line": "[2026-12-19 21:17:01 +0900] [32] [INFO] Worker exiting (pid: 32)"
+      },
+      {
+       "ms": 1866.5,
+       "line": "[2026-12-19 21:17:01 +0900] [34] [INFO] Booting worker with pid: 34"
+      },
+      {
+       "ms": 1867.0,
+       "line": "[2026-12-19 21:17:01 +0900] [30] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "500"
+    ],
+    "errors": [
+     "None"
+    ],
+    "rss_kb": {
+     "median": 19688,
+     "min": 19536,
+     "max": 19836,
+     "n": 5,
+     "values": [
+      19616,
+      19836,
+      19536,
+      19688,
+      19760
+     ]
+    },
+    "timeout_ms": {
+     "median": 1842.1,
+     "min": 1819.1,
+     "max": 1879.3,
+     "n": 5,
+     "values": [
+      1819.1,
+      1879.3,
+      1878.6,
+      1842.1,
+      1836.8
+     ]
+    },
+    "sigabrt_line_ms": null,
+    "sigkill_line_ms": null,
+    "code_line_ms": null,
+    "worker_exiting_ms": {
+     "median": 1844.2,
+     "min": 1821.5,
+     "max": 1881.4,
+     "n": 5,
+     "values": [
+      1821.5,
+      1881.4,
+      1880.5,
+      1844.2,
+      1838.8
+     ]
+    },
+    "respawn_ms": {
+     "median": 1867.5,
+     "min": 1848.3,
+     "max": 1903.3,
+     "n": 5,
+     "values": [
+      1848.3,
+      1903.3,
+      1899.7,
+      1867.5,
+      1866.5
+     ]
+    },
+    "reap_gap_ms": null,
+    "abort_handler_ms": null,
+    "abort_signum": [],
+    "code_lines": [],
+    "sigkill_lines": [],
+    "timeout_runs": 5
+   }
+  },
+  "sig_ignore": {
+   "spec": {
+    "path": "/ignore-abort",
+    "timeout_s": 1
+   },
+   "runs": [
+    {
+     "pid": 38,
+     "rss_kb": 19768,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2890.9,
+     "timeout_ms": 1889.6,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2891.1,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": "Worker (pid:38) was sent SIGKILL! Perhaps out of memory?",
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 2894.8,
+     "reap_gap_ms": 1001.4,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1889.6,
+       "line": "[2026-12-19 21:17:04 +0900] [36] [CRITICAL] WORKER TIMEOUT (pid:38)"
+      },
+      {
+       "ms": 2891.1,
+       "line": "[2026-12-19 21:17:05 +0900] [36] [ERROR] Worker (pid:38) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2894.8,
+       "line": "[2026-12-19 21:17:05 +0900] [40] [INFO] Booting worker with pid: 40"
+      },
+      {
+       "ms": 2894.9,
+       "line": "[2026-12-19 21:17:05 +0900] [36] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 44,
+     "rss_kb": 19688,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2902.7,
+     "timeout_ms": 1901.2,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2902.9,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": "Worker (pid:44) was sent SIGKILL! Perhaps out of memory?",
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 2907.2,
+     "reap_gap_ms": 1001.7,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1901.2,
+       "line": "[2026-12-19 21:17:07 +0900] [42] [CRITICAL] WORKER TIMEOUT (pid:44)"
+      },
+      {
+       "ms": 2902.9,
+       "line": "[2026-12-19 21:17:08 +0900] [42] [ERROR] Worker (pid:44) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2907.2,
+       "line": "[2026-12-19 21:17:08 +0900] [46] [INFO] Booting worker with pid: 46"
+      },
+      {
+       "ms": 2907.9,
+       "line": "[2026-12-19 21:17:08 +0900] [42] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 50,
+     "rss_kb": 19536,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2853.8,
+     "timeout_ms": 1852.5,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2854.0,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": "Worker (pid:50) was sent SIGKILL! Perhaps out of memory?",
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 2856.5,
+     "reap_gap_ms": 1001.4,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1852.5,
+       "line": "[2026-12-19 21:17:11 +0900] [48] [CRITICAL] WORKER TIMEOUT (pid:50)"
+      },
+      {
+       "ms": 2854.0,
+       "line": "[2026-12-19 21:17:12 +0900] [48] [ERROR] Worker (pid:50) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2856.5,
+       "line": "[2026-12-19 21:17:12 +0900] [52] [INFO] Booting worker with pid: 52"
+      },
+      {
+       "ms": 2857.0,
+       "line": "[2026-12-19 21:17:12 +0900] [48] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 56,
+     "rss_kb": 19724,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2902.4,
+     "timeout_ms": 1901.0,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2902.6,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": "Worker (pid:56) was sent SIGKILL! Perhaps out of memory?",
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 2906.8,
+     "reap_gap_ms": 1001.6,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1901.0,
+       "line": "[2026-12-19 21:17:15 +0900] [54] [CRITICAL] WORKER TIMEOUT (pid:56)"
+      },
+      {
+       "ms": 2902.6,
+       "line": "[2026-12-19 21:17:16 +0900] [54] [ERROR] Worker (pid:56) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2906.8,
+       "line": "[2026-12-19 21:17:16 +0900] [58] [INFO] Booting worker with pid: 58"
+      },
+      {
+       "ms": 2906.9,
+       "line": "[2026-12-19 21:17:16 +0900] [54] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 62,
+     "rss_kb": 19768,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2852.3,
+     "timeout_ms": 1850.7,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": 2852.4,
+     "code_line_ms": null,
+     "code_line": null,
+     "sigkill_line": "Worker (pid:62) was sent SIGKILL! Perhaps out of memory?",
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 2855.9,
+     "reap_gap_ms": 1001.7,
+     "abort_signum": null,
+     "abort_handler_ms": null,
+     "abort_pid_matches": null,
+     "lines": [
+      {
+       "ms": 1850.7,
+       "line": "[2026-12-19 21:17:19 +0900] [60] [CRITICAL] WORKER TIMEOUT (pid:62)"
+      },
+      {
+       "ms": 2852.4,
+       "line": "[2026-12-19 21:17:20 +0900] [60] [ERROR] Worker (pid:62) was sent SIGKILL! Perhaps out of memory?"
+      },
+      {
+       "ms": 2855.9,
+       "line": "[2026-12-19 21:17:20 +0900] [64] [INFO] Booting worker with pid: 64"
+      },
+      {
+       "ms": 2856.5,
+       "line": "[2026-12-19 21:17:20 +0900] [60] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "RemoteDisconnected"
+    ],
+    "rss_kb": {
+     "median": 19724,
+     "min": 19536,
+     "max": 19768,
+     "n": 5,
+     "values": [
+      19768,
+      19688,
+      19536,
+      19724,
+      19768
+     ]
+    },
+    "timeout_ms": {
+     "median": 1889.6,
+     "min": 1850.7,
+     "max": 1901.2,
+     "n": 5,
+     "values": [
+      1889.6,
+      1901.2,
+      1852.5,
+      1901.0,
+      1850.7
+     ]
+    },
+    "sigabrt_line_ms": null,
+    "sigkill_line_ms": {
+     "median": 2891.1,
+     "min": 2852.4,
+     "max": 2902.9,
+     "n": 5,
+     "values": [
+      2891.1,
+      2902.9,
+      2854.0,
+      2902.6,
+      2852.4
+     ]
+    },
+    "code_line_ms": null,
+    "worker_exiting_ms": null,
+    "respawn_ms": {
+     "median": 2894.8,
+     "min": 2855.9,
+     "max": 2907.2,
+     "n": 5,
+     "values": [
+      2894.8,
+      2907.2,
+      2856.5,
+      2906.8,
+      2855.9
+     ]
+    },
+    "reap_gap_ms": {
+     "median": 1001.6,
+     "min": 1001.4,
+     "max": 1001.7,
+     "n": 5,
+     "values": [
+      1001.4,
+      1001.7,
+      1001.4,
+      1001.6,
+      1001.7
+     ]
+    },
+    "abort_handler_ms": null,
+    "abort_signum": [],
+    "code_lines": [],
+    "sigkill_lines": [
+     "Worker (pid:38) was sent SIGKILL! Perhaps out of memory?",
+     "Worker (pid:44) was sent SIGKILL! Perhaps out of memory?",
+     "Worker (pid:50) was sent SIGKILL! Perhaps out of memory?",
+     "Worker (pid:56) was sent SIGKILL! Perhaps out of memory?",
+     "Worker (pid:62) was sent SIGKILL! Perhaps out of memory?"
+    ],
+    "timeout_runs": 5
+   }
+  },
+  "sig_catch": {
+   "spec": {
+    "path": "/catch-abort",
+    "timeout_s": 1
+   },
+   "runs": [
+    {
+     "pid": 68,
+     "rss_kb": 19776,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1835.5,
+     "timeout_ms": 1834.4,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": 1835.6,
+     "code_line": "Worker (pid:68) exited with code 42.",
+     "sigkill_line": null,
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 1838.2,
+     "reap_gap_ms": 1.2,
+     "abort_signum": 6,
+     "abort_handler_ms": 1834.3,
+     "abort_pid_matches": true,
+     "lines": [
+      {
+       "ms": 1834.4,
+       "line": "[2026-12-19 21:17:22 +0900] [66] [CRITICAL] WORKER TIMEOUT (pid:68)"
+      },
+      {
+       "ms": 1835.6,
+       "line": "[2026-12-19 21:17:22 +0900] [66] [ERROR] Worker (pid:68) exited with code 42."
+      },
+      {
+       "ms": 1838.2,
+       "line": "[2026-12-19 21:17:22 +0900] [70] [INFO] Booting worker with pid: 70"
+      },
+      {
+       "ms": 1839.1,
+       "line": "[2026-12-19 21:17:22 +0900] [66] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 74,
+     "rss_kb": 19824,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1886.6,
+     "timeout_ms": 1885.2,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": 1886.5,
+     "code_line": "Worker (pid:74) exited with code 42.",
+     "sigkill_line": null,
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 1889.2,
+     "reap_gap_ms": 1.3,
+     "abort_signum": 6,
+     "abort_handler_ms": 1885.2,
+     "abort_pid_matches": true,
+     "lines": [
+      {
+       "ms": 1885.2,
+       "line": "[2026-12-19 21:17:25 +0900] [72] [CRITICAL] WORKER TIMEOUT (pid:74)"
+      },
+      {
+       "ms": 1886.5,
+       "line": "[2026-12-19 21:17:25 +0900] [72] [ERROR] Worker (pid:74) exited with code 42."
+      },
+      {
+       "ms": 1889.2,
+       "line": "[2026-12-19 21:17:25 +0900] [76] [INFO] Booting worker with pid: 76"
+      },
+      {
+       "ms": 1890.1,
+       "line": "[2026-12-19 21:17:25 +0900] [72] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 80,
+     "rss_kb": 19772,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1869.9,
+     "timeout_ms": 1868.3,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": 1870.1,
+     "code_line": "Worker (pid:80) exited with code 42.",
+     "sigkill_line": null,
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 1873.7,
+     "reap_gap_ms": 1.8,
+     "abort_signum": 6,
+     "abort_handler_ms": 1868.4,
+     "abort_pid_matches": true,
+     "lines": [
+      {
+       "ms": 1868.3,
+       "line": "[2026-12-19 21:17:28 +0900] [78] [CRITICAL] WORKER TIMEOUT (pid:80)"
+      },
+      {
+       "ms": 1870.1,
+       "line": "[2026-12-19 21:17:28 +0900] [78] [ERROR] Worker (pid:80) exited with code 42."
+      },
+      {
+       "ms": 1873.7,
+       "line": "[2026-12-19 21:17:28 +0900] [82] [INFO] Booting worker with pid: 82"
+      },
+      {
+       "ms": 1874.0,
+       "line": "[2026-12-19 21:17:28 +0900] [78] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 86,
+     "rss_kb": 19688,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1893.9,
+     "timeout_ms": 1892.2,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": 1894.0,
+     "code_line": "Worker (pid:86) exited with code 42.",
+     "sigkill_line": null,
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 1896.9,
+     "reap_gap_ms": 1.8,
+     "abort_signum": 6,
+     "abort_handler_ms": 1892.3,
+     "abort_pid_matches": true,
+     "lines": [
+      {
+       "ms": 1892.2,
+       "line": "[2026-12-19 21:17:30 +0900] [84] [CRITICAL] WORKER TIMEOUT (pid:86)"
+      },
+      {
+       "ms": 1894.0,
+       "line": "[2026-12-19 21:17:30 +0900] [84] [ERROR] Worker (pid:86) exited with code 42."
+      },
+      {
+       "ms": 1896.9,
+       "line": "[2026-12-19 21:17:30 +0900] [88] [INFO] Booting worker with pid: 88"
+      },
+      {
+       "ms": 1897.0,
+       "line": "[2026-12-19 21:17:30 +0900] [84] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    },
+    {
+     "pid": 92,
+     "rss_kb": 19796,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 1867.8,
+     "timeout_ms": 1866.3,
+     "sigabrt_line_ms": null,
+     "sigkill_line_ms": null,
+     "code_line_ms": 1867.9,
+     "code_line": "Worker (pid:92) exited with code 42.",
+     "sigkill_line": null,
+     "worker_exiting_ms": null,
+     "error_line_ms": null,
+     "respawn_ms": 1871.1,
+     "reap_gap_ms": 1.6,
+     "abort_signum": 6,
+     "abort_handler_ms": 1866.4,
+     "abort_pid_matches": true,
+     "lines": [
+      {
+       "ms": 1866.3,
+       "line": "[2026-12-19 21:17:33 +0900] [90] [CRITICAL] WORKER TIMEOUT (pid:92)"
+      },
+      {
+       "ms": 1867.9,
+       "line": "[2026-12-19 21:17:33 +0900] [90] [ERROR] Worker (pid:92) exited with code 42."
+      },
+      {
+       "ms": 1871.1,
+       "line": "[2026-12-19 21:17:33 +0900] [94] [INFO] Booting worker with pid: 94"
+      },
+      {
+       "ms": 1872.2,
+       "line": "[2026-12-19 21:17:33 +0900] [90] [INFO] Control socket listening at /workspace/.gunicorn/gunicorn.ctl"
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "RemoteDisconnected"
+    ],
+    "rss_kb": {
+     "median": 19776,
+     "min": 19688,
+     "max": 19824,
+     "n": 5,
+     "values": [
+      19776,
+      19824,
+      19772,
+      19688,
+      19796
+     ]
+    },
+    "timeout_ms": {
+     "median": 1868.3,
+     "min": 1834.4,
+     "max": 1892.2,
+     "n": 5,
+     "values": [
+      1834.4,
+      1885.2,
+      1868.3,
+      1892.2,
+      1866.3
+     ]
+    },
+    "sigabrt_line_ms": null,
+    "sigkill_line_ms": null,
+    "code_line_ms": {
+     "median": 1870.1,
+     "min": 1835.6,
+     "max": 1894.0,
+     "n": 5,
+     "values": [
+      1835.6,
+      1886.5,
+      1870.1,
+      1894.0,
+      1867.9
+     ]
+    },
+    "worker_exiting_ms": null,
+    "respawn_ms": {
+     "median": 1873.7,
+     "min": 1838.2,
+     "max": 1896.9,
+     "n": 5,
+     "values": [
+      1838.2,
+      1889.2,
+      1873.7,
+      1896.9,
+      1871.1
+     ]
+    },
+    "reap_gap_ms": {
+     "median": 1.6,
+     "min": 1.2,
+     "max": 1.8,
+     "n": 5,
+     "values": [
+      1.2,
+      1.3,
+      1.8,
+      1.8,
+      1.6
+     ]
+    },
+    "abort_handler_ms": {
+     "median": 1868.4,
+     "min": 1834.3,
+     "max": 1892.3,
+     "n": 5,
+     "values": [
+      1834.3,
+      1885.2,
+      1868.4,
+      1892.3,
+      1866.4
+     ]
+    },
+    "abort_signum": [
+     6
+    ],
+    "code_lines": [
+     "Worker (pid:68) exited with code 42.",
+     "Worker (pid:74) exited with code 42.",
+     "Worker (pid:80) exited with code 42.",
+     "Worker (pid:86) exited with code 42.",
+     "Worker (pid:92) exited with code 42."
+    ],
+    "sigkill_lines": [],
+    "timeout_runs": 5
+   }
+  }
+ }
+}

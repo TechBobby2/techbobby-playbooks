@@ -1,0 +1,29 @@
+{
+ "written": "2026-12-19T12:22:42.932905+00:00",
+ "kernel": "6.12.118-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "cpus": 4,
+ "mem_total_kb": 4023796,
+ "gunicorn": "27.0.1",
+ "uvicorn": "0.54.0",
+ "gunicorn_source": "/workspace/.local/lib/python3.12/site-packages/gunicorn",
+ "uvicorn_source": "/workspace/.local/lib/python3.12/site-packages/uvicorn",
+ "loopback": "127.0.0.1",
+ "defaults": {
+  "timeout": 30,
+  "graceful_timeout": 30,
+  "keepalive": 2,
+  "workers": 1,
+  "preload_app": false,
+  "worker_tmp_dir": "None",
+  "max_requests": 0,
+  "backlog": 2048,
+  "worker_class": "sync"
+ },
+ "clocks": {
+  "wall_epoch_s": 1797682962,
+  "monotonic_s": 12666.549,
+  "wall_minus_monotonic_s": 1797670296
+ }
+}

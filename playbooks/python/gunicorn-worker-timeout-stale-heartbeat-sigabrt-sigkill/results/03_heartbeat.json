@@ -1,0 +1,929 @@
+{
+ "probe": "heartbeat file",
+ "written": "2026-12-19T12:16:25.586929+00:00",
+ "runs_each": 5,
+ "cells": {
+  "idle_sync_t1": {
+   "spec": {
+    "server_args": {
+     "timeout": 1
+    },
+    "path": null,
+    "window_s": 2.4
+   },
+   "runs": [
+    {
+     "pid": 8,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 6,
+     "idle_gaps_ms": [
+      500.9,
+      500.7,
+      500.7,
+      500.7,
+      500.7
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 500.7,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 12,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 6,
+     "idle_gaps_ms": [
+      500.8,
+      500.7,
+      500.7,
+      500.8,
+      500.8
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 500.8,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 16,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 6,
+     "idle_gaps_ms": [
+      500.7,
+      500.8,
+      500.8,
+      500.8,
+      500.8
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 500.8,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 20,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 6,
+     "idle_gaps_ms": [
+      500.6,
+      500.7,
+      500.7,
+      500.8,
+      500.7
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 500.7,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 24,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 6,
+     "idle_gaps_ms": [
+      500.7,
+      500.7,
+      500.8,
+      500.7,
+      500.5
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 500.7,
+     "stale_at_timeout_ms": null
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_ms": null,
+    "elapsed_ms": null,
+    "stale_at_timeout_ms": null,
+    "notify_count_while_busy": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "gap_ms": {
+     "median": 500.7,
+     "min": 500.5,
+     "max": 500.9,
+     "n": 25,
+     "values": [
+      500.9,
+      500.7,
+      500.7,
+      500.7,
+      500.7,
+      500.8,
+      500.7,
+      500.7,
+      500.8,
+      500.8,
+      500.7,
+      500.8,
+      500.8,
+      500.8,
+      500.8,
+      500.6,
+      500.7,
+      500.7,
+      500.8,
+      500.7,
+      500.7,
+      500.7,
+      500.8,
+      500.7,
+      500.5
+     ]
+    },
+    "interval_median_ms": {
+     "median": 500.7,
+     "min": 500.7,
+     "max": 500.8,
+     "n": 5,
+     "values": [
+      500.7,
+      500.8,
+      500.8,
+      500.7,
+      500.7
+     ]
+    },
+    "accept_notify_rel_ms": null
+   }
+  },
+  "idle_sync_t2": {
+   "spec": {
+    "server_args": {
+     "timeout": 2
+    },
+    "path": null,
+    "window_s": 3.4
+   },
+   "runs": [
+    {
+     "pid": 28,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [
+      1001.2,
+      1001.2,
+      1001.2
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 32,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [
+      1001.2,
+      1001.2,
+      1001.2
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 36,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [
+      1001.2,
+      1001.3,
+      1001.3
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 40,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [
+      1001.3,
+      1001.2,
+      1001.3
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 44,
+     "status": null,
+     "error": null,
+     "elapsed_ms": null,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [
+      1001.2,
+      1001.2,
+      1001.2
+     ],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "None"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_ms": null,
+    "elapsed_ms": null,
+    "stale_at_timeout_ms": null,
+    "notify_count_while_busy": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "gap_ms": {
+     "median": 1001.2,
+     "min": 1001.2,
+     "max": 1001.3,
+     "n": 15,
+     "values": [
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.3,
+      1001.3,
+      1001.3,
+      1001.2,
+      1001.3,
+      1001.2,
+      1001.2,
+      1001.2
+     ]
+    },
+    "interval_median_ms": {
+     "median": 1001.2,
+     "min": 1001.2,
+     "max": 1001.2,
+     "n": 5,
+     "values": [
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.2
+     ]
+    },
+    "accept_notify_rel_ms": null
+   }
+  },
+  "busy_sync_t1": {
+   "spec": {
+    "server_args": {
+     "timeout": 1
+    },
+    "path": "/sleep?ms=3000",
+    "window_s": 3.2
+   },
+   "runs": [
+    {
+     "pid": 48,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1645.5,
+     "timeout_ms": 1644.0,
+     "notify_total": 2,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 0.8,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": null,
+     "stale_at_timeout_ms": 1643.1
+    },
+    {
+     "pid": 53,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1653.5,
+     "timeout_ms": 1652.4,
+     "notify_total": 2,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 1.2,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": null,
+     "stale_at_timeout_ms": 1651.2
+    },
+    {
+     "pid": 58,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1702.4,
+     "timeout_ms": 1701.5,
+     "notify_total": 2,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 0.8,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": null,
+     "stale_at_timeout_ms": 1700.7
+    },
+    {
+     "pid": 63,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1663.4,
+     "timeout_ms": 1662.1,
+     "notify_total": 2,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 1.1,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": null,
+     "stale_at_timeout_ms": 1661.1
+    },
+    {
+     "pid": 68,
+     "status": 500,
+     "error": null,
+     "elapsed_ms": 1692.5,
+     "timeout_ms": 1691.3,
+     "notify_total": 2,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 0.7,
+     "notify_count_while_busy": 0,
+     "busy_notify_rel_ms": [],
+     "busy_gaps_ms": [],
+     "interval_median_ms": null,
+     "stale_at_timeout_ms": 1690.5
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "500"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_ms": {
+     "median": 1662.1,
+     "min": 1644.0,
+     "max": 1701.5,
+     "n": 5,
+     "values": [
+      1644.0,
+      1652.4,
+      1701.5,
+      1662.1,
+      1691.3
+     ]
+    },
+    "elapsed_ms": {
+     "median": 1663.4,
+     "min": 1645.5,
+     "max": 1702.4,
+     "n": 5,
+     "values": [
+      1645.5,
+      1653.5,
+      1702.4,
+      1663.4,
+      1692.5
+     ]
+    },
+    "stale_at_timeout_ms": {
+     "median": 1661.1,
+     "min": 1643.1,
+     "max": 1700.7,
+     "n": 5,
+     "values": [
+      1643.1,
+      1651.2,
+      1700.7,
+      1661.1,
+      1690.5
+     ]
+    },
+    "notify_count_while_busy": {
+     "median": 0,
+     "min": 0,
+     "max": 0,
+     "n": 5,
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "gap_ms": null,
+    "interval_median_ms": null,
+    "accept_notify_rel_ms": {
+     "median": 0.8,
+     "min": 0.7,
+     "max": 1.2,
+     "n": 5,
+     "values": [
+      0.8,
+      1.2,
+      0.8,
+      1.1,
+      0.7
+     ]
+    }
+   }
+  },
+  "busy_gthread_t1": {
+   "spec": {
+    "server_args": {
+     "timeout": 1,
+     "threads": 2
+    },
+    "path": "/sleep?ms=3000",
+    "window_s": 4.2
+   },
+   "runs": [
+    {
+     "pid": 73,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.2,
+     "timeout_ms": null,
+     "notify_total": 5,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 1.2,
+     "notify_count_while_busy": 2,
+     "busy_notify_rel_ms": [
+      1002.3,
+      2003.5
+     ],
+     "busy_gaps_ms": [
+      1001.2,
+      1001.2
+     ],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 79,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.2,
+     "timeout_ms": null,
+     "notify_total": 5,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 0.9,
+     "notify_count_while_busy": 2,
+     "busy_notify_rel_ms": [
+      1002.0,
+      2003.2
+     ],
+     "busy_gaps_ms": [
+      1001.2,
+      1001.2
+     ],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 85,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.8,
+     "timeout_ms": null,
+     "notify_total": 5,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 0.9,
+     "notify_count_while_busy": 2,
+     "busy_notify_rel_ms": [
+      1002.0,
+      2003.2
+     ],
+     "busy_gaps_ms": [
+      1001.1,
+      1001.2
+     ],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 91,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.5,
+     "timeout_ms": null,
+     "notify_total": 5,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 0.8,
+     "notify_count_while_busy": 2,
+     "busy_notify_rel_ms": [
+      1001.9,
+      2002.1
+     ],
+     "busy_gaps_ms": [
+      1001.1,
+      1000.2
+     ],
+     "interval_median_ms": 1000.7,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 97,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3002.0,
+     "timeout_ms": null,
+     "notify_total": 5,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": 0.8,
+     "notify_count_while_busy": 2,
+     "busy_notify_rel_ms": [
+      1002.0,
+      2003.2
+     ],
+     "busy_gaps_ms": [
+      1001.2,
+      1001.2
+     ],
+     "interval_median_ms": 1001.2,
+     "stale_at_timeout_ms": null
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200"
+    ],
+    "errors": [
+     "None"
+    ],
+    "timeout_ms": null,
+    "elapsed_ms": {
+     "median": 3002.0,
+     "min": 3001.5,
+     "max": 3002.2,
+     "n": 5,
+     "values": [
+      3002.2,
+      3002.2,
+      3001.8,
+      3001.5,
+      3002.0
+     ]
+    },
+    "stale_at_timeout_ms": null,
+    "notify_count_while_busy": {
+     "median": 2,
+     "min": 2,
+     "max": 2,
+     "n": 5,
+     "values": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    "gap_ms": {
+     "median": 1001.2,
+     "min": 1000.2,
+     "max": 1001.2,
+     "n": 10,
+     "values": [
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.2,
+      1001.1,
+      1001.2,
+      1001.1,
+      1000.2,
+      1001.2,
+      1001.2
+     ]
+    },
+    "interval_median_ms": {
+     "median": 1001.2,
+     "min": 1000.7,
+     "max": 1001.2,
+     "n": 5,
+     "values": [
+      1001.2,
+      1001.2,
+      1001.2,
+      1000.7,
+      1001.2
+     ]
+    },
+    "accept_notify_rel_ms": {
+     "median": 0.9,
+     "min": 0.8,
+     "max": 1.2,
+     "n": 5,
+     "values": [
+      1.2,
+      0.9,
+      0.9,
+      0.8,
+      0.8
+     ]
+    }
+   }
+  },
+  "busy_uvicorn_async_t1": {
+   "spec": {
+    "server_args": {
+     "timeout": 1,
+     "app": "asgi_app:app",
+     "worker_class": "uvicorn.workers.UvicornWorker"
+    },
+    "path": "/async-sleep?ms=3000",
+    "window_s": 4.2
+   },
+   "runs": [
+    {
+     "pid": 103,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2606.8,
+     "timeout_ms": 2605.9,
+     "notify_total": 3,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 2,
+     "busy_notify_rel_ms": [
+      601.9,
+      1604.3
+     ],
+     "busy_gaps_ms": [
+      1002.4
+     ],
+     "interval_median_ms": 1002.4,
+     "stale_at_timeout_ms": 1001.6
+    },
+    {
+     "pid": 110,
+     "status": null,
+     "error": "RemoteDisconnected",
+     "elapsed_ms": 2607.9,
+     "timeout_ms": 2606.9,
+     "notify_total": 3,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 2,
+     "busy_notify_rel_ms": [
+      601.8,
+      1605.2
+     ],
+     "busy_gaps_ms": [
+      1003.4
+     ],
+     "interval_median_ms": 1003.4,
+     "stale_at_timeout_ms": 1001.7
+    },
+    {
+     "pid": 117,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.0,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 3,
+     "busy_notify_rel_ms": [
+      601.9,
+      1604.8,
+      2607.7
+     ],
+     "busy_gaps_ms": [
+      1002.9,
+      1002.9
+     ],
+     "interval_median_ms": 1002.9,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 122,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3000.9,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 3,
+     "busy_notify_rel_ms": [
+      602.0,
+      1605.1,
+      2608.4
+     ],
+     "busy_gaps_ms": [
+      1003.0,
+      1003.3
+     ],
+     "interval_median_ms": 1003.1,
+     "stale_at_timeout_ms": null
+    },
+    {
+     "pid": 127,
+     "status": 200,
+     "error": null,
+     "elapsed_ms": 3001.1,
+     "timeout_ms": null,
+     "notify_total": 4,
+     "idle_gaps_ms": [],
+     "accept_notify_rel_ms": null,
+     "notify_count_while_busy": 3,
+     "busy_notify_rel_ms": [
+      603.1,
+      1606.2,
+      2608.5
+     ],
+     "busy_gaps_ms": [
+      1003.1,
+      1002.3
+     ],
+     "interval_median_ms": 1002.7,
+     "stale_at_timeout_ms": null
+    }
+   ],
+   "summary": {
+    "runs": 5,
+    "statuses": [
+     "200",
+     "None"
+    ],
+    "errors": [
+     "None",
+     "RemoteDisconnected"
+    ],
+    "timeout_ms": {
+     "median": 2606.4,
+     "min": 2605.9,
+     "max": 2606.9,
+     "n": 2,
+     "values": [
+      2605.9,
+      2606.9
+     ]
+    },
+    "elapsed_ms": {
+     "median": 3000.9,
+     "min": 2606.8,
+     "max": 3001.1,
+     "n": 5,
+     "values": [
+      2606.8,
+      2607.9,
+      3001.0,
+      3000.9,
+      3001.1
+     ]
+    },
+    "stale_at_timeout_ms": {
+     "median": 1001.7,
+     "min": 1001.6,
+     "max": 1001.7,
+     "n": 2,
+     "values": [
+      1001.6,
+      1001.7
+     ]
+    },
+    "notify_count_while_busy": {
+     "median": 3,
+     "min": 2,
+     "max": 3,
+     "n": 5,
+     "values": [
+      2,
+      2,
+      3,
+      3,
+      3
+     ]
+    },
+    "gap_ms": {
+     "median": 1003.0,
+     "min": 1002.3,
+     "max": 1003.4,
+     "n": 8,
+     "values": [
+      1002.4,
+      1003.4,
+      1002.9,
+      1002.9,
+      1003.0,
+      1003.3,
+      1003.1,
+      1002.3
+     ]
+    },
+    "interval_median_ms": {
+     "median": 1002.9,
+     "min": 1002.4,
+     "max": 1003.4,
+     "n": 5,
+     "values": [
+      1002.4,
+      1003.4,
+      1002.9,
+      1003.1,
+      1002.7
+     ]
+    },
+    "accept_notify_rel_ms": null
+   }
+  }
+ }
+}
