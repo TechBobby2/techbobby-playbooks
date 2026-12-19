@@ -1,0 +1,288 @@
+{
+ "tag": "REL_16_2",
+ "server_version_tested": "16.2",
+ "quotes": [
+  {
+   "key": "deadlocks_intro",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "PostgreSQL automatically detects deadlock situations and resolves them by aborting one of the transactions involved, allowing the other(s) to complete.",
+   "found": true,
+   "chars": 151
+  },
+  {
+   "key": "deadlocks_predict",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "(Exactly which transaction will be aborted is difficult to predict and should not be relied upon.)",
+   "found": true,
+   "chars": 98
+  },
+  {
+   "key": "deadlocks_row",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "Note that deadlocks can also occur as the result of row-level locks (and thus, they can occur even if explicit locking is not used).",
+   "found": true,
+   "chars": 132
+  },
+  {
+   "key": "deadlocks_order",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "The best defense against deadlocks is generally to avoid them by being certain that all applications using a database acquire locks on multiple objects in a consistent order.",
+   "found": true,
+   "chars": 174
+  },
+  {
+   "key": "deadlocks_retry",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "If it is not feasible to verify this in advance, then deadlocks can be handled on-the-fly by retrying transactions that abort due to deadlocks.",
+   "found": true,
+   "chars": 143
+  },
+  {
+   "key": "deadlocks_wait",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "So long as no deadlock situation is detected, a transaction seeking either a table-level or row-level lock will wait indefinitely for conflicting locks to be released.",
+   "found": true,
+   "chars": 167
+  },
+  {
+   "key": "advisory_tx",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "Transaction-level lock requests, on the other hand, behave more like regular lock requests: they are automatically released at the end of the transaction, and there is no explicit unlock operation.",
+   "found": true,
+   "chars": 197
+  },
+  {
+   "key": "sp_lock_release",
+   "kind": "doc",
+   "file": "explicit-locking.html",
+   "url": "https://www.postgresql.org/docs/16/explicit-locking.html",
+   "quote": "Once acquired, a lock is normally held until the end of the transaction. But if a lock is acquired after establishing a savepoint, the lock is released immediately if the savepoint is rolled back to.",
+   "found": true,
+   "chars": 199
+  },
+  {
+   "key": "dt_what",
+   "kind": "doc",
+   "file": "runtime-config-locks.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-locks.html",
+   "quote": "This is the amount of time to wait on a lock before checking to see if there is a deadlock condition.",
+   "found": true,
+   "chars": 101
+  },
+  {
+   "key": "dt_cost",
+   "kind": "doc",
+   "file": "runtime-config-locks.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-locks.html",
+   "quote": "The check for deadlock is relatively expensive, so the server doesn't run it every time it waits for a lock.",
+   "found": true,
+   "chars": 108
+  },
+  {
+   "key": "dt_exceed",
+   "kind": "doc",
+   "file": "runtime-config-locks.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-locks.html",
+   "quote": "Ideally the setting should exceed your typical transaction time, so as to improve the odds that a lock will be released before the waiter decides to check for deadlock.",
+   "found": true,
+   "chars": 168
+  },
+  {
+   "key": "dt_log",
+   "kind": "doc",
+   "file": "runtime-config-locks.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-locks.html",
+   "quote": "When log_lock_waits is set, this parameter also determines the amount of time to wait before a log message is issued about the lock wait.",
+   "found": true,
+   "chars": 137
+  },
+  {
+   "key": "dt_super",
+   "kind": "doc",
+   "file": "runtime-config-locks.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-locks.html",
+   "quote": "Only superusers and users with the appropriate SET privilege can change this setting.",
+   "found": true,
+   "chars": 85
+  },
+  {
+   "key": "lt_abort",
+   "kind": "doc",
+   "file": "runtime-config-client.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+   "quote": "Abort any statement that waits longer than the specified amount of time while attempting to acquire a lock on a table, index, row, or other database object.",
+   "found": true,
+   "chars": 156
+  },
+  {
+   "key": "lt_each",
+   "kind": "doc",
+   "file": "runtime-config-client.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+   "quote": "The time limit applies separately to each lock acquisition attempt.",
+   "found": true,
+   "chars": 67
+  },
+  {
+   "key": "lt_zero",
+   "kind": "doc",
+   "file": "runtime-config-client.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+   "quote": "A value of zero (the default) disables the timeout.",
+   "found": true,
+   "chars": 51
+  },
+  {
+   "key": "llw_what",
+   "kind": "doc",
+   "file": "runtime-config-logging.html",
+   "url": "https://www.postgresql.org/docs/16/runtime-config-logging.html",
+   "quote": "Controls whether a log message is produced when a session waits longer than deadlock_timeout to acquire a lock.",
+   "found": true,
+   "chars": 111
+  },
+  {
+   "key": "llw_default_19",
+   "kind": "doc",
+   "file": "runtime-config-logging-19.html",
+   "url": "https://www.postgresql.org/docs/19/runtime-config-logging.html",
+   "quote": "This is useful in determining if lock waits are causing poor performance. The default is on.",
+   "found": true,
+   "chars": 92
+  },
+  {
+   "key": "nowait_what",
+   "kind": "doc",
+   "file": "sql-select.html",
+   "url": "https://www.postgresql.org/docs/16/sql-select.html",
+   "quote": "To prevent the operation from waiting for other transactions to commit, use either the NOWAIT or SKIP LOCKED option.",
+   "found": true,
+   "chars": 116
+  },
+  {
+   "key": "skip_what",
+   "kind": "doc",
+   "file": "sql-select.html",
+   "url": "https://www.postgresql.org/docs/16/sql-select.html",
+   "quote": "Skipping locked rows provides an inconsistent view of the data, so this is not suitable for general purpose work, but can be used to avoid lock contention with multiple consumers accessing a queue-like table.",
+   "found": true,
+   "chars": 208
+  },
+  {
+   "key": "pglocks_what",
+   "kind": "doc",
+   "file": "view-pg-locks.html",
+   "url": "https://www.postgresql.org/docs/16/view-pg-locks.html",
+   "quote": "The view pg_locks provides access to information about the locks held by active processes within the database server.",
+   "found": true,
+   "chars": 117
+  },
+  {
+   "key": "checkdeadlock_comment",
+   "kind": "src",
+   "file": "proc.c",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/storage/lmgr/proc.c",
+   "quote": "We only get to this routine, if DEADLOCK_TIMEOUT fired while waiting for a\n * lock to be released by some other process.",
+   "found": true,
+   "line": 1686,
+   "chars": 120
+  },
+  {
+   "key": "set_timer",
+   "kind": "src",
+   "file": "proc.c",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/storage/lmgr/proc.c",
+   "quote": "Set timer so we can wake up after awhile and check for a deadlock.",
+   "found": true,
+   "line": 1179,
+   "chars": 66
+  },
+  {
+   "key": "delay_check",
+   "kind": "src",
+   "file": "proc.c",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/storage/lmgr/proc.c",
+   "quote": "By delaying the check until we've waited for a bit, we can avoid\n\t * running the rather expensive deadlock-check code in most cases.",
+   "found": true,
+   "line": 1184,
+   "chars": 132
+  },
+  {
+   "key": "flexibility",
+   "kind": "src",
+   "file": "proc.c",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/storage/lmgr/proc.c",
+   "quote": "preserve the flexibility to kill some other transaction than the\n\t\t * one detecting the deadlock",
+   "found": true,
+   "line": 1739,
+   "chars": 96
+  },
+  {
+   "key": "errcode_40p01",
+   "kind": "src",
+   "file": "errcodes.txt",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/utils/errcodes.txt",
+   "quote": "40P01    E    ERRCODE_T_R_DEADLOCK_DETECTED                                  deadlock_detected",
+   "found": true,
+   "line": 327,
+   "chars": 94
+  },
+  {
+   "key": "errcode_40001",
+   "kind": "src",
+   "file": "errcodes.txt",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/utils/errcodes.txt",
+   "quote": "40001    E    ERRCODE_T_R_SERIALIZATION_FAILURE                              serialization_failure",
+   "found": true,
+   "line": 325,
+   "chars": 98
+  },
+  {
+   "key": "errcode_55p03",
+   "kind": "src",
+   "file": "errcodes.txt",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/utils/errcodes.txt",
+   "quote": "55P03    E    ERRCODE_LOCK_NOT_AVAILABLE                                     lock_not_available",
+   "found": true,
+   "line": 420,
+   "chars": 95
+  },
+  {
+   "key": "errcode_25p02",
+   "kind": "src",
+   "file": "errcodes.txt",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/utils/errcodes.txt",
+   "quote": "25P02    E    ERRCODE_IN_FAILED_SQL_TRANSACTION                              in_failed_sql_transaction",
+   "found": true,
+   "line": 253,
+   "chars": 102
+  },
+  {
+   "key": "errcode_57014",
+   "kind": "src",
+   "file": "errcodes.txt",
+   "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_2/src/backend/utils/errcodes.txt",
+   "quote": "57014    E    ERRCODE_QUERY_CANCELED                                         query_canceled",
+   "found": true,
+   "line": 427,
+   "chars": 91
+  }
+ ],
+ "verified": 30,
+ "total": 30,
+ "missing": []
+}

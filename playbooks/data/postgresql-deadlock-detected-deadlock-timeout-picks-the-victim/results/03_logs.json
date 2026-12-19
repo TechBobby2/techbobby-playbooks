@@ -1,0 +1,512 @@
+{
+ "runs_each": 5,
+ "log_line_prefix": "%m [%p]  ",
+ "default": {
+  "log_lock_waits": "off",
+  "log_min_messages": "warning",
+  "runs": [
+   {
+    "run": 1,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1008.4
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1008.4
+     }
+    },
+    "error_blocks": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 34 waits for ShareLock on transaction 734; blocked by process 35.",
+       "Process 35 waits for ShareLock on transaction 733; blocked by process 34.",
+       "Process 34: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 35: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ],
+    "still_waiting_or_detected_lines": 0,
+    "raw_error_block": [
+     "ERROR:  deadlock detected",
+     "DETAIL:  Process 34 waits for ShareLock on transaction 734; blocked by process 35.",
+     "\tProcess 35 waits for ShareLock on transaction 733; blocked by process 34.",
+     "\tProcess 34: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+     "\tProcess 35: UPDATE accounts SET balance = balance - 10 WHERE id = 1",
+     "HINT:  See server log for query details.",
+     "CONTEXT:  while updating tuple (0,2) in relation \"accounts\"",
+     "STATEMENT:  UPDATE accounts SET balance = balance + 10 WHERE id = 2"
+    ]
+   },
+   {
+    "run": 2,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     }
+    },
+    "error_blocks": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 37 waits for ShareLock on transaction 738; blocked by process 38.",
+       "Process 38 waits for ShareLock on transaction 737; blocked by process 37.",
+       "Process 37: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 38: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ],
+    "still_waiting_or_detected_lines": 0,
+    "raw_error_block": [
+     "ERROR:  deadlock detected",
+     "DETAIL:  Process 37 waits for ShareLock on transaction 738; blocked by process 38.",
+     "\tProcess 38 waits for ShareLock on transaction 737; blocked by process 37.",
+     "\tProcess 37: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+     "\tProcess 38: UPDATE accounts SET balance = balance - 10 WHERE id = 1",
+     "HINT:  See server log for query details.",
+     "CONTEXT:  while updating tuple (0,2) in relation \"accounts\"",
+     "STATEMENT:  UPDATE accounts SET balance = balance + 10 WHERE id = 2"
+    ]
+   },
+   {
+    "run": 3,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     }
+    },
+    "error_blocks": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 40 waits for ShareLock on transaction 742; blocked by process 41.",
+       "Process 41 waits for ShareLock on transaction 741; blocked by process 40.",
+       "Process 40: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 41: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ],
+    "still_waiting_or_detected_lines": 0,
+    "raw_error_block": [
+     "ERROR:  deadlock detected",
+     "DETAIL:  Process 40 waits for ShareLock on transaction 742; blocked by process 41.",
+     "\tProcess 41 waits for ShareLock on transaction 741; blocked by process 40.",
+     "\tProcess 40: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+     "\tProcess 41: UPDATE accounts SET balance = balance - 10 WHERE id = 1",
+     "HINT:  See server log for query details.",
+     "CONTEXT:  while updating tuple (0,2) in relation \"accounts\"",
+     "STATEMENT:  UPDATE accounts SET balance = balance + 10 WHERE id = 2"
+    ]
+   },
+   {
+    "run": 4,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     }
+    },
+    "error_blocks": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 43 waits for ShareLock on transaction 746; blocked by process 44.",
+       "Process 44 waits for ShareLock on transaction 745; blocked by process 43.",
+       "Process 43: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 44: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ],
+    "still_waiting_or_detected_lines": 0,
+    "raw_error_block": [
+     "ERROR:  deadlock detected",
+     "DETAIL:  Process 43 waits for ShareLock on transaction 746; blocked by process 44.",
+     "\tProcess 44 waits for ShareLock on transaction 745; blocked by process 43.",
+     "\tProcess 43: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+     "\tProcess 44: UPDATE accounts SET balance = balance - 10 WHERE id = 1",
+     "HINT:  See server log for query details.",
+     "CONTEXT:  while updating tuple (0,2) in relation \"accounts\"",
+     "STATEMENT:  UPDATE accounts SET balance = balance + 10 WHERE id = 2"
+    ]
+   },
+   {
+    "run": 5,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.7
+     }
+    },
+    "error_blocks": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 46 waits for ShareLock on transaction 750; blocked by process 47.",
+       "Process 47 waits for ShareLock on transaction 749; blocked by process 46.",
+       "Process 46: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 47: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ],
+    "still_waiting_or_detected_lines": 0,
+    "raw_error_block": [
+     "ERROR:  deadlock detected",
+     "DETAIL:  Process 46 waits for ShareLock on transaction 750; blocked by process 47.",
+     "\tProcess 47 waits for ShareLock on transaction 749; blocked by process 46.",
+     "\tProcess 46: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+     "\tProcess 47: UPDATE accounts SET balance = balance - 10 WHERE id = 1",
+     "HINT:  See server log for query details.",
+     "CONTEXT:  while updating tuple (0,2) in relation \"accounts\"",
+     "STATEMENT:  UPDATE accounts SET balance = balance + 10 WHERE id = 2"
+    ]
+   }
+  ],
+  "log_line_prefix": "%m [%p] ",
+  "log_min_messages_setting": "warning"
+ },
+ "lock_waits_on": {
+  "log_lock_waits": "on",
+  "log_min_messages": "warning",
+  "waits": [
+   {
+    "run": 1,
+    "waited_ms": 1302.1,
+    "still_waiting": "LOG:  process 76 still waiting for ShareLock on transaction 733 after 1000.104 ms",
+    "still_after_ms": 1000.104,
+    "acquired": "LOG:  process 76 acquired ShareLock on transaction 733 after 1301.458 ms",
+    "acquired_after_ms": 1301.458,
+    "details": [
+     "DETAIL:  Process holding the lock: 75. Wait queue: 76."
+    ]
+   },
+   {
+    "run": 2,
+    "waited_ms": 1302.1,
+    "still_waiting": "LOG:  process 79 still waiting for ShareLock on transaction 737 after 1000.089 ms",
+    "still_after_ms": 1000.089,
+    "acquired": "LOG:  process 79 acquired ShareLock on transaction 737 after 1301.469 ms",
+    "acquired_after_ms": 1301.469,
+    "details": [
+     "DETAIL:  Process holding the lock: 78. Wait queue: 79."
+    ]
+   },
+   {
+    "run": 3,
+    "waited_ms": 1302.2,
+    "still_waiting": "LOG:  process 82 still waiting for ShareLock on transaction 741 after 1000.156 ms",
+    "still_after_ms": 1000.156,
+    "acquired": "LOG:  process 82 acquired ShareLock on transaction 741 after 1301.505 ms",
+    "acquired_after_ms": 1301.505,
+    "details": [
+     "DETAIL:  Process holding the lock: 81. Wait queue: 82."
+    ]
+   },
+   {
+    "run": 4,
+    "waited_ms": 1302.1,
+    "still_waiting": "LOG:  process 85 still waiting for ShareLock on transaction 745 after 1000.099 ms",
+    "still_after_ms": 1000.099,
+    "acquired": "LOG:  process 85 acquired ShareLock on transaction 745 after 1301.254 ms",
+    "acquired_after_ms": 1301.254,
+    "details": [
+     "DETAIL:  Process holding the lock: 84. Wait queue: 85."
+    ]
+   },
+   {
+    "run": 5,
+    "waited_ms": 1302.1,
+    "still_waiting": "LOG:  process 88 still waiting for ShareLock on transaction 749 after 1000.116 ms",
+    "still_after_ms": 1000.116,
+    "acquired": "LOG:  process 88 acquired ShareLock on transaction 749 after 1301.441 ms",
+    "acquired_after_ms": 1301.441,
+    "details": [
+     "DETAIL:  Process holding the lock: 87. Wait queue: 88."
+    ]
+   }
+  ],
+  "deadlocks": [
+   {
+    "run": 1,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     }
+    },
+    "detected": "LOG:  process 90 detected deadlock while waiting for ShareLock on transaction 754 after 1000.126 ms",
+    "detected_after_ms": 1000.126,
+    "details": [
+     "DETAIL:  Process holding the lock: 91. Wait queue: .",
+     "DETAIL:  Process 90 waits for ShareLock on transaction 754; blocked by process 91."
+    ],
+    "error_block": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 90 waits for ShareLock on transaction 754; blocked by process 91.",
+       "Process 91 waits for ShareLock on transaction 753; blocked by process 90.",
+       "Process 90: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 91: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ]
+   },
+   {
+    "run": 2,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     }
+    },
+    "detected": "LOG:  process 93 detected deadlock while waiting for ShareLock on transaction 758 after 1000.163 ms",
+    "detected_after_ms": 1000.163,
+    "details": [
+     "DETAIL:  Process holding the lock: 94. Wait queue: .",
+     "DETAIL:  Process 93 waits for ShareLock on transaction 758; blocked by process 94."
+    ],
+    "error_block": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 93 waits for ShareLock on transaction 758; blocked by process 94.",
+       "Process 94 waits for ShareLock on transaction 757; blocked by process 93.",
+       "Process 93: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 94: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ]
+   },
+   {
+    "run": 3,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.9
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     }
+    },
+    "detected": "LOG:  process 96 detected deadlock while waiting for ShareLock on transaction 762 after 1000.095 ms",
+    "detected_after_ms": 1000.095,
+    "details": [
+     "DETAIL:  Process holding the lock: 97. Wait queue: .",
+     "DETAIL:  Process 96 waits for ShareLock on transaction 762; blocked by process 97."
+    ],
+    "error_block": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 96 waits for ShareLock on transaction 762; blocked by process 97.",
+       "Process 97 waits for ShareLock on transaction 761; blocked by process 96.",
+       "Process 96: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 97: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ]
+   },
+   {
+    "run": 4,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     }
+    },
+    "detected": "LOG:  process 99 detected deadlock while waiting for ShareLock on transaction 766 after 1000.111 ms",
+    "detected_after_ms": 1000.111,
+    "details": [
+     "DETAIL:  Process holding the lock: 100. Wait queue: .",
+     "DETAIL:  Process 99 waits for ShareLock on transaction 766; blocked by process 100."
+    ],
+    "error_block": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 99 waits for ShareLock on transaction 766; blocked by process 100.",
+       "Process 100 waits for ShareLock on transaction 765; blocked by process 99.",
+       "Process 99: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 100: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ]
+   },
+   {
+    "run": 5,
+    "outcomes": {
+     "a": {
+      "ok": false,
+      "sqlstate": "40P01",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     }
+    },
+    "detected": "LOG:  process 102 detected deadlock while waiting for ShareLock on transaction 770 after 1000.177 ms",
+    "detected_after_ms": 1000.177,
+    "details": [
+     "DETAIL:  Process holding the lock: 103. Wait queue: .",
+     "DETAIL:  Process 102 waits for ShareLock on transaction 770; blocked by process 103."
+    ],
+    "error_block": [
+     {
+      "errors": [
+       "deadlock detected"
+      ],
+      "detail": [
+       "Process 102 waits for ShareLock on transaction 770; blocked by process 103.",
+       "Process 103 waits for ShareLock on transaction 769; blocked by process 102.",
+       "Process 102: UPDATE accounts SET balance = balance + 10 WHERE id = 2",
+       "Process 103: UPDATE accounts SET balance = balance - 10 WHERE id = 1"
+      ],
+      "hint": [
+       "See server log for query details."
+      ]
+     }
+    ]
+   }
+  ],
+  "log_lock_waits_setting": "on"
+ },
+ "summary": {
+  "default_runs": 5,
+  "default_still_or_detected": [
+   0
+  ],
+  "default_messages": [
+   "deadlock detected"
+  ],
+  "default_hints": [
+   "See server log for query details."
+  ],
+  "default_detail_line_counts": [
+   4
+  ],
+  "contexts": [
+   "while updating tuple (0,2) in relation \"accounts\""
+  ],
+  "statements": [
+   "UPDATE accounts SET balance = balance + 10 WHERE id = 2"
+  ],
+  "lock_waits_on_still_after_ms": {
+   "median": 1000.1,
+   "min": 1000.09,
+   "max": 1000.16,
+   "n": 5
+  },
+  "lock_waits_on_acquired_after_ms": {
+   "median": 1301.46,
+   "min": 1301.25,
+   "max": 1301.51,
+   "n": 5
+  },
+  "lock_waits_on_waited_ms": {
+   "median": 1302.1,
+   "min": 1302.1,
+   "max": 1302.2,
+   "n": 5
+  },
+  "lock_waits_on_detected_after_ms": {
+   "median": 1000.13,
+   "min": 1000.1,
+   "max": 1000.18,
+   "n": 5
+  },
+  "lock_waits_on_still_lines": [
+   true
+  ],
+  "lock_waits_on_detected_lines": [
+   true
+  ]
+ }
+}

@@ -1,0 +1,2999 @@
+{
+ "runs_each": 5,
+ "gap_ms": 100,
+ "balance": 100,
+ "cells": {
+  "opposite_update": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 32 waits for ShareLock on transaction 734; blocked by process 33.\nProcess 33 waits for ShareLock on transaction 733; blocked by process 32.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1016.4
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1017.1
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 916.1,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "snapshot": {
+      "activity": [
+       {
+        "who": "a",
+        "pid": 32,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         33
+        ],
+        "blocker_count": 1
+       },
+       {
+        "who": "b",
+        "pid": 33,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         32
+        ],
+        "blocker_count": 1
+       }
+      ],
+      "waiting_locks": [
+       {
+        "who": "a",
+        "pid": 32,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "734",
+        "virtualxid": null
+       },
+       {
+        "who": "b",
+        "pid": 33,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "733",
+        "virtualxid": null
+       }
+      ]
+     },
+     "deadlock_timeout": "1s",
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 34 waits for ShareLock on transaction 738; blocked by process 35.\nProcess 35 waits for ShareLock on transaction 737; blocked by process 34.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 900.4,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "snapshot": {
+      "activity": [
+       {
+        "who": "a",
+        "pid": 34,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         35
+        ],
+        "blocker_count": 1
+       },
+       {
+        "who": "b",
+        "pid": 35,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         34
+        ],
+        "blocker_count": 1
+       }
+      ],
+      "waiting_locks": [
+       {
+        "who": "a",
+        "pid": 34,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "738",
+        "virtualxid": null
+       },
+       {
+        "who": "b",
+        "pid": 35,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "737",
+        "virtualxid": null
+       }
+      ]
+     },
+     "deadlock_timeout": "1s",
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 36 waits for ShareLock on transaction 742; blocked by process 37.\nProcess 37 waits for ShareLock on transaction 741; blocked by process 36.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 900.4,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "snapshot": {
+      "activity": [
+       {
+        "who": "a",
+        "pid": 36,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         37
+        ],
+        "blocker_count": 1
+       },
+       {
+        "who": "b",
+        "pid": 37,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         36
+        ],
+        "blocker_count": 1
+       }
+      ],
+      "waiting_locks": [
+       {
+        "who": "a",
+        "pid": 36,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "742",
+        "virtualxid": null
+       },
+       {
+        "who": "b",
+        "pid": 37,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "741",
+        "virtualxid": null
+       }
+      ]
+     },
+     "deadlock_timeout": "1s",
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 38 waits for ShareLock on transaction 746; blocked by process 39.\nProcess 39 waits for ShareLock on transaction 745; blocked by process 38.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 900.5,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "snapshot": {
+      "activity": [
+       {
+        "who": "a",
+        "pid": 38,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         39
+        ],
+        "blocker_count": 1
+       },
+       {
+        "who": "b",
+        "pid": 39,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         38
+        ],
+        "blocker_count": 1
+       }
+      ],
+      "waiting_locks": [
+       {
+        "who": "a",
+        "pid": 38,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "746",
+        "virtualxid": null
+       },
+       {
+        "who": "b",
+        "pid": 39,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "745",
+        "virtualxid": null
+       }
+      ]
+     },
+     "deadlock_timeout": "1s",
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 40 waits for ShareLock on transaction 750; blocked by process 41.\nProcess 41 waits for ShareLock on transaction 749; blocked by process 40.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.9
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 900.5,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "snapshot": {
+      "activity": [
+       {
+        "who": "a",
+        "pid": 40,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         41
+        ],
+        "blocker_count": 1
+       },
+       {
+        "who": "b",
+        "pid": 41,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "blockers": [
+         40
+        ],
+        "blocker_count": 1
+       }
+      ],
+      "waiting_locks": [
+       {
+        "who": "a",
+        "pid": 40,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "750",
+        "virtualxid": null
+       },
+       {
+        "who": "b",
+        "pid": 41,
+        "locktype": "transactionid",
+        "mode": "ShareLock",
+        "relation": null,
+        "page": null,
+        "tuple": null,
+        "xid": "749",
+        "virtualxid": null
+       }
+      ]
+     },
+     "deadlock_timeout": "1s",
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 5,
+     "b": 0,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 1000.8,
+     "min": 1000.7,
+     "max": 1016.4,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 900.5,
+     "min": 900.4,
+     "max": 916.1,
+     "n": 5
+    },
+    "after_error_sqlstates": [
+     "25P02"
+    ],
+    "after_error_messages": [
+     "current transaction is aborted, commands ignored until end of transaction block"
+    ],
+    "snapshot_blockers": [
+     [
+      32
+     ],
+     [
+      33
+     ],
+     [
+      34
+     ],
+     [
+      35
+     ],
+     [
+      36
+     ],
+     [
+      37
+     ],
+     [
+      38
+     ],
+     [
+      39
+     ],
+     [
+      40
+     ],
+     [
+      41
+     ]
+    ],
+    "wait_events": [
+     [
+      "Lock",
+      "transactionid"
+     ]
+    ],
+    "waiting_locktypes": [
+     [
+      "transactionid",
+      "ShareLock"
+     ]
+    ]
+   }
+  },
+  "ordered_control": {
+   "runs": [
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 401.7
+     },
+     "commit_at_ms": 400.7,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 1
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 401.8
+     },
+     "commit_at_ms": 400.6,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 2
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 401.8
+     },
+     "commit_at_ms": 400.6,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 3
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 401.7
+     },
+     "commit_at_ms": 400.7,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 4
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 401.6
+     },
+     "commit_at_ms": 400.6,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 5
+    }
+   ],
+   "summary": {
+    "waited_ms": {
+     "median": 401.7,
+     "min": 401.6,
+     "max": 401.8,
+     "n": 5
+    },
+    "all_ok": true,
+    "balances": [
+     [
+      80,
+      120,
+      100
+     ]
+    ],
+    "commit_at_ms": [
+     400.6,
+     400.7
+    ]
+   }
+  },
+  "for_update": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 52 waits for ShareLock on transaction 774; blocked by process 53.\nProcess 53 waits for ShareLock on transaction 773; blocked by process 52.",
+      "hint": "See server log for query details.",
+      "context": "while locking tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.9
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "cycle_ms": 900.4,
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 54 waits for ShareLock on transaction 778; blocked by process 55.\nProcess 55 waits for ShareLock on transaction 777; blocked by process 54.",
+      "hint": "See server log for query details.",
+      "context": "while locking tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1001.0
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.1
+     },
+     "victim": "a",
+     "cycle_ms": 900.5,
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 56 waits for ShareLock on transaction 782; blocked by process 57.\nProcess 57 waits for ShareLock on transaction 781; blocked by process 56.",
+      "hint": "See server log for query details.",
+      "context": "while locking tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1001.0
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.0
+     },
+     "victim": "a",
+     "cycle_ms": 900.5,
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 58 waits for ShareLock on transaction 786; blocked by process 59.\nProcess 59 waits for ShareLock on transaction 785; blocked by process 58.",
+      "hint": "See server log for query details.",
+      "context": "while locking tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1001.1
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.1
+     },
+     "victim": "a",
+     "cycle_ms": 900.6,
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 60 waits for ShareLock on transaction 790; blocked by process 61.\nProcess 61 waits for ShareLock on transaction 789; blocked by process 60.",
+      "hint": "See server log for query details.",
+      "context": "while locking tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.9
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "cycle_ms": 900.5,
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 5,
+     "b": 0,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 1001.0,
+     "min": 1000.9,
+     "max": 1001.1,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 900.5,
+     "min": 900.4,
+     "max": 900.6,
+     "n": 5
+    }
+   }
+  },
+  "advisory_xact": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 62 waits for ExclusiveLock on advisory lock [5,0,202,1]; blocked by process 63.\nProcess 63 waits for ExclusiveLock on advisory lock [5,0,101,1]; blocked by process 62.",
+      "hint": "See server log for query details.",
+      "context": null,
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "cycle_ms": 900.5,
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 64 waits for ExclusiveLock on advisory lock [5,0,202,1]; blocked by process 65.\nProcess 65 waits for ExclusiveLock on advisory lock [5,0,101,1]; blocked by process 64.",
+      "hint": "See server log for query details.",
+      "context": null,
+      "at_ms": 1000.9
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "cycle_ms": 900.5,
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 66 waits for ExclusiveLock on advisory lock [5,0,202,1]; blocked by process 67.\nProcess 67 waits for ExclusiveLock on advisory lock [5,0,101,1]; blocked by process 66.",
+      "hint": "See server log for query details.",
+      "context": null,
+      "at_ms": 1000.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "cycle_ms": 900.3,
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 68 waits for ExclusiveLock on advisory lock [5,0,202,1]; blocked by process 69.\nProcess 69 waits for ExclusiveLock on advisory lock [5,0,101,1]; blocked by process 68.",
+      "hint": "See server log for query details.",
+      "context": null,
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "cycle_ms": 900.5,
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 70 waits for ExclusiveLock on advisory lock [5,0,202,1]; blocked by process 71.\nProcess 71 waits for ExclusiveLock on advisory lock [5,0,101,1]; blocked by process 70.",
+      "hint": "See server log for query details.",
+      "context": null,
+      "at_ms": 1000.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "cycle_ms": 900.3,
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 5,
+     "b": 0,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 1000.8,
+     "min": 1000.7,
+     "max": 1000.9,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 900.5,
+     "min": 900.3,
+     "max": 900.5,
+     "n": 5
+    }
+   }
+  },
+  "three_ring": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 72 waits for ShareLock on transaction 804; blocked by process 73.\nProcess 73 waits for ShareLock on transaction 805; blocked by process 74.\nProcess 74 waits for ShareLock on transaction 803; blocked by process 72.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.9
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.4
+     },
+     "c": {
+      "ok": true,
+      "at_ms": 1001.0
+     },
+     "victim": "a",
+     "victims": [
+      "a"
+     ],
+     "cycle_ms": 900.2,
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 75 waits for ShareLock on transaction 809; blocked by process 76.\nProcess 76 waits for ShareLock on transaction 810; blocked by process 77.\nProcess 77 waits for ShareLock on transaction 808; blocked by process 75.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1001.0
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.5
+     },
+     "c": {
+      "ok": true,
+      "at_ms": 1001.1
+     },
+     "victim": "a",
+     "victims": [
+      "a"
+     ],
+     "cycle_ms": 900.3,
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 78 waits for ShareLock on transaction 814; blocked by process 79.\nProcess 79 waits for ShareLock on transaction 815; blocked by process 80.\nProcess 80 waits for ShareLock on transaction 813; blocked by process 78.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.3
+     },
+     "c": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "victims": [
+      "a"
+     ],
+     "cycle_ms": 900.3,
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 81 waits for ShareLock on transaction 819; blocked by process 82.\nProcess 82 waits for ShareLock on transaction 820; blocked by process 83.\nProcess 83 waits for ShareLock on transaction 818; blocked by process 81.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.4
+     },
+     "c": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "victims": [
+      "a"
+     ],
+     "cycle_ms": 900.1,
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 84 waits for ShareLock on transaction 824; blocked by process 85.\nProcess 85 waits for ShareLock on transaction 825; blocked by process 86.\nProcess 86 waits for ShareLock on transaction 823; blocked by process 84.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1001.2
+     },
+     "c": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "victim": "a",
+     "victims": [
+      "a"
+     ],
+     "cycle_ms": 900.2,
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 5,
+     "b": 0,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     3
+    ],
+    "latency_ms": {
+     "median": 1000.8,
+     "min": 1000.8,
+     "max": 1001.0,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 900.2,
+     "min": 900.1,
+     "max": 900.3,
+     "n": 5
+    }
+   }
+  },
+  "simultaneous": {
+   "runs": [
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 88 waits for ShareLock on transaction 828; blocked by process 87.\nProcess 87 waits for ShareLock on transaction 829; blocked by process 88.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "victim": "b",
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 89 waits for ShareLock on transaction 833; blocked by process 90.\nProcess 90 waits for ShareLock on transaction 832; blocked by process 89.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 1000.9
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 92 waits for ShareLock on transaction 836; blocked by process 91.\nProcess 91 waits for ShareLock on transaction 837; blocked by process 92.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 1000.9
+     },
+     "victim": "b",
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 94 waits for ShareLock on transaction 840; blocked by process 93.\nProcess 93 waits for ShareLock on transaction 841; blocked by process 94.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "victim": "b",
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 96 waits for ShareLock on transaction 844; blocked by process 95.\nProcess 95 waits for ShareLock on transaction 845; blocked by process 96.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "victim": "b",
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 1,
+     "b": 4,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 1000.8,
+     "min": 1000.8,
+     "max": 1000.9,
+     "n": 5
+    }
+   }
+  },
+  "no_cycle_control": {
+   "runs": [
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 1502.2
+     },
+     "hold_ms": 1500,
+     "balances": [
+      80,
+      110,
+      100
+     ],
+     "run": 1
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 1502.2
+     },
+     "hold_ms": 1500,
+     "balances": [
+      80,
+      110,
+      100
+     ],
+     "run": 2
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 1502.2
+     },
+     "hold_ms": 1500,
+     "balances": [
+      80,
+      110,
+      100
+     ],
+     "run": 3
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 1502.3
+     },
+     "hold_ms": 1500,
+     "balances": [
+      80,
+      110,
+      100
+     ],
+     "run": 4
+    },
+    {
+     "b": {
+      "ok": true,
+      "at_ms": 1502.3
+     },
+     "hold_ms": 1500,
+     "balances": [
+      80,
+      110,
+      100
+     ],
+     "run": 5
+    }
+   ],
+   "summary": {
+    "waited_ms": {
+     "median": 1502.2,
+     "min": 1502.2,
+     "max": 1502.3,
+     "n": 5
+    },
+    "all_ok": true,
+    "hold_ms": 1500,
+    "balances": [
+     [
+      80,
+      110,
+      100
+     ]
+    ]
+   }
+  },
+  "timeout_50ms": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 107 waits for ShareLock on transaction 869; blocked by process 108.\nProcess 108 waits for ShareLock on transaction 868; blocked by process 107.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 50.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 50.7
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 40.5,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 109 waits for ShareLock on transaction 873; blocked by process 110.\nProcess 110 waits for ShareLock on transaction 872; blocked by process 109.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 50.6
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 50.7
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 40.4,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 111 waits for ShareLock on transaction 877; blocked by process 112.\nProcess 112 waits for ShareLock on transaction 876; blocked by process 111.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 50.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 50.7
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 40.5,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 113 waits for ShareLock on transaction 881; blocked by process 114.\nProcess 114 waits for ShareLock on transaction 880; blocked by process 113.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 50.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 50.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 40.5,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 115 waits for ShareLock on transaction 885; blocked by process 116.\nProcess 116 waits for ShareLock on transaction 884; blocked by process 115.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 50.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 50.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 40.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 5,
+     "b": 0,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 50.7,
+     "min": 50.6,
+     "max": 50.8,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 40.5,
+     "min": 40.4,
+     "max": 40.6,
+     "n": 5
+    }
+   }
+  },
+  "timeout_200ms": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 117 waits for ShareLock on transaction 889; blocked by process 118.\nProcess 118 waits for ShareLock on transaction 888; blocked by process 117.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 200.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 200.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 190.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "200ms",
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 119 waits for ShareLock on transaction 893; blocked by process 120.\nProcess 120 waits for ShareLock on transaction 892; blocked by process 119.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 200.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 200.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 190.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "200ms",
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 121 waits for ShareLock on transaction 897; blocked by process 122.\nProcess 122 waits for ShareLock on transaction 896; blocked by process 121.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 200.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 200.7
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 190.5,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "200ms",
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 123 waits for ShareLock on transaction 901; blocked by process 124.\nProcess 124 waits for ShareLock on transaction 900; blocked by process 123.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 200.6
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 200.7
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 190.4,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "200ms",
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 125 waits for ShareLock on transaction 905; blocked by process 126.\nProcess 126 waits for ShareLock on transaction 904; blocked by process 125.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 200.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 200.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 190.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "200ms",
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 5,
+     "b": 0,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 200.7,
+     "min": 200.6,
+     "max": 200.8,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 190.6,
+     "min": 190.4,
+     "max": 190.6,
+     "n": 5
+    }
+   }
+  },
+  "timeout_1000ms": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 127 waits for ShareLock on transaction 909; blocked by process 128.\nProcess 128 waits for ShareLock on transaction 908; blocked by process 127.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 990.7,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "1s",
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 129 waits for ShareLock on transaction 913; blocked by process 130.\nProcess 130 waits for ShareLock on transaction 912; blocked by process 129.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 990.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "1s",
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 131 waits for ShareLock on transaction 917; blocked by process 132.\nProcess 132 waits for ShareLock on transaction 916; blocked by process 131.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 990.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "1s",
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 133 waits for ShareLock on transaction 921; blocked by process 134.\nProcess 134 waits for ShareLock on transaction 920; blocked by process 133.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 990.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "1s",
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 135 waits for ShareLock on transaction 925; blocked by process 136.\nProcess 136 waits for ShareLock on transaction 924; blocked by process 135.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1000.8
+     },
+     "victim": "a",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 990.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "1s",
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 5,
+     "b": 0,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 1000.8,
+     "min": 1000.8,
+     "max": 1000.8,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 990.6,
+     "min": 990.6,
+     "max": 990.7,
+     "n": 5
+    }
+   }
+  },
+  "short_timeout_flip": {
+   "runs": [
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 151.6
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 138 waits for ShareLock on transaction 928; blocked by process 137.\nProcess 137 waits for ShareLock on transaction 929; blocked by process 138.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 151.5
+     },
+     "victim": "b",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 51.1,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 151.5
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 140 waits for ShareLock on transaction 932; blocked by process 139.\nProcess 139 waits for ShareLock on transaction 933; blocked by process 140.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 151.4
+     },
+     "victim": "b",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 51.0,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 151.3
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 142 waits for ShareLock on transaction 936; blocked by process 141.\nProcess 141 waits for ShareLock on transaction 937; blocked by process 142.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 151.3
+     },
+     "victim": "b",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 51.0,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 151.4
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 144 waits for ShareLock on transaction 940; blocked by process 143.\nProcess 143 waits for ShareLock on transaction 941; blocked by process 144.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 151.4
+     },
+     "victim": "b",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 51.0,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 151.3
+     },
+     "b": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 146 waits for ShareLock on transaction 944; blocked by process 145.\nProcess 145 waits for ShareLock on transaction 945; blocked by process 146.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 151.3
+     },
+     "victim": "b",
+     "victim_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "cycle_ms": 51.0,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "deadlock_timeout": "50ms",
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": {
+     "a": 0,
+     "b": 5,
+     "c": 0
+    },
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "classes": [
+     "DeadlockDetectedError"
+    ],
+    "detail_lines": [
+     2
+    ],
+    "latency_ms": {
+     "median": 151.4,
+     "min": 151.3,
+     "max": 151.5,
+     "n": 5
+    },
+    "cycle_ms": {
+     "median": 51.0,
+     "min": 51.0,
+     "max": 51.1,
+     "n": 5
+    }
+   }
+  },
+  "lock_timeout": {
+   "runs": [
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 201.1
+     },
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "canceling statement due to lock timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 200.7
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "a_unblocked_ms": 100.8,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 200.9
+     },
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "canceling statement due to lock timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 200.6
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "a_unblocked_ms": 100.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 200.9
+     },
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "canceling statement due to lock timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 200.7
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "a_unblocked_ms": 100.5,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 200.9
+     },
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "canceling statement due to lock timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 200.6
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "a_unblocked_ms": 100.6,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": true,
+      "at_ms": 201.0
+     },
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "canceling statement due to lock timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 200.7
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "a_unblocked_ms": 100.7,
+     "balances_after_rollback": [
+      100,
+      100,
+      100
+     ],
+     "run": 5
+    }
+   ],
+   "summary": {
+    "sqlstates": [
+     "55P03"
+    ],
+    "messages": [
+     "canceling statement due to lock timeout"
+    ],
+    "classes": [
+     "LockNotAvailableError"
+    ],
+    "at_ms": {
+     "median": 200.7,
+     "min": 200.6,
+     "max": 200.7,
+     "n": 5
+    },
+    "unblocked_ms": {
+     "median": 100.6,
+     "min": 100.5,
+     "max": 100.8,
+     "n": 5
+    },
+    "after_error_sqlstates": [
+     "25P02"
+    ],
+    "after_error_messages": [
+     "current transaction is aborted, commands ignored until end of transaction block"
+    ],
+    "a_all_ok": true,
+    "balances": [
+     [
+      100,
+      100,
+      100
+     ]
+    ]
+   }
+  },
+  "nowait": {
+   "runs": [
+    {
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "could not obtain lock on row in relation \"accounts\"",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 0.3
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 1
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "could not obtain lock on row in relation \"accounts\"",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 0.3
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 2
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "could not obtain lock on row in relation \"accounts\"",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 0.3
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 3
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "could not obtain lock on row in relation \"accounts\"",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 0.3
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 4
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "LockNotAvailableError",
+      "sqlstate": "55P03",
+      "message": "could not obtain lock on row in relation \"accounts\"",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 0.3
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 5
+    }
+   ],
+   "summary": {
+    "sqlstates": [
+     "55P03"
+    ],
+    "messages": [
+     "could not obtain lock on row in relation \"accounts\""
+    ],
+    "classes": [
+     "LockNotAvailableError"
+    ],
+    "at_ms": {
+     "median": 0.3,
+     "min": 0.3,
+     "max": 0.3,
+     "n": 5
+    },
+    "after_error_sqlstates": [
+     "25P02"
+    ],
+    "after_error_messages": [
+     "current transaction is aborted, commands ignored until end of transaction block"
+    ]
+   }
+  },
+  "skip_locked": {
+   "runs": [
+    {
+     "b": {
+      "ids": [
+       2,
+       3
+      ],
+      "at_ms": 0.6
+     },
+     "run": 1
+    },
+    {
+     "b": {
+      "ids": [
+       2,
+       3
+      ],
+      "at_ms": 0.5
+     },
+     "run": 2
+    },
+    {
+     "b": {
+      "ids": [
+       2,
+       3
+      ],
+      "at_ms": 0.6
+     },
+     "run": 3
+    },
+    {
+     "b": {
+      "ids": [
+       2,
+       3
+      ],
+      "at_ms": 0.7
+     },
+     "run": 4
+    },
+    {
+     "b": {
+      "ids": [
+       2,
+       3
+      ],
+      "at_ms": 0.6
+     },
+     "run": 5
+    }
+   ],
+   "summary": {
+    "ids": [
+     [
+      2,
+      3
+     ]
+    ],
+    "at_ms": {
+     "median": 0.6,
+     "min": 0.5,
+     "max": 0.7,
+     "n": 5
+    }
+   }
+  },
+  "statement_timeout": {
+   "runs": [
+    {
+     "b": {
+      "ok": false,
+      "class": "QueryCanceledError",
+      "sqlstate": "57014",
+      "message": "canceling statement due to statement timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 300.6
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 1
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "QueryCanceledError",
+      "sqlstate": "57014",
+      "message": "canceling statement due to statement timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 300.6
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 2
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "QueryCanceledError",
+      "sqlstate": "57014",
+      "message": "canceling statement due to statement timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 300.6
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 3
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "QueryCanceledError",
+      "sqlstate": "57014",
+      "message": "canceling statement due to statement timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 300.6
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 4
+    },
+    {
+     "b": {
+      "ok": false,
+      "class": "QueryCanceledError",
+      "sqlstate": "57014",
+      "message": "canceling statement due to statement timeout",
+      "detail": null,
+      "hint": null,
+      "context": "while updating tuple (0,1) in relation \"accounts\"",
+      "at_ms": 300.6
+     },
+     "b_after_error": {
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "run": 5
+    }
+   ],
+   "summary": {
+    "sqlstates": [
+     "57014"
+    ],
+    "messages": [
+     "canceling statement due to statement timeout"
+    ],
+    "classes": [
+     "QueryCanceledError"
+    ],
+    "at_ms": {
+     "median": 300.6,
+     "min": 300.6,
+     "max": 300.6,
+     "n": 5
+    },
+    "after_error_sqlstates": [
+     "25P02"
+    ],
+    "after_error_messages": [
+     "current transaction is aborted, commands ignored until end of transaction block"
+    ]
+   }
+  },
+  "serialization_rr": {
+   "runs": [
+    {
+     "r2": {
+      "ok": false,
+      "class": "SerializationError",
+      "sqlstate": "40001",
+      "message": "could not serialize access due to concurrent update",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 302.4
+     },
+     "r2_snapshot_balance": 100,
+     "commit_at_ms": 300,
+     "run": 1
+    },
+    {
+     "r2": {
+      "ok": false,
+      "class": "SerializationError",
+      "sqlstate": "40001",
+      "message": "could not serialize access due to concurrent update",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 301.2
+     },
+     "r2_snapshot_balance": 100,
+     "commit_at_ms": 300,
+     "run": 2
+    },
+    {
+     "r2": {
+      "ok": false,
+      "class": "SerializationError",
+      "sqlstate": "40001",
+      "message": "could not serialize access due to concurrent update",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 301.1
+     },
+     "r2_snapshot_balance": 100,
+     "commit_at_ms": 300,
+     "run": 3
+    },
+    {
+     "r2": {
+      "ok": false,
+      "class": "SerializationError",
+      "sqlstate": "40001",
+      "message": "could not serialize access due to concurrent update",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 301.1
+     },
+     "r2_snapshot_balance": 100,
+     "commit_at_ms": 300,
+     "run": 4
+    },
+    {
+     "r2": {
+      "ok": false,
+      "class": "SerializationError",
+      "sqlstate": "40001",
+      "message": "could not serialize access due to concurrent update",
+      "detail": null,
+      "hint": null,
+      "context": null,
+      "at_ms": 301.1
+     },
+     "r2_snapshot_balance": 100,
+     "commit_at_ms": 300,
+     "run": 5
+    }
+   ],
+   "summary": {
+    "ok_runs": 0,
+    "sqlstates": [
+     "40001"
+    ],
+    "messages": [
+     "could not serialize access due to concurrent update"
+    ],
+    "classes": [
+     "SerializationError"
+    ],
+    "at_ms": {
+     "median": 301.1,
+     "min": 301.1,
+     "max": 302.4,
+     "n": 5
+    },
+    "snapshot_balance": [
+     100
+    ],
+    "balances": []
+   }
+  },
+  "read_committed_control": {
+   "runs": [
+    {
+     "r2": {
+      "ok": true,
+      "at_ms": 301.1
+     },
+     "balances": [
+      95,
+      100,
+      100
+     ],
+     "run": 1
+    },
+    {
+     "r2": {
+      "ok": true,
+      "at_ms": 301.2
+     },
+     "balances": [
+      95,
+      100,
+      100
+     ],
+     "run": 2
+    },
+    {
+     "r2": {
+      "ok": true,
+      "at_ms": 301.2
+     },
+     "balances": [
+      95,
+      100,
+      100
+     ],
+     "run": 3
+    },
+    {
+     "r2": {
+      "ok": true,
+      "at_ms": 301.1
+     },
+     "balances": [
+      95,
+      100,
+      100
+     ],
+     "run": 4
+    },
+    {
+     "r2": {
+      "ok": true,
+      "at_ms": 301.1
+     },
+     "balances": [
+      95,
+      100,
+      100
+     ],
+     "run": 5
+    }
+   ],
+   "summary": {
+    "ok_runs": 5,
+    "sqlstates": [],
+    "messages": [],
+    "classes": [],
+    "at_ms": {
+     "median": 301.1,
+     "min": 301.1,
+     "max": 301.2,
+     "n": 5
+    },
+    "snapshot_balance": [],
+    "balances": [
+     [
+      95,
+      100,
+      100
+     ]
+    ]
+   }
+  },
+  "savepoint_recovery": {
+   "runs": [
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 207 waits for ShareLock on transaction 1069; blocked by process 208.\nProcess 208 waits for ShareLock on transaction 1068; blocked by process 207.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1201.8
+     },
+     "victim": "a",
+     "select_after_error": {
+      "ok": false,
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "rollback_to_savepoint": true,
+     "b_still_blocked_after_savepoint_rollback": true,
+     "outer_rollback": true,
+     "b_unblocked_ms": 1101.4,
+     "b_commit": true,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 1
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 209 waits for ShareLock on transaction 1074; blocked by process 210.\nProcess 210 waits for ShareLock on transaction 1073; blocked by process 209.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1001.2
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1202.3
+     },
+     "victim": "a",
+     "select_after_error": {
+      "ok": false,
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "rollback_to_savepoint": true,
+     "b_still_blocked_after_savepoint_rollback": true,
+     "outer_rollback": true,
+     "b_unblocked_ms": 1101.9,
+     "b_commit": true,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 2
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 211 waits for ShareLock on transaction 1079; blocked by process 212.\nProcess 212 waits for ShareLock on transaction 1078; blocked by process 211.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1201.6
+     },
+     "victim": "a",
+     "select_after_error": {
+      "ok": false,
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "rollback_to_savepoint": true,
+     "b_still_blocked_after_savepoint_rollback": true,
+     "outer_rollback": true,
+     "b_unblocked_ms": 1101.3,
+     "b_commit": true,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 3
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 213 waits for ShareLock on transaction 1084; blocked by process 214.\nProcess 214 waits for ShareLock on transaction 1083; blocked by process 213.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1201.9
+     },
+     "victim": "a",
+     "select_after_error": {
+      "ok": false,
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "rollback_to_savepoint": true,
+     "b_still_blocked_after_savepoint_rollback": true,
+     "outer_rollback": true,
+     "b_unblocked_ms": 1101.5,
+     "b_commit": true,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 4
+    },
+    {
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "detail": "Process 215 waits for ShareLock on transaction 1089; blocked by process 216.\nProcess 216 waits for ShareLock on transaction 1088; blocked by process 215.",
+      "hint": "See server log for query details.",
+      "context": "while updating tuple (0,2) in relation \"accounts\"",
+      "at_ms": 1000.8
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1201.9
+     },
+     "victim": "a",
+     "select_after_error": {
+      "ok": false,
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "rollback_to_savepoint": true,
+     "b_still_blocked_after_savepoint_rollback": true,
+     "outer_rollback": true,
+     "b_unblocked_ms": 1101.5,
+     "b_commit": true,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": [
+     "a"
+    ],
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "select_after_error_ok": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "b_still_blocked": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "b_unblocked_ms": {
+     "median": 1101.5,
+     "min": 1101.3,
+     "max": 1101.9,
+     "n": 5
+    },
+    "b_after": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "balances": [
+     [
+      90,
+      110,
+      100
+     ]
+    ],
+    "latency_ms": {
+     "median": 1000.8,
+     "min": 1000.7,
+     "max": 1001.2,
+     "n": 5
+    }
+   }
+  },
+  "retry_pair": {
+   "runs": [
+    {
+     "a": {
+      "result": "a committed",
+      "attempts": 1,
+      "sqlstates": [],
+      "delays": [],
+      "last": null
+     },
+     "b": {
+      "result": "b committed",
+      "attempts": 2,
+      "sqlstates": [
+       "40P01"
+      ],
+      "delays": [
+       0.05
+      ],
+      "last": {
+       "sqlstate": "40P01",
+       "kind": "deadlock",
+       "retry": true,
+       "reason": "the server aborted this transaction to break a lock cycle; run it again"
+      }
+     },
+     "wall_ms": 1254.1,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 1
+    },
+    {
+     "a": {
+      "result": "a committed",
+      "attempts": 1,
+      "sqlstates": [],
+      "delays": [],
+      "last": null
+     },
+     "b": {
+      "result": "b committed",
+      "attempts": 2,
+      "sqlstates": [
+       "40P01"
+      ],
+      "delays": [
+       0.05
+      ],
+      "last": {
+       "sqlstate": "40P01",
+       "kind": "deadlock",
+       "retry": true,
+       "reason": "the server aborted this transaction to break a lock cycle; run it again"
+      }
+     },
+     "wall_ms": 1254.3,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 2
+    },
+    {
+     "a": {
+      "result": "a committed",
+      "attempts": 1,
+      "sqlstates": [],
+      "delays": [],
+      "last": null
+     },
+     "b": {
+      "result": "b committed",
+      "attempts": 2,
+      "sqlstates": [
+       "40P01"
+      ],
+      "delays": [
+       0.05
+      ],
+      "last": {
+       "sqlstate": "40P01",
+       "kind": "deadlock",
+       "retry": true,
+       "reason": "the server aborted this transaction to break a lock cycle; run it again"
+      }
+     },
+     "wall_ms": 1254.1,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 3
+    },
+    {
+     "a": {
+      "result": "a committed",
+      "attempts": 1,
+      "sqlstates": [],
+      "delays": [],
+      "last": null
+     },
+     "b": {
+      "result": "b committed",
+      "attempts": 2,
+      "sqlstates": [
+       "40P01"
+      ],
+      "delays": [
+       0.05
+      ],
+      "last": {
+       "sqlstate": "40P01",
+       "kind": "deadlock",
+       "retry": true,
+       "reason": "the server aborted this transaction to break a lock cycle; run it again"
+      }
+     },
+     "wall_ms": 1254.3,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 4
+    },
+    {
+     "a": {
+      "result": "a committed",
+      "attempts": 1,
+      "sqlstates": [],
+      "delays": [],
+      "last": null
+     },
+     "b": {
+      "result": "b committed",
+      "attempts": 2,
+      "sqlstates": [
+       "40P01"
+      ],
+      "delays": [
+       0.05
+      ],
+      "last": {
+       "sqlstate": "40P01",
+       "kind": "deadlock",
+       "retry": true,
+       "reason": "the server aborted this transaction to break a lock cycle; run it again"
+      }
+     },
+     "wall_ms": 1254.6,
+     "balances": [
+      80,
+      120,
+      100
+     ],
+     "run": 5
+    }
+   ],
+   "summary": {
+    "a_attempts": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "b_attempts": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "seen_sqlstates": [
+     "40P01"
+    ],
+    "delays": [
+     [
+      0.05
+     ]
+    ],
+    "results": [
+     [
+      "a committed",
+      "b committed"
+     ]
+    ],
+    "balances": [
+     [
+      80,
+      120,
+      100
+     ]
+    ],
+    "wall_ms": {
+     "median": 1254.3,
+     "min": 1254.1,
+     "max": 1254.6,
+     "n": 5
+    }
+   }
+  }
+ },
+ "server_version": "16.2",
+ "deadlock_timeout_default": "1s",
+ "elapsed_s": 61.7
+}

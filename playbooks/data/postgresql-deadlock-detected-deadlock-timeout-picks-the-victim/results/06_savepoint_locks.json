@@ -1,0 +1,395 @@
+{
+ "runs_each": 5,
+ "gap_ms": 100,
+ "probe_at_ms": 200,
+ "cells": {
+  "savepoint_locks": {
+   "runs": [
+    {
+     "victim": "a",
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "at_ms": 1000.6
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1103.2
+     },
+     "select_after_error": {
+      "ok": false,
+      "class": "InFailedSQLTransactionError",
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "while_waiting": {
+      "id3": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_rollback_to_savepoint": {
+      "id3": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 100
+      },
+      "id1": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_commit": {
+      "id1": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 90
+      }
+     },
+     "b_unblocked_ms": 1002.9,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 1
+    },
+    {
+     "victim": "a",
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "at_ms": 1000.6
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1102.5
+     },
+     "select_after_error": {
+      "ok": false,
+      "class": "InFailedSQLTransactionError",
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "while_waiting": {
+      "id3": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_rollback_to_savepoint": {
+      "id3": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 100
+      },
+      "id1": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_commit": {
+      "id1": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 90
+      }
+     },
+     "b_unblocked_ms": 1002.3,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 2
+    },
+    {
+     "victim": "a",
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "at_ms": 1000.7
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1102.0
+     },
+     "select_after_error": {
+      "ok": false,
+      "class": "InFailedSQLTransactionError",
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "while_waiting": {
+      "id3": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_rollback_to_savepoint": {
+      "id3": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 100
+      },
+      "id1": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_commit": {
+      "id1": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 90
+      }
+     },
+     "b_unblocked_ms": 1001.7,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 3
+    },
+    {
+     "victim": "a",
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "at_ms": 1000.6
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1102.3
+     },
+     "select_after_error": {
+      "ok": false,
+      "class": "InFailedSQLTransactionError",
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "while_waiting": {
+      "id3": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_rollback_to_savepoint": {
+      "id3": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 100
+      },
+      "id1": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_commit": {
+      "id1": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 90
+      }
+     },
+     "b_unblocked_ms": 1002.0,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 4
+    },
+    {
+     "victim": "a",
+     "a": {
+      "ok": false,
+      "class": "DeadlockDetectedError",
+      "sqlstate": "40P01",
+      "message": "deadlock detected",
+      "at_ms": 1000.6
+     },
+     "b": {
+      "ok": true,
+      "at_ms": 1102.1
+     },
+     "select_after_error": {
+      "ok": false,
+      "class": "InFailedSQLTransactionError",
+      "sqlstate": "25P02",
+      "message": "current transaction is aborted, commands ignored until end of transaction block"
+     },
+     "while_waiting": {
+      "id3": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_rollback_to_savepoint": {
+      "id3": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 100
+      },
+      "id1": {
+       "ok": false,
+       "class": "LockNotAvailableError",
+       "sqlstate": "55P03",
+       "message": "could not obtain lock on row in relation \"accounts\"",
+       "balance": null
+      },
+      "b_blocked": true
+     },
+     "after_commit": {
+      "id1": {
+       "ok": true,
+       "sqlstate": null,
+       "balance": 90
+      }
+     },
+     "b_unblocked_ms": 1001.8,
+     "balances": [
+      90,
+      110,
+      100
+     ],
+     "run": 5
+    }
+   ],
+   "summary": {
+    "victims": [
+     "a"
+    ],
+    "sqlstates": [
+     "40P01"
+    ],
+    "messages": [
+     "deadlock detected"
+    ],
+    "after_error_sqlstates": [
+     "25P02"
+    ],
+    "while_waiting_id3_ok": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "while_waiting_id3_sqlstates": [
+     "55P03"
+    ],
+    "while_waiting_b_blocked": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rollback_to_savepoint_id3_ok": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rollback_to_savepoint_id3_balance": [
+     100
+    ],
+    "rollback_to_savepoint_id1_sqlstates": [
+     "55P03"
+    ],
+    "rollback_to_savepoint_b_blocked": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "b_after": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "after_commit_id1_ok": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "after_commit_id1_balance": [
+     90
+    ],
+    "balances": [
+     [
+      90,
+      110,
+      100
+     ]
+    ],
+    "latency_ms": {
+     "median": 1000.6,
+     "min": 1000.6,
+     "max": 1000.7,
+     "n": 5
+    },
+    "b_unblocked_ms": {
+     "median": 1002.0,
+     "min": 1001.7,
+     "max": 1002.9,
+     "n": 5
+    }
+   }
+  }
+ },
+ "server_version": "16.2",
+ "elapsed_s": 6.7
+}
