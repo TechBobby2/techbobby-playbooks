@@ -2,9 +2,9 @@
 
 [![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml)
 
-Reproducible playbooks for HTTP, PostgreSQL, Linux process endings, Python text decoding, Redis memory policies and TLS alert handling — measured on loopback or on one host, recorded, tested.
+Reproducible playbooks for HTTP, PostgreSQL, Linux process endings, Python text decoding, Gunicorn worker timeouts, Redis memory policies and TLS alert handling — measured on loopback or on one host, recorded, tested.
 
-Nine playbooks, 588 replay tests. Each directory is the code behind one write-up at
+Ten playbooks, 646 replay tests. Each directory is the code behind one write-up at
 [techbobby.com](https://techbobby.com): the smallest reproduction, the recorded output, a classifier
 you can import into your own handler, and the tests that keep the numbers from drifting.
 
@@ -51,6 +51,13 @@ you can import into your own handler, and the tests that keep the numbers from d
 | `TLSV1_ALERT_PROTOCOL_VERSION` (alert 70) in either direction | The version ranges do not overlap; OpenSSL answers 70 instead of 40. | Align the client's and server's version ranges; no cipher list change helps. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
 | `TLSV1_UNRECOGNIZED_NAME` (alert 112) | The SNI callback rejected the name. The alert is a plaintext 7-byte record in both TLS versions, even under TLS 1.3, because the callback runs while the ClientHello is parsed. | Add the requested name to the certificate or the server's SNI configuration. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
 | handshake completed but the peer answered an empty stream or `WRONG_VERSION_NUMBER` | Not every look-alike is an alert: an ALPN mismatch completed the handshake with `selected_alpn_protocol()` returning `None`, a plain HTTP request to the TLS port got 0 bytes back (server `HTTP_REQUEST`), and a TLS ClientHello on a plain HTTP port got a 66-byte HTTP 400. | Check the port and the negotiated ALPN after connect: these send no alert from the server. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
+| `WORKER TIMEOUT` during an ordinary request | The arbiter read the sync worker's heartbeat file older than `--timeout` at its one-second tick: the setting plus 0 to 1 s (1,000 to 2,000 ms at `--timeout 1`, median 1,459.0 ms in this harness), never exactly at the setting. The heartbeat is touched only between requests. | Raise `--timeout` above your longest request, or move the work off the request. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
+| A request just over `--timeout` passes sometimes and dies other times | The kill needs an arbiter tick in the overrun: a 1.1 s request under `--timeout 1` answered 200 in 4 of 5 phases and was killed once, at about 1.06 s (1,057 ms). A request a full second over the setting dies every time. | Size `--timeout` well above the longest request instead of at its edge. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
+| Client got a 500 of 244 bytes or a 200 cut at 151 bytes on a timed-out request | The stock sync worker's SIGABRT becomes `SystemExit(1)`: headers unsent gives a 244-byte 500 and exit status 0; headers already sent cut the 200 after 151 bytes, then EOF. | Check whether headers had gone out before reading a timeout as a slow response. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
+| `Worker (pid:N) was sent SIGKILL! Perhaps out of memory?` after a `WORKER TIMEOUT` | The arbiter's second strike one tick after an ignored SIGABRT (1,001.6 ms, RSS 19,724 KB), or a worker killed at the `--graceful-timeout` deadline; the line never reads memory. With no `WORKER TIMEOUT` before it and no OOM record in `dmesg` or `memory.events`, an outside SIGKILL is the first suspect. | Read the line before it; check the kernel record only when there was no timeout line. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
+| The same 3.0 s request answers 200 under gthread or UvicornWorker | gthread keeps notifying while a thread serves (200 in 3,002.0 ms at `--timeout 1`). UvicornWorker's notify cadence is 1,002.9 ms, longer than `--timeout 1`, which killed 4 of 35 healthy awaits (2 of 5, then 2 of 30); `--timeout 2` answered 200 in 15 of 15. | Use gthread for blocking I/O; keep UvicornWorker's timeout several seconds above its one-second cadence. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
+| A GIL-holding C call or a blocking `time.sleep` in a handler times out | Both stop the heartbeat loop: a regex call holding the GIL for 3,817.6 ms ended gthread in SIGKILL one tick after the timeout with no SIGABRT line, and a 3.5 s `time.sleep` on UvicornWorker timed out in 5 of 5 runs at about 1.8 s at `--timeout 2`. | Move blocking calls off the event loop and GIL-holding C calls to a thread or process. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
+| Slow import at startup under `--timeout 1`, or `Reason: Worker failed to boot.` | A slow import is not timed out in Gunicorn 27.0.1: a 2,500 ms import served at 2,558.2 ms with 0 timeout lines. A broken import halts the master with exit code 3 after 114.8 ms. | Use `--preload` for slow imports; treat `Worker failed to boot.` as exit code 3, not a timer. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
 
 Each playbook README repeats the short answer for its own error strings, then the table the figure
 came from and the module call that reproduces it.
@@ -72,10 +79,10 @@ readers, the same cut, reset and stall on a loopback socket.
 ten distinct exception classes: a handler that switches on one class catches one of the five.
 
 Recorded with: CPython 3.12.16, glibc 2.41, Linux 6.12.118 (6.12.118-guest-1.2 for the WebSocket,
-PostgreSQL, signal, text-decoding, Redis and TLS runs), 4 vCPUs, loopback TCP, and the library versions each
+PostgreSQL, signal, text-decoding, Gunicorn, Redis and TLS runs), 4 vCPUs, loopback TCP, and the library versions each
 playbook's `playbook.yaml` lists — requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 3.14.5,
 websockets 17.4, PostgreSQL 16.2 with asyncpg 0.32.0, /bin/dash with bash 5.2.37 and coreutils
-timeout 9.7, Redis 6.2.14 (the redislite 6.2.912183 wheel) with redis-py 8.1.0 over a unix socket, and
+timeout 9.7, Gunicorn 27.0.1 with uvicorn 0.54.0, Redis 6.2.14 (the redislite 6.2.912183 wheel) with redis-py 8.1.0 over a unix socket, and
 OpenSSL 3.5.7 through Python 3.12.16's `ssl` module and the OpenSSL command line client over loopback.
 
 ## What the tests check
@@ -89,7 +96,8 @@ retry and no-candidate branches, the TLS playbook's live tests, which open loopb
 with Python's `ssl` module against the test certificates in `certs/`, and the PostgreSQL
 deadlock playbook's five live tests, which start a private PostgreSQL 16.2 cluster to exercise
 `lockguard.retry_transaction` on a deadlock, an ordered control, the retry pair, a lock timeout
-and a cancellation; a new library release is invisible to CI until a probe is rerun.
+and a cancellation, and the Gunicorn timeout playbook's three live tests, which start
+gunicorn 27.0.1 servers on loopback; a new library release is invisible to CI until a probe is rerun.
 Nothing here is a benchmark, and every figure was produced on one host; the Linux, Python, Redis
 and TLS playbooks also quote vendor documentation, and every quotation sits in a blockquote with
 its source and is re-checked against the downloaded page in `sources/`.
@@ -110,6 +118,7 @@ Done, each with tests and a record:
 - [x] `UnicodeDecodeError` — the byte offset, the cut payload and the handler that keeps a key
 - [x] Redis `OOM command not allowed` — the policy, the volatile pool and the five states
 - [x] TLS alert 40 `SSLV3_ALERT_HANDSHAKE_FAILURE` — five causes, one name and the record on the wire
+- [x] Gunicorn `WORKER TIMEOUT` — a stale heartbeat, one SIGABRT, then SIGKILL (sync, gthread, UvicornWorker)
 
 Next: Linux `ECONNRESET` / `EPIPE` / `ETIMEDOUT` on a socket write, TLS `close_notify` vs a
 `bad record mac` alert, and `asyncio.TimeoutError` vs `CancelledError`. Each one lands with its
@@ -124,6 +133,7 @@ probes, its JSON and its tests in the same commit.
              playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim \
              playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n \
              playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line \
+             playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill \
              playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does \
              playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes
     do
@@ -133,7 +143,7 @@ probes, its JSON and its tests in the same commit.
 `.github/workflows/tests.yml` runs that test run for each playbook in a matrix on every push and
 pull request, on Python 3.12, installing that playbook's `requirements.txt` first where it has one.
 The matrix lists the nginx, truncation, WebSocket and PostgreSQL 53300 playbooks; the Linux,
-Python, Redis, TLS and PostgreSQL deadlock playbooks, until they join the matrix, run the same
+Python, Gunicorn timeout, Redis, TLS and PostgreSQL deadlock playbooks, until they join the matrix, run the same
 line from their own directory:
 
     cd playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
@@ -152,7 +162,9 @@ manual line against the downloaded file in `sources/`. The Redis playbook needs 
 the bundled `vendor/pkg/redislite/bin/redis-server`; without that 6.2.14 binary its eight live tests
 are skipped and the other 108 pass. The TLS playbook's `requirements.txt` pins only pytest: its
 tests replay the recorded matrix and open loopback TLS sockets with the standard library's `ssl`
-module and the test certificates in `certs/`.
+module and the test certificates in `certs/`. The Gunicorn timeout playbook's `requirements.txt`
+pins `gunicorn==27.0.1`, `uvicorn==0.54.0` and `pytest==8.3.4`; its tests run three live gunicorn
+servers on loopback.
 
 ## Layout
 
