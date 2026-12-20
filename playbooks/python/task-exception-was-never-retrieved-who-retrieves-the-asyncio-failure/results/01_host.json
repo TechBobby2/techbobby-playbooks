@@ -1,0 +1,23 @@
+{
+ "kernel": "6.12.118-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "implementation": "CPython",
+ "task_class": "_asyncio.Task",
+ "future_class": "_asyncio.Future",
+ "py_task_class": "asyncio.tasks.Task",
+ "loop_class": "asyncio.unix_events._UnixSelectorEventLoop",
+ "debug_default": false,
+ "gc_thresholds": [
+  700,
+  10,
+  10
+ ],
+ "gc_count": [
+  86,
+  8,
+  2
+ ],
+ "cpus": 4,
+ "asyncio_file": "/usr/local/lib/python3.12/asyncio/__init__.py"
+}

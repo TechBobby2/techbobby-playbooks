@@ -1,0 +1,1807 @@
+{
+ "runs_each": 35,
+ "cells": {
+  "queue_cycle": {
+   "summary": {
+    "runs": 35,
+    "direct_referrer_kinds": [
+     "builtin_function_or_method"
+    ],
+    "direct_referrer_names": [
+     "task_wakeup"
+    ],
+    "future_referrer_kinds": [
+     "FutureIter",
+     "coroutine",
+     "deque"
+    ],
+    "callback_self_is_task": true,
+    "waiter_kind": "Future",
+    "held_by_getters": true,
+    "held_by_loop_heap": false,
+    "heap_handle_kind": null,
+    "ready_handles": 0,
+    "scheduled_handles": 0,
+    "alive_after_del_and_gc": false,
+    "collected": 1,
+    "contexts": [
+     "Task was destroyed but it is pending!"
+    ],
+    "all_runs_match": {
+     "direct_referrer_kinds": true,
+     "direct_referrer_names": true,
+     "future_referrer_kinds": true,
+     "callback_self_is_task": true,
+     "waiter_kind": true,
+     "held_by_getters": true,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": true,
+     "ready_handles": true,
+     "scheduled_handles": true,
+     "alive_after_del_and_gc": true,
+     "collected": true,
+     "contexts": true
+    }
+   },
+   "runs": [
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    },
+    {
+     "cell": "queue_cycle",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine",
+      "deque"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": true,
+     "held_by_loop_heap": false,
+     "heap_handle_kind": null,
+     "ready_handles": 0,
+     "scheduled_handles": 0,
+     "alive_after_del_and_gc": false,
+     "collected": 1,
+     "contexts": [
+      "Task was destroyed but it is pending!"
+     ]
+    }
+   ]
+  },
+  "sleep_timer": {
+   "summary": {
+    "runs": 35,
+    "direct_referrer_kinds": [
+     "builtin_function_or_method"
+    ],
+    "direct_referrer_names": [
+     "task_wakeup"
+    ],
+    "future_referrer_kinds": [
+     "FutureIter",
+     "coroutine"
+    ],
+    "callback_self_is_task": true,
+    "waiter_kind": "Future",
+    "held_by_getters": false,
+    "held_by_loop_heap": true,
+    "heap_handle_kind": "TimerHandle",
+    "ready_handles": 0,
+    "scheduled_handles": 1,
+    "alive_after_del_and_gc": true,
+    "collected": 0,
+    "contexts": [],
+    "all_runs_match": {
+     "direct_referrer_kinds": true,
+     "direct_referrer_names": true,
+     "future_referrer_kinds": true,
+     "callback_self_is_task": true,
+     "waiter_kind": true,
+     "held_by_getters": true,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": true,
+     "ready_handles": true,
+     "scheduled_handles": true,
+     "alive_after_del_and_gc": true,
+     "collected": true,
+     "contexts": true
+    }
+   },
+   "runs": [
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    },
+    {
+     "cell": "sleep_timer",
+     "direct_referrer_kinds": [
+      "builtin_function_or_method"
+     ],
+     "direct_referrer_names": [
+      "task_wakeup"
+     ],
+     "future_referrer_kinds": [
+      "FutureIter",
+      "coroutine"
+     ],
+     "callback_self_is_task": true,
+     "waiter_kind": "Future",
+     "held_by_getters": false,
+     "held_by_loop_heap": true,
+     "heap_handle_kind": "TimerHandle",
+     "ready_handles": 0,
+     "scheduled_handles": 1,
+     "alive_after_del_and_gc": true,
+     "collected": 0,
+     "contexts": []
+    }
+   ]
+  }
+ }
+}
