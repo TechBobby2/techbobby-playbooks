@@ -12,6 +12,7 @@ playbooks/*/*/results/*.json
 !playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/results/*.json
 !playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/results/*.json
 !playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/results/*.json
+!playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/results/*.json
 !playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/results/*.json
 !playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/results/*.json
 nginx-src/
