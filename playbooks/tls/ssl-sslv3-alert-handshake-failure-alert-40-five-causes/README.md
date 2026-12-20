@@ -42,7 +42,8 @@ number, the cause class and the checks that separate the causes.
 
 The module and its tests use the Python standard library (`ssl`, `socket`, `threading`); the only
 package in `requirements.txt` is pytest. The probes need Linux and the OpenSSL 3.x command line
-client; `certs/` holds the test CA, the localhost server certificate, a client certificate signed
+client; `certs/` holds the test-only certificates (generated locally by `certs/generate.sh`, never
+used in production): the test CA, the localhost server certificate, a client certificate signed
 by that CA and a second CA with its own client certificate. The probes run in the article's order,
 each writing its record under `results/`:
 

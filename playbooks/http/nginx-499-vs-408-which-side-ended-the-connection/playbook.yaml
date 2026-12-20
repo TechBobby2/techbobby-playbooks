@@ -8,6 +8,6 @@ status: verified
 measured_on:
   python: 3.12.16
   libc: glibc 2.41
-  kernel: 6.12.118
+  kernel: 6.12.118-guest-1.2
   cpus: 4
   nginx_source: release-1.27.3
