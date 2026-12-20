@@ -31,6 +31,8 @@ represented there are:
 - Redis configuration reference and eviction documentation: Redis 6.2 source is BSD-3-Clause; the
   documentation pages remain under the terms published on redis.io.
 - OpenSSL documentation: Apache-2.0; the nginx SSL documentation page: BSD-2-Clause.
+- curl documentation, manual and source files (`playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/sources/`):
+  the curl license; OpenSSL 3.5.10 source files in the same directory: Apache-2.0.
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
