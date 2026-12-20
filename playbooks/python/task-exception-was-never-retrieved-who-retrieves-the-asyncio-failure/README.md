@@ -1,7 +1,8 @@
 # Task exception was never retrieved: who retrieves the asyncio failure
 
 Six scenario probes and a `taskguard` module against 36 cells and 1,260 fresh CPython 3.12.16
-interpreters, plus a pending-task referrer check (2 cells, 35 runs each): the warning, when it
+interpreters, plus a pending-task referrer check (2 cells, 35 runs each = 70 runs, outside the
+36 cells): the warning, when it
 fires, which calls silence it, and the lines that look like it.
 
 ## Short answer
@@ -87,7 +88,7 @@ expression statements, where nothing can await or read the result:
 
 36 cells, 35 fresh CPython 3.12.16 interpreters per run, 1,260 runs on Linux
 6.12.118-guest-1.2 x86_64 (4 CPUs, gc thresholds 700/10/10, `asyncio.Task` is
-`_asyncio.Task`). Timing figures are medians with their min to max range.
+`_asyncio.Task`). Timing ranges are min to max; medians appear where labelled.
 
 Seventeen retrieval paths, 35 runs each:
 
@@ -122,7 +123,7 @@ Other cells:
 | `shield_cancelled` | 1 | inner raise: 0.081 to 0.139 ms |
 | `await_cancel_wait` | 1 | inner raise: 0.062 to 0.154 ms |
 | `queue_gc` | 1 | `gc.collect()`: 1.7 to 3.3 ms |
-| `run_exit_stubborn` | 1 | cancellation caught: 0.045 to 0.089 ms |
+| `run_exit_stubborn` | 1 | cancellation caught: 0.045 to 0.089 ms (median 0.057 ms) |
 | `run_until_complete` | 1 | raise: 0.033 to 0.061 ms (median 0.040 ms) |
 | `eager_discarded` | 1 | `gc.collect()`: 1.414 to 2.125 ms |
 | `eager_kept_del` | 1 | `gc.collect()`: 1.565 to 2.954 ms |
@@ -133,7 +134,8 @@ Other cells:
 | `default_stderr` | 6 stderr lines in every run | message, repr, traceback |
 | `custom_handler_suppresses` | 1 | handler called; stderr 0 lines |
 
-The pending-task referrer check (`results/08_pending_refs.json`, 2 cells x 35 runs) found one
+The pending-task referrer check (`results/08_pending_refs.json`, 2 cells x 35 runs = 70 runs,
+outside the 36 cells) found one
 direct referrer of the pending task in `queue_cycle`: the bound `task_wakeup` method. The chain
 is `Task -> coroutine -> Queue -> _getters -> Future -> _callbacks -> task_wakeup -> Task`; the
 loop's `_ready` deque and `_scheduled` heap held 0 handles for that future. In `sleep_timer` the
@@ -195,8 +197,8 @@ silences the line at the free, which may be hours after the failure.
 - The source quotations in `sources/` are CPython 3.12.16 reference and accelerator code plus
   docs.python.org 3.12 pages. The C finalizer is what the tested interpreter executes; the
   Python files show the guard and keys. The cyclic-garbage fix quoted in
-  `sources/cpython/asyncio/base_events.py` (gh-128552) is listed in the 3.13.2 and 3.14.0a4
-  changelogs, but 3.13 and 3.14 were not run.
+  `sources/cpython/asyncio/base_events.py` (gh-128552) is listed in the 3.12.9, 3.13.2 and
+  3.14.0a4 changelogs and is in the 3.12.16 source here, but 3.13 and 3.14 were not run.
 - The `probes/06_sources.py` check verifies 30 quotations (23 code, 7 documentation) against
   the copies in `sources/`.
 
