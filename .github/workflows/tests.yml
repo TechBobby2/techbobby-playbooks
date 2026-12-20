@@ -20,6 +20,11 @@ jobs:
           - playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body
           - playbooks/http/websocket-close-code-1006-endings-not-a-close-frame
           - playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue
+          - playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request
+          - playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n
+          - playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure
+          - playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line
+          - playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
