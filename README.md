@@ -1,12 +1,13 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 4/10 playbooks; remaining 6 run locally via ./run_all.sh)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 4/11 playbooks; remaining 7 run locally via ./run_all.sh)
 
-Ten loopback reproductions of operational errors. Each playbook has a probe that records its
+Eleven reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
-- Measured on loopback on one host (127.0.0.1, 4 vCPUs); no proxies, load balancers, or real
+- Measured on one host (4 vCPUs; loopback sockets where a playbook uses them, fresh child
+  interpreters for the asyncio task exception playbook); no proxies, load balancers, or real
   networks are in these numbers, and nothing here is a benchmark.
 - The nginx playbook is a Python model of the nginx 1.27.3 decision table; no nginx binary was
   measured.
@@ -20,14 +21,15 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all ten playbooks.
+runs all eleven playbooks.
 
 ## Find your error
 
 Measured on 127.0.0.1; proxies, load balancers and real networks are not in these numbers. Each
 playbook README has the full short answer, the measurement table it came from, and the module call
-that reproduces it. Figures are 5 runs per cell, loopback, single host, rounded here; the READMEs
-keep the recorded precision.
+that reproduces it. Figures are 5 runs per cell unless noted (the asyncio task exception playbook
+uses 35), loopback where sockets are used, single host, rounded here; the READMEs keep the
+recorded precision.
 
 | You see | What happened | Do this | Playbook |
 |---|---|---|---|
@@ -40,6 +42,7 @@ keep the recorded precision.
 | `OOM command not allowed when used memory > 'maxmemory'`, writes failing while some reads answer, a thrashing cache, a replica above its `maxmemory`, or a kill below the ceiling | The ceiling was reached and the policy found no key it may evict. With no TTL keys, `noeviction` and all four `volatile-*` policies accepted 6,971 writes and refused the next; the three `allkeys-*` policies accepted all 15,000 and evicted 8,029. Commands with `denyoom` are refused even when read-only (`SORT` without `STORE`). `maxmemory` compares against `used_memory` (dataset plus about 88 bytes per key), and replicas ignore their own ceiling by default. The ceiling is checked between commands, so one large command can overshoot and be killed. | Read `maxmemory_policy` and the TTL count in `INFO` before adding memory. Free keys with `DEL`/`UNLINK` or raise the ceiling with `CONFIG SET maxmemory`; compare `evicted_keys` with `keyspace_hits`. Remove `maxmemory` from replicas or keep it above the master's dataset, and leave headroom for the largest command. | [redis-oom](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) |
 | `SSLV3_ALERT_HANDSHAKE_FAILURE` (alert 40), `TLSV13_ALERT_CERTIFICATE_REQUIRED`/`TLSV1_ALERT_UNKNOWN_CA` on the first read, `CERTIFICATE_VERIFY_FAILED` (verify code 62), `TLSV1_ALERT_PROTOCOL_VERSION` (70), `TLSV1_UNRECOGNIZED_NAME` (112), or an empty stream/`WRONG_VERSION_NUMBER` | Alert 40 has five causes: a TLS 1.2 cipher list, a TLS 1.3 ciphersuite list, a TLS 1.3 signature algorithm, a missing TLS 1.2 client certificate, or an SNI callback. Only the server's error string separates them. Under TLS 1.3 client-cert alerts (116 and 48) arrive encrypted on the first read after `connect()`. A hostname mismatch makes the client send alert 42 while the server sends none. A version gap answers 70, an SNI rejection answers 112 in plaintext, and an ALPN mismatch, plain HTTP to a TLS port, or TLS on a plain HTTP port produce no alert from the server. | Read the server's own error string (`no shared cipher`, `no suitable signature algorithm`, `peer did not return a certificate`). Treat a first-read failure as a certificate rejection. Fix certificate names or SNI for alert 42, align version ranges, and check the port and negotiated ALPN. | [tls-alert-40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) |
 | `WORKER TIMEOUT`, a 244-byte 500 or a 200 cut at 151 bytes on a timed-out request, `Worker (pid:N) was sent SIGKILL! Perhaps out of memory?`, a request that passes under gthread or UvicornWorker, or `Worker failed to boot.` | The arbiter checks the sync worker's heartbeat file at a 1 s tick, so the timeout lands between the setting and 1 s later (1,000 to 2,000 ms at `--timeout 1`, median 1,459 ms), and the heartbeat is touched only between requests. The stock sync worker's abort prints a `SystemExit: 1` traceback, but the request handler catches `SystemExit`, so the worker process exits with status 0 and the master logs no exit-code line; headers unsent give the 244-byte 500, headers sent cut the 200 at 151 bytes. An ignored SIGABRT is followed by SIGKILL one tick later, and the `Perhaps out of memory?` line does not read memory. gthread notifies from threads; UvicornWorker's cadence is 1,003 ms, longer than `--timeout 1` (4 of 35 healthy awaits killed; `--timeout 2` answered 200 in 15 of 15). Blocking calls and GIL-holding C calls stop the heartbeat. A slow import is not timed out; a broken import exits the master with code 3. | Set `--timeout` well above the longest request. Use gthread for blocking I/O, and keep UvicornWorker's timeout several seconds above its one-second cadence. Move blocking and GIL-holding work off the loop, use `--preload` for slow imports, and treat `Worker failed to boot.` as exit code 3. | [gunicorn-worker-timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) |
+| `Task exception was never retrieved`, `_GatheringFuture exception was never retrieved`, a warning arriving seconds later or after the program ends, or one silenced after `task.cancel()` | The Future finalizer writes the warning when the last reference to a failed Task is dropped, not when it raises: dropped at once, the handler ran 0.030 to 0.058 ms after the raise; held in a list for 50 ms, it warned at 50.2 to 50.3 ms. Reading the outcome once (`await task`, `task.exception()`, `task.result()` or a reading done callback) clears the same log flag; `cancel()` on a finished task also clears it before the pending check and returns `false`. A discarded `gather()` reads its children and leaves the warning on the returned `_GatheringFuture`; an outer `shield()` cancel removes the inner reader. A pending task in a self-made cycle warns only at `gc.collect()` (1.7 to 3.3 ms after it), and eager tasks created through `asyncio.create_task()` wait for the collector (1.414 to 2.125 ms after it). | Keep the task and read it once in a done callback (`TaskKeeper` in `sandbox/taskguard.py`), or await the result; do not treat `cancel()` as a read. Log the task name before the reference is dropped, and match the suffix `exception was never retrieved` rather than the word `Task`. | [asyncio-task-exception](playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/) |
 | nginx logs `499`, `408`, or `400` with `$body_bytes_sent` 0 (Python model, not nginx binary) | A Python reverse proxy applies the nginx 1.27.3 decision table over loopback sockets; no nginx binary was measured. `499` is logged when the request was complete and the client left before any response byte went out; once a byte went out, the line keeps the response's status and only `$body_bytes_sent` stops short. `408` is a timer between reads (`client_header_timeout`, `client_body_timeout`, or `send_timeout` while a client stopped reading). `400` means the head or body never finished. | `rt` is `$request_time` and `urt` is `$upstream_response_time`. A `499` with `urt` of a second or more is a client that gave up waiting: shorten the time to first byte or raise the client's timeout. If `urt` is above 0 on a `408`, the client stopped reading: check `send_timeout` and the body size. A `400` leaves nothing to tune. | [nginx-499-vs-408](playbooks/http/nginx-499-vs-408-which-side-ended-the-connection/) |
 
 ## What a measurement looks like
@@ -68,7 +71,7 @@ release data; the pins live in each playbook's `playbook.yaml` and `requirements
 |---|---|---|
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
-| Linux kernel | 6.12.118 (`6.12.118-guest-1.2` for the WebSocket, PostgreSQL, Linux, UnicodeDecodeError, Gunicorn, Redis and TLS runs) | all |
+| Linux kernel | 6.12.118 (`6.12.118-guest-1.2` for the WebSocket, PostgreSQL, Linux, UnicodeDecodeError, Gunicorn, asyncio task exception, Redis and TLS runs) | all |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation |
 | urllib3 | 2.8.0 | HTTP truncation |
@@ -105,9 +108,10 @@ versions above. Counts from `pytest --collect-only -q`:
 | [Linux exits](playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/) | 41 | 2 | 43 |
 | [UnicodeDecodeError](playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/) | 57 | 0 | 57 |
 | [Gunicorn timeout](playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/) | 55 | 3 | 58 |
+| [asyncio task exception](playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/) | 53 | 2 | 55 |
 | [Redis OOM](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) | 108 | 8 | 116 |
 | [TLS alert 40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) | 94 | 6 | 100 |
-| **Total** | **581** | **65** | **646** |
+| **Total** | **634** | **67** | **701** |
 
 What the live tests start:
 
@@ -118,16 +122,18 @@ What the live tests start:
 - PostgreSQL deadlock: 5 tests start a private PostgreSQL 16.2 cluster with pgserver 0.1.4.
 - Linux exits: 2 tests spawn child Python processes to exercise `run_watched` signal endings.
 - Gunicorn timeout: 3 tests start Gunicorn 27.0.1 servers on loopback.
+- asyncio task exception: 2 tests start fresh Python interpreters to compare a keeper with a bare
+  discarded task.
 - Redis OOM: 8 tests start `vendor/pkg/redislite/bin/redis-server`; without that 6.2.14 binary they
   are skipped and the other 108 pass.
 - TLS alert 40: 6 tests open loopback TLS sockets with the standard library's `ssl` module and the
   test certificates in `certs/`.
 
-`.github/workflows/tests.yml` runs 4 of the 10 playbooks on every push and pull request (nginx 499
-vs 408, HTTP truncation, WebSocket 1006 and PostgreSQL 53300) on Python 3.12. The other six run
+`.github/workflows/tests.yml` runs 4 of the 11 playbooks on every push and pull request (nginx 499
+vs 408, HTTP truncation, WebSocket 1006 and PostgreSQL 53300) on Python 3.12. The other seven run
 locally via `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 10 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 11 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -143,11 +149,12 @@ against `sources/`, and run the two live child-process cases. The Redis playbook
 `redis==8.1.0` and the bundled `vendor/pkg/redislite/bin/redis-server`. The TLS playbook needs only
 pytest, with the test certificates in `certs/` (see `certs/README.md`). The Gunicorn timeout
 playbook pins `gunicorn==27.0.1`, `uvicorn==0.54.0` and `pytest==8.3.4`. The PostgreSQL deadlock
-playbook pins `asyncpg==0.32.0`, `pgserver==0.1.4` and `pytest==8.3.4`.
+playbook pins `asyncpg==0.32.0`, `pgserver==0.1.4` and `pytest==8.3.4`. The asyncio task
+exception playbook needs only pytest and runs on the standard library.
 
 ## Layout
 
-    run_all.sh          run all 10 playbooks
+    run_all.sh          run all 11 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you

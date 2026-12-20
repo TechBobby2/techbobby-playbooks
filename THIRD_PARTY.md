@@ -17,7 +17,10 @@ represented there are:
 - nginx source and documentation (`playbooks/http/nginx-499-vs-408-*/sources/`): BSD-2-Clause.
 - IETF RFCs (`rfc6455.txt`, `rfc5246.txt`, `rfc8446.txt`, and the RFCs fetched by the nginx
   fetch script): IETF Trust copyright and RFC license terms.
-- Python documentation and PEPs: PSF License (PSF-2.0); the PEPs carry their own notices.
+- Python documentation and PEPs: PSF License (PSF-2.0); the PEPs carry their own notices. The
+  CPython 3.12.16 asyncio and `_asynciomodule.c` copies under
+  `playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/sources/cpython/`
+  are PSF License material too.
 - GNU Bash and GNU coreutils manuals, and Linux man-pages (`signal.7`, `core.5`): the licenses
   stated by their upstream projects (GPL and GFDL for the GNU manuals; the man-pages license for
   the manual pages).
