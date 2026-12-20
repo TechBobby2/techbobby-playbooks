@@ -3,10 +3,11 @@ __pycache__/
 .pytest_cache/
 .venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux, Python, Redis and TLS playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS and curl playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
+!playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/results/*.json
 !playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue/results/*.json
 !playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/results/*.json
 !playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/results/*.json
