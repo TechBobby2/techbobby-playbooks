@@ -1,0 +1,1090 @@
+{
+ "sources": {
+  "downloads": {
+   "curl-8.14.1.tar.gz": {
+    "url": "https://curl.se/download/curl-8.14.1.tar.gz",
+    "release_asset_url": "https://github.com/curl/curl/releases/download/curl-8_14_1/curl-8.14.1.tar.gz",
+    "release_api": "https://api.github.com/repos/curl/curl/releases/tags/curl-8_14_1",
+    "release_tag": "curl-8_14_1",
+    "published_at": "2025-06-04T05:58:45Z",
+    "bytes": 4250332,
+    "sha256": "6766ada7101d292b42b8b15681120acd68effa4a9660935853cf6d61f0d984d4",
+    "github_asset_digest": "sha256:6766ada7101d292b42b8b15681120acd68effa4a9660935853cf6d61f0d984d4",
+    "tarball_kept": true,
+    "note": "downloaded from curl.se and from the GitHub release asset; the sha256 equals the release asset digest reported by the GitHub API",
+    "github_asset_digest_matches": true
+   },
+   "openssl-3.5.10.tar.gz": {
+    "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+    "release_api": "https://api.github.com/repos/openssl/openssl/releases/tags/openssl-3.5.10",
+    "release_tag": "openssl-3.5.10",
+    "published_at": "2026-12-01T14:29:51Z",
+    "bytes": 53337293,
+    "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+    "github_asset_digest": "sha256:809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+    "tarball_kept": false,
+    "note": "downloaded from the GitHub release asset, sha256 checked against the asset digest reported by the GitHub API; only the quoted files are kept in openssl-3.5.10/, the tarball was deleted",
+    "github_asset_digest_matches": true
+   },
+   "rfc8446.txt": {
+    "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+    "bytes": 337736,
+    "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd"
+   }
+  },
+  "files": {
+   "curl-8.14.1/lib/vtls/openssl.c": {
+    "sha256": "0594e990bc0d9ab44cd2871982be988fb46350383184cc81f58971bdc269716e",
+    "bytes": 172965,
+    "lines": 5660
+   },
+   "curl-8.14.1/include/curl/curl.h": {
+    "sha256": "f9abac576000aabb21d78f648ccdeeef588ac117df945bc239313c3172990787",
+    "bytes": 134144,
+    "lines": 3349
+   },
+   "curl-8.14.1/src/config2setopts.c": {
+    "sha256": "7d27532f8cb480c0090119e77a088e7763208d83fbd2994e6dd6275319dd8c56",
+    "bytes": 37802,
+    "lines": 1146
+   },
+   "openssl-3.5.10/include/openssl/tls1.h": {
+    "sha256": "f075f51b48cdc3503e40b8f81fb2b760ba2d4f315d2844759d9089ffb10613dc",
+    "bytes": 63321,
+    "lines": 1217
+   },
+   "openssl-3.5.10/include/openssl/ssl.h.in": {
+    "sha256": "8387f20db98327607715faad213b1f4e7a7f3c132c26a9fd0040c44494b4a444",
+    "bytes": 115074,
+    "lines": 2899
+   },
+   "openssl-3.5.10/include/openssl/sslerr.h": {
+    "sha256": "7a9dab7a198ea5c17fe5cf8e1905a54ae88c0044a86c1accf1e7cc9e7de374e2",
+    "bytes": 15413,
+    "lines": 381
+   },
+   "openssl-3.5.10/crypto/ssl_err.c": {
+    "sha256": "4277e9476670b48bb0612574ad057d73543e627e9801485b5d15a64c049fa921",
+    "bytes": 35289,
+    "lines": 636
+   },
+   "openssl-3.5.10/ssl/statem/statem_srvr.c": {
+    "sha256": "ba776dc685e18c9cdad459744bfc8d6cc95f40d1fa5813b7d53aea3b61b80e48",
+    "bytes": 146927,
+    "lines": 4496
+   },
+   "openssl-3.5.10/ssl/statem/statem_clnt.c": {
+    "sha256": "961b02b910f18477ef97f550eb2a364a47949ed3c39f97e236e977bbb596cac2",
+    "bytes": 136242,
+    "lines": 4237
+   },
+   "openssl-3.5.10/ssl/record/rec_layer_s3.c": {
+    "sha256": "67c51d22deb117d816e79a4607e5241649a6eeb5b1cd3fd7badbc3e90d90bce5",
+    "bytes": 50440,
+    "lines": 1490
+   },
+   "openssl-3.5.10/ssl/ssl_stat.c": {
+    "sha256": "7873cba7914558c4140f1e55f5a26be27af0efcca2f46f45b802aa8d99705395",
+    "bytes": 12701,
+    "lines": 410
+   },
+   "rfc8446.txt": {
+    "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd",
+    "bytes": 337736,
+    "lines": 8964
+   }
+  },
+  "quotes": [
+   {
+    "key": "curl_connect_call",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 4425,
+    "line_end": 4425,
+    "text": "err = SSL_connect(octx->ssl);"
+   },
+   {
+    "key": "curl_connect_tlsv13_reason",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 4513,
+    "line_end": 4513,
+    "text": "(reason == SSL_R_TLSV13_ALERT_CERTIFICATE_REQUIRED)) {"
+   },
+   {
+    "key": "curl_connect_clientcert",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 4516,
+    "line_end": 4516,
+    "text": "result = CURLE_SSL_CLIENTCERT;"
+   },
+   {
+    "key": "curl_connect_error",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 4539,
+    "line_end": 4539,
+    "text": "failf(data, \"TLS connect error: %s\","
+   },
+   {
+    "key": "curl_connected_fine",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 4567,
+    "line_end": 4567,
+    "text": "/* we connected fine, we are not waiting for anything else. */"
+   },
+   {
+    "key": "curl_connection_using",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 4581,
+    "line_end": 4581,
+    "text": "infof(data, \"SSL connection using %s / %s / %s / %s\","
+   },
+   {
+    "key": "curl_certinfo",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 4828,
+    "line_end": 4828,
+    "text": "(void)ossl_certchain(data, octx->ssl);"
+   },
+   {
+    "key": "curl_recv_fail",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 5361,
+    "line_end": 5361,
+    "text": "failf(data, OSSL_PACKAGE \" SSL_read: %s, errno %d\","
+   },
+   {
+    "key": "curl_send_fail",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 5263,
+    "line_end": 5263,
+    "text": "failf(data, OSSL_PACKAGE \" SSL_write: %s, errno %d\","
+   },
+   {
+    "key": "curl_alert_msg_type",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 2809,
+    "line_end": 2809,
+    "text": "msg_type = (((const char *)buf)[0] << 8) + ((const char *)buf)[1];"
+   },
+   {
+    "key": "curl_alert_desc_long",
+    "file": "curl-8.14.1/lib/vtls/openssl.c",
+    "found": true,
+    "line_start": 2810,
+    "line_end": 2810,
+    "text": "msg_name = SSL_alert_desc_string_long(msg_type);"
+   },
+   {
+    "key": "curl_exit_35",
+    "file": "curl-8.14.1/include/curl/curl.h",
+    "found": true,
+    "line_start": 563,
+    "line_end": 563,
+    "text": "CURLE_SSL_CONNECT_ERROR,       /* 35 - wrong when connecting with SSL */"
+   },
+   {
+    "key": "curl_exit_55",
+    "file": "curl-8.14.1/include/curl/curl.h",
+    "found": true,
+    "line_start": 584,
+    "line_end": 584,
+    "text": "CURLE_SEND_ERROR,              /* 55 - failed sending network data */"
+   },
+   {
+    "key": "curl_exit_56",
+    "file": "curl-8.14.1/include/curl/curl.h",
+    "found": true,
+    "line_start": 585,
+    "line_end": 585,
+    "text": "CURLE_RECV_ERROR,              /* 56 - failure in receiving network data */"
+   },
+   {
+    "key": "curl_exit_98",
+    "file": "curl-8.14.1/include/curl/curl.h",
+    "found": true,
+    "line_start": 644,
+    "line_end": 644,
+    "text": "CURLE_SSL_CLIENTCERT,          /* 98 - client-side certificate required */"
+   },
+   {
+    "key": "curl_tool_writeout_certinfo",
+    "file": "curl-8.14.1/src/config2setopts.c",
+    "found": true,
+    "line_start": 329,
+    "line_end": 329,
+    "text": "my_setopt_long(curl, CURLOPT_CERTINFO, 1);"
+   },
+   {
+    "key": "ossl_alert_value",
+    "file": "openssl-3.5.10/include/openssl/tls1.h",
+    "found": true,
+    "line_start": 72,
+    "line_end": 72,
+    "text": "#define TLS13_AD_CERTIFICATE_REQUIRED 116 /* fatal */"
+   },
+   {
+    "key": "ossl_reason_offset",
+    "file": "openssl-3.5.10/include/openssl/ssl.h.in",
+    "found": true,
+    "line_start": 1156,
+    "line_end": 1156,
+    "text": "#define SSL_AD_REASON_OFFSET 1000"
+   },
+   {
+    "key": "ossl_ad_certificate_required",
+    "file": "openssl-3.5.10/include/openssl/ssl.h.in",
+    "found": true,
+    "line_start": 1197,
+    "line_end": 1197,
+    "text": "#define SSL_AD_CERTIFICATE_REQUIRED TLS13_AD_CERTIFICATE_REQUIRED"
+   },
+   {
+    "key": "ossl_reason_code",
+    "file": "openssl-3.5.10/include/openssl/sslerr.h",
+    "found": true,
+    "line_start": 304,
+    "line_end": 304,
+    "text": "#define SSL_R_TLSV13_ALERT_CERTIFICATE_REQUIRED 1116"
+   },
+   {
+    "key": "ossl_reason_string",
+    "file": "openssl-3.5.10/crypto/ssl_err.c",
+    "found": true,
+    "line_start": 490,
+    "line_end": 490,
+    "text": "\"tlsv13 alert certificate required\" },"
+   },
+   {
+    "key": "ossl_srvr_fatal",
+    "file": "openssl-3.5.10/ssl/statem/statem_srvr.c",
+    "found": true,
+    "line_start": 3796,
+    "line_end": 3797,
+    "text": "SSLfatal(s, SSL_AD_CERTIFICATE_REQUIRED,\n                SSL_R_PEER_DID_NOT_RETURN_A_CERTIFICATE);"
+   },
+   {
+    "key": "ossl_clnt_ok",
+    "file": "openssl-3.5.10/ssl/statem/statem_clnt.c",
+    "found": true,
+    "line_start": 522,
+    "line_end": 523,
+    "text": "case TLS_ST_CW_FINISHED:\n        st->hand_state = TLS_ST_OK;"
+   },
+   {
+    "key": "ossl_recv_alert_reason",
+    "file": "openssl-3.5.10/ssl/record/rec_layer_s3.c",
+    "found": true,
+    "line_start": 918,
+    "line_end": 919,
+    "text": "SSLfatal_data(s, SSL_AD_NO_ALERT,\n                SSL_AD_REASON_OFFSET + alert_descr,"
+   },
+   {
+    "key": "ossl_alert_desc_unknown",
+    "file": "openssl-3.5.10/ssl/ssl_stat.c",
+    "found": true,
+    "line_start": 404,
+    "line_end": 407,
+    "text": "case TLS1_AD_NO_APPLICATION_PROTOCOL:\n        return \"no application protocol\";\n    default:\n        return \"unknown\";"
+   },
+   {
+    "key": "rfc_client_responds",
+    "file": "rfc8446.txt",
+    "found": true,
+    "line_start": 704,
+    "line_end": 704,
+    "text": "Upon receiving the server's messages, the client responds with its"
+   },
+   {
+    "key": "rfc_handshake_complete",
+    "file": "rfc8446.txt",
+    "found": true,
+    "line_start": 708,
+    "line_end": 708,
+    "text": "At this point, the handshake is complete, and the client and server"
+   },
+   {
+    "key": "rfc_empty_cert",
+    "file": "rfc8446.txt",
+    "found": true,
+    "line_start": 3547,
+    "line_end": 3547,
+    "text": "suitable certificate is available, the client MUST send a Certificate"
+   },
+   {
+    "key": "rfc_server_may_abort",
+    "file": "rfc8446.txt",
+    "found": true,
+    "line_start": 3793,
+    "line_end": 3793,
+    "text": "handshake with a \"certificate_required\" alert.  Also, if some aspect"
+   },
+   {
+    "key": "rfc_alert_definition",
+    "file": "rfc8446.txt",
+    "found": true,
+    "line_start": 5015,
+    "line_end": 5015,
+    "text": "certificate_required:  Sent by servers when a client certificate is"
+   }
+  ],
+  "total": 30,
+  "verified": 30,
+  "missing": []
+ },
+ "numbers": {
+  "curl_exit_connect": 35,
+  "curl_exit_send": 55,
+  "curl_exit_recv": 56,
+  "curl_exit_clientcert": 98,
+  "alert_certificate_required": 116,
+  "reason_offset": 1000,
+  "reason_code": 1116
+ },
+ "direct": {
+  "tls13_verbose": {
+   "runs": 20,
+   "exits": {
+    "56": 15,
+    "55": 5
+   },
+   "exit_counts": {
+    "56": 15,
+    "55": 5
+   },
+   "ssl_connection_line": [
+    "SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS"
+   ],
+   "alerts": [
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    },
+    {
+     "verbose_number": 628,
+     "level": 2,
+     "description": 116,
+     "direction": "IN",
+     "name": "unknown"
+    }
+   ],
+   "traces": {
+    "56": {
+     "events": [
+      {
+       "kind": "trying line",
+       "text": "Trying 127.0.0.1:{port}..."
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Client hello",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Server hello",
+       "number": 2
+      },
+      {
+       "kind": "TLS change cipher",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Change cipher spec",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Encrypted Extensions",
+       "number": 8
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Request CERT",
+       "number": 13
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Certificate",
+       "number": 11
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "CERT verify",
+       "number": 15
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Finished",
+       "number": 20
+      },
+      {
+       "kind": "TLS change cipher",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Change cipher spec",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Certificate",
+       "number": 11
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Finished",
+       "number": 20
+      },
+      {
+       "kind": "handshake complete line",
+       "text": "SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS"
+      },
+      {
+       "kind": "connected line",
+       "text": "Connected to 127.0.0.1 (127.0.0.1) port {port}"
+      },
+      {
+       "kind": "protocol line",
+       "text": "using HTTP/1.x"
+      },
+      {
+       "kind": "request line",
+       "text": "> GET / HTTP/1.1"
+      },
+      {
+       "kind": "TLS alert",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "unknown",
+       "number": 628
+      },
+      {
+       "kind": "failure line",
+       "text": "OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0"
+      },
+      {
+       "kind": "final stderr line",
+       "text": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0"
+      }
+     ],
+     "handshake_complete_line": true,
+     "handshake_complete_before_failure": true,
+     "request_before_failure": true,
+     "alert": {
+      "verbose_number": 628,
+      "level": 2,
+      "description": 116,
+      "direction": "IN",
+      "name": "unknown"
+     },
+     "final_line": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0",
+     "exit": 56,
+     "stderr_first": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0"
+    },
+    "55": {
+     "events": [
+      {
+       "kind": "trying line",
+       "text": "Trying 127.0.0.1:{port}..."
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Client hello",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Server hello",
+       "number": 2
+      },
+      {
+       "kind": "TLS change cipher",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Change cipher spec",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Encrypted Extensions",
+       "number": 8
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Request CERT",
+       "number": 13
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Certificate",
+       "number": 11
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "CERT verify",
+       "number": 15
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "IN",
+       "name": "Finished",
+       "number": 20
+      },
+      {
+       "kind": "TLS change cipher",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Change cipher spec",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Certificate",
+       "number": 11
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.3",
+       "direction": "OUT",
+       "name": "Finished",
+       "number": 20
+      },
+      {
+       "kind": "handshake complete line",
+       "text": "SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS"
+      },
+      {
+       "kind": "connected line",
+       "text": "Connected to 127.0.0.1 (127.0.0.1) port {port}"
+      },
+      {
+       "kind": "protocol line",
+       "text": "using HTTP/1.x"
+      },
+      {
+       "kind": "failure line",
+       "text": "OpenSSL SSL_write: OpenSSL/3.5.10: error:80000068:system library::Connection reset by peer, errno 104"
+      },
+      {
+       "kind": "final stderr line",
+       "text": "curl: (55) Send failure: Connection reset by peer"
+      }
+     ],
+     "handshake_complete_line": true,
+     "handshake_complete_before_failure": true,
+     "request_before_failure": false,
+     "alert": null,
+     "final_line": "curl: (55) Send failure: Connection reset by peer",
+     "exit": 55,
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer"
+    }
+   }
+  },
+  "tls12_verbose": {
+   "runs": 5,
+   "exits": {
+    "35": 5
+   },
+   "exit_counts": {
+    "35": 5
+   },
+   "ssl_connection_line": [],
+   "alerts": [
+    {
+     "verbose_number": 552,
+     "level": 2,
+     "description": 40,
+     "direction": "IN",
+     "name": "handshake failure"
+    },
+    {
+     "verbose_number": 552,
+     "level": 2,
+     "description": 40,
+     "direction": "IN",
+     "name": "handshake failure"
+    },
+    {
+     "verbose_number": 552,
+     "level": 2,
+     "description": 40,
+     "direction": "IN",
+     "name": "handshake failure"
+    },
+    {
+     "verbose_number": 552,
+     "level": 2,
+     "description": 40,
+     "direction": "IN",
+     "name": "handshake failure"
+    },
+    {
+     "verbose_number": 552,
+     "level": 2,
+     "description": 40,
+     "direction": "IN",
+     "name": "handshake failure"
+    }
+   ],
+   "traces": {
+    "35": {
+     "events": [
+      {
+       "kind": "trying line",
+       "text": "Trying 127.0.0.1:{port}..."
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "OUT",
+       "name": "Client hello",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "IN",
+       "name": "Server hello",
+       "number": 2
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "IN",
+       "name": "Certificate",
+       "number": 11
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "IN",
+       "name": "Server key exchange",
+       "number": 12
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "IN",
+       "name": "Request CERT",
+       "number": 13
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "IN",
+       "name": "Server finished",
+       "number": 14
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "OUT",
+       "name": "Certificate",
+       "number": 11
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "OUT",
+       "name": "Client key exchange",
+       "number": 16
+      },
+      {
+       "kind": "TLS change cipher",
+       "version": "TLSv1.2",
+       "direction": "OUT",
+       "name": "Change cipher spec",
+       "number": 1
+      },
+      {
+       "kind": "TLS handshake",
+       "version": "TLSv1.2",
+       "direction": "OUT",
+       "name": "Finished",
+       "number": 20
+      },
+      {
+       "kind": "TLS alert",
+       "version": "TLSv1.2",
+       "direction": "IN",
+       "name": "handshake failure",
+       "number": 552
+      },
+      {
+       "kind": "final stderr line",
+       "text": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure"
+      }
+     ],
+     "handshake_complete_line": false,
+     "handshake_complete_before_failure": false,
+     "request_before_failure": false,
+     "alert": {
+      "verbose_number": 552,
+      "level": 2,
+      "description": 40,
+      "direction": "IN",
+      "name": "handshake failure"
+     },
+     "final_line": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "exit": 35,
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure"
+    }
+   }
+  },
+  "tls13_writeout": {
+   "runs": 7,
+   "format": "%{exitcode}|%{time_appconnect}|%{time_total}|%{http_code}",
+   "exits": {
+    "55": 7
+   },
+   "samples": [
+    {
+     "exit": 55,
+     "exit_field": 55,
+     "appconnect_ms": 3.5,
+     "total_ms": 3.5,
+     "http_code": "000",
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 55,
+     "exit_field": 55,
+     "appconnect_ms": 3.4,
+     "total_ms": 3.4,
+     "http_code": "000",
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 55,
+     "exit_field": 55,
+     "appconnect_ms": 3.4,
+     "total_ms": 3.5,
+     "http_code": "000",
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 55,
+     "exit_field": 55,
+     "appconnect_ms": 3.4,
+     "total_ms": 3.4,
+     "http_code": "000",
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 55,
+     "exit_field": 55,
+     "appconnect_ms": 3.4,
+     "total_ms": 3.4,
+     "http_code": "000",
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 55,
+     "exit_field": 55,
+     "appconnect_ms": 3.4,
+     "total_ms": 3.4,
+     "http_code": "000",
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 55,
+     "exit_field": 55,
+     "appconnect_ms": 3.5,
+     "total_ms": 3.5,
+     "http_code": "000",
+     "stderr_first": "curl: (55) Send failure: Connection reset by peer",
+     "port_matches_exit": true
+    }
+   ],
+   "appconnect_ms": {
+    "min": 3.4,
+    "median": 3.4,
+    "max": 3.5
+   },
+   "total_ms": {
+    "min": 3.4,
+    "median": 3.4,
+    "max": 3.5
+   }
+  },
+  "tls12_writeout": {
+   "runs": 7,
+   "format": "%{exitcode}|%{time_appconnect}|%{time_total}|%{http_code}",
+   "exits": {
+    "35": 7
+   },
+   "samples": [
+    {
+     "exit": 35,
+     "exit_field": 35,
+     "appconnect_ms": 0.0,
+     "total_ms": 3.0,
+     "http_code": "000",
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 35,
+     "exit_field": 35,
+     "appconnect_ms": 0.0,
+     "total_ms": 3.1,
+     "http_code": "000",
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 35,
+     "exit_field": 35,
+     "appconnect_ms": 0.0,
+     "total_ms": 3.0,
+     "http_code": "000",
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 35,
+     "exit_field": 35,
+     "appconnect_ms": 0.0,
+     "total_ms": 3.0,
+     "http_code": "000",
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 35,
+     "exit_field": 35,
+     "appconnect_ms": 0.0,
+     "total_ms": 3.0,
+     "http_code": "000",
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 35,
+     "exit_field": 35,
+     "appconnect_ms": 0.0,
+     "total_ms": 2.9,
+     "http_code": "000",
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "port_matches_exit": true
+    },
+    {
+     "exit": 35,
+     "exit_field": 35,
+     "appconnect_ms": 0.0,
+     "total_ms": 3.0,
+     "http_code": "000",
+     "stderr_first": "curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+     "port_matches_exit": true
+    }
+   ],
+   "appconnect_ms": {
+    "min": 0.0,
+    "median": 0.0,
+    "max": 0.0
+   },
+   "total_ms": {
+    "min": 2.9,
+    "median": 3.0,
+    "max": 3.1
+   }
+  },
+  "tls13_retry_all": {
+   "runs": 3,
+   "exit": 56,
+   "exits": {
+    "56": 3
+   },
+   "conns": {
+    "min": 2,
+    "median": 2,
+    "max": 2
+   },
+   "stderr_lines": 2,
+   "duration_ms": {
+    "min": 1014.1,
+    "median": 1014.3,
+    "max": 1014.3
+   },
+   "conn_gaps_ms": [
+    1005
+   ],
+   "message": "OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0",
+   "stderr_text": "curl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0\ncurl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0"
+  },
+  "alert_codes": {
+   "tls13": {
+    "verbose_number": 628,
+    "level": 2,
+    "description": 116,
+    "direction": "IN",
+    "name": "unknown"
+   },
+   "tls12": {
+    "verbose_number": 552,
+    "level": 2,
+    "description": 40,
+    "direction": "IN",
+    "name": "handshake failure"
+   }
+  }
+ },
+ "trace_block": "* Trying 127.0.0.1:{port}...\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):\n* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):\n* TLSv1.3 (IN), TLS handshake, Request CERT (13):\n* TLSv1.3 (IN), TLS handshake, Certificate (11):\n* TLSv1.3 (IN), TLS handshake, CERT verify (15):\n* TLSv1.3 (IN), TLS handshake, Finished (20):\n* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):\n* TLSv1.3 (OUT), TLS handshake, Certificate (11):\n* TLSv1.3 (OUT), TLS handshake, Finished (20):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS\n* Connected to 127.0.0.1 (127.0.0.1) port {port}\n* using HTTP/1.x\n> GET / HTTP/1.1\n* TLSv1.3 (IN), TLS alert, unknown (628):\n* OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0\ncurl: (56) OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0",
+ "abstracts": {
+  "tls13_verbose_runs": 20,
+  "tls13_verbose_56": 15,
+  "tls13_verbose_55": 5,
+  "tls12_verbose_runs": 5,
+  "tls12_verbose_35": 5,
+  "tls13_writeout_runs": 7,
+  "tls13_writeout_exits": {
+   "55": 7
+  },
+  "tls12_writeout_runs": 7,
+  "tls12_writeout_35": 7,
+  "tls13_retry_runs": 3,
+  "tls13_retry_conns": 2,
+  "tls13_retry_lines": 2,
+  "tls13_retry_med": 1014.3
+ }
+}

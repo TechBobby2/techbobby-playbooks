@@ -1,0 +1,154 @@
+{
+ "total": 16,
+ "verified": 16,
+ "missing": [],
+ "sha256": "e63fd5b85b7cd8cdbd1855c6554009a9535eb2d4b53ba78736c47dbb61008f96",
+ "bytes": 270278,
+ "lines": 7250,
+ "quotes": [
+  {
+   "key": "exit_6",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Could not resolve host. The given remote host could not be resolved.",
+   "found": true,
+   "line_start": 6880,
+   "line_end": 6880
+  },
+  {
+   "key": "exit_7",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Failed to connect to host.",
+   "found": true,
+   "line_start": 6884,
+   "line_end": 6884
+  },
+  {
+   "key": "exit_18",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Partial file. Only a part of the file was transferred.",
+   "found": true,
+   "line_start": 6939,
+   "line_end": 6939
+  },
+  {
+   "key": "exit_22",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "HTTP page not retrieved. The requested URL was not found or returned another error with the HTTP error code being 400 or above. This return code only appears if --fail is used.",
+   "found": true,
+   "line_start": 6952,
+   "line_end": 6954
+  },
+  {
+   "key": "exit_28",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Operation timeout. The specified time-out period was reached according to the conditions.",
+   "found": true,
+   "line_start": 6976,
+   "line_end": 6977
+  },
+  {
+   "key": "exit_35",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "SSL connect error. The SSL handshaking failed.",
+   "found": true,
+   "line_start": 6999,
+   "line_end": 6999
+  },
+  {
+   "key": "exit_52",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "The server did not reply anything, which here is considered an error.",
+   "found": true,
+   "line_start": 7050,
+   "line_end": 7050
+  },
+  {
+   "key": "exit_56",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Failure in receiving network data.",
+   "found": true,
+   "line_start": 7066,
+   "line_end": 7066
+  },
+  {
+   "key": "exit_58",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Problem with the local certificate.",
+   "found": true,
+   "line_start": 7070,
+   "line_end": 7070
+  },
+  {
+   "key": "exit_60",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Peer certificate cannot be authenticated with known CA certificates.",
+   "found": true,
+   "line_start": 7078,
+   "line_end": 7078
+  },
+  {
+   "key": "exit_98",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "A client-side certificate is required to complete the TLS handshake.",
+   "found": true,
+   "line_start": 7218,
+   "line_end": 7218
+  },
+  {
+   "key": "retry_transient",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Transient error means either: a timeout, an FTP 4xx response code or an HTTP 408, 429, 500, 502, 503 or 504 response code.",
+   "found": true,
+   "line_start": 4648,
+   "line_end": 4650
+  },
+  {
+   "key": "retry_backoff",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "When curl is about to retry a transfer, it first waits one second and then for all forthcoming retries it doubles the waiting time until it reaches 10 minutes, which then remains the set fixed delay time between the rest of the retries.",
+   "found": true,
+   "line_start": 4652,
+   "line_end": 4655
+  },
+  {
+   "key": "retry_all",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "Retry on any error. This option is used together with --retry.",
+   "found": true,
+   "line_start": 4669,
+   "line_end": 4669
+  },
+  {
+   "key": "retry_connrefused",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "In addition to the other conditions, consider ECONNREFUSED as a transient error too for --retry.",
+   "found": true,
+   "line_start": 4705,
+   "line_end": 4706
+  },
+  {
+   "key": "retry_all_warning",
+   "kind": "manual",
+   "file": "curl-manual.txt",
+   "quote": "This option is the \"sledgehammer\" of retrying. Do not use this option by default (for example in your curlrc), there may be unintended consequences such as sending or receiving duplicate data.",
+   "found": true,
+   "line_start": 4671,
+   "line_end": 4674
+  }
+ ]
+}

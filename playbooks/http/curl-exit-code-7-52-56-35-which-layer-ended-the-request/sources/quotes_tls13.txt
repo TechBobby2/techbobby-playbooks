@@ -1,0 +1,98 @@
+Quoted source lines (verified against the downloaded files)
+==============================================================
+
+[curl_connect_call] curl-8.14.1/lib/vtls/openssl.c:4425
+err = SSL_connect(octx->ssl);
+
+[curl_connect_tlsv13_reason] curl-8.14.1/lib/vtls/openssl.c:4513
+(reason == SSL_R_TLSV13_ALERT_CERTIFICATE_REQUIRED)) {
+
+[curl_connect_clientcert] curl-8.14.1/lib/vtls/openssl.c:4516
+result = CURLE_SSL_CLIENTCERT;
+
+[curl_connect_error] curl-8.14.1/lib/vtls/openssl.c:4539
+failf(data, "TLS connect error: %s",
+
+[curl_connected_fine] curl-8.14.1/lib/vtls/openssl.c:4567
+/* we connected fine, we are not waiting for anything else. */
+
+[curl_connection_using] curl-8.14.1/lib/vtls/openssl.c:4581
+infof(data, "SSL connection using %s / %s / %s / %s",
+
+[curl_certinfo] curl-8.14.1/lib/vtls/openssl.c:4828
+(void)ossl_certchain(data, octx->ssl);
+
+[curl_recv_fail] curl-8.14.1/lib/vtls/openssl.c:5361
+failf(data, OSSL_PACKAGE " SSL_read: %s, errno %d",
+
+[curl_send_fail] curl-8.14.1/lib/vtls/openssl.c:5263
+failf(data, OSSL_PACKAGE " SSL_write: %s, errno %d",
+
+[curl_alert_msg_type] curl-8.14.1/lib/vtls/openssl.c:2809
+msg_type = (((const char *)buf)[0] << 8) + ((const char *)buf)[1];
+
+[curl_alert_desc_long] curl-8.14.1/lib/vtls/openssl.c:2810
+msg_name = SSL_alert_desc_string_long(msg_type);
+
+[curl_exit_35] curl-8.14.1/include/curl/curl.h:563
+CURLE_SSL_CONNECT_ERROR,       /* 35 - wrong when connecting with SSL */
+
+[curl_exit_55] curl-8.14.1/include/curl/curl.h:584
+CURLE_SEND_ERROR,              /* 55 - failed sending network data */
+
+[curl_exit_56] curl-8.14.1/include/curl/curl.h:585
+CURLE_RECV_ERROR,              /* 56 - failure in receiving network data */
+
+[curl_exit_98] curl-8.14.1/include/curl/curl.h:644
+CURLE_SSL_CLIENTCERT,          /* 98 - client-side certificate required */
+
+[curl_tool_writeout_certinfo] curl-8.14.1/src/config2setopts.c:329
+my_setopt_long(curl, CURLOPT_CERTINFO, 1);
+
+[ossl_alert_value] openssl-3.5.10/include/openssl/tls1.h:72
+#define TLS13_AD_CERTIFICATE_REQUIRED 116 /* fatal */
+
+[ossl_reason_offset] openssl-3.5.10/include/openssl/ssl.h.in:1156
+#define SSL_AD_REASON_OFFSET 1000
+
+[ossl_ad_certificate_required] openssl-3.5.10/include/openssl/ssl.h.in:1197
+#define SSL_AD_CERTIFICATE_REQUIRED TLS13_AD_CERTIFICATE_REQUIRED
+
+[ossl_reason_code] openssl-3.5.10/include/openssl/sslerr.h:304
+#define SSL_R_TLSV13_ALERT_CERTIFICATE_REQUIRED 1116
+
+[ossl_reason_string] openssl-3.5.10/crypto/ssl_err.c:490
+"tlsv13 alert certificate required" },
+
+[ossl_srvr_fatal] openssl-3.5.10/ssl/statem/statem_srvr.c:3796-3797
+SSLfatal(s, SSL_AD_CERTIFICATE_REQUIRED,
+                SSL_R_PEER_DID_NOT_RETURN_A_CERTIFICATE);
+
+[ossl_clnt_ok] openssl-3.5.10/ssl/statem/statem_clnt.c:522-523
+case TLS_ST_CW_FINISHED:
+        st->hand_state = TLS_ST_OK;
+
+[ossl_recv_alert_reason] openssl-3.5.10/ssl/record/rec_layer_s3.c:918-919
+SSLfatal_data(s, SSL_AD_NO_ALERT,
+                SSL_AD_REASON_OFFSET + alert_descr,
+
+[ossl_alert_desc_unknown] openssl-3.5.10/ssl/ssl_stat.c:404-407
+case TLS1_AD_NO_APPLICATION_PROTOCOL:
+        return "no application protocol";
+    default:
+        return "unknown";
+
+[rfc_client_responds] rfc8446.txt:704
+Upon receiving the server's messages, the client responds with its
+
+[rfc_handshake_complete] rfc8446.txt:708
+At this point, the handshake is complete, and the client and server
+
+[rfc_empty_cert] rfc8446.txt:3547
+suitable certificate is available, the client MUST send a Certificate
+
+[rfc_server_may_abort] rfc8446.txt:3793
+handshake with a "certificate_required" alert.  Also, if some aspect
+
+[rfc_alert_definition] rfc8446.txt:5015
+certificate_required:  Sent by servers when a client certificate is

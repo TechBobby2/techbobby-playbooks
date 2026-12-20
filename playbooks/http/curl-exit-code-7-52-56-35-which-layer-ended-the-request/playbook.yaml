@@ -1,0 +1,14 @@
+slug: curl-exit-code-7-52-56-35-which-layer-ended-the-request
+category: http
+article_url: https://techbobby.com/curl-exit-code-7-52-56-35-which-layer-ended-the-request/
+date: 2026-12-20
+python: "3.12"
+tests_count: 51
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.118-guest-1.2
+  cpus: 4
+  curl: 8.14.1
+  openssl: 3.5.10

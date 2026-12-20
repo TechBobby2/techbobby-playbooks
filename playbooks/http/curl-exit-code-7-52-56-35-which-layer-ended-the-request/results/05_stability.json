@@ -1,0 +1,250 @@
+{
+ "runs_each": 30,
+ "cells": {
+  "empty_after_read_fin": {
+   "group": "empty",
+   "args": [],
+   "recorded": {
+    "runs": 7,
+    "exit": 52,
+    "message": "Empty reply from server",
+    "duration_ms": {
+     "min": 6.3,
+     "median": 6.7,
+     "max": 7.5
+    }
+   },
+   "extra": {
+    "runs": 30,
+    "exit": 52,
+    "exits": {
+     "52": 30
+    },
+    "stable": true,
+    "message": "Empty reply from server",
+    "message_counts": {
+     "Empty reply from server": 30
+    },
+    "duration_ms": {
+     "min": 7.4,
+     "median": 7.6,
+     "max": 9.0,
+     "p90": 8.1
+    }
+   },
+   "same_exit": true,
+   "same_message": true,
+   "all_runs_same_as_recorded": true,
+   "median_delta_ms": 0.9
+  },
+  "read_then_rst": {
+   "group": "recv",
+   "args": [],
+   "recorded": {
+    "runs": 7,
+    "exit": 56,
+    "message": "Recv failure: Connection reset by peer",
+    "duration_ms": {
+     "min": 5.7,
+     "median": 6.1,
+     "max": 8.2
+    }
+   },
+   "extra": {
+    "runs": 30,
+    "exit": 56,
+    "exits": {
+     "56": 30
+    },
+    "stable": true,
+    "message": "Recv failure: Connection reset by peer",
+    "message_counts": {
+     "Recv failure: Connection reset by peer": 30
+    },
+    "duration_ms": {
+     "min": 7.3,
+     "median": 7.7,
+     "max": 9.9,
+     "p90": 8.2
+    }
+   },
+   "same_exit": true,
+   "same_message": true,
+   "all_runs_same_as_recorded": true,
+   "median_delta_ms": 1.6
+  },
+  "cl100_half_fin": {
+   "group": "partial",
+   "args": [],
+   "recorded": {
+    "runs": 7,
+    "exit": 18,
+    "message": "end of response with 90 bytes missing",
+    "duration_ms": {
+     "min": 5.8,
+     "median": 6.8,
+     "max": 9.0
+    }
+   },
+   "extra": {
+    "runs": 30,
+    "exit": 18,
+    "exits": {
+     "18": 30
+    },
+    "stable": true,
+    "message": "end of response with 90 bytes missing",
+    "message_counts": {
+     "end of response with 90 bytes missing": 30
+    },
+    "duration_ms": {
+     "min": 7.3,
+     "median": 7.7,
+     "max": 10.4,
+     "p90": 8.1
+    }
+   },
+   "same_exit": true,
+   "same_message": true,
+   "all_runs_same_as_recorded": true,
+   "median_delta_ms": 0.9
+  },
+  "cl100_half_rst": {
+   "group": "recv",
+   "args": [],
+   "recorded": {
+    "runs": 7,
+    "exit": 56,
+    "message": "Recv failure: Connection reset by peer",
+    "duration_ms": {
+     "min": 6.0,
+     "median": 6.2,
+     "max": 6.4
+    }
+   },
+   "extra": {
+    "runs": 30,
+    "exit": 56,
+    "exits": {
+     "56": 30
+    },
+    "stable": true,
+    "message": "Recv failure: Connection reset by peer",
+    "message_counts": {
+     "Recv failure: Connection reset by peer": 30
+    },
+    "duration_ms": {
+     "min": 7.4,
+     "median": 7.7,
+     "max": 9.0,
+     "p90": 8.4
+    }
+   },
+   "same_exit": true,
+   "same_message": true,
+   "all_runs_same_as_recorded": true,
+   "median_delta_ms": 1.5
+  },
+  "tls13_client_cert_missing": {
+   "group": "tls",
+   "args": [
+    "-k"
+   ],
+   "recorded": {
+    "runs": 7,
+    "exit": 56,
+    "message": "OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0",
+    "duration_ms": {
+     "min": 8.3,
+     "median": 8.9,
+     "max": 9.4
+    }
+   },
+   "extra": {
+    "runs": 30,
+    "exit": 56,
+    "exits": {
+     "56": 30
+    },
+    "stable": true,
+    "message": "OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0",
+    "message_counts": {
+     "OpenSSL SSL_read: OpenSSL/3.5.10: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0": 30
+    },
+    "duration_ms": {
+     "min": 10.5,
+     "median": 11.1,
+     "max": 16.7,
+     "p90": 12.1
+    }
+   },
+   "same_exit": true,
+   "same_message": true,
+   "all_runs_same_as_recorded": true,
+   "median_delta_ms": 2.2
+  },
+  "tls12_client_cert_missing": {
+   "group": "tls",
+   "args": [
+    "-k",
+    "--tls-max",
+    "1.2"
+   ],
+   "recorded": {
+    "runs": 7,
+    "exit": 35,
+    "message": "TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+    "duration_ms": {
+     "min": 9.2,
+     "median": 10.1,
+     "max": 13.1
+    }
+   },
+   "extra": {
+    "runs": 30,
+    "exit": 35,
+    "exits": {
+     "35": 30
+    },
+    "stable": true,
+    "message": "TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure",
+    "message_counts": {
+     "TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure": 30
+    },
+    "duration_ms": {
+     "min": 9.9,
+     "median": 10.2,
+     "max": 10.7,
+     "p90": 10.4
+    }
+   },
+   "same_exit": true,
+   "same_message": true,
+   "all_runs_same_as_recorded": true,
+   "median_delta_ms": 0.1
+  }
+ },
+ "cells_count": 6,
+ "total_runs": 180,
+ "stable_cells": 6,
+ "summaries": {
+  "runs": 30,
+  "cells": 6,
+  "total": 180,
+  "stable": 6,
+  "max_delta_ms": 2.2,
+  "widest_cell": "tls13_client_cert_missing",
+  "widest_delta_ms": 2.2,
+  "widest_extra": {
+   "min": 10.5,
+   "median": 11.1,
+   "max": 16.7,
+   "p90": 12.1
+  },
+  "widest_recorded": {
+   "min": 8.3,
+   "median": 8.9,
+   "max": 9.4
+  }
+ }
+}

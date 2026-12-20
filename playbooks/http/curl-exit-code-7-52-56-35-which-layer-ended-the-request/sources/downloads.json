@@ -1,0 +1,30 @@
+{
+ "curl-8.14.1.tar.gz": {
+  "url": "https://curl.se/download/curl-8.14.1.tar.gz",
+  "release_asset_url": "https://github.com/curl/curl/releases/download/curl-8_14_1/curl-8.14.1.tar.gz",
+  "release_api": "https://api.github.com/repos/curl/curl/releases/tags/curl-8_14_1",
+  "release_tag": "curl-8_14_1",
+  "published_at": "2025-06-04T05:58:45Z",
+  "bytes": 4250332,
+  "sha256": "6766ada7101d292b42b8b15681120acd68effa4a9660935853cf6d61f0d984d4",
+  "github_asset_digest": "sha256:6766ada7101d292b42b8b15681120acd68effa4a9660935853cf6d61f0d984d4",
+  "tarball_kept": true,
+  "note": "downloaded from curl.se and from the GitHub release asset; the sha256 equals the release asset digest reported by the GitHub API"
+ },
+ "openssl-3.5.10.tar.gz": {
+  "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+  "release_api": "https://api.github.com/repos/openssl/openssl/releases/tags/openssl-3.5.10",
+  "release_tag": "openssl-3.5.10",
+  "published_at": "2026-12-01T14:29:51Z",
+  "bytes": 53337293,
+  "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+  "github_asset_digest": "sha256:809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+  "tarball_kept": false,
+  "note": "downloaded from the GitHub release asset, sha256 checked against the asset digest reported by the GitHub API; only the quoted files are kept in openssl-3.5.10/, the tarball was deleted"
+ },
+ "rfc8446.txt": {
+  "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+  "bytes": 337736,
+  "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd"
+ }
+}
