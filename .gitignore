@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl and thread limit playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit and content-encoding playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
@@ -12,6 +12,7 @@ playbooks/*/*/results/*.json
 !playbooks/data/postgresql-deadlock-detected-deadlock-timeout-picks-the-victim/results/*.json
 !playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/results/*.json
 !playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/results/*.json
+!playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/results/*.json
 !playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/results/*.json
 !playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/results/*.json
 !playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/results/*.json

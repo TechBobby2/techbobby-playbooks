@@ -1,0 +1,654 @@
+{
+ "verified_at": "2026-12-22T05:05:44",
+ "total": 29,
+ "verified": 29,
+ "missing": [],
+ "docs_total": 19,
+ "source_total": 10,
+ "quotes": [
+  {
+   "key": "rfc_ce_means",
+   "page": "RFC 9110, section 8.4 Content-Encoding",
+   "file": "rfc9110.txt",
+   "line_start": 3045,
+   "line_end": 3051,
+   "quote": "The \"Content-Encoding\" header field indicates what content codings have been applied to the representation, beyond those inherent in the media type, and thus what decoding mechanisms have to be applied in order to obtain data in the media type referenced by the Content-Type header field. Content-Encoding is primarily used to allow a representation's data to be compressed without losing the identity of its underlying media type.",
+   "lines": [
+    "   The \"Content-Encoding\" header field indicates what content codings",
+    "   have been applied to the representation, beyond those inherent in the",
+    "   media type, and thus what decoding mechanisms have to be applied in",
+    "   order to obtain data in the media type referenced by the Content-Type",
+    "   header field.  Content-Encoding is primarily used to allow a",
+    "   representation's data to be compressed without losing the identity of",
+    "   its underlying media type."
+   ],
+   "sha256": "d4676271d9ae9985449633b8bc0acb785ad548f824eaf7e0a1a0fe845fcff38b",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "rfc_ce_order",
+   "page": "RFC 9110, section 8.4 Content-Encoding",
+   "file": "rfc9110.txt",
+   "line_start": 3059,
+   "line_end": 3064,
+   "quote": "If one or more encodings have been applied to a representation, the sender that applied the encodings MUST generate a Content-Encoding header field that lists the content codings in the order in which they were applied. Note that the coding named \"identity\" is reserved for its special role in Accept-Encoding and thus SHOULD NOT be included.",
+   "lines": [
+    "   If one or more encodings have been applied to a representation, the",
+    "   sender that applied the encodings MUST generate a Content-Encoding",
+    "   header field that lists the content codings in the order in which",
+    "   they were applied.  Note that the coding named \"identity\" is reserved",
+    "   for its special role in Accept-Encoding and thus SHOULD NOT be",
+    "   included."
+   ],
+   "sha256": "6b3bdd6273ffe288c69b52b63c9cc363e403d16e114977064c7250c80c5a9c7b",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "rfc_deflate",
+   "page": "RFC 9110, section 8.4.1.2 Deflate Coding",
+   "file": "rfc9110.txt",
+   "line_start": 3121,
+   "line_end": 3126,
+   "quote": "The \"deflate\" coding is a \"zlib\" data format [RFC1950] containing a \"deflate\" compressed data stream [RFC1951] that uses a combination of the Lempel-Ziv (LZ77) compression algorithm and Huffman coding. | *Note:* Some non-conformant implementations send the \"deflate\" | compressed data without the zlib wrapper.",
+   "lines": [
+    "   The \"deflate\" coding is a \"zlib\" data format [RFC1950] containing a",
+    "   \"deflate\" compressed data stream [RFC1951] that uses a combination of",
+    "   the Lempel-Ziv (LZ77) compression algorithm and Huffman coding.",
+    "",
+    "      |  *Note:* Some non-conformant implementations send the \"deflate\"",
+    "      |  compressed data without the zlib wrapper."
+   ],
+   "sha256": "0ef8b1ba4247760ce66a83d46314c9f602c6e25c7353383a1485455bb3aa894c",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "rfc_gzip",
+   "page": "RFC 9110, section 8.4.1.3 Gzip Coding",
+   "file": "rfc9110.txt",
+   "line_start": 3130,
+   "line_end": 3133,
+   "quote": "The \"gzip\" coding is an LZ77 coding with a 32-bit Cyclic Redundancy Check (CRC) that is commonly produced by the gzip file compression program [RFC1952]. A recipient SHOULD consider \"x-gzip\" to be equivalent to \"gzip\".",
+   "lines": [
+    "   The \"gzip\" coding is an LZ77 coding with a 32-bit Cyclic Redundancy",
+    "   Check (CRC) that is commonly produced by the gzip file compression",
+    "   program [RFC1952].  A recipient SHOULD consider \"x-gzip\" to be",
+    "   equivalent to \"gzip\"."
+   ],
+   "sha256": "4b3d40b4de7fa53cf5b6bc1f0d89269cbf4b4dee38200978834ad75d8b6ce53e",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "rfc_accept_none",
+   "page": "RFC 9110, section 12.5.3 Accept-Encoding",
+   "file": "rfc9110.txt",
+   "line_start": 5560,
+   "line_end": 5561,
+   "quote": "1. If no Accept-Encoding header field is in the request, any content coding is considered acceptable by the user agent.",
+   "lines": [
+    "   1.  If no Accept-Encoding header field is in the request, any content",
+    "       coding is considered acceptable by the user agent."
+   ],
+   "sha256": "4f20f1b679fe7711169df72749ed0121f4e5305b7e691a3b2ba355d8f2c61bb2",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "rfc_accept_unsupported",
+   "page": "RFC 9110, section 12.5.3 Accept-Encoding",
+   "file": "rfc9110.txt",
+   "line_start": 5579,
+   "line_end": 5585,
+   "quote": "An Accept-Encoding header field with a field value that is empty implies that the user agent does not want any content coding in response. If a non-empty Accept-Encoding header field is present in a request and none of the available representations for the response have a content coding that is listed as acceptable, the origin server SHOULD send a response without any content coding unless the identity coding is indicated as unacceptable.",
+   "lines": [
+    "   An Accept-Encoding header field with a field value that is empty",
+    "   implies that the user agent does not want any content coding in",
+    "   response.  If a non-empty Accept-Encoding header field is present in",
+    "   a request and none of the available representations for the response",
+    "   have a content coding that is listed as acceptable, the origin server",
+    "   SHOULD send a response without any content coding unless the identity",
+    "   coding is indicated as unacceptable."
+   ],
+   "sha256": "41661be5a1622023cdea8a4493bfc1047e546c9b33e5c5b928f0fbc8fa728b34",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "curl_compressed",
+   "page": "curl manual, --compressed",
+   "file": "curl-manpage.txt",
+   "line_start": 568,
+   "line_end": 571,
+   "quote": "--compressed (HTTP) Request a compressed response using one of the algorithms curl supports, and automatically decompress the content. Response headers are not modified when saved, so if they are \"interpreted\" separately again at a later point they might appear to be saying that the content is (still) compressed; while in fact it has already been decompressed. If this option is used and the server sends an unsupported encoding, curl reports an error. This is a request, not an order; the server may or may not deliver data compressed.",
+   "lines": [
+    "--compressed",
+    "(HTTP) Request a compressed response using one of the algorithms curl supports, and automatically decompress the content.",
+    "Response headers are not modified when saved, so if they are \"interpreted\" separately again at a later point they might appear to be saying that the content is (still) compressed; while in fact it has already been decompressed.",
+    "If this option is used and the server sends an unsupported encoding, curl reports an error. This is a request, not an order; the server may or may not deliver data compressed."
+   ],
+   "sha256": "6eba68c80d1797e85a056623dc2ebdac66b838f44a3619ceef3a3cb931e028ae",
+   "file_sha256": "aa1e9741e21626f5742e6a3e2ec3bbc0e8f6ff3777dd2a150e5908d28a8b6e77",
+   "verified": true
+  },
+  {
+   "key": "curl_exit_23",
+   "page": "curl manual, Exit codes",
+   "file": "curl-manpage.txt",
+   "line_start": 3461,
+   "line_end": 3462,
+   "quote": "23 Write error. curl could not write data to a local file system or similar.",
+   "lines": [
+    "23",
+    "Write error. curl could not write data to a local file system or similar."
+   ],
+   "sha256": "8f071220850303535b3bd4589a8e500e48302deb5a04d30cbb8154dcbec7185f",
+   "file_sha256": "aa1e9741e21626f5742e6a3e2ec3bbc0e8f6ff3777dd2a150e5908d28a8b6e77",
+   "verified": true
+  },
+  {
+   "key": "curl_exit_61",
+   "page": "curl manual, Exit codes",
+   "file": "curl-manpage.txt",
+   "line_start": 3519,
+   "line_end": 3520,
+   "quote": "61 Unrecognized transfer encoding.",
+   "lines": [
+    "61",
+    "Unrecognized transfer encoding."
+   ],
+   "sha256": "5f1812ba164f2731a97a00b8861184cef632f792deeeb1491cf5ed0f1b951cb4",
+   "file_sha256": "aa1e9741e21626f5742e6a3e2ec3bbc0e8f6ff3777dd2a150e5908d28a8b6e77",
+   "verified": true
+  },
+  {
+   "key": "nginx_gzip_off",
+   "page": "nginx ngx_http_gzip_module, gzip",
+   "file": "nginx-gzip.txt",
+   "line_start": 52,
+   "line_end": 57,
+   "quote": "gzip on | off; Default: gzip off; Context: http, server, location, if in location Enables or disables gzipping of responses.",
+   "lines": [
+    "gzip on | off;",
+    "Default:",
+    "gzip off;",
+    "Context:",
+    "http, server, location, if in location",
+    "Enables or disables gzipping of responses."
+   ],
+   "sha256": "0a384794fbd3dfd866fb3f804f9643c4a9d35ecd0c402794860790c57583dcf7",
+   "file_sha256": "5e3703668d49e29a4b5e9eb20d80c4dc88bbf9f9ba176b2f454dedba51f587cc",
+   "verified": true
+  },
+  {
+   "key": "nginx_gzip_proxied",
+   "page": "nginx ngx_http_gzip_module, gzip_proxied",
+   "file": "nginx-gzip.txt",
+   "line_start": 123,
+   "line_end": 126,
+   "quote": "Enables or disables gzipping of responses for proxied requests depending on the request and response. The fact that the request is proxied is determined by the presence of the “Via” request header field.",
+   "lines": [
+    "Enables or disables gzipping of responses for proxied",
+    "requests depending on the request and response.",
+    "The fact that the request is proxied is determined by",
+    "the presence of the “Via” request header field."
+   ],
+   "sha256": "6bb9543d7702ff96fb3f4a31ed1fa23aeeb1b5448a9c7bdf7ff8334da8bff210",
+   "file_sha256": "5e3703668d49e29a4b5e9eb20d80c4dc88bbf9f9ba176b2f454dedba51f587cc",
+   "verified": true
+  },
+  {
+   "key": "nginx_gzip_types",
+   "page": "nginx ngx_http_gzip_module, gzip_types",
+   "file": "nginx-gzip.txt",
+   "line_start": 163,
+   "line_end": 166,
+   "quote": "Enables gzipping of responses for the specified MIME types in addition to “text/html”. The special value “*” matches any MIME type (0.8.29). Responses with the “text/html” type are always compressed.",
+   "lines": [
+    "Enables gzipping of responses for the specified MIME types in addition",
+    "to “text/html”.",
+    "The special value “*” matches any MIME type (0.8.29).",
+    "Responses with the “text/html” type are always compressed."
+   ],
+   "sha256": "0598c8cdcb5a70525db7726c81e758e6d52a156005eba93fffda08273506affb",
+   "file_sha256": "5e3703668d49e29a4b5e9eb20d80c4dc88bbf9f9ba176b2f454dedba51f587cc",
+   "verified": true
+  },
+  {
+   "key": "zlib_wbits",
+   "page": "Python documentation, zlib.decompress, wbits",
+   "file": "python-zlib.txt",
+   "line_start": 173,
+   "line_end": 178,
+   "quote": "• +24 to +31 = 16 + (8 to 15): Uses the low 4 bits of the value as the window size logarithm. The input must include a gzip header and trailer. • +40 to +47 = 32 + (8 to 15): Uses the low 4 bits of the value as the window size logarithm, and automatically accepts either the zlib or gzip format.",
+   "lines": [
+    "• +24 to +31 = 16 + (8 to 15): Uses the low 4 bits of the value as",
+    "the window size logarithm. The input must include a gzip header and",
+    "trailer.",
+    "• +40 to +47 = 32 + (8 to 15): Uses the low 4 bits of the value as",
+    "the window size logarithm, and automatically accepts either",
+    "the zlib or gzip format."
+   ],
+   "sha256": "57e7ff43d4f99ad414bb6ae1d8088db48262cbd02de4354bcb055cf9923c46b7",
+   "file_sha256": "96d6d5b8bac5fd71bca05ca174b3b0ac14c52e038e22f90705b292f249ac2822",
+   "verified": true
+  },
+  {
+   "key": "zlib_decompressobj",
+   "page": "Python documentation, zlib.decompressobj",
+   "file": "python-zlib.txt",
+   "line_start": 189,
+   "line_end": 191,
+   "quote": "zlib.decompressobj(wbits=MAX_WBITS, zdict=b'')¶ Returns a decompression object, to be used for decompressing data streams that won’t fit into memory at once.",
+   "lines": [
+    "zlib.decompressobj(wbits=MAX_WBITS, zdict=b'')¶",
+    "Returns a decompression object, to be used for decompressing data streams that",
+    "won’t fit into memory at once."
+   ],
+   "sha256": "433badee398e525921c85b9458a118ac61e20dfbded676ba55c9296508dbf3aa",
+   "file_sha256": "96d6d5b8bac5fd71bca05ca174b3b0ac14c52e038e22f90705b292f249ac2822",
+   "verified": true
+  },
+  {
+   "key": "mdn_ce_order",
+   "page": "MDN, Content-Encoding header",
+   "file": "mdn-content-encoding.txt",
+   "line_start": 257,
+   "line_end": 258,
+   "quote": "The HTTP Content-Encoding representation header lists the encodings and the order in which they have been applied to a resource. This lets the recipient know how to decode the data in order to obtain the original content format described in the Content-Type header.",
+   "lines": [
+    "The HTTP Content-Encoding representation header lists the encodings and the order in which they have been applied to a resource.",
+    "This lets the recipient know how to decode the data in order to obtain the original content format described in the Content-Type header."
+   ],
+   "sha256": "ce088aa5bfba70a8133d581289bf69e057fbf287b108fda937ebd2147c1e30f5",
+   "file_sha256": "5ae963f5a3263a7560998a9d6117e1ec791b725aaecc2c6e3cb4dae384251664",
+   "verified": true
+  },
+  {
+   "key": "mdn_ce_length",
+   "page": "MDN, Content-Encoding header",
+   "file": "mdn-content-encoding.txt",
+   "line_start": 263,
+   "line_end": 263,
+   "quote": "When the Content-Encoding header is present, other metadata (e.g., Content-Length) refer to the encoded form of the data, not the original resource, unless explicitly stated.",
+   "lines": [
+    "When the Content-Encoding header is present, other metadata (e.g., Content-Length) refer to the encoded form of the data, not the original resource, unless explicitly stated."
+   ],
+   "sha256": "03641fde885e13225dd5c8b0fe00f6815f5db01211296ca6efc6ffdd6f2b5d4e",
+   "file_sha256": "5ae963f5a3263a7560998a9d6117e1ec791b725aaecc2c6e3cb4dae384251664",
+   "verified": true
+  },
+  {
+   "key": "mdn_xgzip",
+   "page": "MDN, Content-Encoding header, gzip",
+   "file": "mdn-content-encoding.txt",
+   "line_start": 297,
+   "line_end": 297,
+   "quote": "The HTTP/1.1 standard also recommends that the servers supporting this content-encoding should recognize x-gzip as an alias, for compatibility purposes.",
+   "lines": [
+    "The HTTP/1.1 standard also recommends that the servers supporting this content-encoding should recognize x-gzip as an alias, for compatibility purposes."
+   ],
+   "sha256": "aca80c4b797204ff1d766afa4a0216fdd0ed1865894545669e4b1f7d55594075",
+   "file_sha256": "5ae963f5a3263a7560998a9d6117e1ec791b725aaecc2c6e3cb4dae384251664",
+   "verified": true
+  },
+  {
+   "key": "urllib3_decoders",
+   "page": "urllib3 documentation, BaseHTTPResponse",
+   "file": "urllib3-response.txt",
+   "line_start": 56,
+   "line_end": 56,
+   "quote": "CONTENT_DECODERS = ['gzip', 'x-gzip', 'deflate', 'br', 'zstd']¶",
+   "lines": [
+    "CONTENT_DECODERS = ['gzip', 'x-gzip', 'deflate', 'br', 'zstd']¶"
+   ],
+   "sha256": "1a6854af517fa7365c0f5cf34cd194e6822126c683fa1025c007c9a3be876fc5",
+   "file_sha256": "4edcd2c359d286caf0171d57899199d38d69ea2ce2cbc55969fee2bad4511ede",
+   "verified": true
+  },
+  {
+   "key": "urllib3_decode_content",
+   "page": "urllib3 documentation, HTTPResponse parameters",
+   "file": "urllib3-response.txt",
+   "line_start": 155,
+   "line_end": 156,
+   "quote": "• decode_content (bool) – If True, will attempt to decode the body based on the ‘content-encoding’ header.",
+   "lines": [
+    "• decode_content (bool) – If True, will attempt to decode the body based on the",
+    "‘content-encoding’ header."
+   ],
+   "sha256": "dcdb8b125a6cdc22608bbf63354807ea188bcb28f3dc781d0986371ff12f027f",
+   "file_sha256": "4edcd2c359d286caf0171d57899199d38d69ea2ce2cbc55969fee2bad4511ede",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_requests_contentdecodingerror",
+   "page": "requests 2.34.2, requests/models.py, iter_content",
+   "file": "clients/requests-2.34.2/models.py",
+   "line_start": 933,
+   "line_end": 941,
+   "quote": "def generate() -> Generator[bytes, None, None]: # Special case for urllib3. if hasattr(self.raw, \"stream\"): try: yield from self.raw.stream(chunk_size, decode_content=True) except ProtocolError as e: raise ChunkedEncodingError(e) except DecodeError as e: raise ContentDecodingError(e)",
+   "lines": [
+    "        def generate() -> Generator[bytes, None, None]:",
+    "            # Special case for urllib3.",
+    "            if hasattr(self.raw, \"stream\"):",
+    "                try:",
+    "                    yield from self.raw.stream(chunk_size, decode_content=True)",
+    "                except ProtocolError as e:",
+    "                    raise ChunkedEncodingError(e)",
+    "                except DecodeError as e:",
+    "                    raise ContentDecodingError(e)"
+   ],
+   "sha256": "be329c19bbe96d10dbb2d43d51c19378baefeb28baf548d96313e072377991c7",
+   "file_sha256": "d1bc0d990abf5d5ebee05f890911b4363fadf2d5264b686a963df47c529b6ace",
+   "verified": true
+  },
+  {
+   "key": "src_urllib3_gzip_decoder",
+   "page": "urllib3 2.8.0, urllib3/response.py, GzipDecoder",
+   "file": "clients/urllib3-2.8.0/response.py",
+   "line_start": 147,
+   "line_end": 149,
+   "quote": "class GzipDecoder(ContentDecoder): def __init__(self) -> None: self._obj = zlib.decompressobj(16 + zlib.MAX_WBITS)",
+   "lines": [
+    "class GzipDecoder(ContentDecoder):",
+    "    def __init__(self) -> None:",
+    "        self._obj = zlib.decompressobj(16 + zlib.MAX_WBITS)"
+   ],
+   "sha256": "be89e16a74a2f8ea2db3e0bc44b0205ce3e785868bb4215a78d68f641bdf6d10",
+   "file_sha256": "0e4559c737914d4f8f941dca9ecfaf6caec6792258302bffec7b8b41dae3c71a",
+   "verified": true
+  },
+  {
+   "key": "src_urllib3_flush",
+   "page": "urllib3 2.8.0, urllib3/response.py, GzipDecoder.flush",
+   "file": "clients/urllib3-2.8.0/response.py",
+   "line_start": 207,
+   "line_end": 208,
+   "quote": "def flush(self) -> bytes: return self._obj.flush()",
+   "lines": [
+    "    def flush(self) -> bytes:",
+    "        return self._obj.flush()"
+   ],
+   "sha256": "135e0bfe005a177190ba4162ef248bfead6099c7ef89d3b17e2b6b50e14d5e3e",
+   "file_sha256": "0e4559c737914d4f8f941dca9ecfaf6caec6792258302bffec7b8b41dae3c71a",
+   "verified": true
+  },
+  {
+   "key": "src_urllib3_flush_decoder",
+   "page": "urllib3 2.8.0, urllib3/response.py, _flush_decoder",
+   "file": "clients/urllib3-2.8.0/response.py",
+   "line_start": 679,
+   "line_end": 686,
+   "quote": "def _flush_decoder(self) -> bytes: \"\"\" Flushes the decoder. Should only be called if the decoder is actually being used. \"\"\" if self._decoder: return self._decoder.decompress(b\"\") + self._decoder.flush() return b\"\"",
+   "lines": [
+    "    def _flush_decoder(self) -> bytes:",
+    "        \"\"\"",
+    "        Flushes the decoder. Should only be called if the decoder is actually",
+    "        being used.",
+    "        \"\"\"",
+    "        if self._decoder:",
+    "            return self._decoder.decompress(b\"\") + self._decoder.flush()",
+    "        return b\"\""
+   ],
+   "sha256": "41dba4630119d1bea2e2695b51992561b905cc8b520e286eb0733a5b576447bc",
+   "file_sha256": "0e4559c737914d4f8f941dca9ecfaf6caec6792258302bffec7b8b41dae3c71a",
+   "verified": true
+  },
+  {
+   "key": "src_urllib3_unknown_decoder",
+   "page": "urllib3 2.8.0, urllib3/response.py, _get_decoder",
+   "file": "clients/urllib3-2.8.0/response.py",
+   "line_start": 378,
+   "line_end": 387,
+   "quote": "if mode in (\"gzip\", \"x-gzip\"): return GzipDecoder() if brotli is not None and mode == \"br\": return BrotliDecoder() if HAS_ZSTD and mode == \"zstd\": return ZstdDecoder() return DeflateDecoder()",
+   "lines": [
+    "    if mode in (\"gzip\", \"x-gzip\"):",
+    "        return GzipDecoder()",
+    "",
+    "    if brotli is not None and mode == \"br\":",
+    "        return BrotliDecoder()",
+    "",
+    "    if HAS_ZSTD and mode == \"zstd\":",
+    "        return ZstdDecoder()",
+    "",
+    "    return DeflateDecoder()"
+   ],
+   "sha256": "15a42d5dd95961f9a142596c3598ca2910c27108f6bd7b553fb42d1be2cf26c3",
+   "file_sha256": "0e4559c737914d4f8f941dca9ecfaf6caec6792258302bffec7b8b41dae3c71a",
+   "verified": true
+  },
+  {
+   "key": "src_httpx_gzip_decoder",
+   "page": "httpx 0.28.1, httpx/_decoders.py, GZipDecoder",
+   "file": "clients/httpx-0.28.1/_decoders.py",
+   "line_start": 93,
+   "line_end": 105,
+   "quote": "self.decompressor = zlib.decompressobj(zlib.MAX_WBITS | 16) def decode(self, data: bytes) -> bytes: try: return self.decompressor.decompress(data) except zlib.error as exc: raise DecodingError(str(exc)) from exc def flush(self) -> bytes: try: return self.decompressor.flush() except zlib.error as exc: # pragma: no cover raise DecodingError(str(exc)) from exc",
+   "lines": [
+    "        self.decompressor = zlib.decompressobj(zlib.MAX_WBITS | 16)",
+    "",
+    "    def decode(self, data: bytes) -> bytes:",
+    "        try:",
+    "            return self.decompressor.decompress(data)",
+    "        except zlib.error as exc:",
+    "            raise DecodingError(str(exc)) from exc",
+    "",
+    "    def flush(self) -> bytes:",
+    "        try:",
+    "            return self.decompressor.flush()",
+    "        except zlib.error as exc:  # pragma: no cover",
+    "            raise DecodingError(str(exc)) from exc"
+   ],
+   "sha256": "17bd38457b85f01b7fd76570cb0b0d31cc54e2fcf7a5a87505fc4368930d9a70",
+   "file_sha256": "a74757f08d0d1077b1b37506a784ac66eb62321b17aeb5a5ebe1a7a956f488a3",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_header_compare",
+   "page": "aiohttp 3.14.5, aiohttp/http_parser.py, Content-Encoding",
+   "file": "clients/aiohttp-3.14.5/http_parser.py",
+   "line_start": 652,
+   "line_end": 656,
+   "quote": "enc = headers.get(hdrs.CONTENT_ENCODING, \"\") if enc.isascii(): # Must be checked before .lower() enc = enc.lower() if enc in {\"gzip\", \"deflate\", \"br\", \"zstd\"}: encoding = enc",
+   "lines": [
+    "        enc = headers.get(hdrs.CONTENT_ENCODING, \"\")",
+    "        if enc.isascii():  # Must be checked before .lower()",
+    "            enc = enc.lower()",
+    "            if enc in {\"gzip\", \"deflate\", \"br\", \"zstd\"}:",
+    "                encoding = enc"
+   ],
+   "sha256": "b0164f7847a7e9b9972ce09a5a96cff958ae9d43c8a18308454b6920677b8a4c",
+   "file_sha256": "0f8ff5637605c4ec879330a9785744fc1d50e621e8c36d38d2539d3c0bf97da6",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_deflate_only_eof",
+   "page": "aiohttp 3.14.5, aiohttp/http_parser.py, DeflateBuffer.feed_eof",
+   "file": "clients/aiohttp-3.14.5/http_parser.py",
+   "line_start": 1265,
+   "line_end": 1274,
+   "quote": "def feed_eof(self) -> None: chunk = self.decompressor.flush() # This should never contain data as we defer the call until exhausting # the decompression. If .flush() is returning data, this may indicate a # zip bomb vulnerability as it will decompress all remaining data at once. assert not chunk if self.size > 0: if self.encoding == \"deflate\" and not self.decompressor.eof: raise ContentEncodingError(\"deflate\")",
+   "lines": [
+    "    def feed_eof(self) -> None:",
+    "        chunk = self.decompressor.flush()",
+    "        # This should never contain data as we defer the call until exhausting",
+    "        # the decompression. If .flush() is returning data, this may indicate a",
+    "        # zip bomb vulnerability as it will decompress all remaining data at once.",
+    "        assert not chunk",
+    "",
+    "        if self.size > 0:",
+    "            if self.encoding == \"deflate\" and not self.decompressor.eof:",
+    "                raise ContentEncodingError(\"deflate\")"
+   ],
+   "sha256": "6bef9057c1dbe0e14827eb612c428270b084e16170518c9239cc13b951111590",
+   "file_sha256": "0f8ff5637605c4ec879330a9785744fc1d50e621e8c36d38d2539d3c0bf97da6",
+   "verified": true
+  },
+  {
+   "key": "src_httpclient_read",
+   "page": "CPython 3.12.16, http/client.py, HTTPResponse.read",
+   "file": "clients/cpython-3.12.16/http_client.py",
+   "line_start": 502,
+   "line_end": 515,
+   "quote": "self._close_conn() return s else: # Amount is not given (unbounded read) so we must check self.length if self.length is None: s = self.fp.read() else: try: s = self._safe_read(self.length) except IncompleteRead: self._close_conn() raise self.length = 0 self._close_conn() # we read everything",
+   "lines": [
+    "                    self._close_conn()",
+    "            return s",
+    "        else:",
+    "            # Amount is not given (unbounded read) so we must check self.length",
+    "            if self.length is None:",
+    "                s = self.fp.read()",
+    "            else:",
+    "                try:",
+    "                    s = self._safe_read(self.length)",
+    "                except IncompleteRead:",
+    "                    self._close_conn()",
+    "                    raise",
+    "                self.length = 0",
+    "            self._close_conn()        # we read everything"
+   ],
+   "sha256": "8f4e3ede27339a1c63ca58feaaf9d6ae04dc00e42b7dae789e41a2dbcbbfe156",
+   "file_sha256": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+   "verified": true
+  },
+  {
+   "key": "src_httpclient_head",
+   "page": "CPython 3.12.16, http/client.py, HTTPResponse.read (HEAD)",
+   "file": "clients/cpython-3.12.16/http_client.py",
+   "line_start": 483,
+   "line_end": 488,
+   "quote": "if self._method == \"HEAD\": self._close_conn() return b\"\" if self.chunked: return self._read_chunked(amt)",
+   "lines": [
+    "        if self._method == \"HEAD\":",
+    "            self._close_conn()",
+    "            return b\"\"",
+    "",
+    "        if self.chunked:",
+    "            return self._read_chunked(amt)"
+   ],
+   "sha256": "274156d1f3397e0514f30e736eac407851acb475895b8fb5becfa4fcf274c8dd",
+   "file_sha256": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "fetched_at": "2026-12-21",
+  "files": [
+   {
+    "file": "rfc9110.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+    "bytes": 502941,
+    "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a"
+   },
+   {
+    "file": "curl-manpage.html",
+    "url": "https://curl.se/docs/manpage.html",
+    "bytes": 467836,
+    "sha256": "11d29ccd5f31d99cd99a60633d47df4be25cd984e5345745a266924d4978c624"
+   },
+   {
+    "file": "curl-manpage.txt",
+    "url": "https://curl.se/docs/manpage.html",
+    "derived_from": "curl-manpage.html",
+    "bytes": 266702,
+    "sha256": "aa1e9741e21626f5742e6a3e2ec3bbc0e8f6ff3777dd2a150e5908d28a8b6e77"
+   },
+   {
+    "file": "nginx-gzip.html",
+    "url": "https://nginx.org/en/docs/http/ngx_http_gzip_module.html",
+    "bytes": 14684,
+    "sha256": "8154e4a047b7c21cd64c173528fc99560fab3ce10083fc5b8138d9ddd25ca59f"
+   },
+   {
+    "file": "nginx-gzip.txt",
+    "url": "https://nginx.org/en/docs/http/ngx_http_gzip_module.html",
+    "derived_from": "nginx-gzip.html",
+    "bytes": 4630,
+    "sha256": "5e3703668d49e29a4b5e9eb20d80c4dc88bbf9f9ba176b2f454dedba51f587cc"
+   },
+   {
+    "file": "python-zlib.html",
+    "url": "https://docs.python.org/3/library/zlib.html",
+    "bytes": 68842,
+    "sha256": "f8dec961a152effd1c511626472def3cbda51a918535502826750d9373418dea"
+   },
+   {
+    "file": "python-zlib.txt",
+    "url": "https://docs.python.org/3/library/zlib.html",
+    "derived_from": "python-zlib.html",
+    "bytes": 17447,
+    "sha256": "96d6d5b8bac5fd71bca05ca174b3b0ac14c52e038e22f90705b292f249ac2822"
+   },
+   {
+    "file": "mdn-content-encoding.html",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding",
+    "bytes": 219900,
+    "sha256": "6a7964fe9c403447b0f1ce7ab9a72e1f81b58f4714d9e0ba7e556e873545fc9b"
+   },
+   {
+    "file": "mdn-content-encoding.txt",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding",
+    "derived_from": "mdn-content-encoding.html",
+    "bytes": 15806,
+    "sha256": "5ae963f5a3263a7560998a9d6117e1ec791b725aaecc2c6e3cb4dae384251664"
+   },
+   {
+    "file": "mdn-accept-encoding.html",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+    "bytes": 221882,
+    "sha256": "bf8f547be9ffee55809f9a57c157fb998492aabc285340350e415bd23cdbb273"
+   },
+   {
+    "file": "mdn-accept-encoding.txt",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+    "derived_from": "mdn-accept-encoding.html",
+    "bytes": 16760,
+    "sha256": "d3260f71d5269bb58f0540583f1a0ed387d45f1b46cfad1a67cf3987aef7a2f6"
+   },
+   {
+    "file": "urllib3-response.html",
+    "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.response.html",
+    "bytes": 115189,
+    "sha256": "eb8e92508d379bba196c75b4a536bd14c5321e07f011352fa32f4b11d479f467"
+   },
+   {
+    "file": "urllib3-response.txt",
+    "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.response.html",
+    "derived_from": "urllib3-response.html",
+    "bytes": 15290,
+    "sha256": "4edcd2c359d286caf0171d57899199d38d69ea2ce2cbc55969fee2bad4511ede"
+   },
+   {
+    "file": "urllib3-exceptions.html",
+    "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.exceptions.html",
+    "bytes": 83378,
+    "sha256": "4988deef69bf4549d04b8d22dc5a0c9da4fb2574326f4efbdf853dc5f2c923bf"
+   },
+   {
+    "file": "urllib3-exceptions.txt",
+    "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.exceptions.html",
+    "derived_from": "urllib3-exceptions.html",
+    "bytes": 9229,
+    "sha256": "2b5497d8ff6862996e48f0a7ca37b43f768ab5ddacba8e44b36625bc62caaa2f"
+   },
+   {
+    "file": "requests-exceptions.html",
+    "url": "https://requests.readthedocs.io/en/latest/api/",
+    "bytes": 374520,
+    "sha256": "20100adc974c2a5d287abde91bd8feb613b7d7b9ee5c152b57cd1b7df8f78038"
+   },
+   {
+    "file": "requests-exceptions.txt",
+    "url": "https://requests.readthedocs.io/en/latest/api/",
+    "derived_from": "requests-exceptions.html",
+    "bytes": 56094,
+    "sha256": "7530415a683568f7e263cd3e045ccff9541d0c1c968efcd8458983048f4ba9bc"
+   }
+  ]
+ }
+}

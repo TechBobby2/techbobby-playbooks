@@ -1,0 +1,376 @@
+{
+ "run_at": "2026-12-22T05:10:35",
+ "cells": {
+  "no_ce": {
+   "header": "",
+   "codings": [],
+   "raw_bytes": 145,
+   "decoded_bytes": 145,
+   "verdict": "no_encoding",
+   "detail": ""
+  },
+  "identity": {
+   "header": "identity",
+   "codings": [
+    "identity"
+   ],
+   "raw_bytes": 145,
+   "decoded_bytes": 145,
+   "verdict": "no_encoding",
+   "detail": ""
+  },
+  "gzip_ok": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 142,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "deflate_zlib_ok": {
+   "header": "deflate",
+   "codings": [
+    "deflate"
+   ],
+   "raw_bytes": 130,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "deflate_raw_ok": {
+   "header": "deflate",
+   "codings": [
+    "deflate"
+   ],
+   "raw_bytes": 124,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "gzip_empty": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 0,
+   "decoded_bytes": 0,
+   "verdict": "empty_with_encoding",
+   "detail": ""
+  },
+  "gzip_204": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 0,
+   "decoded_bytes": 0,
+   "verdict": "empty_with_encoding",
+   "detail": ""
+  },
+  "gzip_plain": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 145,
+   "decoded_bytes": null,
+   "verdict": "not_compressed",
+   "detail": "no gzip magic at the start"
+  },
+  "gzip_404_plain": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 18,
+   "decoded_bytes": null,
+   "verdict": "not_compressed",
+   "detail": "no gzip magic at the start"
+  },
+  "gzip_magic_only": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 24,
+   "decoded_bytes": null,
+   "verdict": "bad_stream",
+   "detail": "Error -3 while decompressing data: invalid stored block lengths"
+  },
+  "gzip_crc": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 142,
+   "decoded_bytes": null,
+   "verdict": "checksum_mismatch",
+   "detail": "Error -3 while decompressing data: incorrect data check"
+  },
+  "deflate_plain": {
+   "header": "deflate",
+   "codings": [
+    "deflate"
+   ],
+   "raw_bytes": 145,
+   "decoded_bytes": null,
+   "verdict": "not_compressed",
+   "detail": "zlib: Error -3 while decompressing data: incorrect header check; raw: Error -3 while decompressing data: invalid distance too far back"
+  },
+  "gzip_trunc_half": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 71,
+   "decoded_bytes": null,
+   "verdict": "truncated",
+   "detail": "71 bytes, no end marker"
+  },
+  "gzip_trunc_header": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 10,
+   "decoded_bytes": null,
+   "verdict": "truncated",
+   "detail": "10 bytes, no end marker"
+  },
+  "gzip_trunc_trailer": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 138,
+   "decoded_bytes": null,
+   "verdict": "truncated",
+   "detail": "138 bytes, no end marker"
+  },
+  "gzip_trunc_trailer8": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 134,
+   "decoded_bytes": null,
+   "verdict": "truncated",
+   "detail": "134 bytes, no end marker"
+  },
+  "deflate_trunc_half": {
+   "header": "deflate",
+   "codings": [
+    "deflate"
+   ],
+   "raw_bytes": 65,
+   "decoded_bytes": null,
+   "verdict": "truncated",
+   "detail": "zlib stream, 65 bytes, no end marker"
+  },
+  "gzip_double_once": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 165,
+   "decoded_bytes": 142,
+   "verdict": "double_encoded",
+   "detail": "the decoded body is itself a gzip stream"
+  },
+  "gzip_double_list": {
+   "header": "gzip, gzip",
+   "codings": [
+    "gzip",
+    "gzip"
+   ],
+   "raw_bytes": 165,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "gzip_multi_member": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 170,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "gzip_trailing": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 150,
+   "decoded_bytes": null,
+   "verdict": "trailing_data",
+   "detail": "8 trailing bytes"
+  },
+  "xgzip": {
+   "header": "x-gzip",
+   "codings": [
+    "x-gzip"
+   ],
+   "raw_bytes": 142,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "gzip_upper": {
+   "header": "GZIP",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 142,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "gzip_identity_list": {
+   "header": "gzip, identity",
+   "codings": [
+    "gzip",
+    "identity"
+   ],
+   "raw_bytes": 142,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "br_plain": {
+   "header": "br",
+   "codings": [
+    "br"
+   ],
+   "raw_bytes": 145,
+   "decoded_bytes": null,
+   "verdict": "missing_decoder",
+   "detail": "needs the brotli package"
+  },
+  "zstd_plain": {
+   "header": "zstd",
+   "codings": [
+    "zstd"
+   ],
+   "raw_bytes": 145,
+   "decoded_bytes": null,
+   "verdict": "missing_decoder",
+   "detail": "needs the zstandard package"
+  },
+  "unknown_encoding": {
+   "header": "x-custom",
+   "codings": [
+    "x-custom"
+   ],
+   "raw_bytes": 145,
+   "decoded_bytes": null,
+   "verdict": "unknown_coding",
+   "detail": "x-custom"
+  },
+  "chunked_gzip_ok": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 142,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "chunked_gzip_plain": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 145,
+   "decoded_bytes": null,
+   "verdict": "not_compressed",
+   "detail": "no gzip magic at the start"
+  },
+  "chunked_gzip_trunc_half": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 71,
+   "decoded_bytes": null,
+   "verdict": "truncated",
+   "detail": "71 bytes, no end marker"
+  },
+  "gzip_close_delimited": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 142,
+   "decoded_bytes": 145,
+   "verdict": "ok",
+   "detail": ""
+  },
+  "keepalive_gzip_trunc_half": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 71,
+   "decoded_bytes": null,
+   "verdict": "truncated",
+   "detail": "71 bytes, no end marker"
+  },
+  "head_gzip_ok": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 0,
+   "decoded_bytes": 0,
+   "verdict": "empty_with_encoding",
+   "detail": ""
+  },
+  "head_gzip_plain": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 0,
+   "decoded_bytes": 0,
+   "verdict": "empty_with_encoding",
+   "detail": ""
+  },
+  "not_modified_gzip": {
+   "header": "gzip",
+   "codings": [
+    "gzip"
+   ],
+   "raw_bytes": 0,
+   "decoded_bytes": 0,
+   "verdict": "empty_with_encoding",
+   "detail": ""
+  },
+  "not_modified_plain": {
+   "header": "",
+   "codings": [],
+   "raw_bytes": 0,
+   "decoded_bytes": 0,
+   "verdict": "no_encoding",
+   "detail": ""
+  }
+ },
+ "verdicts": {
+  "no_encoding": 3,
+  "ok": 10,
+  "empty_with_encoding": 5,
+  "not_compressed": 4,
+  "bad_stream": 1,
+  "checksum_mismatch": 1,
+  "truncated": 7,
+  "double_encoded": 1,
+  "trailing_data": 1,
+  "missing_decoder": 2,
+  "unknown_coding": 1
+ }
+}

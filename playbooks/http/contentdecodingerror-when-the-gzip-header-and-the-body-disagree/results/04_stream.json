@@ -1,0 +1,609 @@
+{
+ "run_at": "2026-12-21T21:09:16",
+ "chunk_bytes": 16,
+ "runs": 5,
+ "cells": {
+  "gzip_ok": {
+   "requests": {
+    "status": 200,
+    "chunks": 10,
+    "bytes": 145,
+    "chunk_sizes": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     1
+    ],
+    "completed": true,
+    "error_type": "",
+    "error_class": "",
+    "error_message": "",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     }
+    ]
+   },
+   "httpx": {
+    "status": 200,
+    "chunks": 10,
+    "bytes": 145,
+    "chunk_sizes": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     1
+    ],
+    "completed": true,
+    "error_type": "",
+    "error_class": "",
+    "error_message": "",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     }
+    ]
+   }
+  },
+  "gzip_plain": {
+   "requests": {
+    "status": 200,
+    "chunks": 0,
+    "bytes": 0,
+    "chunk_sizes": [],
+    "completed": false,
+    "error_type": "ContentDecodingError",
+    "error_class": "requests.exceptions.ContentDecodingError",
+    "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check'))"
+     }
+    ]
+   },
+   "httpx": {
+    "status": 200,
+    "chunks": 0,
+    "bytes": 0,
+    "chunk_sizes": [],
+    "completed": false,
+    "error_type": "DecodingError",
+    "error_class": "httpx.DecodingError",
+    "error_message": "Error -3 while decompressing data: incorrect header check",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect header check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect header check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect header check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect header check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect header check"
+     }
+    ]
+   }
+  },
+  "gzip_crc": {
+   "requests": {
+    "status": 200,
+    "chunks": 9,
+    "bytes": 144,
+    "chunk_sizes": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "completed": false,
+    "error_type": "ContentDecodingError",
+    "error_class": "requests.exceptions.ContentDecodingError",
+    "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect data check'))",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 9,
+      "bytes": 144,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect data check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 9,
+      "bytes": 144,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect data check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 9,
+      "bytes": 144,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect data check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 9,
+      "bytes": 144,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect data check'))"
+     },
+     {
+      "status": 200,
+      "chunks": 9,
+      "bytes": 144,
+      "completed": false,
+      "error_type": "ContentDecodingError",
+      "error_message": "('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect data check'))"
+     }
+    ]
+   },
+   "httpx": {
+    "status": 200,
+    "chunks": 0,
+    "bytes": 0,
+    "chunk_sizes": [],
+    "completed": false,
+    "error_type": "DecodingError",
+    "error_class": "httpx.DecodingError",
+    "error_message": "Error -3 while decompressing data: incorrect data check",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect data check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect data check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect data check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect data check"
+     },
+     {
+      "status": 200,
+      "chunks": 0,
+      "bytes": 0,
+      "completed": false,
+      "error_type": "DecodingError",
+      "error_message": "Error -3 while decompressing data: incorrect data check"
+     }
+    ]
+   }
+  },
+  "gzip_trunc_half": {
+   "requests": {
+    "status": 200,
+    "chunks": 3,
+    "bytes": 40,
+    "chunk_sizes": [
+     16,
+     16,
+     8
+    ],
+    "completed": true,
+    "error_type": "",
+    "error_class": "",
+    "error_message": "",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     }
+    ]
+   },
+   "httpx": {
+    "status": 200,
+    "chunks": 3,
+    "bytes": 40,
+    "chunk_sizes": [
+     16,
+     16,
+     8
+    ],
+    "completed": true,
+    "error_type": "",
+    "error_class": "",
+    "error_message": "",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 3,
+      "bytes": 40,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     }
+    ]
+   }
+  },
+  "gzip_trailing": {
+   "requests": {
+    "status": 200,
+    "chunks": 10,
+    "bytes": 145,
+    "chunk_sizes": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     1
+    ],
+    "completed": true,
+    "error_type": "",
+    "error_class": "",
+    "error_message": "",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     }
+    ]
+   },
+   "httpx": {
+    "status": 200,
+    "chunks": 10,
+    "bytes": 145,
+    "chunk_sizes": [
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     1
+    ],
+    "completed": true,
+    "error_type": "",
+    "error_class": "",
+    "error_message": "",
+    "identical_runs": true,
+    "runs": [
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     },
+     {
+      "status": 200,
+      "chunks": 10,
+      "bytes": 145,
+      "completed": true,
+      "error_type": "",
+      "error_message": ""
+     }
+    ]
+   }
+  }
+ }
+}

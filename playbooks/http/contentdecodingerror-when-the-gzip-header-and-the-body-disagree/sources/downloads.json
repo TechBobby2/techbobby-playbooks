@@ -1,0 +1,115 @@
+{
+ "fetched_at": "2026-12-21",
+ "files": [
+  {
+   "file": "rfc9110.txt",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+   "bytes": 502941,
+   "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a"
+  },
+  {
+   "file": "curl-manpage.html",
+   "url": "https://curl.se/docs/manpage.html",
+   "bytes": 467836,
+   "sha256": "11d29ccd5f31d99cd99a60633d47df4be25cd984e5345745a266924d4978c624"
+  },
+  {
+   "file": "curl-manpage.txt",
+   "url": "https://curl.se/docs/manpage.html",
+   "derived_from": "curl-manpage.html",
+   "bytes": 266702,
+   "sha256": "aa1e9741e21626f5742e6a3e2ec3bbc0e8f6ff3777dd2a150e5908d28a8b6e77"
+  },
+  {
+   "file": "nginx-gzip.html",
+   "url": "https://nginx.org/en/docs/http/ngx_http_gzip_module.html",
+   "bytes": 14684,
+   "sha256": "8154e4a047b7c21cd64c173528fc99560fab3ce10083fc5b8138d9ddd25ca59f"
+  },
+  {
+   "file": "nginx-gzip.txt",
+   "url": "https://nginx.org/en/docs/http/ngx_http_gzip_module.html",
+   "derived_from": "nginx-gzip.html",
+   "bytes": 4630,
+   "sha256": "5e3703668d49e29a4b5e9eb20d80c4dc88bbf9f9ba176b2f454dedba51f587cc"
+  },
+  {
+   "file": "python-zlib.html",
+   "url": "https://docs.python.org/3/library/zlib.html",
+   "bytes": 68842,
+   "sha256": "f8dec961a152effd1c511626472def3cbda51a918535502826750d9373418dea"
+  },
+  {
+   "file": "python-zlib.txt",
+   "url": "https://docs.python.org/3/library/zlib.html",
+   "derived_from": "python-zlib.html",
+   "bytes": 17447,
+   "sha256": "96d6d5b8bac5fd71bca05ca174b3b0ac14c52e038e22f90705b292f249ac2822"
+  },
+  {
+   "file": "mdn-content-encoding.html",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding",
+   "bytes": 219900,
+   "sha256": "6a7964fe9c403447b0f1ce7ab9a72e1f81b58f4714d9e0ba7e556e873545fc9b"
+  },
+  {
+   "file": "mdn-content-encoding.txt",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding",
+   "derived_from": "mdn-content-encoding.html",
+   "bytes": 15806,
+   "sha256": "5ae963f5a3263a7560998a9d6117e1ec791b725aaecc2c6e3cb4dae384251664"
+  },
+  {
+   "file": "mdn-accept-encoding.html",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+   "bytes": 221882,
+   "sha256": "bf8f547be9ffee55809f9a57c157fb998492aabc285340350e415bd23cdbb273"
+  },
+  {
+   "file": "mdn-accept-encoding.txt",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding",
+   "derived_from": "mdn-accept-encoding.html",
+   "bytes": 16760,
+   "sha256": "d3260f71d5269bb58f0540583f1a0ed387d45f1b46cfad1a67cf3987aef7a2f6"
+  },
+  {
+   "file": "urllib3-response.html",
+   "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.response.html",
+   "bytes": 115189,
+   "sha256": "eb8e92508d379bba196c75b4a536bd14c5321e07f011352fa32f4b11d479f467"
+  },
+  {
+   "file": "urllib3-response.txt",
+   "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.response.html",
+   "derived_from": "urllib3-response.html",
+   "bytes": 15290,
+   "sha256": "4edcd2c359d286caf0171d57899199d38d69ea2ce2cbc55969fee2bad4511ede"
+  },
+  {
+   "file": "urllib3-exceptions.html",
+   "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.exceptions.html",
+   "bytes": 83378,
+   "sha256": "4988deef69bf4549d04b8d22dc5a0c9da4fb2574326f4efbdf853dc5f2c923bf"
+  },
+  {
+   "file": "urllib3-exceptions.txt",
+   "url": "https://urllib3.readthedocs.io/en/stable/reference/urllib3.exceptions.html",
+   "derived_from": "urllib3-exceptions.html",
+   "bytes": 9229,
+   "sha256": "2b5497d8ff6862996e48f0a7ca37b43f768ab5ddacba8e44b36625bc62caaa2f"
+  },
+  {
+   "file": "requests-exceptions.html",
+   "url": "https://requests.readthedocs.io/en/latest/api/",
+   "bytes": 374520,
+   "sha256": "20100adc974c2a5d287abde91bd8feb613b7d7b9ee5c152b57cd1b7df8f78038"
+  },
+  {
+   "file": "requests-exceptions.txt",
+   "url": "https://requests.readthedocs.io/en/latest/api/",
+   "derived_from": "requests-exceptions.html",
+   "bytes": 56094,
+   "sha256": "7530415a683568f7e263cd3e045ccff9541d0c1c968efcd8458983048f4ba9bc"
+  }
+ ]
+}

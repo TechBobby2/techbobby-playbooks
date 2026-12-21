@@ -1,0 +1,71 @@
+{
+ "note": "verbatim copies of the installed client sources quoted in the article; extracted 2026-12-22 from the same interpreter that ran the probes",
+ "files": [
+  {
+   "file": "sources/clients/requests-2.34.2/models.py",
+   "package": "requests 2.34.2",
+   "relative": "requests/models.py",
+   "source_path": "/workspace/.local/lib/python3.12/site-packages/requests/models.py",
+   "sha256": "d1bc0d990abf5d5ebee05f890911b4363fadf2d5264b686a963df47c529b6ace",
+   "bytes": 41783,
+   "lines": 1180,
+   "mentions_content_encoding": 2,
+   "mentions_gzip": 0
+  },
+  {
+   "file": "sources/clients/urllib3-2.8.0/response.py",
+   "package": "urllib3 2.8.0",
+   "relative": "urllib3/response.py",
+   "source_path": "/workspace/.local/lib/python3.12/site-packages/urllib3/response.py",
+   "sha256": "0e4559c737914d4f8f941dca9ecfaf6caec6792258302bffec7b8b41dae3c71a",
+   "bytes": 54628,
+   "lines": 1526,
+   "mentions_content_encoding": 11,
+   "mentions_gzip": 16
+  },
+  {
+   "file": "sources/clients/httpx-0.28.1/_decoders.py",
+   "package": "httpx 0.28.1",
+   "relative": "httpx/_decoders.py",
+   "source_path": "/workspace/.local/lib/python3.12/site-packages/httpx/_decoders.py",
+   "sha256": "a74757f08d0d1077b1b37506a784ac66eb62321b17aeb5a5ebe1a7a956f488a3",
+   "bytes": 12041,
+   "lines": 393,
+   "mentions_content_encoding": 2,
+   "mentions_gzip": 4
+  },
+  {
+   "file": "sources/clients/aiohttp-3.14.5/http_parser.py",
+   "package": "aiohttp 3.14.5",
+   "relative": "aiohttp/http_parser.py",
+   "source_path": "/workspace/.local/lib/python3.12/site-packages/aiohttp/http_parser.py",
+   "sha256": "0f8ff5637605c4ec879330a9785744fc1d50e621e8c36d38d2539d3c0bf97da6",
+   "bytes": 49843,
+   "lines": 1304,
+   "mentions_content_encoding": 3,
+   "mentions_gzip": 1
+  },
+  {
+   "file": "sources/clients/cpython-3.12.16/http_client.py",
+   "package": "CPython 3.12.16 stdlib",
+   "relative": "http/client.py",
+   "source_path": "/usr/local/lib/python3.12/http/client.py",
+   "sha256": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+   "bytes": 59574,
+   "lines": 1598,
+   "mentions_content_encoding": 1,
+   "mentions_gzip": 1
+  },
+  {
+   "file": "sources/clients/cpython-3.12.16/urllib_request.py",
+   "package": "CPython 3.12.16 stdlib",
+   "relative": "urllib/request.py",
+   "source_path": "/usr/local/lib/python3.12/urllib/request.py",
+   "sha256": "b6a7860356d99186e7ad1b35c47f2f09d7524a398096214d8c276277947b672c",
+   "bytes": 104270,
+   "lines": 2829,
+   "mentions_content_encoding": 0,
+   "mentions_gzip": 0
+  }
+ ]
+}

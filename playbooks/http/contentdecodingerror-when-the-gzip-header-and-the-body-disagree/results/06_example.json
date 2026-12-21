@@ -1,0 +1,4 @@
+{
+ "script": "probes/example_decode.py",
+ "stdout": "payload 145 bytes, gzip stream 142 bytes\nplain            header=gzip         body= 145 B -> not_compressed\nvalid            header=gzip         body= 142 B -> ok\ncut in half      header=gzip         body=  71 B -> truncated\ngzipped twice    header=gzip         body= 165 B -> double_encoded\ntwice, declared  header=gzip, gzip   body= 165 B -> ok\nparse_encoding('gzip, identity') = ['gzip', 'identity']\n"
+}
