@@ -1,6 +1,6 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 9/12 playbooks; remaining 3 run locally via ./run_all.sh)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 12/12 playbooks)
 
 Twelve reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
@@ -136,10 +136,12 @@ What the live tests start:
 - curl exit codes: 8 tests run the installed curl 8.14.1 against loopback servers for the eight
   headline endings and check the exit code in every run.
 
-`.github/workflows/tests.yml` runs 9 of the 12 playbooks on every push and pull request (nginx 499
-vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, curl exit codes, Linux exits, asyncio
-task exception, UnicodeDecodeError and TLS alert 40) on Python 3.12. The other three (PostgreSQL
-deadlock, Gunicorn timeout and Redis OOM) run locally via `./run_all.sh`:
+`.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
+folder and runs each one as its own matrix job on every push and pull request: all 12 playbooks
+today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
+curl exit codes, Linux exits, asyncio task exception, UnicodeDecodeError, Gunicorn timeout, Redis
+OOM and TLS alert 40) on Python 3.12. A new playbook with a `tests/` folder joins the matrix
+without editing the workflow. The same 12 run locally via `./run_all.sh`:
 
     ./run_all.sh                 # create .venv, install the pinned requirements, run all 12 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
