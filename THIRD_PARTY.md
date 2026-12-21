@@ -40,6 +40,14 @@ represented there are:
 - glibc 2.41 source extracts (`malloc.c`, `arena.c`): LGPL-2.1-or-later (the upstream glibc
   2.41 release tarball); Linux 6.12 kernel source extracts (`kernel/fork.c`, `kernel/ucount.c`)
   in the same directory: GPL-2.0.
+- Content-Encoding HTTP sources
+  (`playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/sources/`):
+  the RFC 9110 text (IETF Trust); MDN Content-Encoding and Accept-Encoding pages (CC BY-SA
+  2.5); the Python zlib documentation (PSF-2.0); the nginx gzip module page (BSD-2-Clause);
+  the curl manual (curl license); urllib3 and requests documentation (MIT and Apache-2.0);
+  and verbatim copies of installed client source lines from requests 2.34.2 (Apache-2.0),
+  urllib3 2.8.0 (MIT), httpx 0.28.1 (BSD-3-Clause), aiohttp 3.14.5 (Apache-2.0) and CPython
+  3.12.16 (PSF-2.0).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.

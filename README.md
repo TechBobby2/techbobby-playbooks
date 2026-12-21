@@ -1,13 +1,13 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 13/13 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 14/14 playbooks)
 
-Thirteen reproductions of operational errors. Each playbook has a probe that records its
+Fourteen reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
-  for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit playbook; loopback
+  for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit and content-encoding playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -24,7 +24,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all thirteen playbooks.
+runs all fourteen playbooks.
 
 ## What a measurement looks like
 
@@ -46,7 +46,7 @@ ten distinct exception classes: a handler that switches on one class catches one
 
 Each playbook README has the full short answer, the measurement table it came from, and the module
 call that reproduces it. Figures are five runs per cell unless noted (the asyncio task exception
-playbook uses 35, the curl exit code playbook and the thread limit playbook 7), rounded here;
+playbook uses 35, the curl exit code, thread limit and content-encoding playbooks 7), rounded here;
 the READMEs keep the recorded precision.
 
 | You see | Playbook | One-line answer |
@@ -64,6 +64,7 @@ the READMEs keep the recorded precision.
 | nginx logs `499`, `408`, or `400` with `$body_bytes_sent` 0 (Python model, not nginx binary) | [nginx 499 vs 408](playbooks/http/nginx-499-vs-408-which-side-ended-the-connection/) | `499` is a client that left after a complete request and before any response byte, `408` a between-reads timer, `400` a head or body that never finished. Read `rt` and `urt` together. |
 | curl exit `7`, `35`, `52`, `56` (or `18`, `60`, `58`), `Empty reply from server` | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | The exit code names the layer that stopped: `7` connect, `35` TLS handshake, `52` empty reply, `56` receive error, `18` short body. Retry only transient codes (`7`, `18`, `28`, `35`, `52`, `56`). |
 | `RuntimeError: can't start new thread`, `BlockingIOError: [Errno 11]`, `pthread_create failed`, `java.lang.OutOfMemoryError: unable to create native thread` | [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | One errno 11 names no limit: RLIMIT_NPROC counts threads per real UID (253 at 256), RLIMIT_AS counts each thread's stack (13 at a 128 MB cap with an 8 MB stack, 108 at 1 MB), and threads-max, pid_max and cgroup pids.max were not reached. Count the uid's threads before raising a limit. |
+| `ContentDecodingError`, `httpx.DecodingError`, `aiohttp.ClientPayloadError`, curl exit `61`, `incorrect header check` / `incorrect data check`, or a gzip body cut in half with no error | [Content-Encoding gzip](playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/) | The header says gzip and the body is not, or is cut: five decoding clients raise on a plain body, but a stream cut in half (40-byte prefix) or missing its trailer (145 bytes) comes back with no error. Decode strictly and require the `eof` flag. |
 
 ## Recorded with
 
@@ -75,16 +76,20 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 |---|---|---|
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
-| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits |
+| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding |
 | pytest | 8.3.4 | all |
-| requests | 2.34.2 | HTTP truncation |
-| urllib3 | 2.8.0 | HTTP truncation |
-| httpx | 0.28.1 | HTTP truncation |
-| h11 | 0.16.0 | HTTP truncation, WebSocket |
-| aiohttp | 3.14.5 | HTTP truncation, WebSocket |
+| requests | 2.34.2 | HTTP truncation, Content-Encoding |
+| urllib3 | 2.8.0 | HTTP truncation, Content-Encoding |
+| httpx | 0.28.1 | HTTP truncation, Content-Encoding |
+| h11 | 0.16.0 | HTTP truncation, WebSocket, Content-Encoding |
+| aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding |
 | websockets | 17.4 | WebSocket |
 | nginx source | `release-1.27.3` decision table (Python model, no nginx binary) | nginx 499/408 |
+| nginx | 1.26.3 binary (gzip on, gzip_proxied any, loopback) | Content-Encoding |
+| brotli (Python) | 1.2.1 | Content-Encoding codec probe |
+| zstandard (Python) | 0.26.0 | Content-Encoding codec probe |
+| backports.zstd | 1.9.0 | Content-Encoding codec probe |
 | PostgreSQL | 16.2 | PostgreSQL 53300, PostgreSQL deadlock |
 | asyncpg | 0.32.0 | PostgreSQL 53300, PostgreSQL deadlock |
 | pgserver | 0.1.4 | PostgreSQL deadlock live tests |
@@ -95,7 +100,7 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | Redis | 6.2.14 (redislite 6.2.912183 wheel binary) | Redis OOM |
 | redis-py | 8.1.0 | Redis OOM |
 | OpenSSL | 3.5.7 (Python `ssl` module and CLI) | TLS alert 40 |
-| curl | 8.14.1 | curl exit codes |
+| curl | 8.14.1 | curl exit codes, Content-Encoding |
 | OpenSSL | 3.5.10 (curl build) | curl exit codes |
 
 ## Tests and CI
@@ -120,7 +125,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [TLS alert 40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) | 94 | 6 | 100 |
 | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | 43 | 8 | 51 |
 | [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | 38 | 8 | 46 |
-| **Total** | **715** | **83** | **798** |
+| [Content-Encoding gzip](playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/) | 38 | 9 | 47 |
+| **Total** | **753** | **92** | **845** |
 
 What the live tests start:
 
@@ -141,16 +147,19 @@ What the live tests start:
   headline endings and check the exit code in every run.
 - Thread limits: 8 tests re-run six recorded cells in fresh worker processes that lower their own
   RLIMIT_NPROC, RLIMIT_AS or thread stack size (no root, no network).
+- Content-Encoding: 9 tests start the loopback wire server and call requests, urllib3, httpx,
+  aiohttp, urllib.request and the installed curl against nine cells.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 13 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 14 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
-curl exit codes, Linux exits, pthread_create thread limits, asyncio task exception,
-UnicodeDecodeError, Gunicorn timeout, Redis OOM and TLS alert 40) on Python 3.12. A new playbook
-with a `tests/` folder joins the matrix without editing the workflow. The same 13 run locally via
+curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
+exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM and TLS alert 40) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 14 run
+locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 13 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 14 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -173,11 +182,13 @@ playbook needs only pytest, the installed `curl` (8.14.1 for the recorded codes)
 for its live loopback cells; its test-only certificates are in `probes/certs/` (generated by
 `probes/curlcase.py`'s `ensure_cert()`, never used in production). The thread limit playbook
 needs only pytest: its tests replay the recorded cells and quotations and re-run six light cells
-in fresh worker processes as the current user, lowering only their own limits.
+in fresh worker processes as the current user, lowering only their own limits. The Content-Encoding
+playbook pins requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 3.14.5 and pytest
+8.3.4; its live cells start the loopback wire server and call the installed curl.
 
 ## Layout
 
-    run_all.sh          run all 13 playbooks
+    run_all.sh          run all 14 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
