@@ -1,0 +1,125 @@
+{
+ "fetched_at": "2026-12-21",
+ "files": [
+  {
+   "file": "pthread_create.3.html",
+   "url": "https://man7.org/linux/man-pages/man3/pthread_create.3.html",
+   "bytes": 24602,
+   "sha256": "c10e23b1cd0c1e610fcc9eb9ce9a986d62e14bb0d388edf1d5218c7ddcb4dd15"
+  },
+  {
+   "file": "fork.2.html",
+   "url": "https://man7.org/linux/man-pages/man2/fork.2.html",
+   "bytes": 28431,
+   "sha256": "a83aa506382cc581dec267882590298ffaf20a4c99288fd045cdf76ad84db233"
+  },
+  {
+   "file": "setrlimit.2.html",
+   "url": "https://man7.org/linux/man-pages/man2/setrlimit.2.html",
+   "bytes": 40703,
+   "sha256": "dda67ca38fd25c471e27fbfff20e5790de4a5c1a057f19ebbc94a239a5ae8d75"
+  },
+  {
+   "file": "proc_pid_limits.5.html",
+   "url": "https://man7.org/linux/man-pages/man5/proc_pid_limits.5.html",
+   "bytes": 6985,
+   "sha256": "3a9c7b0606c0616e16bb377342a45cbd844e1da16e9c81ab42332c85a174c0b1"
+  },
+  {
+   "file": "kernel-sysctl.html",
+   "url": "https://docs.kernel.org/admin-guide/sysctl/kernel.html",
+   "bytes": 130160,
+   "sha256": "3f93c5085612d4291a57f74c1f40ad8ac391c7835e2deae932eecfedf32bb966"
+  },
+  {
+   "file": "vm-sysctl.html",
+   "url": "https://docs.kernel.org/admin-guide/sysctl/vm.html",
+   "bytes": 69396,
+   "sha256": "cec6ef187ad4bc2b5f0873ebbfbaa9b6cad52b0be39eb7d09bb1b410e82717e4"
+  },
+  {
+   "file": "mallopt.3.html",
+   "url": "https://man7.org/linux/man-pages/man3/mallopt.3.html",
+   "bytes": 30370,
+   "sha256": "53800e0b214c359caeae6c65c546604a8e9b890c2ff622f02099a1a6a7141369"
+  },
+  {
+   "file": "malloc.3.html",
+   "url": "https://man7.org/linux/man-pages/man3/malloc.3.html",
+   "bytes": 33517,
+   "sha256": "11c92b86424c4cad60818cb7cbf72984f60802778c25623facd892181a8cc8da"
+  }
+ ],
+ "derived": [
+  {
+   "file": "pthread_create.3.txt",
+   "sha256": "71cdd2a623a45da0c0941fb2019f513a03fcdae1520f0fbcc6c6e45331a6ff8f",
+   "bytes": 12659
+  },
+  {
+   "file": "fork.2.txt",
+   "sha256": "4540ce09e5409bdd8c027ed221b1f5caf7cb951cbca2b352ee50a4ab04a76fd2",
+   "bytes": 11760
+  },
+  {
+   "file": "setrlimit.2.txt",
+   "sha256": "21f9bfedf5baf0232875f2c2a6e1afb2fc5ddee482d587c829968ea888228ee5",
+   "bytes": 22392
+  },
+  {
+   "file": "proc_pid_limits.5.txt",
+   "sha256": "a534aff7683c03595bff662f4eddb391ddd467808faf49fbe2d84773edc56281",
+   "bytes": 2343
+  },
+  {
+   "file": "kernel-sysctl.txt",
+   "sha256": "fa9fbdfc85cfd2a2f79e9d4e8a051015b74d2379397c9088fcb0939306502583",
+   "bytes": 54477
+  },
+  {
+   "file": "vm-sysctl.txt",
+   "sha256": "9675bb1e953e8173402f2768303a4c76196bc5e147bfb78e24e395a80c39c8ba",
+   "bytes": 45595
+  },
+  {
+   "file": "mallopt.3.txt",
+   "sha256": "75ef991d9530367ccc0f0d79f12a960138a854e633b9a0df34601d08b9e3bd29",
+   "bytes": 16498
+  },
+  {
+   "file": "malloc.3.txt",
+   "sha256": "65d33b1899e8424d500c3ff74c379453ff47809f7117e1dcf581c9ab2eeb8ec4",
+   "bytes": 12185
+  },
+  {
+   "file": "glibc-2.41-arena.c.txt",
+   "sha256": "6c3b3b9b272d2fb7d6a3e625ecfc21722833a40b8d27bfd158dc202473e6d4fc",
+   "bytes": 28166
+  },
+  {
+   "file": "glibc-2.41-malloc.c.txt",
+   "sha256": "7d931418b6bdbd327611fa150489ca007b36d568d081f164c7c727098e3e6bcd",
+   "bytes": 199290
+  },
+  {
+   "file": "linux-6.12-fork.c.txt",
+   "sha256": "90342b5b1d7708052564b95a8855a19b3925fe0d1c3f018b472dc66045328433",
+   "bytes": 85947,
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/kernel/fork.c"
+  },
+  {
+   "file": "linux-6.12-ucount.c.txt",
+   "sha256": "79dd8980bc6a7aedefc949d94af3f4ac569c53955743faa8e78a4f0ea22c999e",
+   "bytes": 9374,
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/kernel/ucount.c"
+  }
+ ],
+ "archive": {
+  "file": "glibc-2.41.tar.xz",
+  "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.41.tar.xz",
+  "signature_url": "https://ftp.gnu.org/gnu/glibc/glibc-2.41.tar.xz.sig",
+  "bytes": 19344868,
+  "sha256": "a5a26b22f545d6b7d7b3dd828e11e428f24f4fac43c934fb071b6a7d0828e901",
+  "note": "upstream glibc 2.41 release tarball; malloc/arena.c and malloc/malloc.c are shipped as sources/glibc-2.41-*.c.txt"
+ }
+}

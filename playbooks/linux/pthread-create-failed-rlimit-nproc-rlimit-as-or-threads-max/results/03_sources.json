@@ -1,0 +1,323 @@
+{
+ "verified_at": "2026-12-21T13:09:28",
+ "total": 19,
+ "verified": 19,
+ "missing": [],
+ "quotes": [
+  {
+   "key": "pthread_eagain",
+   "page": "pthread_create(3), ERRORS",
+   "file": "pthread_create.3.txt",
+   "line_start": 59,
+   "line_end": 67,
+   "quote": "EAGAIN A system-imposed limit on the number of threads was encountered. There are a number of limits that may trigger this error: the RLIMIT_NPROC soft resource limit (set via setrlimit(2) ), which limits the number of processes and threads for a real user ID, was reached; the kernel's system-wide limit on the number of processes and threads, /proc/sys/kernel/threads-max , was reached (see proc(5) ); or the maximum number of PIDs, /proc/sys/kernel/pid_max , was reached (see proc(5) ).",
+   "sha256": "57a3b7123e29cb25d536ad25c21324a7d3d913bf0b40d5c16cb4c73be20185fd",
+   "verified": true
+  },
+  {
+   "key": "pthread_stack",
+   "page": "pthread_create(3), NOTES",
+   "file": "pthread_create.3.txt",
+   "line_start": 101,
+   "line_end": 109,
+   "quote": "Under the NPTL threading implementation, if the RLIMIT_STACK soft resource limit at the time the program started has any value other than \"unlimited\", then it determines the default stack size of new threads. Using pthread_attr_setstacksize(3) , the stack size attribute can be explicitly set in the attr argument used to create a thread, in order to obtain a stack size other than the default. If the RLIMIT_STACK resource limit is set to \"unlimited\", a per-architecture value is used for the stack size: 2 MB on most architectures; 4 MB on POWER and Sparc-64.",
+   "sha256": "e2c2df1f73bfd564ec6f8ee34da0b3f9451fb7e174976be7c2fd55e8571cc8e8",
+   "verified": true
+  },
+  {
+   "key": "fork_eagain",
+   "page": "fork(2), ERRORS",
+   "file": "fork.2.txt",
+   "line_start": 102,
+   "line_end": 114,
+   "quote": "EAGAIN A system-imposed limit on the number of threads was encountered. There are a number of limits that may trigger this error: • the RLIMIT_NPROC soft resource limit (set via setrlimit(2) ), which limits the number of processes and threads for a real user ID, was reached; • the kernel's system-wide limit on the number of processes and threads, /proc/sys/kernel/threads-max , was reached (see proc(5) ); • the maximum number of PIDs, /proc/sys/kernel/pid_max , was reached (see proc(5) ); or • the PID limit ( pids.max ) imposed by the cgroup \"process number\" (PIDs) controller was reached.",
+   "sha256": "617ce59f120321b4a1d0b4ae9bbcb874d7ea01282f912f849c02dbc119113228",
+   "verified": true
+  },
+  {
+   "key": "setrlimit_nproc",
+   "page": "setrlimit(2), RLIMIT_NPROC",
+   "file": "setrlimit.2.txt",
+   "line_start": 163,
+   "line_end": 171,
+   "quote": "This is a limit on the number of extant process (or, more precisely on Linux, threads) for the real user ID of the calling process. So long as the current number of processes belonging to this process's real user ID is greater than or equal to this limit, fork(2) fails with the error EAGAIN . The RLIMIT_NPROC limit is not enforced for processes that have either the CAP_SYS_ADMIN or the CAP_SYS_RESOURCE capability, or run with real user ID 0.",
+   "sha256": "b4214e9363762a7271b84df4101d11656ff4154ca99292260aabd070cbe95680",
+   "verified": true
+  },
+  {
+   "key": "proc_limits",
+   "page": "proc_pid_limits(5), DESCRIPTION",
+   "file": "proc_pid_limits.5.txt",
+   "line_start": 11,
+   "line_end": 16,
+   "quote": "This file displays the soft limit, hard limit, and units of measurement for each of the process's resource limits (see getrlimit(2) ). Up to and including Linux 2.6.35, this file is protected to allow reading only by the real UID of the process. Since Linux 2.6.36, this file is readable by all users on the system.",
+   "sha256": "f77a03c2b3f84fa098dd8e3f72314d81cd3b8040b1b8a2389087b2540435273e",
+   "verified": true
+  },
+  {
+   "key": "threads_max",
+   "page": "kernel.rst, threads-max",
+   "file": "kernel-sysctl.txt",
+   "line_start": 1256,
+   "line_end": 1263,
+   "quote": "This value controls the maximum number of threads that can be created using fork() . During initialization the kernel sets this value such that even if the maximum number of threads is created, the thread structures occupy only a part (1/8th) of the available RAM pages. The minimum value that can be written to threads-max is 1. The maximum value that can be written to threads-max is given by the constant FUTEX_TID_MASK (0x3fffffff).",
+   "sha256": "f934970d3d43b2fa4524b294ac47cef99f99123639daf4a6226e5d6cfcf5d653",
+   "verified": true
+  },
+  {
+   "key": "linux_fork_nproc",
+   "page": "Linux 6.12 source, kernel/fork.c, RLIMIT_NPROC check",
+   "file": "linux-6.12-fork.c.txt",
+   "line_start": 2242,
+   "line_end": 2247,
+   "quote": "retval = -EAGAIN; if (is_rlimit_overlimit(task_ucounts(p), UCOUNT_RLIMIT_NPROC, rlimit(RLIMIT_NPROC))) { if (p->real_cred->user != INIT_USER && !capable(CAP_SYS_RESOURCE) && !capable(CAP_SYS_ADMIN)) goto bad_fork_cleanup_count; }",
+   "sha256": "a389421d3af2914650b73dd33725a3e0b5ab042b83a2ec7e49ef302c8ca0adce",
+   "verified": true
+  },
+  {
+   "key": "linux_ucounts_check",
+   "page": "Linux 6.12 source, kernel/ucount.c, is_rlimit_overlimit",
+   "file": "linux-6.12-ucount.c.txt",
+   "line_start": 343,
+   "line_end": 356,
+   "quote": "bool is_rlimit_overlimit(struct ucounts *ucounts, enum rlimit_type type, unsigned long rlimit) { struct ucounts *iter; long max = rlimit; if (rlimit > LONG_MAX) max = LONG_MAX; for (iter = ucounts; iter; iter = iter->ns->ucounts) { long val = get_rlimit_value(iter, type); if (val < 0 || val > max) return true; max = get_userns_rlimit_max(iter->ns, type); } return false; }",
+   "sha256": "b31bd1128a1a62a43c22f94d0228662f969672374ad902bf7482902728f2f92f",
+   "verified": true
+  },
+  {
+   "key": "pid_max",
+   "page": "kernel.rst, pid_max",
+   "file": "kernel-sysctl.txt",
+   "line_start": 901,
+   "line_end": 903,
+   "quote": "PID allocation wrap value. When the kernel’s next PID value reaches this value, it wraps back to a minimum PID value. PIDs of value pid_max or larger are not allocated.",
+   "sha256": "1c1f5474a0406862e7f1789e793ed7e7d49bfdde1cdac09875c394ee54e88730",
+   "verified": true
+  },
+  {
+   "key": "max_map_count",
+   "page": "vm.rst, max_map_count",
+   "file": "vm-sysctl.txt",
+   "line_start": 379,
+   "line_end": 386,
+   "quote": "This file contains the maximum number of memory map areas a process may have. Memory map areas are used as a side-effect of calling malloc, directly by mmap, mprotect, and madvise, and also when loading shared libraries. While most applications need less than a thousand maps, certain programs, particularly malloc debuggers, may consume lots of them, e.g., up to one or two maps per allocation. The default value is 65530.",
+   "sha256": "c49dc446b5029368caebe95f36de8cf0dbb2f3e3d82d29210e9b9ad182005141",
+   "verified": true
+  },
+  {
+   "key": "malloc_arenas",
+   "page": "malloc(3), DESCRIPTION",
+   "file": "malloc.3.txt",
+   "line_start": 204,
+   "line_end": 213,
+   "quote": "To avoid corruption in multithreaded applications, mutexes are used internally to protect the memory-management data structures employed by these functions. In a multithreaded application in which threads simultaneously allocate and free memory, there could be contention for these mutexes. To scalably handle memory allocation in multithreaded applications, glibc creates additional memory allocation arenas if mutex contention is detected. Each arena is a large region of memory that is internally allocated by the system (using brk(2) or mmap(2)), and managed with its own mutexes.",
+   "sha256": "688be98a8be6a2c52207d4a2a8be6f905941a8f8bfa31c74a0557b17f34306fc",
+   "verified": true
+  },
+  {
+   "key": "mallopt_arena_max",
+   "page": "mallopt(3), M_ARENA_MAX",
+   "file": "mallopt.3.txt",
+   "line_start": 21,
+   "line_end": 23,
+   "quote": "M_ARENA_MAX If this parameter has a nonzero value, it defines a hard limit on the maximum number of arenas that can be created.",
+   "sha256": "fdf97f81ccadbbde418858a42fee66a6b833a24814e77e4dd603fa46577cb0aa",
+   "verified": true
+  },
+  {
+   "key": "mallopt_arena_test",
+   "page": "mallopt(3), M_ARENA_TEST",
+   "file": "mallopt.3.txt",
+   "line_start": 49,
+   "line_end": 62,
+   "quote": "M_ARENA_TEST This parameter specifies a value, in number of arenas created, at which point the system configuration will be examined to determine a hard limit on the number of created arenas. (See M_ARENA_MAX for the definition of an arena.) The computation of the arena hard limit is implementation-defined and is usually calculated as a multiple of the number of available CPUs. Once the hard limit is computed, the result is final and constrains the total number of arenas. The default value for the M_ARENA_TEST parameter is 2 on systems where sizeof(long) is 4; otherwise the default value is 8.",
+   "sha256": "cac95d67434ca864830ff3414d45c7ca257c430b9d38bafb4eadd8078636dbb8",
+   "verified": true
+  },
+  {
+   "key": "mallopt_arena_env",
+   "page": "mallopt(3), ENVIRONMENT",
+   "file": "mallopt.3.txt",
+   "line_start": 264,
+   "line_end": 268,
+   "quote": "MALLOC_ARENA_MAX Controls the same parameter as mallopt() M_ARENA_MAX. MALLOC_ARENA_TEST Controls the same parameter as mallopt() M_ARENA_TEST.",
+   "sha256": "823735824d0d1a1de840732443a60ff2fb4056a35eef10d2d2dc4a947024ce73",
+   "verified": true
+  },
+  {
+   "key": "glibc_narenas_macro",
+   "page": "glibc 2.41 source, malloc/malloc.c, NARENAS_FROM_NCORES",
+   "file": "glibc-2.41-malloc.c.txt",
+   "line_start": 1923,
+   "line_end": 1924,
+   "quote": "#define NARENAS_FROM_NCORES(n) ((n) * (sizeof (long) == 4 ? 2 : 8)) .arena_test = NARENAS_FROM_NCORES (1)",
+   "sha256": "73cab49fd413bcc474320d8a9291e5b28e34db26f22605393629a6a7d7ed333d",
+   "verified": true
+  },
+  {
+   "key": "glibc_heap_max",
+   "page": "glibc 2.41 source, malloc/arena.c, HEAP_MAX_SIZE",
+   "file": "glibc-2.41-arena.c.txt",
+   "line_start": 28,
+   "line_end": 41,
+   "quote": "#ifndef HEAP_MAX_SIZE # ifdef DEFAULT_MMAP_THRESHOLD_MAX # define HEAP_MAX_SIZE (2 * DEFAULT_MMAP_THRESHOLD_MAX) # else # define HEAP_MAX_SIZE (1024 * 1024) /* must be a power of two */ # endif #endif /* HEAP_MIN_SIZE and HEAP_MAX_SIZE limit the size of mmap()ed heaps that are dynamically created for multi-threaded programs. The maximum size must be a power of two, for fast determination of which heap belongs to a chunk. It should be much larger than the mmap threshold, so that requests with a size just below that threshold can be fulfilled without creating too many heaps. */",
+   "sha256": "af397617297c4ba97ad8ef3b2a79d6c946043eaeca3fbf2648646b941096aba7",
+   "verified": true
+  },
+  {
+   "key": "glibc_threshold_max",
+   "page": "glibc 2.41 source, malloc/malloc.c, DEFAULT_MMAP_THRESHOLD_MAX",
+   "file": "glibc-2.41-malloc.c.txt",
+   "line_start": 949,
+   "line_end": 959,
+   "quote": "#ifndef DEFAULT_MMAP_THRESHOLD_MAX /* For 32-bit platforms we cannot increase the maximum mmap threshold much because it is also the minimum value for the maximum heap size and its alignment. Going above 512k (i.e., 1M for new heaps) wastes too much address space. */ # if __WORDSIZE == 32 # define DEFAULT_MMAP_THRESHOLD_MAX (512 * 1024) # else # define DEFAULT_MMAP_THRESHOLD_MAX (4 * 1024 * 1024 * sizeof(long)) # endif #endif",
+   "sha256": "3cad69df362a8a1dcfcfc147a746428ae9b99794e4eccb241ccb1bf35c774434",
+   "verified": true
+  },
+  {
+   "key": "glibc_arena_limit",
+   "page": "glibc 2.41 source, malloc/arena.c, arena_get2 limit",
+   "file": "glibc-2.41-arena.c.txt",
+   "line_start": 830,
+   "line_end": 841,
+   "quote": "if (mp_.arena_max != 0) narenas_limit = mp_.arena_max; else if (narenas > mp_.arena_test) { int n = __get_nprocs (); if (n >= 1) narenas_limit = NARENAS_FROM_NCORES (n); else /* We have no information about the system. Assume two cores. */ narenas_limit = NARENAS_FROM_NCORES (2);",
+   "sha256": "28bd9e753cf763e4cf184d713d678fed0cb7593f5f3194ebb2a739793eee8b1f",
+   "verified": true
+  },
+  {
+   "key": "glibc_arena_fallback",
+   "page": "glibc 2.41 source, malloc/arena.c, arena_get2 fallback",
+   "file": "glibc-2.41-arena.c.txt",
+   "line_start": 853,
+   "line_end": 862,
+   "quote": "if (__glibc_unlikely (n <= narenas_limit - 1)) { if (catomic_compare_and_exchange_bool_acq (&narenas, n + 1, n)) goto repeat; a = _int_new_arena (size); if (__glibc_unlikely (a == NULL)) catomic_decrement (&narenas); } else a = reused_arena (avoid_arena);",
+   "sha256": "e22f6fe6036dfb70559566d0cbe9236372bc9f7a741b8d928232b1f1e778f240",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "fetched_at": "2026-12-21",
+  "files": [
+   {
+    "file": "pthread_create.3.html",
+    "url": "https://man7.org/linux/man-pages/man3/pthread_create.3.html",
+    "bytes": 24602,
+    "sha256": "c10e23b1cd0c1e610fcc9eb9ce9a986d62e14bb0d388edf1d5218c7ddcb4dd15"
+   },
+   {
+    "file": "fork.2.html",
+    "url": "https://man7.org/linux/man-pages/man2/fork.2.html",
+    "bytes": 28431,
+    "sha256": "a83aa506382cc581dec267882590298ffaf20a4c99288fd045cdf76ad84db233"
+   },
+   {
+    "file": "setrlimit.2.html",
+    "url": "https://man7.org/linux/man-pages/man2/setrlimit.2.html",
+    "bytes": 40703,
+    "sha256": "dda67ca38fd25c471e27fbfff20e5790de4a5c1a057f19ebbc94a239a5ae8d75"
+   },
+   {
+    "file": "proc_pid_limits.5.html",
+    "url": "https://man7.org/linux/man-pages/man5/proc_pid_limits.5.html",
+    "bytes": 6985,
+    "sha256": "3a9c7b0606c0616e16bb377342a45cbd844e1da16e9c81ab42332c85a174c0b1"
+   },
+   {
+    "file": "kernel-sysctl.html",
+    "url": "https://docs.kernel.org/admin-guide/sysctl/kernel.html",
+    "bytes": 130160,
+    "sha256": "3f93c5085612d4291a57f74c1f40ad8ac391c7835e2deae932eecfedf32bb966"
+   },
+   {
+    "file": "vm-sysctl.html",
+    "url": "https://docs.kernel.org/admin-guide/sysctl/vm.html",
+    "bytes": 69396,
+    "sha256": "cec6ef187ad4bc2b5f0873ebbfbaa9b6cad52b0be39eb7d09bb1b410e82717e4"
+   },
+   {
+    "file": "mallopt.3.html",
+    "url": "https://man7.org/linux/man-pages/man3/mallopt.3.html",
+    "bytes": 30370,
+    "sha256": "53800e0b214c359caeae6c65c546604a8e9b890c2ff622f02099a1a6a7141369"
+   },
+   {
+    "file": "malloc.3.html",
+    "url": "https://man7.org/linux/man-pages/man3/malloc.3.html",
+    "bytes": 33517,
+    "sha256": "11c92b86424c4cad60818cb7cbf72984f60802778c25623facd892181a8cc8da"
+   }
+  ],
+  "derived": [
+   {
+    "file": "pthread_create.3.txt",
+    "sha256": "71cdd2a623a45da0c0941fb2019f513a03fcdae1520f0fbcc6c6e45331a6ff8f",
+    "bytes": 12659
+   },
+   {
+    "file": "fork.2.txt",
+    "sha256": "4540ce09e5409bdd8c027ed221b1f5caf7cb951cbca2b352ee50a4ab04a76fd2",
+    "bytes": 11760
+   },
+   {
+    "file": "setrlimit.2.txt",
+    "sha256": "21f9bfedf5baf0232875f2c2a6e1afb2fc5ddee482d587c829968ea888228ee5",
+    "bytes": 22392
+   },
+   {
+    "file": "proc_pid_limits.5.txt",
+    "sha256": "a534aff7683c03595bff662f4eddb391ddd467808faf49fbe2d84773edc56281",
+    "bytes": 2343
+   },
+   {
+    "file": "kernel-sysctl.txt",
+    "sha256": "fa9fbdfc85cfd2a2f79e9d4e8a051015b74d2379397c9088fcb0939306502583",
+    "bytes": 54477
+   },
+   {
+    "file": "vm-sysctl.txt",
+    "sha256": "9675bb1e953e8173402f2768303a4c76196bc5e147bfb78e24e395a80c39c8ba",
+    "bytes": 45595
+   },
+   {
+    "file": "mallopt.3.txt",
+    "sha256": "75ef991d9530367ccc0f0d79f12a960138a854e633b9a0df34601d08b9e3bd29",
+    "bytes": 16498
+   },
+   {
+    "file": "malloc.3.txt",
+    "sha256": "65d33b1899e8424d500c3ff74c379453ff47809f7117e1dcf581c9ab2eeb8ec4",
+    "bytes": 12185
+   },
+   {
+    "file": "glibc-2.41-arena.c.txt",
+    "sha256": "6c3b3b9b272d2fb7d6a3e625ecfc21722833a40b8d27bfd158dc202473e6d4fc",
+    "bytes": 28166
+   },
+   {
+    "file": "glibc-2.41-malloc.c.txt",
+    "sha256": "7d931418b6bdbd327611fa150489ca007b36d568d081f164c7c727098e3e6bcd",
+    "bytes": 199290
+   },
+   {
+    "file": "linux-6.12-fork.c.txt",
+    "sha256": "90342b5b1d7708052564b95a8855a19b3925fe0d1c3f018b472dc66045328433",
+    "bytes": 85947,
+    "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/kernel/fork.c"
+   },
+   {
+    "file": "linux-6.12-ucount.c.txt",
+    "sha256": "79dd8980bc6a7aedefc949d94af3f4ac569c53955743faa8e78a4f0ea22c999e",
+    "bytes": 9374,
+    "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/kernel/ucount.c"
+   }
+  ],
+  "archive": {
+   "file": "glibc-2.41.tar.xz",
+   "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.41.tar.xz",
+   "signature_url": "https://ftp.gnu.org/gnu/glibc/glibc-2.41.tar.xz.sig",
+   "bytes": 19344868,
+   "sha256": "a5a26b22f545d6b7d7b3dd828e11e428f24f4fac43c934fb071b6a7d0828e901",
+   "note": "upstream glibc 2.41 release tarball; malloc/arena.c and malloc/malloc.c are shipped as sources/glibc-2.41-*.c.txt"
+  }
+ }
+}

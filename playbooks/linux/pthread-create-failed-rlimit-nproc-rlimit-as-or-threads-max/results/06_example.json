@@ -1,0 +1,6 @@
+{
+ "command": "python3 example_plan.py (PYTHONPATH=sandbox)",
+ "returncode": 0,
+ "stdout": "owned threads: 3\nthreads-max: 31382 threads now: 3\nper thread, 8 MB stack, no arena: 8212 KiB\nheadroom: nproc 253 as None threads-max 31379\nbinding: nproc headroom: 253\n",
+ "stderr": ""
+}

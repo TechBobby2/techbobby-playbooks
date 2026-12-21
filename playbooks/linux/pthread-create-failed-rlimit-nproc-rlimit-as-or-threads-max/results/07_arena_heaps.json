@@ -1,0 +1,175 @@
+{
+ "generated_at": "2026-12-21T12:17:06",
+ "summary": {
+  "runs": 14,
+  "cell": "as_arena_default_128m_8m",
+  "by_created": {
+   "13": 13,
+   "5": 1
+  },
+  "with_heap": 1,
+  "without_heap": 13,
+  "with_heap_created": [
+   5
+  ],
+  "without_heap_created": [
+   13
+  ],
+  "heap_runs": [
+   {
+    "created": 5,
+    "heaps": 1,
+    "delta_kb": 106644
+   }
+  ],
+  "no_heap_delta_kb": [
+   106916
+  ],
+  "heap_delta_kb": [
+   106644
+  ],
+  "stable": false
+ },
+ "runs": [
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 5,
+   "arena_heaps_after": 1,
+   "arena_heap_kb_after": 65404,
+   "delta_kb": 106644,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 123940,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  },
+  {
+   "created": 13,
+   "arena_heaps_after": 0,
+   "arena_heap_kb_after": 0,
+   "delta_kb": 106916,
+   "vmsize_kb_before": 17296,
+   "vmsize_kb_after": 124212,
+   "error_message": "can't start new thread",
+   "uid_threads_before": 3
+  }
+ ]
+}

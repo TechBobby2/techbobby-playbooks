@@ -1,0 +1,107 @@
+{
+ "extra_runs": 30,
+ "cells": {
+  "nproc_default": {
+   "extra": {
+    "runs": 30,
+    "created": {
+     "median": 253.0,
+     "min": 253,
+     "max": 253
+    },
+    "stable": true,
+    "duration_ms": {
+     "median": 17.359754000040084
+    }
+   },
+   "base_created": 253,
+   "max_created_delta": 0
+  },
+  "nproc_32": {
+   "extra": {
+    "runs": 30,
+    "created": {
+     "median": 29.0,
+     "min": 29,
+     "max": 29
+    },
+    "stable": true,
+    "duration_ms": {
+     "median": 3.338585000051353
+    }
+   },
+   "base_created": 29,
+   "max_created_delta": 0
+  },
+  "as_128m_stack_8m": {
+   "extra": {
+    "runs": 30,
+    "created": {
+     "median": 13.0,
+     "min": 13,
+     "max": 13
+    },
+    "stable": true,
+    "duration_ms": {
+     "median": 1.1860600000090926
+    }
+   },
+   "base_created": 13,
+   "max_created_delta": 0
+  },
+  "as_128m_stack_1m": {
+   "extra": {
+    "runs": 30,
+    "created": {
+     "median": 108.0,
+     "min": 108,
+     "max": 108
+    },
+    "stable": true,
+    "duration_ms": {
+     "median": 7.634264499984056
+    }
+   },
+   "base_created": 108,
+   "max_created_delta": 0
+  },
+  "path_fork": {
+   "extra": {
+    "runs": 30,
+    "created": {
+     "median": 29.0,
+     "min": 29,
+     "max": 29
+    },
+    "stable": true,
+    "duration_ms": {
+     "median": 0.2
+    }
+   },
+   "base_created": 29,
+   "max_created_delta": 0
+  },
+  "path_pthread_ctypes": {
+   "extra": {
+    "runs": 30,
+    "created": {
+     "median": 29.0,
+     "min": 29,
+     "max": 29
+    },
+    "stable": true,
+    "duration_ms": {
+     "median": 1.9
+    }
+   },
+   "base_created": 29,
+   "max_created_delta": 0
+  }
+ },
+ "summary": {
+  "cells": 6,
+  "total": 180,
+  "stable": 6,
+  "max_created_delta": 0
+ }
+}

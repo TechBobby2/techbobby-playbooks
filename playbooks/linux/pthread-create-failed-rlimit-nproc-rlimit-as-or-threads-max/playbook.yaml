@@ -1,0 +1,12 @@
+slug: pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max
+category: linux
+article_url: https://techbobby.com/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/
+date: 2026-12-21
+python: "3.12"
+tests_count: 43
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
