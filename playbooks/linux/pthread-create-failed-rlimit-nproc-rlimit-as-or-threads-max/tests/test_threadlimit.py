@@ -102,6 +102,43 @@ def test_plan_takes_its_stack_default_from_the_snapshot():
     assert explicit["per_thread_bytes"] == 1044 * 1024
 
 
+def test_plan_says_its_stack_bytes_is_an_override():
+    """plan()'s None takes the snapshot's RLIMIT_STACK; thread_cost_bytes(None) is unlimited."""
+    doc = threadlimit.plan.__doc__ or ""
+    assert "use the RLIMIT_STACK soft" in doc and "snapshot read" in doc
+    assert "unlimited" in doc and "thread_cost_bytes" in doc
+
+
+def test_example_plan_label_names_the_stack_it_prices():
+    import os
+    import resource
+    import subprocess
+    import sys
+
+    root = pathlib.Path(__file__).resolve().parent.parent
+    script = root / "probes" / "example_plan.py"
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(root / "sandbox")
+
+    def label_with(soft_limit):
+        code = ("import resource, runpy, sys\n"
+                f"resource.setrlimit(resource.RLIMIT_STACK, ({soft_limit!r}, "
+                "resource.RLIM_INFINITY))\n"
+                f"sys.argv = [{str(script)!r}]\n"
+                f"runpy.run_path({str(script)!r}, run_name='__main__')\n")
+        done = subprocess.run([sys.executable, "-c", code], env=env,
+                              capture_output=True, text=True, timeout=60)
+        assert done.returncode == 0, done.stderr[-300:]
+        return [line for line in done.stdout.splitlines() if line.startswith("per thread,")][0]
+
+    unlimited_cost = threadlimit.thread_cost_bytes(None) // 1024
+    assert label_with(resource.RLIM_INFINITY) == (
+        f"per thread, unlimited stack, no arena: {unlimited_cost} KiB")
+    one_mb_cost = threadlimit.thread_cost_bytes(1024 * 1024) // 1024
+    assert label_with(1024 * 1024) == (
+        f"per thread, 1 MB stack, no arena: {one_mb_cost} KiB")
+
+
 def test_budget_names_nproc_as_the_binding_limit():
     out = threadlimit.budget(nproc=256, owned=3, as_bytes=None, vmsize_bytes=17_000_000)
     assert out["nproc"] == 253

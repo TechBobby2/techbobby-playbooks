@@ -207,6 +207,12 @@ def test_controls():
     assert C["control_stack_zero"]["runs"][0]["stack_after"] == 0
 
 
+def test_example_record_prints_the_stack_it_priced():
+    example = json.loads((RESULTS / "06_example.json").read_text(encoding="utf-8"))
+    stack_mb = HOST["limits"]["RLIMIT_STACK"]["soft"] // (1024 * 1024)
+    assert f"per thread, {stack_mb} MB stack, no arena: 8212 KiB" in example["stdout"]
+
+
 def test_stability_probe_reran_six_cells():
     assert STABILITY["summary"]["cells"] == 6
     assert STABILITY["summary"]["total"] == 180

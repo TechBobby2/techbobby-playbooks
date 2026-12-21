@@ -4,7 +4,7 @@ A harness that fills a thread quota to refusal in 40 cells on Linux 6.12.123-gue
 glibc 2.41 and CPython 3.12.16, seven fresh worker processes per cell (280 runs) plus 180
 stability runs and 14 arena-heap repeats, a `threadlimit` module that reads
 `/proc/self/limits`, `/proc/self/status` and the per-UID thread count and names the binding
-limit, and 43 pytest checks that hold the recorded results still.
+limit, and 46 pytest checks that hold the recorded results still.
 
 ## Short answer
 
@@ -94,9 +94,9 @@ uncapped cell (13 runs without an arena heap at 13 threads, one run with a heap 
 
     python3 -m pytest tests -q
 
-    43 passed in 0.31s
+    46 passed in 0.48s
 
-The 43 checks are 35 replay tests (the module, every recorded cell, the bash timings, the
+The 46 checks are 38 replay tests (the module, every recorded cell, the bash timings, the
 source quotations and the stability record) and 8 live cells. Only `pytest` is needed; the
 live cells start fresh worker processes as the current user and lower only their own limits,
 with no network and no root.
@@ -129,10 +129,15 @@ names the binding limit:
     binding: nproc headroom: 253
 
 That is the recorded output, taken in a shell that also held the runner and the script; your
-count includes whatever else your uid runs. `thread_cost_bytes(stack, arena)` is the stack
-plus 20 KiB, plus the 64 MiB arena when one is in play; a `None` stack means RLIMIT_STACK is
-unlimited and costs the documented 2 MiB default (4 MiB on POWER and Sparc-64), and `plan()`
-passes the stack limit its snapshot read. `classify(exc)` names the layer from an exception:
+count includes whatever else your uid runs, and the stack label on the third line is computed
+from this host's RLIMIT_STACK (8 MB here; a host that leaves it unlimited prints "unlimited").
+`thread_cost_bytes(stack, arena)` is the stack plus 20 KiB, plus the 64 MiB arena when one is
+in play; a `None` stack means RLIMIT_STACK is unlimited and costs the documented 2 MiB default
+(4 MiB on POWER and Sparc-64). `plan(snap, stack_bytes=None)` reads the same name differently:
+there `None` is an override that takes the RLIMIT_STACK soft limit the snapshot read, and only
+an unlimited snapshot value reaches `thread_cost_bytes()` as `None`. If the program sets its
+thread stack with `threading.stack_size()`, that size — not RLIMIT_STACK — is what each new
+thread costs, so pass it as `stack_bytes`. `classify(exc)` names the layer from an exception:
 
     $ PYTHONPATH=sandbox python3 -c "import threadlimit
     print(threadlimit.classify(RuntimeError(\"can't start new thread\")))"

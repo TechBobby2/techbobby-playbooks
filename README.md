@@ -119,8 +119,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [Redis OOM](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) | 108 | 8 | 116 |
 | [TLS alert 40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) | 94 | 6 | 100 |
 | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | 43 | 8 | 51 |
-| [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | 35 | 8 | 43 |
-| **Total** | **712** | **83** | **795** |
+| [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | 38 | 8 | 46 |
+| **Total** | **715** | **83** | **798** |
 
 What the live tests start:
 

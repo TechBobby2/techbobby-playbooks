@@ -3,7 +3,7 @@ category: linux
 article_url: https://techbobby.com/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/
 date: 2026-12-21
 python: "3.12"
-tests_count: 43
+tests_count: 46
 status: verified
 measured_on:
   python: 3.12.16

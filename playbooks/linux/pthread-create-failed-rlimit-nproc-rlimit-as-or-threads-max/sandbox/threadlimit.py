@@ -250,10 +250,13 @@ def plan(snap: dict, stack_bytes: int | None = None, arena: bool = False,
          threads_total: int | None = None) -> dict:
     """budget() fed from snapshot()'s fields.
 
-    stack_bytes defaults to the RLIMIT_STACK soft limit the snapshot read; an unlimited
-    limit is None there, which thread_cost_bytes() prices at the documented 2 MiB.
+    stack_bytes is an override here, not a cost: None means "use the RLIMIT_STACK soft
+    limit the snapshot read", unlike thread_cost_bytes(), where None means the limit is
+    unlimited and the cost takes the documented 2 MiB default. Pass a byte count when
+    the program sets its own stack, for example with threading.stack_size().
     """
     limits = snap["limits"]
+    # None here = take the snapshot's RLIMIT_STACK; thread_cost_bytes(None) = unlimited.
     if stack_bytes is None and "stack" in limits:
         stack_bytes = limits["stack"].soft
     return budget(
