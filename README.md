@@ -1,15 +1,16 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 12/12 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 13/13 playbooks)
 
-Twelve reproductions of operational errors. Each playbook has a probe that records its
+Thirteen reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
-- Measured on one Linux VM (kernel 6.12.118; host build string `6.12.118-guest-1.2`; 4 vCPUs;
-  loopback sockets where a playbook uses them, fresh child interpreters for the asyncio task
-  exception playbook); no proxies, load balancers, or real networks are in these numbers, and
-  nothing here is a benchmark.
+- Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
+  for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit playbook; loopback
+  sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
+  and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
+  and nothing here is a benchmark.
 - The nginx playbook is a Python model of the nginx 1.27.3 decision table; no nginx binary was
   measured.
 - Most tests replay recorded JSON and tables, so a new library release stays invisible until its
@@ -23,7 +24,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twelve playbooks.
+runs all thirteen playbooks.
 
 ## What a measurement looks like
 
@@ -45,8 +46,8 @@ ten distinct exception classes: a handler that switches on one class catches one
 
 Each playbook README has the full short answer, the measurement table it came from, and the module
 call that reproduces it. Figures are five runs per cell unless noted (the asyncio task exception
-playbook uses 35, the curl exit code playbook 7), rounded here; the READMEs keep the recorded
-precision.
+playbook uses 35, the curl exit code playbook and the thread limit playbook 7), rounded here;
+the READMEs keep the recorded precision.
 
 | You see | Playbook | One-line answer |
 |---|---|---|
@@ -62,6 +63,7 @@ precision.
 | `Task exception was never retrieved`, `_GatheringFuture exception was never retrieved`, or a warning silenced after `task.cancel()` | [asyncio task exception](playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/) | The warning fires when the last reference to a failed task is dropped. Read the outcome once (`await`, `task.exception()`, or a done callback) or keep the task in a `TaskKeeper`. |
 | nginx logs `499`, `408`, or `400` with `$body_bytes_sent` 0 (Python model, not nginx binary) | [nginx 499 vs 408](playbooks/http/nginx-499-vs-408-which-side-ended-the-connection/) | `499` is a client that left after a complete request and before any response byte, `408` a between-reads timer, `400` a head or body that never finished. Read `rt` and `urt` together. |
 | curl exit `7`, `35`, `52`, `56` (or `18`, `60`, `58`), `Empty reply from server` | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | The exit code names the layer that stopped: `7` connect, `35` TLS handshake, `52` empty reply, `56` receive error, `18` short body. Retry only transient codes (`7`, `18`, `28`, `35`, `52`, `56`). |
+| `RuntimeError: can't start new thread`, `BlockingIOError: [Errno 11]`, `pthread_create failed`, `java.lang.OutOfMemoryError: unable to create native thread` | [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | One errno 11 names no limit: RLIMIT_NPROC counts threads per real UID (253 at 256), RLIMIT_AS counts each thread's stack (13 at a 128 MB cap with an 8 MB stack, 108 at 1 MB), and threads-max, pid_max and cgroup pids.max were not reached. Count the uid's threads before raising a limit. |
 
 ## Recorded with
 
@@ -73,7 +75,8 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 |---|---|---|
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
-| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all |
+| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation |
 | urllib3 | 2.8.0 | HTTP truncation |
@@ -116,7 +119,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [Redis OOM](playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/) | 108 | 8 | 116 |
 | [TLS alert 40](playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/) | 94 | 6 | 100 |
 | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | 43 | 8 | 51 |
-| **Total** | **677** | **75** | **752** |
+| [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | 35 | 8 | 43 |
+| **Total** | **712** | **83** | **795** |
 
 What the live tests start:
 
@@ -135,15 +139,18 @@ What the live tests start:
   test certificates in `certs/`.
 - curl exit codes: 8 tests run the installed curl 8.14.1 against loopback servers for the eight
   headline endings and check the exit code in every run.
+- Thread limits: 8 tests re-run six recorded cells in fresh worker processes that lower their own
+  RLIMIT_NPROC, RLIMIT_AS or thread stack size (no root, no network).
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 12 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 13 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
-curl exit codes, Linux exits, asyncio task exception, UnicodeDecodeError, Gunicorn timeout, Redis
-OOM and TLS alert 40) on Python 3.12. A new playbook with a `tests/` folder joins the matrix
-without editing the workflow. The same 12 run locally via `./run_all.sh`:
+curl exit codes, Linux exits, pthread_create thread limits, asyncio task exception,
+UnicodeDecodeError, Gunicorn timeout, Redis OOM and TLS alert 40) on Python 3.12. A new playbook
+with a `tests/` folder joins the matrix without editing the workflow. The same 13 run locally via
+`./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 12 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 13 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -164,11 +171,13 @@ playbook pins `asyncpg==0.32.0`, `pgserver==0.1.4` and `pytest==8.3.4`. The asyn
 exception playbook needs only pytest and runs on the standard library. The curl exit code
 playbook needs only pytest, the installed `curl` (8.14.1 for the recorded codes) and `openssl`
 for its live loopback cells; its test-only certificates are in `probes/certs/` (generated by
-`probes/curlcase.py`'s `ensure_cert()`, never used in production).
+`probes/curlcase.py`'s `ensure_cert()`, never used in production). The thread limit playbook
+needs only pytest: its tests replay the recorded cells and quotations and re-run six light cells
+in fresh worker processes as the current user, lowering only their own limits.
 
 ## Layout
 
-    run_all.sh          run all 12 playbooks
+    run_all.sh          run all 13 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you

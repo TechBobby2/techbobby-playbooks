@@ -33,6 +33,13 @@ represented there are:
 - OpenSSL documentation: Apache-2.0; the nginx SSL documentation page: BSD-2-Clause.
 - curl documentation, manual and source files (`playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/sources/`):
   the curl license; OpenSSL 3.5.10 source files in the same directory: Apache-2.0.
+- Linux man-pages 6.20 (`pthread_create(3)`, `fork(2)`, `setrlimit(2)`, `proc_pid_limits(5)`,
+  `malloc(3)`, `mallopt(3)`) and kernel documentation (`sysctl/kernel.rst`, `sysctl/vm.rst`)
+  under `playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/sources/`:
+  the man-pages project's license and the Linux kernel documentation license (GPL-2.0).
+- glibc 2.41 source extracts (`malloc.c`, `arena.c`): LGPL-2.1-or-later (the upstream glibc
+  2.41 release tarball); Linux 6.12 kernel source extracts (`kernel/fork.c`, `kernel/ucount.c`)
+  in the same directory: GPL-2.0.
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
