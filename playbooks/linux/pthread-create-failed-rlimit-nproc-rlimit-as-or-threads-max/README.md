@@ -156,11 +156,13 @@ passes the stack limit its snapshot read. `classify(exc)` names the layer from a
 - **One cell is not stable.** `as_arena_default_128m_8m` gave 13 threads in six runs and 5 in
   one, because the 64 MiB arena retry succeeds only on an aligned address; the 14 repeats in
   `results/07_arena_heaps.json` split the same way.
-- **The live checks follow this host's base VmSize.** The address-space cells stop at the
-  division of the cap by the per-thread cost, starting from the process's VmSize before the
-  cell; the live tests therefore compare against that division from the base the run measured,
-  with one thread either side for the 1 MB stack cell. The per-UID live cell compares against
-  `limit − owned` for the same reason.
+- **The live checks follow this host's limits.** The address-space cells stop at the division
+  of the cap by the per-thread cost, starting from the process's VmSize before the cell and the
+  thread stack RLIMIT_STACK gives at program start (8 MB on the recorded host; a runner with a
+  16 MB limit fits 6 threads where this host fits 13). The live tests therefore price a thread
+  from the host's stack limit and compare against the division from the base the run measured,
+  with one thread either side for the 1 MB stack cell and for an unlimited stack limit. The
+  per-UID live cell compares against `limit − owned` for the same reason.
 - **Durations belong to this host.** The bash gaps are the median of five runs here; the tests
   and counts are the portable part.
 
