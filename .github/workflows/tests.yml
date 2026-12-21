@@ -9,22 +9,42 @@ permissions:
   contents: read
 
 jobs:
+  discover:
+    name: discover playbooks
+    runs-on: ubuntu-latest
+    outputs:
+      playbooks: ${{ steps.discover.outputs.playbooks }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find every playbook with a tests/ directory
+        id: discover
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          found=()
+          for tests in playbooks/*/*/tests; do
+            if [ -d "$tests" ]; then
+              found+=("${tests%/tests}")
+            fi
+          done
+          if [ "${#found[@]}" -eq 0 ]; then
+            echo "::error::no playbook with a tests/ directory was found under playbooks/*/*/"
+            exit 1
+          fi
+          playbooks=$(printf '%s\n' "${found[@]}" | python3 -c 'import json, sys; print(json.dumps([line.strip() for line in sys.stdin if line.strip()]))')
+          echo "playbooks=$playbooks" >> "$GITHUB_OUTPUT"
+          echo "Discovered ${#found[@]} playbooks:"
+          printf '  %s\n' "${found[@]}"
+
   pytest:
     name: ${{ matrix.playbook }}
+    needs: discover
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        playbook:
-          - playbooks/http/nginx-499-vs-408-which-side-ended-the-connection
-          - playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body
-          - playbooks/http/websocket-close-code-1006-endings-not-a-close-frame
-          - playbooks/data/postgresql-53300-too-many-clients-last-slot-and-the-queue
-          - playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request
-          - playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n
-          - playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure
-          - playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line
-          - playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes
+        playbook: ${{ fromJSON(needs.discover.outputs.playbooks) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
