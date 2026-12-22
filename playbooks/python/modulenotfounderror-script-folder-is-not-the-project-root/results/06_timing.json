@@ -1,0 +1,201 @@
+{
+ "meta": {
+  "runs": 7,
+  "python": "3.12.16",
+  "bigmod_funcs": 3000,
+  "bigmod_lines": 6000,
+  "bigmod_bytes": 99780,
+  "tiny_bytes": 6,
+  "missing_entries": [
+   0,
+   100,
+   1000
+  ],
+  "stale_pyc_unchanged": true,
+  "unit": "milliseconds",
+  "import_timing": "time.perf_counter() around import bigmod inside the child",
+  "startup_timing": "time.perf_counter() around subprocess.run in the probe"
+ },
+ "measurements": {
+  "startup_plain": {
+   "median": 6.877,
+   "min": 6.472,
+   "max": 7.513,
+   "values": [
+    7.363,
+    7.513,
+    6.877,
+    6.472,
+    6.672,
+    6.823,
+    7.078
+   ],
+   "runs": 7
+  },
+  "startup_no_site": {
+   "median": 5.496,
+   "min": 4.971,
+   "max": 5.721,
+   "values": [
+    5.721,
+    5.552,
+    5.609,
+    5.496,
+    5.451,
+    5.422,
+    4.971
+   ],
+   "runs": 7
+  },
+  "startup_isolated": {
+   "median": 6.322,
+   "min": 5.997,
+   "max": 6.603,
+   "values": [
+    6.603,
+    6.291,
+    6.322,
+    6.337,
+    6.487,
+    5.997,
+    6.084
+   ],
+   "runs": 7
+  },
+  "startup_venv": {
+   "median": 6.257,
+   "min": 5.992,
+   "max": 9.368,
+   "values": [
+    6.047,
+    5.992,
+    6.257,
+    9.368,
+    6.302,
+    6.124,
+    7.083
+   ],
+   "runs": 7
+  },
+  "import_cold_source": {
+   "median": 28.36,
+   "min": 27.158,
+   "max": 31.023,
+   "values": [
+    27.158,
+    28.36,
+    27.719,
+    29.644,
+    27.889,
+    30.406,
+    31.023
+   ],
+   "runs": 7
+  },
+  "import_warm_pyc": {
+   "median": 1.786,
+   "min": 1.707,
+   "max": 1.902,
+   "values": [
+    1.828,
+    1.902,
+    1.707,
+    1.724,
+    1.786,
+    1.756,
+    1.808
+   ],
+   "runs": 7
+  },
+  "import_stale_pyc": {
+   "median": 2.036,
+   "min": 1.75,
+   "max": 2.476,
+   "values": [
+    1.75,
+    2.036,
+    2.299,
+    1.803,
+    2.039,
+    1.931,
+    2.476
+   ],
+   "runs": 7
+  },
+  "import_checked_hash": {
+   "median": 1.899,
+   "min": 1.777,
+   "max": 2.117,
+   "values": [
+    1.899,
+    1.989,
+    1.777,
+    1.817,
+    1.862,
+    2.117,
+    1.913
+   ],
+   "runs": 7
+  },
+  "import_unchecked_hash": {
+   "median": 1.697,
+   "min": 1.587,
+   "max": 1.851,
+   "values": [
+    1.763,
+    1.697,
+    1.652,
+    1.758,
+    1.604,
+    1.587,
+    1.851
+   ],
+   "runs": 7
+  },
+  "lookup_entries_0": {
+   "median": 0.084,
+   "min": 0.077,
+   "max": 0.821,
+   "values": [
+    0.821,
+    0.087,
+    0.077,
+    0.088,
+    0.079,
+    0.084,
+    0.081
+   ],
+   "runs": 7
+  },
+  "lookup_entries_100": {
+   "median": 1.095,
+   "min": 0.941,
+   "max": 1.201,
+   "values": [
+    1.101,
+    1.146,
+    1.095,
+    1.201,
+    1.051,
+    0.949,
+    0.941
+   ],
+   "runs": 7
+  },
+  "lookup_entries_1000": {
+   "median": 8.466,
+   "min": 7.923,
+   "max": 11.047,
+   "values": [
+    8.841,
+    10.08,
+    11.047,
+    8.029,
+    7.923,
+    8.057,
+    8.466
+   ],
+   "runs": 7
+  }
+ }
+}

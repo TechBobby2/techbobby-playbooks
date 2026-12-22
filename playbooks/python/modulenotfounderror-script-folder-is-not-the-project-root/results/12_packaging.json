@@ -1,0 +1,359 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "cells": 8,
+  "runs_total": 56,
+  "zipapp": {
+   "bytes": 1544,
+   "sha256": "0264b09bec044f67473905b4922a08c9e9f3c23f524ce19b4bb04e8b4c15b0cc",
+   "names": [
+    "__main__.py",
+    "app/",
+    "app/__init__.py",
+    "app/config.py",
+    "app/main.py"
+   ],
+   "interpreter": "/usr/bin/env python3",
+   "built_with": "zipapp.create_archive (stdlib)"
+  },
+  "editable": {
+   "files": [
+    {
+     "name": "__editable__.editdemo-0.1.0.pth",
+     "bytes": 87,
+     "lines": [
+      "import __editable___editdemo_0_1_0_finder; __editable___editdemo_0_1_0_finder.install()"
+     ],
+     "parsed": {
+      "entries": [],
+      "imports": [
+       "import __editable___editdemo_0_1_0_finder; __editable___editdemo_0_1_0_finder.install()"
+      ]
+     }
+    },
+    {
+     "name": "__editable___editdemo_0_1_0_finder.py",
+     "bytes": 3412
+    }
+   ],
+   "pip": "25.0.1",
+   "installed_with": "pip install -e . (setuptools.build_meta, PEP 660; build backend in an isolated build env)",
+   "site_packages": "<work>/venv_edit/lib/python3.12/site-packages"
+  },
+  "python": "3.12.16"
+ },
+ "cells": {
+  "zipapp_run_direct": {
+   "name": "zipapp_run_direct",
+   "what": "the zipapp executed directly (shebang), from another directory",
+   "argv": [
+    "<work>/zipapp/app.pyz"
+   ],
+   "cwd": "<work>/elsewhere",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error": null,
+   "module_file": "<work>/zipapp/app.pyz/app/config.py",
+   "config_file": null,
+   "sys_path0": "<work>/zipapp/app.pyz",
+   "sys_path0_kind": "zipapp archive (app.pyz)",
+   "sys_path_kinds": [
+    "zipapp archive (app.pyz)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path_len": 5,
+   "package": "",
+   "meta_path": null,
+   "inside_archive": "<work>/zipapp/app.pyz/__main__.py",
+   "sys_path": [
+    "<work>/zipapp/app.pyz",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "zipapp_python_explicit": {
+   "name": "zipapp_python_explicit",
+   "what": "python app.pyz (the archive path is passed as the script)",
+   "argv": [
+    "<python>",
+    "<work>/zipapp/app.pyz"
+   ],
+   "cwd": "<work>/empty",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error": null,
+   "module_file": "<work>/zipapp/app.pyz/app/config.py",
+   "config_file": null,
+   "sys_path0": "<work>/zipapp/app.pyz",
+   "sys_path0_kind": "zipapp archive (app.pyz)",
+   "sys_path_kinds": [
+    "zipapp archive (app.pyz)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path_len": 5,
+   "package": "",
+   "meta_path": null,
+   "inside_archive": "<work>/zipapp/app.pyz/__main__.py",
+   "sys_path": [
+    "<work>/zipapp/app.pyz",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "zipapp_pythonpath_m": {
+   "name": "zipapp_pythonpath_m",
+   "what": "PYTHONPATH=app.pyz python -m app.main",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<work>/empty",
+   "env": {
+    "PYTHONPATH": "<work>/zipapp/app.pyz"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error": null,
+   "module_file": "<work>/zipapp/app.pyz/app/config.py",
+   "config_file": null,
+   "sys_path0": "<work>/empty",
+   "sys_path0_kind": "<work>/empty",
+   "sys_path_kinds": [
+    "<work>/empty",
+    "zipapp archive (app.pyz)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path_len": 6,
+   "package": "app",
+   "meta_path": null,
+   "inside_archive": "<work>/zipapp/app.pyz/app/main.py",
+   "sys_path": [
+    "<work>/empty",
+    "<work>/zipapp/app.pyz",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "editable_import_other_cwd": {
+   "name": "editable_import_other_cwd",
+   "what": "venv python -c 'import editapp' from another directory after pip install -e",
+   "argv": [
+    "<work>/venv_edit/bin/python",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/elsewhere",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error": null,
+   "module_file": "<work>/editproj/editapp/__init__.py",
+   "config_file": "<work>/editproj/editapp/config.py",
+   "sys_path0": "",
+   "sys_path0_kind": "cwd (empty string)",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path_len": 5,
+   "package": null,
+   "meta_path": [
+    "BuiltinImporter",
+    "FrozenImporter",
+    "PathFinder",
+    "_EditableFinder"
+   ],
+   "inside_archive": null,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_edit/lib/python3.12/site-packages"
+   ]
+  },
+  "editable_import_project_cwd": {
+   "name": "editable_import_project_cwd",
+   "what": "the same import with the project directory as the working directory",
+   "argv": [
+    "<work>/venv_edit/bin/python",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/editproj",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error": null,
+   "module_file": "<work>/editproj/editapp/__init__.py",
+   "config_file": "<work>/editproj/editapp/config.py",
+   "sys_path0": "",
+   "sys_path0_kind": "cwd (empty string)",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path_len": 5,
+   "package": null,
+   "meta_path": [
+    "BuiltinImporter",
+    "FrozenImporter",
+    "PathFinder",
+    "_EditableFinder"
+   ],
+   "inside_archive": null,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_edit/lib/python3.12/site-packages"
+   ]
+  },
+  "editable_isolated_i": {
+   "name": "editable_isolated_i",
+   "what": "venv python -I -c 'import editapp': isolated mode still processes site",
+   "argv": [
+    "<work>/venv_edit/bin/python",
+    "-I",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/elsewhere",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error": null,
+   "module_file": "<work>/editproj/editapp/__init__.py",
+   "config_file": "<work>/editproj/editapp/config.py",
+   "sys_path0": "/usr/local/lib/python312.zip",
+   "sys_path0_kind": "python312.zip",
+   "sys_path_kinds": [
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path_len": 4,
+   "package": null,
+   "meta_path": [
+    "BuiltinImporter",
+    "FrozenImporter",
+    "PathFinder",
+    "_EditableFinder"
+   ],
+   "inside_archive": null,
+   "sys_path": [
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_edit/lib/python3.12/site-packages"
+   ]
+  },
+  "editable_with_S": {
+   "name": "editable_with_S",
+   "what": "venv python -S -c 'import editapp': site skipped, so no editable finder",
+   "argv": [
+    "<work>/venv_edit/bin/python",
+    "-S",
+    "-c",
+    "import editapp"
+   ],
+   "cwd": "<work>/elsewhere",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "ok": null,
+   "error": "ModuleNotFoundError: No module named 'editapp'",
+   "module_file": null,
+   "config_file": null,
+   "sys_path0": null,
+   "sys_path0_kind": "none",
+   "sys_path_kinds": [],
+   "sys_path_len": null,
+   "package": null,
+   "meta_path": null,
+   "inside_archive": null,
+   "sys_path": []
+  },
+  "editable_without_pth": {
+   "name": "editable_without_pth",
+   "what": "the same venv with __editable__.editdemo-0.1.0.pth moved aside: the finder file is still in site-packages but nothing imports it",
+   "argv": [
+    "<work>/venv_edit/bin/python",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/elsewhere",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "error": "ModuleNotFoundError: No module named 'editapp'",
+   "module_file": null,
+   "config_file": null,
+   "sys_path0": "",
+   "sys_path0_kind": "cwd (empty string)",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path_len": 5,
+   "package": null,
+   "meta_path": [
+    "BuiltinImporter",
+    "FrozenImporter",
+    "PathFinder"
+   ],
+   "inside_archive": null,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_edit/lib/python3.12/site-packages"
+   ]
+  }
+ }
+}

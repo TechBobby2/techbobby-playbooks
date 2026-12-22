@@ -1,0 +1,278 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "cells": 6,
+  "runs_total": 42,
+  "python": "3.12.16",
+  "order": "site.addpackage: .pth files in sorted filename order, lines in file order; 'import ' or 'import\\t' lines exec() in addpackage's frame; exceptions printed and the rest of that file skipped"
+ },
+ "cells": {
+  "import_line_ordering": {
+   "name": "import_line_ordering",
+   "what": "a_import.pth (import -> imp_a), b_path.pth (path -> imp_b), c_import.pth (import -> imp_c) in sorted filename order",
+   "argv": [
+    "<python>",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/empty",
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "origin": "pth import a",
+   "module_file": "<work>/imp_a/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "imp_a/ (from import line)",
+    "imp_b/ (from path line)",
+    "imp_c/ (from import line)"
+   ],
+   "sys_path_len": 8,
+   "package": null,
+   "extra": {
+    "hook_a": true,
+    "hook_c": true,
+    "hook_partial": false
+   },
+   "stderr_head": null,
+   "stderr_last": null,
+   "stderr_count": 0,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_order/lib/python3.12/site-packages",
+    "<work>/imp_a",
+    "<work>/imp_b",
+    "<work>/imp_c"
+   ]
+  },
+  "import_line_before_user_code": {
+   "name": "import_line_before_user_code",
+   "what": "the import line has already run when the first line of -c code runs",
+   "argv": [
+    "<python>",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/empty",
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "origin": "pth import a",
+   "module_file": "<work>/imp_a/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "imp_a/ (from import line)",
+    "imp_b/ (from path line)",
+    "imp_c/ (from import line)"
+   ],
+   "sys_path_len": 8,
+   "package": null,
+   "extra": {
+    "hook_a": true,
+    "hook_c": true,
+    "hook_partial": false
+   },
+   "stderr_head": null,
+   "stderr_last": null,
+   "stderr_count": 0,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_order/lib/python3.12/site-packages",
+    "<work>/imp_a",
+    "<work>/imp_b",
+    "<work>/imp_c"
+   ]
+  },
+  "import_line_tab_separator": {
+   "name": "import_line_tab_separator",
+   "what": "a line beginning with 'import' followed by a tab is executed too",
+   "argv": [
+    "<python>",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/empty",
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "origin": "pth import a",
+   "module_file": "<work>/imp_a/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "imp_a/ (from import line)"
+   ],
+   "sys_path_len": 6,
+   "package": null,
+   "extra": {
+    "hook_a": true,
+    "hook_c": false,
+    "hook_partial": false
+   },
+   "stderr_head": null,
+   "stderr_last": null,
+   "stderr_count": 0,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_tab/lib/python3.12/site-packages",
+    "<work>/imp_a"
+   ]
+  },
+  "import_line_sees_sitedir": {
+   "name": "import_line_sees_sitedir",
+   "what": "the line is exec()'d in addpackage's frame, where sitedir is bound",
+   "argv": [
+    "<python>",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/empty",
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "origin": "pth import sitedir",
+   "module_file": "<work>/venv_site/lib/python3.12/site-packages/extra/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "extra/ (under site-packages)",
+    "extra/ (under site-packages)"
+   ],
+   "sys_path_len": 7,
+   "package": null,
+   "extra": {
+    "hook_a": false,
+    "hook_c": false,
+    "hook_partial": false
+   },
+   "stderr_head": null,
+   "stderr_last": null,
+   "stderr_count": 0,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_site/lib/python3.12/site-packages",
+    "<work>/venv_site/lib/python3.12/site-packages/extra",
+    "<work>/venv_site/lib/python3.12/site-packages/extra"
+   ]
+  },
+  "import_line_error_swallowed": {
+   "name": "import_line_error_swallowed",
+   "what": "a failing import line: error printed, rest of that file ignored, next .pth file still processed, process exits 0",
+   "argv": [
+    "<python>",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/empty",
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "origin": "pth import a",
+   "module_file": "<work>/imp_a/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "imp_a/ (from import line)",
+    "imp_c/ (from import line)"
+   ],
+   "sys_path_len": 7,
+   "package": null,
+   "extra": {
+    "hook_a": false,
+    "hook_c": false,
+    "hook_partial": true
+   },
+   "stderr_head": "Error processing line 1 of <work>/venv_err/lib/python3.12/site-packages/a_bad.pth:",
+   "stderr_last": "Remainder of file ignored",
+   "stderr_count": 12,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<work>/venv_err/lib/python3.12/site-packages",
+    "<work>/imp_a",
+    "<work>/imp_c"
+   ]
+  },
+  "import_line_skipped_with_S": {
+   "name": "import_line_skipped_with_S",
+   "what": "python -S skips site, so neither import lines nor path lines run",
+   "argv": [
+    "<python>",
+    "-S",
+    "-c",
+    "<report code>"
+   ],
+   "cwd": "<work>/empty",
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "origin": null,
+   "module_file": null,
+   "error": "ModuleNotFoundError: No module named 'conf'",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload"
+   ],
+   "sys_path_len": 4,
+   "package": null,
+   "extra": {
+    "hook_a": false,
+    "hook_c": false,
+    "hook_partial": false
+   },
+   "stderr_head": null,
+   "stderr_last": null,
+   "stderr_count": 0,
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload"
+   ]
+  }
+ }
+}

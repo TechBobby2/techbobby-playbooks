@@ -1,0 +1,35 @@
+{
+ "python": "3.12.16",
+ "files": [
+  {
+   "relative": "cpython-3.12.16/site.py",
+   "original": "/usr/local/lib/python3.12/site.py",
+   "lines": 693,
+   "sha256": "b39ab288cc7a6d0cb3bb2655179221411340b22418e4efdee4c20175537a5fa2"
+  },
+  {
+   "relative": "cpython-3.12.16/runpy.py",
+   "original": "/usr/local/lib/python3.12/runpy.py",
+   "lines": 319,
+   "sha256": "81e07da29bb2235111079bb64efea7d291639c5d2cf163e7af187d6a38cef389"
+  },
+  {
+   "relative": "cpython-3.12.16/py_compile.py",
+   "original": "/usr/local/lib/python3.12/py_compile.py",
+   "lines": 212,
+   "sha256": "3464f04938b57a7aafbc5c394ccd4c46823ee607f7fe36b48b91ecbc30ff4e48"
+  },
+  {
+   "relative": "cpython-3.12.16/importlib_bootstrap_external.py",
+   "original": "/usr/local/lib/python3.12/importlib/_bootstrap_external.py",
+   "lines": 1749,
+   "sha256": "e6ad72f3f0f9b65c99ab52598cd02ab748511dcdce1dd51f18dace9be9a680c6"
+  },
+  {
+   "relative": "cpython-3.12.16/importlib_bootstrap.py",
+   "original": "/usr/local/lib/python3.12/importlib/_bootstrap.py",
+   "lines": 1551,
+   "sha256": "d112d54b7831cf4a818d4841d5ff8003b54df220a6dabafa61f67d7c7a5603f7"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+slug: modulenotfounderror-script-folder-is-not-the-project-root
+category: python
+article_url: https://techbobby.com/modulenotfounderror-script-folder-is-not-the-project-root/
+date: 2026-12-22
+python: "3.12"
+tests_count: 33
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4

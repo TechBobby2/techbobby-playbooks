@@ -1,0 +1,43 @@
+{
+ "python": "3.12.16",
+ "implementation": "cpython",
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "libc": "2.41",
+ "cpus": 4,
+ "platform": "linux",
+ "executable": "/usr/local/bin/python3",
+ "prefix": "/usr/local",
+ "base_prefix": "/usr/local",
+ "stdlib": "/usr/local/lib/python3.12",
+ "purelib": "/usr/local/lib/python3.12/site-packages",
+ "platlib": "/usr/local/lib/python3.12/site-packages",
+ "stdlib_zip": "/usr/local/lib/python312.zip",
+ "stdlib_zip_exists": false,
+ "site_packages_entries": [
+  "/workspace/.local/lib/python3.12/site-packages",
+  "/usr/local/lib/python3.12/site-packages"
+ ],
+ "sys_path_default": [
+  "/workspace/work/article86/probes",
+  "/usr/local/lib/python312.zip",
+  "/usr/local/lib/python3.12",
+  "/usr/local/lib/python3.12/lib-dynload",
+  "/workspace/.local/lib/python3.12/site-packages",
+  "/usr/local/lib/python3.12/site-packages"
+ ],
+ "pycache_tag": "cpython-312",
+ "flags": {
+  "no_site": false,
+  "isolated": false,
+  "safe_path": false,
+  "ignore_environment": false,
+  "dont_write_bytecode": false
+ },
+ "env_pythonpath": null,
+ "env_pythonsafepath": null,
+ "env_dont_write_bytecode": null,
+ "pycache_prefix": null,
+ "dont_write_bytecode": false,
+ "venv_module": true
+}

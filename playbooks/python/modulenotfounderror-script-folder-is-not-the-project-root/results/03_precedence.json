@@ -1,0 +1,402 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "cells": 11,
+  "runs_total": 77,
+  "python": "3.12.16"
+ },
+ "cells": {
+  "script_dir_beats_all": {
+   "name": "script_dir_beats_all",
+   "module": "conf",
+   "what": "script dir vs PYTHONPATH vs site-packages (venv_a)",
+   "argv": [
+    "<fixture>/venv_a/bin/python",
+    "<fixture>/proj/scripts/showconf.py"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {
+    "PYTHONPATH": "<fixture>/vendor"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "scripts dir",
+   "module_file": "<fixture>/proj/scripts/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "vendor/ (PYTHONPATH)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "pth_first/",
+    "pth_second/"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "<fixture>/vendor",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv_a/lib/python3.12/site-packages",
+    "<fixture>/pth_first",
+    "<fixture>/pth_second"
+   ]
+  },
+  "pythonpath_beats_site": {
+   "name": "pythonpath_beats_site",
+   "module": "conf",
+   "what": "PYTHONPATH vs site-packages (venv_a has conf.py)",
+   "argv": [
+    "<fixture>/venv_a/bin/python",
+    "-c",
+    "<import and report code>"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {
+    "PYTHONPATH": "<fixture>/vendor"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "PYTHONPATH",
+   "module_file": "<fixture>/vendor/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "vendor/ (PYTHONPATH)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "pth_first/",
+    "pth_second/"
+   ],
+   "sys_path": [
+    "",
+    "<fixture>/vendor",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv_a/lib/python3.12/site-packages",
+    "<fixture>/pth_first",
+    "<fixture>/pth_second"
+   ]
+  },
+  "cwd_beats_site": {
+   "name": "cwd_beats_site",
+   "module": "conf",
+   "what": "python -c cwd (empty-string sys.path[0]) vs site-packages",
+   "argv": [
+    "<fixture>/venv_a/bin/python",
+    "-c",
+    "<import and report code>"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "cwd",
+   "module_file": "<fixture>/other/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "pth_first/",
+    "pth_second/"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv_a/lib/python3.12/site-packages",
+    "<fixture>/pth_first",
+    "<fixture>/pth_second"
+   ]
+  },
+  "cwd_beats_pythonpath": {
+   "name": "cwd_beats_pythonpath",
+   "module": "conf",
+   "what": "python -m: cwd before PYTHONPATH",
+   "argv": [
+    "<fixture>/venv_a/bin/python",
+    "-m",
+    "showconf"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {
+    "PYTHONPATH": "<fixture>/vendor"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "cwd",
+   "module_file": "<fixture>/other/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "other/ cwd",
+    "vendor/ (PYTHONPATH)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "pth_first/",
+    "pth_second/"
+   ],
+   "sys_path": [
+    "<fixture>/other",
+    "<fixture>/vendor",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv_a/lib/python3.12/site-packages",
+    "<fixture>/pth_first",
+    "<fixture>/pth_second"
+   ]
+  },
+  "isolated_uses_site": {
+   "name": "isolated_uses_site",
+   "module": "conf",
+   "what": "python -I: ignores cwd and PYTHONPATH, venv site wins",
+   "argv": [
+    "<fixture>/venv_a/bin/python",
+    "-I",
+    "-c",
+    "<import and report code>"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {
+    "PYTHONPATH": "<fixture>/vendor"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "site-packages",
+   "module_file": "<fixture>/venv_a/lib/python3.12/site-packages/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "pth_first/",
+    "pth_second/"
+   ],
+   "sys_path": [
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv_a/lib/python3.12/site-packages",
+    "<fixture>/pth_first",
+    "<fixture>/pth_second"
+   ]
+  },
+  "site_beats_pth": {
+   "name": "site_beats_pth",
+   "module": "conf",
+   "what": "site-packages/conf.py vs a_first.pth/b_second.pth targets",
+   "argv": [
+    "<fixture>/venv_a/bin/python",
+    "-c",
+    "<import and report code>"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "site-packages",
+   "module_file": "<fixture>/venv_a/lib/python3.12/site-packages/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "pth_first/",
+    "pth_second/"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv_a/lib/python3.12/site-packages",
+    "<fixture>/pth_first",
+    "<fixture>/pth_second"
+   ]
+  },
+  "pth_alphabetical_first": {
+   "name": "pth_alphabetical_first",
+   "module": "conf",
+   "what": "venv_b (no site conf): a_first.pth before b_second.pth",
+   "argv": [
+    "<fixture>/venv_b/bin/python",
+    "-c",
+    "<import and report code>"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "pth first",
+   "module_file": "<fixture>/pth_first/conf.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "pth_first/",
+    "pth_second/"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv_b/lib/python3.12/site-packages",
+    "<fixture>/pth_first",
+    "<fixture>/pth_second"
+   ]
+  },
+  "pth_skipped_with_S": {
+   "name": "pth_skipped_with_S",
+   "module": "conf",
+   "what": "venv_b -S: no site module, so no .pth path is added",
+   "argv": [
+    "<fixture>/venv_b/bin/python",
+    "-S",
+    "-c",
+    "<import and report code>"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": false,
+   "origin": null,
+   "module_file": null,
+   "error": "ModuleNotFoundError: No module named 'conf'",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload"
+   ]
+  },
+  "stdlib_shadow_script_dir": {
+   "name": "stdlib_shadow_script_dir",
+   "module": "json",
+   "what": "scripts/json.py beside the script vs the standard library json",
+   "argv": [
+    "<python>",
+    "<fixture>/proj/scripts/showjson.py"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "scripts dir json",
+   "module_file": "<fixture>/proj/scripts/json.py",
+   "error": null,
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "stdlib_shadow_pythonpath": {
+   "name": "stdlib_shadow_pythonpath",
+   "module": "json",
+   "what": "PYTHONPATH json.py vs the standard library json",
+   "argv": [
+    "<python>",
+    "-c",
+    "<import and report code>"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {
+    "PYTHONPATH": "<fixture>/vendor"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "PYTHONPATH json",
+   "module_file": "<fixture>/vendor/json.py",
+   "error": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "vendor/ (PYTHONPATH)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "",
+    "<fixture>/vendor",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "stdlib_wins_isolated": {
+   "name": "stdlib_wins_isolated",
+   "module": "json",
+   "what": "python -I: script dir is not on sys.path, so stdlib json wins",
+   "argv": [
+    "<python>",
+    "-I",
+    "<fixture>/proj/scripts/showjson.py"
+   ],
+   "cwd": "<fixture>/empty",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "ok": true,
+   "origin": "stdlib",
+   "module_file": "/usr/local/lib/python3.12/json/__init__.py",
+   "error": null,
+   "sys_path_kinds": [
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  }
+ }
+}

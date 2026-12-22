@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit and content-encoding playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding and ModuleNotFoundError playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
@@ -19,5 +19,6 @@ playbooks/*/*/results/*.json
 !playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/results/*.json
 !playbooks/redis/redis-oom-command-not-allowed-what-each-maxmemory-policy-does/results/*.json
 !playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/results/*.json
+!playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/results/*.json
 nginx-src/
 docs/

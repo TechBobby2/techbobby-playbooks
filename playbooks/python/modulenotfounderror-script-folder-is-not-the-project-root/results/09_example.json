@@ -1,0 +1,13 @@
+{
+ "plain": {
+  "command": "PYTHONPATH=/workspace/work/article86/sandbox python pathdoctor.py app --script scripts/run.py",
+  "rc": 1,
+  "stdout": "launch: script (scripts/run.py)\nsys.path[0]: script dir -> '<fixture>/proj/scripts'\nmodule app: not importable\nsys.path kinds: script dir, other, stdlib zip, stdlib, lib-dynload, site-packages\nbeside/above the script: <fixture>/proj\nverdict: project_root_missing\nhint: app is in <fixture>/proj, which is not on sys.path. Run 'python -m app.main' from there, set PYTHONPATH=<fixture>/proj, or insert that directory at the top of the script."
+ },
+ "fixed": {
+  "command": "PYTHONPATH=/workspace/work/article86/sandbox:/workspace/work/article86/scratch/example/proj python pathdoctor.py app --script scripts/run.py",
+  "rc": 0,
+  "stdout": "launch: script (scripts/run.py)\nsys.path[0]: script dir -> '<fixture>/proj/scripts'\nmodule app: found at <fixture>/proj/app/__init__.py\nsys.path kinds: script dir, other, cwd, stdlib zip, stdlib, lib-dynload, site-packages\nbeside/above the script: <fixture>/proj\nverdict: importable\nhint: import app resolves to <fixture>/proj/app/__init__.py."
+ },
+ "combined": "$ PYTHONPATH=<sandbox> python pathdoctor.py app --script scripts/run.py\nlaunch: script (scripts/run.py)\nsys.path[0]: script dir -> '<fixture>/proj/scripts'\nmodule app: not importable\nsys.path kinds: script dir, other, stdlib zip, stdlib, lib-dynload, site-packages\nbeside/above the script: <fixture>/proj\nverdict: project_root_missing\nhint: app is in <fixture>/proj, which is not on sys.path. Run 'python -m app.main' from there, set PYTHONPATH=<fixture>/proj, or insert that directory at the top of the script.\n\n$ PYTHONPATH=<sandbox>:<fixture>/proj python pathdoctor.py app --script scripts/run.py\nlaunch: script (scripts/run.py)\nsys.path[0]: script dir -> '<fixture>/proj/scripts'\nmodule app: found at <fixture>/proj/app/__init__.py\nsys.path kinds: script dir, other, cwd, stdlib zip, stdlib, lib-dynload, site-packages\nbeside/above the script: <fixture>/proj\nverdict: importable\nhint: import app resolves to <fixture>/proj/app/__init__.py."
+}

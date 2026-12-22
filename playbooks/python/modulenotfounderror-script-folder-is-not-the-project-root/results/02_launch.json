@@ -1,0 +1,877 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "cells": 23,
+  "runs_total": 161,
+  "python": "3.12.16",
+  "fixture": "scratch/fixture/proj",
+  "report_prefix": "REPORT "
+ },
+ "cells": {
+  "script_app_main": {
+   "name": "script_app_main",
+   "group": "script",
+   "what": "python app/main.py from the project root",
+   "argv": [
+    "<python>",
+    "app/main.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "error_type": "ModuleNotFoundError",
+   "error": "ModuleNotFoundError: No module named 'app'",
+   "error_line": null,
+   "sys_path0": "<fixture>/proj/app",
+   "sys_path0_kind": "app/ (script dir)",
+   "sys_path_len": 5,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "app/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/app",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "module_root": {
+   "name": "module_root",
+   "group": "module",
+   "what": "python -m app.main from the project root",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/proj",
+   "sys_path0_kind": "project root",
+   "sys_path_len": 5,
+   "package": "app",
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "project root",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "module_other_cwd": {
+   "name": "module_other_cwd",
+   "group": "module",
+   "what": "python -m app.main from another directory",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "ok": null,
+   "error_type": null,
+   "error": null,
+   "error_line": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "sys_path0": null,
+   "sys_path0_kind": "none",
+   "sys_path_len": null,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [],
+   "sys_path": []
+  },
+  "module_subdir_cwd": {
+   "name": "module_subdir_cwd",
+   "group": "module",
+   "what": "python -m app.main from scripts/ inside the project",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj/scripts",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "ok": null,
+   "error_type": null,
+   "error": null,
+   "error_line": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "sys_path0": null,
+   "sys_path0_kind": "none",
+   "sys_path_len": null,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [],
+   "sys_path": []
+  },
+  "script_in_scripts": {
+   "name": "script_in_scripts",
+   "group": "script",
+   "what": "python scripts/run.py from the project root",
+   "argv": [
+    "<python>",
+    "scripts/run.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "error_type": "ModuleNotFoundError",
+   "error": "ModuleNotFoundError: No module named 'app'",
+   "error_line": null,
+   "sys_path0": "<fixture>/proj/scripts",
+   "sys_path0_kind": "scripts/ (script dir)",
+   "sys_path_len": 5,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "script_pythonpath": {
+   "name": "script_pythonpath",
+   "group": "script",
+   "what": "python scripts/run.py with PYTHONPATH set to the project root",
+   "argv": [
+    "<python>",
+    "scripts/run.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {
+    "PYTHONPATH": "<fixture>/proj"
+   },
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/proj/scripts",
+   "sys_path0_kind": "scripts/ (script dir)",
+   "sys_path_len": 6,
+   "package": null,
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "project root",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "<fixture>/proj",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "module_pythonpath_other": {
+   "name": "module_pythonpath_other",
+   "group": "module",
+   "what": "python -m app.main from elsewhere with PYTHONPATH set",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {
+    "PYTHONPATH": "<fixture>/proj"
+   },
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/other",
+   "sys_path0_kind": "other/ cwd",
+   "sys_path_len": 6,
+   "package": "app",
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "other/ cwd",
+    "project root",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/other",
+    "<fixture>/proj",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "safe_path_m": {
+   "name": "safe_path_m",
+   "group": "flag",
+   "what": "python -P -m app.main: safe path, no cwd on sys.path",
+   "argv": [
+    "<python>",
+    "-P",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "ok": null,
+   "error_type": null,
+   "error": null,
+   "error_line": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "sys_path0": null,
+   "sys_path0_kind": "none",
+   "sys_path_len": null,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [],
+   "sys_path": []
+  },
+  "safe_path_env": {
+   "name": "safe_path_env",
+   "group": "flag",
+   "what": "PYTHONSAFEPATH=1 python -m app.main",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {
+    "PYTHONSAFEPATH": "1"
+   },
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "ok": null,
+   "error_type": null,
+   "error": null,
+   "error_line": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "sys_path0": null,
+   "sys_path0_kind": "none",
+   "sys_path_len": null,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [],
+   "sys_path": []
+  },
+  "safe_path_with_pythonpath": {
+   "name": "safe_path_with_pythonpath",
+   "group": "flag",
+   "what": "python -P -m app.main with PYTHONPATH: -P keeps PYTHONPATH",
+   "argv": [
+    "<python>",
+    "-P",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {
+    "PYTHONPATH": "<fixture>/proj"
+   },
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/proj",
+   "sys_path0_kind": "project root",
+   "sys_path_len": 5,
+   "package": "app",
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "project root",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "isolated_i": {
+   "name": "isolated_i",
+   "group": "flag",
+   "what": "python -I -c 'import app' with PYTHONPATH and cwd set",
+   "argv": [
+    "<python>",
+    "-I",
+    "-c",
+    "<import app code>"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {
+    "PYTHONPATH": "<fixture>/proj"
+   },
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "error_type": "ModuleNotFoundError",
+   "error": "ModuleNotFoundError: No module named 'app'",
+   "error_line": null,
+   "sys_path0": "/usr/local/lib/python312.zip",
+   "sys_path0_kind": "python312.zip",
+   "sys_path_len": 4,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "dash_c_root": {
+   "name": "dash_c_root",
+   "group": "dash_c",
+   "what": "python -c 'import app' from the project root",
+   "argv": [
+    "<python>",
+    "-c",
+    "<import app code>"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "",
+   "sys_path0_kind": "cwd (empty string)",
+   "sys_path_len": 5,
+   "package": null,
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "dash_c_other": {
+   "name": "dash_c_other",
+   "group": "dash_c",
+   "what": "python -c 'import app' from another directory",
+   "argv": [
+    "<python>",
+    "-c",
+    "<import app code>"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "error_type": "ModuleNotFoundError",
+   "error": "ModuleNotFoundError: No module named 'app'",
+   "error_line": null,
+   "sys_path0": "",
+   "sys_path0_kind": "cwd (empty string)",
+   "sys_path_len": 5,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "stdin_script": {
+   "name": "stdin_script",
+   "group": "stdin",
+   "what": "python (stdin) < scripts/run.py from the project root",
+   "argv": [
+    "<python>",
+    "-"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": "run.py",
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "",
+   "sys_path0_kind": "cwd (empty string)",
+   "sys_path_len": 5,
+   "package": null,
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "symlink_script": {
+   "name": "symlink_script",
+   "group": "symlink",
+   "what": "python bin/link.py, a symlink to scripts/run.py in another directory",
+   "argv": [
+    "<python>",
+    "<fixture>/other/bin/link.py"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "error_type": "ModuleNotFoundError",
+   "error": "ModuleNotFoundError: No module named 'app'",
+   "error_line": null,
+   "sys_path0": "<fixture>/proj/scripts",
+   "sys_path0_kind": "scripts/ (script dir)",
+   "sys_path_len": 5,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "cron_like": {
+   "name": "cron_like",
+   "group": "cron",
+   "what": "cron shape: cwd=$HOME, no PYTHONPATH, absolute script path",
+   "argv": [
+    "<python>",
+    "<fixture>/proj/scripts/run.py"
+   ],
+   "cwd": "<fixture>/home",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": false,
+   "error_type": "ModuleNotFoundError",
+   "error": "ModuleNotFoundError: No module named 'app'",
+   "error_line": null,
+   "sys_path0": "<fixture>/proj/scripts",
+   "sys_path0_kind": "scripts/ (script dir)",
+   "sys_path_len": 5,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "venv_pth_script": {
+   "name": "venv_pth_script",
+   "group": "venv",
+   "what": "venv python runs the script; proj.pth in venv site-packages adds the root",
+   "argv": [
+    "<python>",
+    "<fixture>/proj/scripts/run.py"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/proj/scripts",
+   "sys_path0_kind": "scripts/ (script dir)",
+   "sys_path_len": 7,
+   "package": null,
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "project root",
+    "src/ (from .pth)"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv/lib/python3.12/site-packages",
+    "<fixture>/proj",
+    "<fixture>/proj/src"
+   ]
+  },
+  "venv_console_script": {
+   "name": "venv_console_script",
+   "group": "venv",
+   "what": "console script in venv/bin (shebang = venv python, proj.pth present)",
+   "argv": [
+    "<fixture>/venv/bin/runapp"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/venv/bin",
+   "sys_path0_kind": "venv/bin (script dir)",
+   "sys_path_len": 7,
+   "package": null,
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "venv/bin (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "project root",
+    "src/ (from .pth)"
+   ],
+   "sys_path": [
+    "<fixture>/venv/bin",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv/lib/python3.12/site-packages",
+    "<fixture>/proj",
+    "<fixture>/proj/src"
+   ]
+  },
+  "quickfix_script": {
+   "name": "quickfix_script",
+   "group": "fix",
+   "what": "scripts/run_fixed.py with the six-line quick fix at the top",
+   "argv": [
+    "<python>",
+    "scripts/run_fixed.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/proj",
+   "sys_path0_kind": "project root",
+   "sys_path_len": 6,
+   "package": null,
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "project root",
+    "scripts/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj",
+    "<fixture>/proj/scripts",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "no_site_m": {
+   "name": "no_site_m",
+   "group": "flag",
+   "what": "python -S -m app.main: no site module, cwd still on sys.path",
+   "argv": [
+    "<python>",
+    "-S",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "<fixture>/proj",
+   "sys_path0_kind": "project root",
+   "sys_path_len": 4,
+   "package": "app",
+   "module_file": "<fixture>/proj/app/config.py",
+   "sys_path_kinds": [
+    "project root",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload"
+   ],
+   "sys_path": [
+    "<fixture>/proj",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload"
+   ]
+  },
+  "src_pth_c": {
+   "name": "src_pth_c",
+   "group": "venv",
+   "what": "venv python -c 'import srclib'; srclib.pth points at src/ (src layout)",
+   "argv": [
+    "<python>",
+    "-c",
+    "<import app code>"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 0,
+   "ok": true,
+   "error_type": null,
+   "error": null,
+   "error_line": null,
+   "sys_path0": "",
+   "sys_path0_kind": "cwd (empty string)",
+   "sys_path_len": 7,
+   "package": null,
+   "module_file": "<fixture>/proj/src/srclib.py",
+   "sys_path_kinds": [
+    "cwd (empty string)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages",
+    "project root",
+    "src/ (from .pth)"
+   ],
+   "sys_path": [
+    "",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "<fixture>/venv/lib/python3.12/site-packages",
+    "<fixture>/proj",
+    "<fixture>/proj/src"
+   ]
+  },
+  "uncaught_app_main": {
+   "name": "uncaught_app_main",
+   "group": "uncaught",
+   "what": "python app/main_uncaught.py with no try/except around import app",
+   "argv": [
+    "<python>",
+    "app/main_uncaught.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "ok": null,
+   "error_type": null,
+   "error": null,
+   "error_line": "ModuleNotFoundError: No module named 'app'",
+   "sys_path0": "<fixture>/proj/app",
+   "sys_path0_kind": "app/ (script dir)",
+   "sys_path_len": null,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "app/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/app",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  },
+  "uncaught_in_scripts": {
+   "name": "uncaught_in_scripts",
+   "group": "uncaught",
+   "what": "python scripts/run_uncaught.py with no try/except around import app",
+   "argv": [
+    "<python>",
+    "scripts/run_uncaught.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "stdin": null,
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "ok": null,
+   "error_type": null,
+   "error": null,
+   "error_line": "ModuleNotFoundError: No module named 'app'",
+   "sys_path0": "<fixture>/proj/scripts",
+   "sys_path0_kind": "scripts/ (script dir)",
+   "sys_path_len": null,
+   "package": null,
+   "module_file": null,
+   "sys_path_kinds": [
+    "scripts/ (script dir)",
+    "python312.zip",
+    "stdlib",
+    "lib-dynload",
+    "site-packages"
+   ],
+   "sys_path": [
+    "<fixture>/proj/scripts",
+    "/usr/local/lib/python312.zip",
+    "/usr/local/lib/python3.12",
+    "/usr/local/lib/python3.12/lib-dynload",
+    "/usr/local/lib/python3.12/site-packages"
+   ]
+  }
+ }
+}

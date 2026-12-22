@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "cells": 10,
+  "runs_total": 70,
+  "python": "3.12.16",
+  "note": "nothing caught: the process exits the way the shell sees it"
+ },
+ "cells": {
+  "uncaught_script_app_main": {
+   "name": "uncaught_script_app_main",
+   "what": "python app/main_uncaught.py from the project root",
+   "argv": [
+    "<python>",
+    "app/main_uncaught.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "ModuleNotFoundError: No module named 'app'",
+   "stderr_count": 5,
+   "has_traceback": true,
+   "error_type": "ModuleNotFoundError",
+   "module_not_found": true,
+   "path0_printed": true
+  },
+  "uncaught_script_in_scripts": {
+   "name": "uncaught_script_in_scripts",
+   "what": "python scripts/run_uncaught.py from the project root",
+   "argv": [
+    "<python>",
+    "scripts/run_uncaught.py"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "ModuleNotFoundError: No module named 'app'",
+   "stderr_count": 5,
+   "has_traceback": true,
+   "error_type": "ModuleNotFoundError",
+   "module_not_found": true,
+   "path0_printed": true
+  },
+  "uncaught_cron_like": {
+   "name": "uncaught_cron_like",
+   "what": "cron shape: cwd=$HOME, no PYTHONPATH, absolute script path",
+   "argv": [
+    "<python>",
+    "<fixture>/proj/scripts/run_uncaught.py"
+   ],
+   "cwd": "<fixture>/home",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "ModuleNotFoundError: No module named 'app'",
+   "stderr_count": 5,
+   "has_traceback": true,
+   "error_type": "ModuleNotFoundError",
+   "module_not_found": true,
+   "path0_printed": true
+  },
+  "uncaught_symlink_script": {
+   "name": "uncaught_symlink_script",
+   "what": "python bin/link_uncaught.py, a symlink to scripts/run_uncaught.py",
+   "argv": [
+    "<python>",
+    "<fixture>/other/bin/link_uncaught.py"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "ModuleNotFoundError: No module named 'app'",
+   "stderr_count": 5,
+   "has_traceback": true,
+   "error_type": "ModuleNotFoundError",
+   "module_not_found": true,
+   "path0_printed": true
+  },
+  "uncaught_dash_c_other": {
+   "name": "uncaught_dash_c_other",
+   "what": "python -c 'import app' from another directory",
+   "argv": [
+    "<python>",
+    "-c",
+    "import app"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "ModuleNotFoundError: No module named 'app'",
+   "stderr_count": 3,
+   "has_traceback": true,
+   "error_type": "ModuleNotFoundError",
+   "module_not_found": true,
+   "path0_printed": false
+  },
+  "uncaught_isolated_i": {
+   "name": "uncaught_isolated_i",
+   "what": "python -I -c 'import app' with PYTHONPATH and cwd set",
+   "argv": [
+    "<python>",
+    "-I",
+    "-c",
+    "import app"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {
+    "PYTHONPATH": "<fixture>/proj"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "ModuleNotFoundError: No module named 'app'",
+   "stderr_count": 3,
+   "has_traceback": true,
+   "error_type": "ModuleNotFoundError",
+   "module_not_found": true,
+   "path0_printed": false
+  },
+  "uncaught_module_other_cwd": {
+   "name": "uncaught_module_other_cwd",
+   "what": "python -m app.main from another directory",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/other",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "stderr_count": 1,
+   "has_traceback": false,
+   "error_type": "/usr/local/bin/python3",
+   "module_not_found": true,
+   "path0_printed": false
+  },
+  "uncaught_module_subdir_cwd": {
+   "name": "uncaught_module_subdir_cwd",
+   "what": "python -m app.main from scripts/ inside the project",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj/scripts",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "stderr_count": 1,
+   "has_traceback": false,
+   "error_type": "/usr/local/bin/python3",
+   "module_not_found": true,
+   "path0_printed": false
+  },
+  "uncaught_safe_path_m": {
+   "name": "uncaught_safe_path_m",
+   "what": "python -P -m app.main from the project root",
+   "argv": [
+    "<python>",
+    "-P",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {},
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "stderr_count": 1,
+   "has_traceback": false,
+   "error_type": "/usr/local/bin/python3",
+   "module_not_found": true,
+   "path0_printed": false
+  },
+  "uncaught_safe_path_env": {
+   "name": "uncaught_safe_path_env",
+   "what": "PYTHONSAFEPATH=1 python -m app.main from the project root",
+   "argv": [
+    "<python>",
+    "-m",
+    "app.main"
+   ],
+   "cwd": "<fixture>/proj",
+   "env": {
+    "PYTHONSAFEPATH": "1"
+   },
+   "runs": 7,
+   "identical_runs": 7,
+   "rc": 1,
+   "stderr_last": "<python>: Error while finding module specification for 'app.main' (ModuleNotFoundError: No module named 'app')",
+   "stderr_count": 1,
+   "has_traceback": false,
+   "error_type": "/usr/local/bin/python3",
+   "module_not_found": true,
+   "path0_printed": false
+  }
+ }
+}

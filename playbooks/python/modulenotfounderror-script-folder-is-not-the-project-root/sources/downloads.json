@@ -1,0 +1,67 @@
+{
+ "files": [
+  {
+   "name": "python-cmdline",
+   "url": "https://docs.python.org/3/using/cmdline.html",
+   "html_sha256": "25ea223d8e703988ef75103ff04d8fd5d1d34628f83fc89b44a492e3c3593468",
+   "text_sha256": "dfdd3867013b7647da172c6acdd80500c4146e21cda3bbac72df4221e862c5bf",
+   "lines": 4392
+  },
+  {
+   "name": "python-tutorial-modules",
+   "url": "https://docs.python.org/3/tutorial/modules.html",
+   "html_sha256": "79dde65ec3e9e5adbadbd77b7aab576f121828462e2863d20bc25042e3bb6199",
+   "text_sha256": "2b0d6c9dbbcbeb2456d118818890a58a3d82130f80b52ddd72f71d27d76c29df",
+   "lines": 1837
+  },
+  {
+   "name": "python-sys",
+   "url": "https://docs.python.org/3/library/sys.html",
+   "html_sha256": "6d3a6c49350c0809052ac4cf5927552ffb1acffdab7dab5cee027cf417d02380",
+   "text_sha256": "e1be7c44189d252395f99866da35d8723367d078b5bcd0e32ef0c4ce849906ad",
+   "lines": 7980
+  },
+  {
+   "name": "python-site",
+   "url": "https://docs.python.org/3/library/site.html",
+   "html_sha256": "a2cadfa6c2783f28beb8d668e683e7f917012936f7c4bff133245f4140ad7c6f",
+   "text_sha256": "3d9645bd833f2574f6491120452648c55df65508c922d6a318f2cb78ad3fb04a",
+   "lines": 1463
+  },
+  {
+   "name": "python-pycompile",
+   "url": "https://docs.python.org/3/library/py_compile.html",
+   "html_sha256": "55a176266f486eccf73b17e8249fab49caa4df7460b930fba74aa8e0892000e5",
+   "text_sha256": "b7b2bb3bbef8f807001143d88a6a46fbc8a0c113784a095912c3f8c993f7d8f6",
+   "lines": 468
+  },
+  {
+   "name": "python-import",
+   "url": "https://docs.python.org/3/reference/import.html",
+   "html_sha256": "91e68f6b886274f4191d7666192ab98352902e52166cb2150a981a1c237223fc",
+   "text_sha256": "d9836a8a949b9cdccb1a6f214007f663d309ec0e8c28b1db512f8b201831eef2",
+   "lines": 2473
+  },
+  {
+   "name": "python-runpy",
+   "url": "https://docs.python.org/3/library/runpy.html",
+   "html_sha256": "d8928761ce3eac00bef2882966e8c794e00aee82036258c1c5c379857f953683",
+   "text_sha256": "545ad22bb1e30aab72836feb25135ced5d52d8be00d3dfdddfcaae50dc50a159",
+   "lines": 565
+  },
+  {
+   "name": "python-venv",
+   "url": "https://docs.python.org/3/library/venv.html",
+   "html_sha256": "aa98d4c93c2d8ec72f318a09825adb58ba1540b101c670d74abe7ddbcc47c8aa",
+   "text_sha256": "414087371070bcebf3aeaf50e19c55b722742e62a7b7a455ddefa9727071ec9e",
+   "lines": 3174
+  },
+  {
+   "name": "pep552",
+   "url": "https://peps.python.org/pep-0552/",
+   "html_sha256": "68df925a1f969838dde3ac2eaae1b93f33c90c1ef4ac1c71af144e2a00041415",
+   "text_sha256": "f184f35908e182d236a6c153c6cc5e9f1da3d9f033c5525c648d06ac1c1efbda",
+   "lines": 396
+  }
+ ]
+}
