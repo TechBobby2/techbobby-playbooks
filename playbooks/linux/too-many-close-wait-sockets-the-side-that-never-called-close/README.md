@@ -4,7 +4,7 @@ Thirteen loopback socket cells, seven runs each (91 runs), on Linux 6.12.123-gue
 2.41 and CPython 3.12.16, reading both endpoints from /proc/net/tcp 150 ms after each trigger. Six
 framework cells add FastAPI 0.162.7 on uvicorn 0.54.0 and Flask 3.1.3 on a gunicorn 27.0.1 sync
 worker (five runs each, 30 runs). `sandbox/closewait.py` reads /proc/net/tcp, finds the process
-holding a socket inode and returns a verdict. 32 pytest checks hold the records.
+holding a socket inode and returns a verdict. 34 pytest checks hold the records.
 
 ## Short answer
 
@@ -85,14 +85,21 @@ past 61.99 s. `ss -tanp state close-wait` listed the backlog row without a proce
 netlink socket failed (`Cannot open netlink socket: Protocol not supported`); lsof was not
 installed on the recorded host.
 
+Mixed on one port, 3 runs (`results/11_mixed.json`): a listener accepted one connection and
+kept it after the client sent two bytes and closed, then fifty more clients connected and
+closed without `accept()`. `diagnose()` read 51 CLOSE_WAIT rows on the port — 1 held with a
+visible owner, 50 with inode 0 in the accept queue — and returned `mixed`, owned 1, unowned
+50, in 3 of 3 runs. Closing the held socket and the listener cleared the rows.
+
 ## Run it
 
     python3 -m pytest tests -q
 
-    32 passed in 1.12s
+    34 passed in 1.14s
 
-The 32 checks are 27 replay tests (the module, every recorded cell, the timing, orphan, bulk,
-inode, framework and CLOSE_WAIT-ending records, the 21 quotations and the quick-fix module) and 5
+The 34 checks are 29 replay tests (the module, every recorded cell, the timing, orphan, bulk,
+inode, framework, CLOSE_WAIT-ending and mixed records, the 21 quotations and the quick-fix
+module) and 5
 live cells that open loopback sockets and read /proc/net/tcp. `requirements.txt` pins pytest
 8.3.4 only. `probes/08_framework.py` reruns the uvicorn and gunicorn cells and needs fastapi,
 uvicorn, flask and gunicorn; the matrix, records and tests do not.
@@ -108,6 +115,7 @@ uvicorn, flask and gunicorn; the matrix, records and tests do not.
     python3 probes/08_framework.py    # uvicorn + gunicorn cells, 6 cells x 5 runs
     python3 probes/09_ipv6.py         # three AF_INET6 attempts and /proc/net/tcp6
     python3 probes/10_cw_end.py       # three CLOSE_WAIT endings, 7 runs each (~65 s)
+    python3 probes/11_mixed.py        # one held + 50 unaccepted backlog rows on one port, 3 runs
     python3 probes/03_sources.py      # verify the 21 quotations (15 docs + 6 stdlib lines)
     PYTHONPATH=sandbox:probes python3 probes/example_scan.py
 
@@ -119,9 +127,11 @@ TIME_WAIT. `find_owners(inode, proc_root)` walks /proc/<pid>/fd for `socket:[ino
 (pid, command, fd); run it as root (sudo), because an ordinary user cannot read another process's
 fd directory and a socket the app still holds would show as `orphan_close_wait`.
 `diagnose(rows, port, proc_root)` returns the counts, owned and unowned rows, listening ports, a
-note and one of five verdicts: `no_close_wait`, `app_holds_socket`, `unaccepted_backlog` (inode 0
-on a port with a LISTEN socket), `mixed` (owned and unowned rows on the port at once) or
-`orphan_close_wait`.
+note and one of five verdicts: `no_close_wait`, `app_holds_socket` (every CLOSE_WAIT row has a
+visible owner), `unaccepted_backlog` (inode 0 on a port with a LISTEN socket: `accept()` has
+not been called), `mixed` (owned and unowned rows on the port at once) or `orphan_close_wait`
+(no owner is visible in this /proc scan: re-run with sudo first; if it is still unowned, look
+for the holder in another PID namespace, such as a container).
 
     $ PYTHONPATH=sandbox:probes python3 probes/example_scan.py
     after client close: server=CLOSE_WAIT held=true client=FIN_WAIT2 held=false

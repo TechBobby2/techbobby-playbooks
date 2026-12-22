@@ -1,0 +1,169 @@
+{
+ "meta": {
+  "runs": 3,
+  "backlog": 50,
+  "listen_backlog": 64,
+  "settle_ms": 150,
+  "poll_ms": 20,
+  "limit_s": 3.0,
+  "kernel": "6.12.123-guest-1.2",
+  "python": "3.12.16",
+  "somaxconn": 4096
+ },
+ "runs": [
+  {
+   "port": 43913,
+   "waited_s": 0.003,
+   "server_close_wait_rows": 51,
+   "held_rows": 1,
+   "inode_zero_rows": 50,
+   "accept_queue_rows": 50,
+   "owned": 1,
+   "unowned": 50,
+   "verdict": "mixed",
+   "note": "CLOSE_WAIT rows with a visible owner and rows without one: close the owned descriptors first, then check accept() and re-run with sudo for the rows without a visible owner",
+   "listening": [
+    43913
+   ],
+   "listen_rows": 1,
+   "listen_port_present": true,
+   "counts": {
+    "LISTEN": 1,
+    "FIN_WAIT2": 51,
+    "CLOSE_WAIT": 51
+   },
+   "client_rows": 51,
+   "client_fin_wait2_rows": 51,
+   "owner": {
+    "pid_is_self": true,
+    "comm": "python3",
+    "fd": 5,
+    "inode": 30339,
+    "fd_matches_inode": true,
+    "find_owners": [
+     [
+      3,
+      "python3",
+      5
+     ]
+    ]
+   },
+   "all_unowned_inode_zero": true,
+   "all_unowned_accept_queue": true,
+   "after_close_rows": 0,
+   "after_close_s": 0.022
+  },
+  {
+   "port": 44407,
+   "waited_s": 0.002,
+   "server_close_wait_rows": 51,
+   "held_rows": 1,
+   "inode_zero_rows": 50,
+   "accept_queue_rows": 50,
+   "owned": 1,
+   "unowned": 50,
+   "verdict": "mixed",
+   "note": "CLOSE_WAIT rows with a visible owner and rows without one: close the owned descriptors first, then check accept() and re-run with sudo for the rows without a visible owner",
+   "listening": [
+    44407
+   ],
+   "listen_rows": 1,
+   "listen_port_present": true,
+   "counts": {
+    "LISTEN": 1,
+    "FIN_WAIT2": 51,
+    "CLOSE_WAIT": 51
+   },
+   "client_rows": 51,
+   "client_fin_wait2_rows": 51,
+   "owner": {
+    "pid_is_self": true,
+    "comm": "python3",
+    "fd": 5,
+    "inode": 34398,
+    "fd_matches_inode": true,
+    "find_owners": [
+     [
+      3,
+      "python3",
+      5
+     ]
+    ]
+   },
+   "all_unowned_inode_zero": true,
+   "all_unowned_accept_queue": true,
+   "after_close_rows": 0,
+   "after_close_s": 0.022
+  },
+  {
+   "port": 33361,
+   "waited_s": 0.003,
+   "server_close_wait_rows": 51,
+   "held_rows": 1,
+   "inode_zero_rows": 50,
+   "accept_queue_rows": 50,
+   "owned": 1,
+   "unowned": 50,
+   "verdict": "mixed",
+   "note": "CLOSE_WAIT rows with a visible owner and rows without one: close the owned descriptors first, then check accept() and re-run with sudo for the rows without a visible owner",
+   "listening": [
+    33361
+   ],
+   "listen_rows": 1,
+   "listen_port_present": true,
+   "counts": {
+    "LISTEN": 1,
+    "FIN_WAIT2": 51,
+    "CLOSE_WAIT": 51
+   },
+   "client_rows": 51,
+   "client_fin_wait2_rows": 51,
+   "owner": {
+    "pid_is_self": true,
+    "comm": "python3",
+    "fd": 5,
+    "inode": 34453,
+    "fd_matches_inode": true,
+    "find_owners": [
+     [
+      3,
+      "python3",
+      5
+     ]
+    ]
+   },
+   "all_unowned_inode_zero": true,
+   "all_unowned_accept_queue": true,
+   "after_close_rows": 0,
+   "after_close_s": 0.022
+  }
+ ],
+ "identical_runs": 3,
+ "port": 43913,
+ "server_close_wait_rows": 51,
+ "held_rows": 1,
+ "inode_zero_rows": 50,
+ "accept_queue_rows": 50,
+ "owned": 1,
+ "unowned": 50,
+ "verdict": "mixed",
+ "note": "CLOSE_WAIT rows with a visible owner and rows without one: close the owned descriptors first, then check accept() and re-run with sudo for the rows without a visible owner",
+ "listening": [
+  43913
+ ],
+ "after_close_rows": 0,
+ "owner": {
+  "pid_is_self": true,
+  "comm": "python3",
+  "fd": 5,
+  "inode": 30339,
+  "fd_matches_inode": true,
+  "find_owners": [
+   [
+    3,
+    "python3",
+    5
+   ]
+  ]
+ }
+}

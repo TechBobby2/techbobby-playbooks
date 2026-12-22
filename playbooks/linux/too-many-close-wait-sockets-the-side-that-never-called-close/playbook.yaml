@@ -3,7 +3,7 @@ category: linux
 article_url: https://techbobby.com/too-many-close-wait-sockets-the-side-that-never-called-close/
 date: 2026-12-22
 python: "3.12"
-tests_count: 32
+tests_count: 34
 status: verified
 measured_on:
   python: 3.12.16

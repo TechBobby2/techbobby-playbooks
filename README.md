@@ -130,8 +130,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | 43 | 8 | 51 |
 | [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | 38 | 8 | 46 |
 | [Content-Encoding gzip](playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/) | 38 | 9 | 47 |
-| [CLOSE_WAIT sockets](playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/) | 27 | 5 | 32 |
-| **Total** | **780** | **97** | **877** |
+| [CLOSE_WAIT sockets](playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/) | 29 | 5 | 34 |
+| **Total** | **782** | **97** | **879** |
 
 What the live tests start:
 

@@ -207,6 +207,41 @@ def test_example_record():
     assert "verdict=unaccepted_backlog owned=0 unowned=1" in out
 
 
+def test_mixed_record():
+    mixed = load("11_mixed")
+    assert mixed["meta"]["runs"] == 3
+    assert mixed["meta"]["backlog"] == 50
+    assert mixed["meta"]["listen_backlog"] == 64
+    assert mixed["identical_runs"] == 3
+    assert mixed["verdict"] == "mixed"
+    assert mixed["owned"] == 1 and mixed["unowned"] == 50
+    assert mixed["server_close_wait_rows"] == 51
+    assert mixed["held_rows"] == 1
+    assert mixed["inode_zero_rows"] == 50
+    assert mixed["accept_queue_rows"] == 50
+    assert mixed["after_close_rows"] == 0
+    assert mixed["listening"] == [mixed["port"]]
+    owner = mixed["owner"]
+    assert owner["pid_is_self"] is True
+    assert owner["fd_matches_inode"] is True
+    for run in mixed["runs"]:
+        assert run["verdict"] == "mixed"
+        assert run["owned"] == 1 and run["unowned"] == 50
+        assert run["all_unowned_inode_zero"] is True
+        assert run["all_unowned_accept_queue"] is True
+        assert run["accept_queue_rows"] == 50
+        assert run["counts"]["CLOSE_WAIT"] == 51
+        assert run["after_close_rows"] == 0
+
+
+def test_mixed_record_note_matches_module():
+    import closewait as cw
+    mixed = load("11_mixed")
+    assert mixed["note"] == cw.VERDICT_NOTES["mixed"]
+    for run in mixed["runs"]:
+        assert run["note"] == cw.VERDICT_NOTES["mixed"]
+
+
 def test_close_end_record():
     end = load("10_cw_end")
     assert end["meta"]["runs"] == 7

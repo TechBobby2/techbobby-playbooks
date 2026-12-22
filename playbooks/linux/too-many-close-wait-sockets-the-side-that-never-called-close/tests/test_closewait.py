@@ -114,12 +114,16 @@ def test_diagnose_unaccepted_backlog(tmp_path: pathlib.Path) -> None:
     assert report["unowned"][0]["accept_queue"] is True
     assert report["listening"] == [0x1F90]
     assert "accept queue" in report["note"]
+    assert "namespace" not in report["note"]
     without_listen = [row for row in rows if row.state != "LISTEN"]
     orphan = cw.diagnose(without_listen, port=0x1F90, proc_root=empty)
     assert orphan["verdict"] == "orphan_close_wait"
     assert orphan["unowned"][0]["accept_queue"] is False
     assert orphan["listening"] == []
-    assert "another network namespace" in orphan["note"]
+    assert orphan["note"].startswith("No owner is visible in this /proc scan.")
+    assert "Re-run with sudo first" in orphan["note"]
+    assert "another PID namespace" in orphan["note"]
+    assert cw.VERDICT_NOTES["orphan_close_wait"] == orphan["note"]
     no_wait = cw.diagnose([row for row in rows if row.state != "CLOSE_WAIT"],
                           port=0x1F90, proc_root=empty)
     assert no_wait["verdict"] == "no_close_wait"

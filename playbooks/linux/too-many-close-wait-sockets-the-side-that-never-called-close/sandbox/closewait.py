@@ -138,15 +138,14 @@ VERDICT_NOTES = {
     "app_holds_socket": "a process holds the CLOSE_WAIT socket; see owned",
     "unaccepted_backlog": (
         "CLOSE_WAIT with inode 0 on a port with a LISTEN socket: the connection waits in "
-        "the listener's accept queue (accept() has not been called), or the holder is "
-        "outside this /proc scan"),
+        "the listener's accept queue (accept() has not been called)"),
     "mixed": (
         "CLOSE_WAIT rows with a visible owner and rows without one: close the owned "
-        "descriptors first, then check accept() and the rows whose owner is outside this "
-        "/proc scan"),
+        "descriptors first, then check accept() and re-run with sudo for the rows without "
+        "a visible owner"),
     "orphan_close_wait": (
-        "CLOSE_WAIT with no owner in this /proc scan: check another network namespace or "
-        "a holder outside this scan"),
+        "No owner is visible in this /proc scan. Re-run with sudo first; if it is still "
+        "unowned, look for the holder in another PID namespace, such as a container."),
 }
 
 
@@ -155,9 +154,9 @@ def diagnose(rows: list[Row] | None = None, port: int | None = None,
     """Sum the states on a port and say whether a process or the kernel holds each socket.
 
     A CLOSE_WAIT row whose inode is 0 on a port that still has a LISTEN socket is a
-    connection waiting in the listener's accept queue (accept() has not been called), or a
-    holder outside this /proc scan: the verdict is unaccepted_backlog. When one port has
-    both owned rows and unowned rows, the verdict is mixed so neither list is dropped.
+    connection waiting in the listener's accept queue (accept() has not been called): the
+    verdict is unaccepted_backlog. When one port has both owned rows and unowned rows, the
+    verdict is mixed so neither list is dropped.
     """
     rows = parse_proc_net_tcp() if rows is None else rows
     if port is not None:
