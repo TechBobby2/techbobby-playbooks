@@ -13,6 +13,7 @@ playbooks/*/*/results/*.json
 !playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/results/*.json
 !playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/results/*.json
 !playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/results/*.json
+!playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/results/*.json
 !playbooks/python/unicodedecodeerror-byte-offset-names-the-codec-not-the-line/results/*.json
 !playbooks/python/gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill/results/*.json
 !playbooks/python/task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure/results/*.json

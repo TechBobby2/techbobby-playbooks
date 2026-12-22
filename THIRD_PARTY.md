@@ -48,6 +48,12 @@ represented there are:
   and verbatim copies of installed client source lines from requests 2.34.2 (Apache-2.0),
   urllib3 2.8.0 (MIT), httpx 0.28.1 (BSD-3-Clause), aiohttp 3.14.5 (Apache-2.0) and CPython
   3.12.16 (PSF-2.0).
+- CLOSE_WAIT socket sources
+  (`playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/sources/`):
+  the RFC 9293 text (IETF Trust); the Python socket, asyncio and http.server documentation
+  pages (PSF-2.0); the tcp(7) manual page (Linux man-pages project license); the Linux kernel
+  `ip-sysctl` documentation (GPL-2.0); and verbatim copies of installed CPython 3.12.16 stdlib
+  files `http/server.py`, `socketserver.py` and `asyncio/selector_events.py` (PSF-2.0).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.

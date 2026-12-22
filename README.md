@@ -1,13 +1,14 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 14/14 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 15/15 playbooks)
 
-Fourteen reproductions of operational errors. Each playbook has a probe that records its
+Fifteen reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
-  for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit and content-encoding playbooks; loopback
+  for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding and
+  CLOSE_WAIT playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -24,7 +25,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all fourteen playbooks.
+runs all fifteen playbooks.
 
 ## What a measurement looks like
 
@@ -65,6 +66,7 @@ the READMEs keep the recorded precision.
 | curl exit `7`, `35`, `52`, `56` (or `18`, `60`, `58`), `Empty reply from server` | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | The exit code names the layer that stopped: `7` connect, `35` TLS handshake, `52` empty reply, `56` receive error, `18` short body. Retry only transient codes (`7`, `18`, `28`, `35`, `52`, `56`). |
 | `RuntimeError: can't start new thread`, `BlockingIOError: [Errno 11]`, `pthread_create failed`, `java.lang.OutOfMemoryError: unable to create native thread` | [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | One errno 11 names no limit: RLIMIT_NPROC counts threads per real UID (253 at 256), RLIMIT_AS counts each thread's stack (13 at a 128 MB cap with an 8 MB stack, 108 at 1 MB), and threads-max, pid_max and cgroup pids.max were not reached. Count the uid's threads before raising a limit. |
 | `ContentDecodingError`, `httpx.DecodingError`, `aiohttp.ClientPayloadError`, curl exit `61`, `incorrect header check` / `incorrect data check`, or a gzip body cut in half with no error | [Content-Encoding gzip](playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/) | The header says gzip and the body is not, or is cut: five decoding clients raise on a plain body, but a stream cut in half (40-byte prefix) or missing its trailer (145 bytes) comes back with no error. Decode strictly and require the `eof` flag. |
+| `CLOSE_WAIT` rows piling up in `/proc/net/tcp`, one side never calling `close()`, `FIN_WAIT2` or `TIME_WAIT` mistaken for the leak | [CLOSE_WAIT sockets](playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/) | The state sits on the side that has not called `close()`: held rows carry a non-zero inode and an open fd, unaccepted backlog rows print inode 0 beside a LISTEN row. Without `SO_KEEPALIVE` no sysctl expires an idle CLOSE_WAIT socket; close in `finally` and run `find_owners()` as root. |
 
 ## Recorded with
 
@@ -76,8 +78,8 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 |---|---|---|
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
-| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding |
+| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation, Content-Encoding |
 | urllib3 | 2.8.0 | HTTP truncation, Content-Encoding |
@@ -95,8 +97,10 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | pgserver | 0.1.4 | PostgreSQL deadlock live tests |
 | `/bin/dash`, bash | dash, 5.2.37 | Linux exits |
 | GNU coreutils `timeout` | 9.7 | Linux exits |
-| Gunicorn | 27.0.1 | Gunicorn timeout |
-| uvicorn | 0.54.0 | Gunicorn timeout |
+| Gunicorn | 27.0.1 | Gunicorn timeout, CLOSE_WAIT |
+| uvicorn | 0.54.0 | Gunicorn timeout, CLOSE_WAIT |
+| FastAPI | 0.162.7 | CLOSE_WAIT framework cells |
+| Flask | 3.1.3 | CLOSE_WAIT framework cells |
 | Redis | 6.2.14 (redislite 6.2.912183 wheel binary) | Redis OOM |
 | redis-py | 8.1.0 | Redis OOM |
 | OpenSSL | 3.5.7 (Python `ssl` module and CLI) | TLS alert 40 |
@@ -126,7 +130,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [curl exit codes](playbooks/http/curl-exit-code-7-52-56-35-which-layer-ended-the-request/) | 43 | 8 | 51 |
 | [pthread_create thread limits](playbooks/linux/pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max/) | 38 | 8 | 46 |
 | [Content-Encoding gzip](playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/) | 38 | 9 | 47 |
-| **Total** | **753** | **92** | **845** |
+| [CLOSE_WAIT sockets](playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/) | 27 | 5 | 32 |
+| **Total** | **780** | **97** | **877** |
 
 What the live tests start:
 
@@ -149,17 +154,20 @@ What the live tests start:
   RLIMIT_NPROC, RLIMIT_AS or thread stack size (no root, no network).
 - Content-Encoding: 9 tests start the loopback wire server and call requests, urllib3, httpx,
   aiohttp, urllib.request and the installed curl against nine cells.
+- CLOSE_WAIT: 5 tests re-run five recorded cells on loopback and read both endpoints from
+  `/proc/net/tcp`.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 14 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 15 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
-exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM and TLS alert 40) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 14 run
+exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40 and CLOSE_WAIT
+sockets) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 15 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 14 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 15 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -184,11 +192,13 @@ for its live loopback cells; its test-only certificates are in `probes/certs/` (
 needs only pytest: its tests replay the recorded cells and quotations and re-run six light cells
 in fresh worker processes as the current user, lowering only their own limits. The Content-Encoding
 playbook pins requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 3.14.5 and pytest
-8.3.4; its live cells start the loopback wire server and call the installed curl.
+8.3.4; its live cells start the loopback wire server and call the installed curl. The CLOSE_WAIT
+playbook needs only pytest: its tests replay the recorded cells, quotations and table rows and
+re-run five light cells over loopback while reading `/proc/net/tcp`.
 
 ## Layout
 
-    run_all.sh          run all 14 playbooks
+    run_all.sh          run all 15 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
