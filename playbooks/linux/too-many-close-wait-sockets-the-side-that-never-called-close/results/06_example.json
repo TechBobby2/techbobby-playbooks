@@ -1,0 +1,5 @@
+{
+ "stdout": "after client close: server=CLOSE_WAIT held=true client=FIN_WAIT2 held=false\n  counts on port: CLOSE_WAIT=1 FIN_WAIT2=1 LISTEN=1\n  diagnose: verdict=app_holds_socket owned=1 unowned=0\n  owner: comm=python3 pid_is_self=true fd_matches_inode=true\nafter server close: server=none client=TIME_WAIT held=false\n  counts on port: LISTEN=1 TIME_WAIT=1\n  diagnose: verdict=no_close_wait owned=0 unowned=0\nin the listen backlog (accept not called): server=CLOSE_WAIT held=false client=FIN_WAIT2 held=false\n  counts on port: CLOSE_WAIT=1 FIN_WAIT2=1 LISTEN=1\n  diagnose: verdict=unaccepted_backlog owned=0 unowned=1\n",
+ "stderr": "",
+ "returncode": 0
+}

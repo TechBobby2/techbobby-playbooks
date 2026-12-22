@@ -1,0 +1,46 @@
+{
+ "files": [
+  {
+   "name": "rfc9293",
+   "url": "https://www.rfc-editor.org/rfc/rfc9293.txt",
+   "html_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+   "text_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+   "lines": 5576
+  },
+  {
+   "name": "python-asyncio-protocol",
+   "url": "https://docs.python.org/3/library/asyncio-protocol.html",
+   "html_sha256": "d3c9c8149c8b07049dd89dd12140fcd2b8f04b63b461e2f28df213ec16ad0aed",
+   "text_sha256": "03383fb6a65ff1ead05e750b9d6045f7e7275adb644fac7b989063eac51474af",
+   "lines": 763
+  },
+  {
+   "name": "python-socket",
+   "url": "https://docs.python.org/3/library/socket.html",
+   "html_sha256": "cb90981675a78264f11dc250efa30546b6685c3461ace29697a816f8e3799514",
+   "text_sha256": "cc54ec5ce7f6ba09318276dce53a822c17abfa4ac2718b41f257e9600dbc7781",
+   "lines": 1691
+  },
+  {
+   "name": "python-http-server",
+   "url": "https://docs.python.org/3/library/http.server.html",
+   "html_sha256": "77360c6f9111e043e1c92a5676430c2489fc222d5f961050e492d6258f0bd743",
+   "text_sha256": "610526135ae184160a8a4e27439e625a98d814f59424948f3a84929e6073261b",
+   "lines": 473
+  },
+  {
+   "name": "tcp7",
+   "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+   "html_sha256": "0bfc16d1790d74046fc76046dd0557565a96469c98df4c83bfbcd16ca2a087e8",
+   "text_sha256": "414dc083080d618f784f09d315dce1d67983cb2c8242b85ec8201e9459fc0712",
+   "lines": 922
+  },
+  {
+   "name": "ip-sysctl",
+   "url": "https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt",
+   "html_sha256": "a3f2f61be5a061c4e1f7e5a27a9191c03c149dd150927ba3c50cb56c5f45d1d4",
+   "text_sha256": "a3f2f61be5a061c4e1f7e5a27a9191c03c149dd150927ba3c50cb56c5f45d1d4",
+   "lines": 2362
+  }
+ ]
+}

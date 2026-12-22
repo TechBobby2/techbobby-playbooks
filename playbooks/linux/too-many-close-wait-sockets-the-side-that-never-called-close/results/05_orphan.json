@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "tcp_fin_timeout": 60,
+  "poll_s": 0.05,
+  "connections_per_type": 3,
+  "stagger_s": 0.4,
+  "sample_at_s": [
+   1.0,
+   30.0
+  ],
+  "timed_from": "each connection's client close()"
+ },
+ "fin_wait2": {
+  "connections": 3,
+  "at_1s": {
+   "server": "CLOSE_WAIT",
+   "client": "FIN_WAIT2"
+  },
+  "at_30s": {
+   "server": "CLOSE_WAIT",
+   "client": "FIN_WAIT2"
+  },
+  "gone_at_s": [
+   60.33,
+   61.59,
+   60.79
+  ],
+  "median": 60.79,
+  "min": 60.33,
+  "max": 61.59,
+  "at_end": {
+   "server": "CLOSE_WAIT",
+   "client": "none"
+  },
+  "identical_runs": 3
+ },
+ "time_wait": {
+  "connections": 3,
+  "at_1s": {
+   "server": "none",
+   "client": "TIME_WAIT"
+  },
+  "at_30s": {
+   "server": "none",
+   "client": "TIME_WAIT"
+  },
+  "gone_at_s": [
+   61.99,
+   61.19,
+   60.39
+  ],
+  "median": 61.19,
+  "min": 60.39,
+  "max": 61.99,
+  "at_end": {
+   "server": "none",
+   "client": "none"
+  },
+  "identical_runs": 3
+ }
+}

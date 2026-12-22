@@ -1,0 +1,29 @@
+{
+ "python": "3.12.16",
+ "implementation": "CPython",
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "libc": "2.41",
+ "cpus": 4,
+ "platform": "Linux 6.12.123-guest-1.2 x86_64",
+ "sysctl": {
+  "tcp_fin_timeout": "60",
+  "tcp_tw_reuse": "2",
+  "tcp_max_orphans": "16384",
+  "tcp_max_tw_buckets": "16384",
+  "somaxconn": "4096"
+ },
+ "ss_rc": 0,
+ "ss_stderr": "Cannot open netlink socket: Protocol not supported",
+ "ss_rows": 4,
+ "cells": 13,
+ "groups": {
+  "client_left": 3,
+  "server_left": 4,
+  "http": 2,
+  "asyncio": 2,
+  "process": 1,
+  "backlog": 1
+ },
+ "loopback": "127.0.0.1"
+}

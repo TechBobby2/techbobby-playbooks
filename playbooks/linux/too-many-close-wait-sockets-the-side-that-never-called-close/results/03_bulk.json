@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "bulk": 200,
+  "runs": 3,
+  "settle_ms": 300,
+  "socket_pairs": 1200
+ },
+ "run": {
+  "leak_rst": {
+   "server_close_wait": 200,
+   "client_fin_wait2": 200,
+   "client_states": {
+    "FIN_WAIT2": 200
+   },
+   "fds_added": 200,
+   "owner_pid": 4,
+   "owner_comm": "python3",
+   "owner_fd": 95,
+   "owner_is_self": true,
+   "owner_fd_holds_inode": true
+  },
+  "after_rst_close": {
+   "server_close_wait": 0,
+   "client_fin_wait2": 0,
+   "server_states": {
+    "LISTEN": 1
+   },
+   "client_states": {},
+   "fds_added": 0
+  },
+  "leak_clean": {
+   "server_close_wait": 200,
+   "client_fin_wait2": 200,
+   "fds_added": 200
+  },
+  "after_clean_close": {
+   "client_time_wait": 200,
+   "server_close_wait": 0,
+   "server_states": {
+    "LISTEN": 1
+   },
+   "client_states": {
+    "TIME_WAIT": 200
+   },
+   "fds_added": 0
+  }
+ },
+ "runs_identical": true,
+ "identical_runs": 3
+}

@@ -1,0 +1,233 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "runs_total": 30,
+  "cells": 6,
+  "settle_ms": 150,
+  "handler_sleep_s": 0.5,
+  "close_after_s": 0.1,
+  "hold_s": 0.2,
+  "poll_ms": 20,
+  "idle_limit_s": 8,
+  "uvicorn_version": "0.54.0",
+  "uvicorn_default_timeout_keep_alive_s": 5,
+  "fastapi_version": "0.162.7",
+  "gunicorn_version": "27.0.1",
+  "gunicorn_default_keepalive_s": 2,
+  "flask_version": "3.1.3",
+  "nginx_installed": false,
+  "nginx_measured": false,
+  "nginx_note": "not installed in this container; no package source or root to install it"
+ },
+ "cells": {
+  "uvicorn_keepalive": {
+   "group": "framework",
+   "stack": "FastAPI 0.162.7 on uvicorn 0.54.0",
+   "server": {
+    "state": "none",
+    "held": false,
+    "inode": 0
+   },
+   "client": {
+    "state": "TIME_WAIT",
+    "held": false,
+    "inode": 0
+   },
+   "after": null,
+   "extra": {
+    "status": 200,
+    "connection_header": null
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "uvicorn_slow_handler": {
+   "group": "framework",
+   "stack": "FastAPI 0.162.7 on uvicorn 0.54.0",
+   "server": {
+    "state": "none",
+    "held": false,
+    "inode": 0
+   },
+   "client": {
+    "state": "TIME_WAIT",
+    "held": false,
+    "inode": 0
+   },
+   "after": {
+    "server": {
+     "state": "none",
+     "held": false,
+     "inode": 0
+    },
+    "client": {
+     "state": "TIME_WAIT",
+     "held": false,
+     "inode": 0
+    }
+   },
+   "extra": {},
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "uvicorn_slow_sync": {
+   "group": "framework",
+   "stack": "FastAPI 0.162.7 on uvicorn 0.54.0",
+   "server": {
+    "state": "none",
+    "held": false,
+    "inode": 0
+   },
+   "client": {
+    "state": "TIME_WAIT",
+    "held": false,
+    "inode": 0
+   },
+   "after": {
+    "server": {
+     "state": "none",
+     "held": false,
+     "inode": 0
+    },
+    "client": {
+     "state": "TIME_WAIT",
+     "held": false,
+     "inode": 0
+    }
+   },
+   "extra": {},
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "uvicorn_keepalive_idle": {
+   "group": "framework",
+   "stack": "FastAPI 0.162.7 on uvicorn 0.54.0",
+   "server": {
+    "state": "FIN_WAIT2",
+    "held": false,
+    "inode": 0
+   },
+   "client": {
+    "state": "CLOSE_WAIT",
+    "held": true,
+    "inode": 2709
+   },
+   "after": null,
+   "extra": {
+    "status": 200,
+    "connection_header": null,
+    "owner_found": true,
+    "owner_comm": "python3",
+    "owner_is_probe": true,
+    "owner_below_probe": true,
+    "owner_expected_comm": true
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "close_ms": {
+    "median": 5014.8,
+    "min": 5008.81,
+    "max": 5019.5,
+    "values": [
+     5008.81,
+     5008.87,
+     5014.8,
+     5015.99,
+     5019.5
+    ]
+   }
+  },
+  "gunicorn_keepalive_held": {
+   "group": "framework",
+   "stack": "Flask 3.1.3 on gunicorn 27.0.1, sync worker",
+   "server": {
+    "state": "FIN_WAIT2",
+    "held": true,
+    "inode": 918
+   },
+   "client": {
+    "state": "CLOSE_WAIT",
+    "held": true,
+    "inode": 1539
+   },
+   "after": {
+    "server": {
+     "state": "FIN_WAIT2",
+     "held": false,
+     "inode": 0
+    },
+    "client": {
+     "state": "CLOSE_WAIT",
+     "held": true,
+     "inode": 1539
+    }
+   },
+   "extra": {
+    "status": 200,
+    "connection_header": "close",
+    "server_owner_comm": "python3",
+    "server_owner_below_probe": true,
+    "client_owner_is_probe": true
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "close_ms": {
+    "median": 2017.09,
+    "min": 2009.35,
+    "max": 2021.43,
+    "values": [
+     2009.35,
+     2009.39,
+     2017.09,
+     2018.08,
+     2021.43
+    ]
+   }
+  },
+  "gunicorn_slow_handler": {
+   "group": "framework",
+   "stack": "Flask 3.1.3 on gunicorn 27.0.1, sync worker",
+   "server": {
+    "state": "CLOSE_WAIT",
+    "held": true,
+    "inode": 2763
+   },
+   "client": {
+    "state": "FIN_WAIT2",
+    "held": false,
+    "inode": 0
+   },
+   "after": {
+    "server": {
+     "state": "none",
+     "held": false,
+     "inode": 0
+    },
+    "client": {
+     "state": "none",
+     "held": false,
+     "inode": 0
+    }
+   },
+   "extra": {
+    "owner_found": true,
+    "owner_comm": "python3",
+    "owner_is_probe": false,
+    "owner_below_probe": true,
+    "owner_expected_comm": true
+   },
+   "runs": 5,
+   "identical_runs": 5
+  }
+ },
+ "source_facts": {
+  "uvicorn_eof_received": "uvicorn/protocols/http/h11_impl.py:132: def eof_received(self) -> None: pass",
+  "gunicorn_sync_force_close": "gunicorn/workers/sync.py:179: resp.force_close()",
+  "gunicorn_sync_close_graceful": "gunicorn/workers/sync.py:166: util.close_graceful(client)",
+  "gunicorn_close_graceful": "gunicorn/util.py:291: def close_graceful(sock, timeout=2.0, max_drain=65536):"
+ },
+ "summary": {
+  "identical_cells": 6,
+  "close_wait_cells": 3
+ }
+}

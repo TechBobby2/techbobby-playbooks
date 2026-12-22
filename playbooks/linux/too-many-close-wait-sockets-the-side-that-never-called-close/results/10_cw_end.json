@@ -1,0 +1,200 @@
+{
+ "meta": {
+  "runs": 7,
+  "settle_ms": 150,
+  "poll_s": 0.05,
+  "keepalive": {
+   "idle_s": 1,
+   "interval_s": 1,
+   "probes": 2
+  },
+  "linger": [
+   1,
+   0
+  ],
+  "lsof_installed": false,
+  "ss_available": true,
+  "tcp_fin_timeout": "60"
+ },
+ "peer_rst": {
+  "runs": 7,
+  "identical_runs": 7,
+  "distinct_signatures": 1,
+  "before": {
+   "server": {
+    "state": "CLOSE_WAIT",
+    "held": true,
+    "inode": 14001
+   },
+   "client": {
+    "state": "FIN_WAIT2",
+    "held": true,
+    "inode": 14000
+   }
+  },
+  "after": {
+   "server": {
+    "state": "none",
+    "held": false,
+    "inode": 0
+   },
+   "client": {
+    "state": "none",
+    "held": false,
+    "inode": 0
+   }
+  },
+  "server_fd_open": true,
+  "so_error": 32,
+  "so_error_name": "EPIPE",
+  "ss_close_wait": {
+   "rc": 0,
+   "stderr": "Cannot open netlink socket: Protocol not supported",
+   "row_found": true,
+   "process_shown": true
+  }
+ },
+ "server_shutdown_wr": {
+  "runs": 7,
+  "identical_runs": 7,
+  "distinct_signatures": 1,
+  "before": {
+   "server": {
+    "state": "CLOSE_WAIT",
+    "held": true,
+    "inode": 14044
+   },
+   "client": {
+    "state": "FIN_WAIT2",
+    "held": false,
+    "inode": 0
+   }
+  },
+  "after": {
+   "server": {
+    "state": "none",
+    "held": false,
+    "inode": 0
+   },
+   "client": {
+    "state": "TIME_WAIT",
+    "held": false,
+    "inode": 0
+   }
+  },
+  "server_fd_open": true,
+  "so_error": 0,
+  "so_error_name": "none",
+  "ss_close_wait": null
+ },
+ "keepalive_probe": {
+  "connections": 7,
+  "server_gone_s": {
+   "median": 61.44,
+   "min": 61.44,
+   "max": 61.49,
+   "values": [
+    61.49,
+    61.49,
+    61.44,
+    61.44,
+    61.44,
+    61.44,
+    61.44
+   ]
+  },
+  "client_gone_s": {
+   "median": 60.92,
+   "min": 60.92,
+   "max": 60.92,
+   "values": [
+    60.92,
+    60.92,
+    60.92,
+    60.92,
+    60.92,
+    60.92,
+    60.92
+   ]
+  },
+  "server_at_30s": [
+   "CLOSE_WAIT"
+  ],
+  "server_held_at_30s": [
+   true
+  ],
+  "server_fd_open_runs": 7,
+  "so_error": [
+   32
+  ],
+  "so_error_name": [
+   "EPIPE"
+  ],
+  "server_after_client": true,
+  "runs": [
+   {
+    "client_gone_s": 60.92,
+    "server_gone_s": 61.49,
+    "server_at_30s": "CLOSE_WAIT",
+    "server_held_at_30s": true,
+    "server_fd_open": true,
+    "so_error": 32,
+    "so_error_name": "EPIPE"
+   },
+   {
+    "client_gone_s": 60.92,
+    "server_gone_s": 61.49,
+    "server_at_30s": "CLOSE_WAIT",
+    "server_held_at_30s": true,
+    "server_fd_open": true,
+    "so_error": 32,
+    "so_error_name": "EPIPE"
+   },
+   {
+    "client_gone_s": 60.92,
+    "server_gone_s": 61.44,
+    "server_at_30s": "CLOSE_WAIT",
+    "server_held_at_30s": true,
+    "server_fd_open": true,
+    "so_error": 32,
+    "so_error_name": "EPIPE"
+   },
+   {
+    "client_gone_s": 60.92,
+    "server_gone_s": 61.44,
+    "server_at_30s": "CLOSE_WAIT",
+    "server_held_at_30s": true,
+    "server_fd_open": true,
+    "so_error": 32,
+    "so_error_name": "EPIPE"
+   },
+   {
+    "client_gone_s": 60.92,
+    "server_gone_s": 61.44,
+    "server_at_30s": "CLOSE_WAIT",
+    "server_held_at_30s": true,
+    "server_fd_open": true,
+    "so_error": 32,
+    "so_error_name": "EPIPE"
+   },
+   {
+    "client_gone_s": 60.92,
+    "server_gone_s": 61.44,
+    "server_at_30s": "CLOSE_WAIT",
+    "server_held_at_30s": true,
+    "server_fd_open": true,
+    "so_error": 32,
+    "so_error_name": "EPIPE"
+   },
+   {
+    "client_gone_s": 60.92,
+    "server_gone_s": 61.44,
+    "server_at_30s": "CLOSE_WAIT",
+    "server_held_at_30s": true,
+    "server_fd_open": true,
+    "so_error": 32,
+    "so_error_name": "EPIPE"
+   }
+  ]
+ }
+}

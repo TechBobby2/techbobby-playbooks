@@ -1,0 +1,479 @@
+{
+ "verified_at": "2026-12-22T11:13:13",
+ "total": 21,
+ "verified": 21,
+ "missing": [],
+ "docs_total": 15,
+ "source_total": 6,
+ "quotes": [
+  {
+   "key": "rfc_cw_def",
+   "page": "RFC 9293, section 3.3.2, CLOSE-WAIT",
+   "file": "rfc9293.txt",
+   "line_start": 753,
+   "line_end": 754,
+   "quote": "CLOSE-WAIT - represents waiting for a connection termination request from the local user.",
+   "lines": [
+    "   CLOSE-WAIT -  represents waiting for a connection termination request",
+    "      from the local user."
+   ],
+   "sha256": "ebdcf79411f4e8374b265266029a3f58a3b697131a3ebed1e234dc4a4af1c807",
+   "file_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+   "verified": true
+  },
+  {
+   "key": "rfc_fin_ack",
+   "page": "RFC 9293, section 3.10.7.4, FIN bit",
+   "file": "rfc9293.txt",
+   "line_start": 3888,
+   "line_end": 3892,
+   "quote": "- If the FIN bit is set, signal the user \"connection closing\" and return any pending RECEIVEs with same message, advance RCV.NXT over the FIN, and send an acknowledgment for the FIN. Note that FIN implies PUSH for any segment text not yet delivered to the user.",
+   "lines": [
+    "      -  If the FIN bit is set, signal the user \"connection closing\" and",
+    "         return any pending RECEIVEs with same message, advance RCV.NXT",
+    "         over the FIN, and send an acknowledgment for the FIN.  Note",
+    "         that FIN implies PUSH for any segment text not yet delivered to",
+    "         the user."
+   ],
+   "sha256": "52a4e5dc9725069ddadf21da719bbc9daf64613b8d86423d799f9641619668fd",
+   "file_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+   "verified": true
+  },
+  {
+   "key": "rfc_send_cw",
+   "page": "RFC 9293, section 3.10.2 SEND Call, CLOSE-WAIT STATE",
+   "file": "rfc9293.txt",
+   "line_start": 3046,
+   "line_end": 3049,
+   "quote": "* Segmentize the buffer and send it with a piggybacked acknowledgment (acknowledgment value = RCV.NXT). If there is insufficient space to remember this buffer, simply return \"error: insufficient resources\".",
+   "lines": [
+    "   *  Segmentize the buffer and send it with a piggybacked",
+    "      acknowledgment (acknowledgment value = RCV.NXT).  If there is",
+    "      insufficient space to remember this buffer, simply return \"error:",
+    "      insufficient resources\"."
+   ],
+   "sha256": "8a9fc49d362ee1664d0dd66dacc5122b02fa1023422a8fd0546c5dc7d798b1d8",
+   "file_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+   "verified": true
+  },
+  {
+   "key": "rfc_close_cw",
+   "page": "RFC 9293, section 3.10.4 CLOSE Call, CLOSE-WAIT STATE",
+   "file": "rfc9293.txt",
+   "line_start": 3164,
+   "line_end": 3167,
+   "quote": "CLOSE-WAIT STATE * Queue this request until all preceding SENDs have been segmentized; then send a FIN segment, enter LAST-ACK state.",
+   "lines": [
+    "   CLOSE-WAIT STATE",
+    "",
+    "   *  Queue this request until all preceding SENDs have been",
+    "      segmentized; then send a FIN segment, enter LAST-ACK state."
+   ],
+   "sha256": "51db11ca6ab150bfca694bd7cf9c2d8255c19986a14b4e2c90a0a9f83271019a",
+   "file_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+   "verified": true
+  },
+  {
+   "key": "rfc_timewait_def",
+   "page": "RFC 9293, section 3.3.2, TIME-WAIT",
+   "file": "rfc9293.txt",
+   "line_start": 765,
+   "line_end": 768,
+   "quote": "TIME-WAIT - represents waiting for enough time to pass to be sure the remote TCP peer received the acknowledgment of its connection termination request and to avoid new connections being impacted by delayed segments from previous connections.",
+   "lines": [
+    "   TIME-WAIT -  represents waiting for enough time to pass to be sure",
+    "      the remote TCP peer received the acknowledgment of its connection",
+    "      termination request and to avoid new connections being impacted by",
+    "      delayed segments from previous connections."
+   ],
+   "sha256": "ffc27d645e124c10f3f7f87d861a0bfcd265040f4b8562d89853212780078199",
+   "file_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+   "verified": true
+  },
+  {
+   "key": "sock_recv_empty",
+   "page": "Python documentation, socket.recv",
+   "file": "python-socket.txt",
+   "line_start": 1160,
+   "line_end": 1164,
+   "quote": "recv ( bufsize [ , flags ] ) ¶ Receive data from the socket. The return value is a bytes object representing the data received. The maximum amount of data to be received at once is specified by bufsize . A returned empty bytes object indicates that the client has disconnected. See the Unix manual page recv(2) for the meaning of the optional argument",
+   "lines": [
+    "recv ( bufsize [ , flags ] ) ¶",
+    "Receive data from the socket. The return value is a bytes object representing the",
+    "data received. The maximum amount of data to be received at once is specified",
+    "by bufsize . A returned empty bytes object indicates that the client has disconnected.",
+    "See the Unix manual page recv(2) for the meaning of the optional argument"
+   ],
+   "sha256": "aca982d4b53cdeeafb555e33a0f13e380653e550030e2c6310abe33015b1ac29",
+   "file_sha256": "cc54ec5ce7f6ba09318276dce53a822c17abfa4ac2718b41f257e9600dbc7781",
+   "verified": true
+  },
+  {
+   "key": "sock_shutdown",
+   "page": "Python documentation, socket.shutdown",
+   "file": "python-socket.txt",
+   "line_start": 1405,
+   "line_end": 1409,
+   "quote": "shutdown ( how ) ¶ Shut down one or both halves of the connection. If how is SHUT_RD , further receives are disallowed. If how is SHUT_WR , further sends are disallowed. If how is SHUT_RDWR , further sends and receives are disallowed.",
+   "lines": [
+    "shutdown ( how ) ¶",
+    "Shut down one or both halves of the connection. If how is SHUT_RD ,",
+    "further receives are disallowed. If how is SHUT_WR , further sends",
+    "are disallowed. If how is SHUT_RDWR , further sends and receives are",
+    "disallowed."
+   ],
+   "sha256": "6ed8c7e86f1fa5b67232c5166c27e7ccea848360e54ad38fdd52e263c4c55867",
+   "file_sha256": "cc54ec5ce7f6ba09318276dce53a822c17abfa4ac2718b41f257e9600dbc7781",
+   "verified": true
+  },
+  {
+   "key": "asyncio_eof_return",
+   "page": "Python documentation, asyncio.Protocol.eof_received",
+   "file": "python-asyncio-protocol.txt",
+   "line_start": 393,
+   "line_end": 401,
+   "quote": "Protocol. eof_received ( ) ¶ Called when the other end signals it won’t send any more data (for example by calling transport.write_eof() , if the other end also uses asyncio). This method may return a false value (including None ), in which case the transport will close itself. Conversely, if this method returns a true value, the protocol used determines whether to close the transport. Since the default implementation returns None , it implicitly closes the connection.",
+   "lines": [
+    "Protocol. eof_received ( ) ¶",
+    "Called when the other end signals it won’t send any more data",
+    "(for example by calling transport.write_eof() , if the other end also uses",
+    "asyncio).",
+    "This method may return a false value (including None ), in which case",
+    "the transport will close itself. Conversely, if this method returns a",
+    "true value, the protocol used determines whether to close the transport.",
+    "Since the default implementation returns None , it implicitly closes the",
+    "connection."
+   ],
+   "sha256": "67ee3a70b7bd36dcbc5df34cbab810b72a37df892d8c1bd63daa9ff30c2b199d",
+   "file_sha256": "03383fb6a65ff1ead05e750b9d6045f7e7275adb644fac7b989063eac51474af",
+   "verified": true
+  },
+  {
+   "key": "asyncio_eof_ssl",
+   "page": "Python documentation, asyncio.Protocol.eof_received",
+   "file": "python-asyncio-protocol.txt",
+   "line_start": 402,
+   "line_end": 404,
+   "quote": "Some transports, including SSL, don’t support half-closed connections, in which case returning true from this method will result in the connection being closed.",
+   "lines": [
+    "Some transports, including SSL, don’t support half-closed connections,",
+    "in which case returning true from this method will result in the connection",
+    "being closed."
+   ],
+   "sha256": "ea44b75f37858b725b6c25f7f9a1bd73a0b03b9ba0511de8133d783b42ab8c1e",
+   "file_sha256": "03383fb6a65ff1ead05e750b9d6045f7e7275adb644fac7b989063eac51474af",
+   "verified": true
+  },
+  {
+   "key": "http_protocol_version",
+   "page": "Python documentation, http.server, protocol_version",
+   "file": "python-http-server.txt",
+   "line_start": 159,
+   "line_end": 166,
+   "quote": "protocol_version ¶ Specifies the HTTP version to which the server is conformant. It is sent in responses to let the client know the server’s communication capabilities for future requests. If set to 'HTTP/1.1' , the server will permit HTTP persistent connections; however, your server must then include an accurate Content-Length header (using send_header() ) in all of its responses to clients. For backwards compatibility, the setting defaults to 'HTTP/1.0' .",
+   "lines": [
+    "protocol_version ¶",
+    "Specifies the HTTP version to which the server is conformant. It is sent",
+    "in responses to let the client know the server’s communication",
+    "capabilities for future requests. If set to",
+    "'HTTP/1.1' , the server will permit HTTP persistent connections;",
+    "however, your server must then include an accurate Content-Length",
+    "header (using send_header() ) in all of its responses to clients.",
+    "For backwards compatibility, the setting defaults to 'HTTP/1.0' ."
+   ],
+   "sha256": "b99841cda8916660c9dd8b247df31dbe3b6695c560e5a9c86dc18602f46fd70b",
+   "file_sha256": "610526135ae184160a8a4e27439e625a98d814f59424948f3a84929e6073261b",
+   "verified": true
+  },
+  {
+   "key": "http_close_connection",
+   "page": "Python documentation, http.server, close_connection",
+   "file": "python-http-server.txt",
+   "line_start": 110,
+   "line_end": 113,
+   "quote": "close_connection ¶ Boolean that should be set before handle_one_request() returns, indicating if another request may be expected, or if the connection should be shut down.",
+   "lines": [
+    "close_connection ¶",
+    "Boolean that should be set before handle_one_request() returns,",
+    "indicating if another request may be expected, or if the connection should",
+    "be shut down."
+   ],
+   "sha256": "65260196b61d882a9566b2421efc0371a409d296935b62f015cd0e9c54b691ad",
+   "file_sha256": "610526135ae184160a8a4e27439e625a98d814f59424948f3a84929e6073261b",
+   "verified": true
+  },
+  {
+   "key": "sysctl_fin_timeout",
+   "page": "Linux kernel documentation, ip-sysctl, tcp_fin_timeout",
+   "file": "ip-sysctl.txt",
+   "line_start": 320,
+   "line_end": 328,
+   "quote": "tcp_fin_timeout - INTEGER The length of time an orphaned (no longer referenced by any application) connection will remain in the FIN_WAIT_2 state before it is aborted at the local end. While a perfectly valid \"receive only\" state for an un-orphaned connection, an orphaned connection in FIN_WAIT_2 state could otherwise wait forever for the remote to close its end of the connection. Cf. tcp_max_orphans Default: 60 seconds",
+   "lines": [
+    "tcp_fin_timeout - INTEGER",
+    "\tThe length of time an orphaned (no longer referenced by any",
+    "\tapplication) connection will remain in the FIN_WAIT_2 state",
+    "\tbefore it is aborted at the local end.  While a perfectly",
+    "\tvalid \"receive only\" state for an un-orphaned connection, an",
+    "\torphaned connection in FIN_WAIT_2 state could otherwise wait",
+    "\tforever for the remote to close its end of the connection.",
+    "\tCf. tcp_max_orphans",
+    "\tDefault: 60 seconds"
+   ],
+   "sha256": "10768b7195e20cd7cab558e2323653489dbbd2c43ba5951c1fcaad44970aafb2",
+   "file_sha256": "a3f2f61be5a061c4e1f7e5a27a9191c03c149dd150927ba3c50cb56c5f45d1d4",
+   "verified": true
+  },
+  {
+   "key": "sysctl_max_orphans",
+   "page": "Linux kernel documentation, ip-sysctl, tcp_max_orphans",
+   "file": "ip-sysctl.txt",
+   "line_start": 398,
+   "line_end": 408,
+   "quote": "tcp_max_orphans - INTEGER Maximal number of TCP sockets not attached to any user file handle, held by system. If this number is exceeded orphaned connections are reset immediately and warning is printed. This limit exists only to prevent simple DoS attacks, you _must_ not rely on this or lower the limit artificially, but rather increase it (probably, after increasing installed memory), if network conditions require more than default value, and tune network services to linger and kill such states more aggressively. Let me to remind again: each orphan eats up to ~64K of unswappable memory.",
+   "lines": [
+    "tcp_max_orphans - INTEGER",
+    "\tMaximal number of TCP sockets not attached to any user file handle,",
+    "\theld by system.\tIf this number is exceeded orphaned connections are",
+    "\treset immediately and warning is printed. This limit exists",
+    "\tonly to prevent simple DoS attacks, you _must_ not rely on this",
+    "\tor lower the limit artificially, but rather increase it",
+    "\t(probably, after increasing installed memory),",
+    "\tif network conditions require more than default value,",
+    "\tand tune network services to linger and kill such states",
+    "\tmore aggressively. Let me to remind again: each orphan eats",
+    "\tup to ~64K of unswappable memory."
+   ],
+   "sha256": "760dd20b23d910a823b7d6438f81869688c2c6605a56892f0358824fb8ebc7b6",
+   "file_sha256": "a3f2f61be5a061c4e1f7e5a27a9191c03c149dd150927ba3c50cb56c5f45d1d4",
+   "verified": true
+  },
+  {
+   "key": "sysctl_tw_reuse",
+   "page": "Linux kernel documentation, ip-sysctl, tcp_tw_reuse",
+   "file": "ip-sysctl.txt",
+   "line_start": 739,
+   "line_end": 747,
+   "quote": "tcp_tw_reuse - INTEGER Enable reuse of TIME-WAIT sockets for new connections when it is safe from protocol viewpoint. 0 - disable 1 - global enable 2 - enable for loopback traffic only It should not be changed without advice/request of technical experts. Default: 2",
+   "lines": [
+    "tcp_tw_reuse - INTEGER",
+    "\tEnable reuse of TIME-WAIT sockets for new connections when it is",
+    "\tsafe from protocol viewpoint.",
+    "\t0 - disable",
+    "\t1 - global enable",
+    "\t2 - enable for loopback traffic only",
+    "\tIt should not be changed without advice/request of technical",
+    "\texperts.",
+    "\tDefault: 2"
+   ],
+   "sha256": "1342b4a302471d18394ce0b00b4ac05cbcaacdb96353931f20f206d2eca4a2ea",
+   "file_sha256": "a3f2f61be5a061c4e1f7e5a27a9191c03c149dd150927ba3c50cb56c5f45d1d4",
+   "verified": true
+  },
+  {
+   "key": "tcp7_linger2",
+   "page": "tcp(7) manual, TCP_LINGER2",
+   "file": "tcp7.txt",
+   "line_start": 649,
+   "line_end": 655,
+   "quote": "TCP_LINGER2 (since Linux 2.4) The lifetime of orphaned FIN_WAIT2 state sockets. This option can be used to override the system-wide setting in the file /proc/sys/net/ipv4/tcp_fin_timeout for this socket. This is not to be confused with the socket(7) level option SO_LINGER . This option should not be used in code intended to be portable.",
+   "lines": [
+    "TCP_LINGER2 (since Linux 2.4)",
+    "The lifetime of orphaned FIN_WAIT2 state sockets. This",
+    "option can be used to override the system-wide setting in",
+    "the file /proc/sys/net/ipv4/tcp_fin_timeout for this",
+    "socket. This is not to be confused with the socket(7)",
+    "level option SO_LINGER . This option should not be used in",
+    "code intended to be portable."
+   ],
+   "sha256": "b0093798c62ce90d97fedfba922a1d07fd35c8f43014371ebd97640aff2d7716",
+   "file_sha256": "414dc083080d618f784f09d315dce1d67983cb2c8242b85ec8201e9459fc0712",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_http_readline",
+   "page": "CPython 3.12.16, http/server.py, handle_one_request",
+   "file": "clients/cpython-3.12.16/http_server.py",
+   "line_start": 408,
+   "line_end": 417,
+   "quote": "self.raw_requestline = self.rfile.readline(65537) if len(self.raw_requestline) > 65536: self.requestline = '' self.request_version = '' self.command = '' self.send_error(HTTPStatus.REQUEST_URI_TOO_LONG) return if not self.raw_requestline: self.close_connection = True return",
+   "lines": [
+    "            self.raw_requestline = self.rfile.readline(65537)",
+    "            if len(self.raw_requestline) > 65536:",
+    "                self.requestline = ''",
+    "                self.request_version = ''",
+    "                self.command = ''",
+    "                self.send_error(HTTPStatus.REQUEST_URI_TOO_LONG)",
+    "                return",
+    "            if not self.raw_requestline:",
+    "                self.close_connection = True",
+    "                return"
+   ],
+   "sha256": "2f26bdd6cdc24d774bd5a3dc7664b3971e0ca96c6e84b9efd9e94c7a241aa578",
+   "file_sha256": "12f8db637047c12ec053bfaa6671ad1cb7ca9ca8d1dae82b562e5866c5b02990",
+   "verified": true
+  },
+  {
+   "key": "src_http_handle",
+   "page": "CPython 3.12.16, http/server.py, handle",
+   "file": "clients/cpython-3.12.16/http_server.py",
+   "line_start": 436,
+   "line_end": 442,
+   "quote": "def handle(self): \"\"\"Handle multiple requests if necessary.\"\"\" self.close_connection = True self.handle_one_request() while not self.close_connection: self.handle_one_request()",
+   "lines": [
+    "    def handle(self):",
+    "        \"\"\"Handle multiple requests if necessary.\"\"\"",
+    "        self.close_connection = True",
+    "",
+    "        self.handle_one_request()",
+    "        while not self.close_connection:",
+    "            self.handle_one_request()"
+   ],
+   "sha256": "8c45c92b53cd2ef196e906e0549ce59a60034aaadb019795f651dd4fae791734",
+   "file_sha256": "12f8db637047c12ec053bfaa6671ad1cb7ca9ca8d1dae82b562e5866c5b02990",
+   "verified": true
+  },
+  {
+   "key": "src_socketserver_finally",
+   "page": "CPython 3.12.16, socketserver.py, process_request_thread",
+   "file": "clients/cpython-3.12.16/socketserver.py",
+   "line_start": 696,
+   "line_end": 701,
+   "quote": "try: self.finish_request(request, client_address) except Exception: self.handle_error(request, client_address) finally: self.shutdown_request(request)",
+   "lines": [
+    "        try:",
+    "            self.finish_request(request, client_address)",
+    "        except Exception:",
+    "            self.handle_error(request, client_address)",
+    "        finally:",
+    "            self.shutdown_request(request)"
+   ],
+   "sha256": "731c315da8b934c6f3d47ddc4e880ab6e152607b88268c9eca60154224279507",
+   "file_sha256": "ecbbe1a633801460399a8f10b39007aa0e13cdbdad507e39414000f097b769b5",
+   "verified": true
+  },
+  {
+   "key": "src_socketserver_shutdown_wr",
+   "page": "CPython 3.12.16, socketserver.py, shutdown_request",
+   "file": "clients/cpython-3.12.16/socketserver.py",
+   "line_start": 513,
+   "line_end": 525,
+   "quote": "def shutdown_request(self, request): \"\"\"Called to shutdown and close an individual request.\"\"\" try: #explicitly shutdown. socket.close() merely releases #the socket and waits for GC to perform the actual close. request.shutdown(socket.SHUT_WR) except OSError: pass #some platforms may raise ENOTCONN here self.close_request(request) def close_request(self, request): \"\"\"Called to clean up an individual request.\"\"\" request.close()",
+   "lines": [
+    "    def shutdown_request(self, request):",
+    "        \"\"\"Called to shutdown and close an individual request.\"\"\"",
+    "        try:",
+    "            #explicitly shutdown.  socket.close() merely releases",
+    "            #the socket and waits for GC to perform the actual close.",
+    "            request.shutdown(socket.SHUT_WR)",
+    "        except OSError:",
+    "            pass #some platforms may raise ENOTCONN here",
+    "        self.close_request(request)",
+    "",
+    "    def close_request(self, request):",
+    "        \"\"\"Called to clean up an individual request.\"\"\"",
+    "        request.close()"
+   ],
+   "sha256": "a6278a46b9d79530fa8147dd4056dac978427da0c94ca4535aa17857b54b7d91",
+   "file_sha256": "ecbbe1a633801460399a8f10b39007aa0e13cdbdad507e39414000f097b769b5",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_read_eof",
+   "page": "CPython 3.12.16, asyncio/selector_events.py, _read_ready__data_received",
+   "file": "clients/cpython-3.12.16/asyncio_selector_events.py",
+   "line_start": 1022,
+   "line_end": 1024,
+   "quote": "if not data: self._read_ready__on_eof() return",
+   "lines": [
+    "        if not data:",
+    "            self._read_ready__on_eof()",
+    "            return"
+   ],
+   "sha256": "c7ffdd30ca563ab6a7c5e91fd0f2ebd5f1dae33c055b578660c5f904024789a8",
+   "file_sha256": "b77c4b8a85f1e1e2882a2bf3bd85a4b1c1fcfd7cb37ed0d8d8eb5f9a2ea44231",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_on_eof",
+   "page": "CPython 3.12.16, asyncio/selector_events.py, _read_ready__on_eof",
+   "file": "clients/cpython-3.12.16/asyncio_selector_events.py",
+   "line_start": 1034,
+   "line_end": 1053,
+   "quote": "def _read_ready__on_eof(self): if self._loop.get_debug(): logger.debug(\"%r received EOF\", self) try: keep_open = self._protocol.eof_received() except (SystemExit, KeyboardInterrupt): raise except BaseException as exc: self._fatal_error( exc, 'Fatal error: protocol.eof_received() call failed.') return if keep_open: # We're keeping the connection open so the # protocol can write more, but we still can't # receive more, so remove the reader callback. self._loop._remove_reader(self._sock_fd) else: self.close()",
+   "lines": [
+    "    def _read_ready__on_eof(self):",
+    "        if self._loop.get_debug():",
+    "            logger.debug(\"%r received EOF\", self)",
+    "",
+    "        try:",
+    "            keep_open = self._protocol.eof_received()",
+    "        except (SystemExit, KeyboardInterrupt):",
+    "            raise",
+    "        except BaseException as exc:",
+    "            self._fatal_error(",
+    "                exc, 'Fatal error: protocol.eof_received() call failed.')",
+    "            return",
+    "",
+    "        if keep_open:",
+    "            # We're keeping the connection open so the",
+    "            # protocol can write more, but we still can't",
+    "            # receive more, so remove the reader callback.",
+    "            self._loop._remove_reader(self._sock_fd)",
+    "        else:",
+    "            self.close()"
+   ],
+   "sha256": "8ade20cec876eb298e6fc41dc87ff56b6c97c7283a0429e122816fb011e1aae7",
+   "file_sha256": "b77c4b8a85f1e1e2882a2bf3bd85a4b1c1fcfd7cb37ed0d8d8eb5f9a2ea44231",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "files": [
+   {
+    "name": "rfc9293",
+    "url": "https://www.rfc-editor.org/rfc/rfc9293.txt",
+    "html_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+    "text_sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9",
+    "lines": 5576
+   },
+   {
+    "name": "python-asyncio-protocol",
+    "url": "https://docs.python.org/3/library/asyncio-protocol.html",
+    "html_sha256": "d3c9c8149c8b07049dd89dd12140fcd2b8f04b63b461e2f28df213ec16ad0aed",
+    "text_sha256": "03383fb6a65ff1ead05e750b9d6045f7e7275adb644fac7b989063eac51474af",
+    "lines": 763
+   },
+   {
+    "name": "python-socket",
+    "url": "https://docs.python.org/3/library/socket.html",
+    "html_sha256": "cb90981675a78264f11dc250efa30546b6685c3461ace29697a816f8e3799514",
+    "text_sha256": "cc54ec5ce7f6ba09318276dce53a822c17abfa4ac2718b41f257e9600dbc7781",
+    "lines": 1691
+   },
+   {
+    "name": "python-http-server",
+    "url": "https://docs.python.org/3/library/http.server.html",
+    "html_sha256": "77360c6f9111e043e1c92a5676430c2489fc222d5f961050e492d6258f0bd743",
+    "text_sha256": "610526135ae184160a8a4e27439e625a98d814f59424948f3a84929e6073261b",
+    "lines": 473
+   },
+   {
+    "name": "tcp7",
+    "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+    "html_sha256": "0bfc16d1790d74046fc76046dd0557565a96469c98df4c83bfbcd16ca2a087e8",
+    "text_sha256": "414dc083080d618f784f09d315dce1d67983cb2c8242b85ec8201e9459fc0712",
+    "lines": 922
+   },
+   {
+    "name": "ip-sysctl",
+    "url": "https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt",
+    "html_sha256": "a3f2f61be5a061c4e1f7e5a27a9191c03c149dd150927ba3c50cb56c5f45d1d4",
+    "text_sha256": "a3f2f61be5a061c4e1f7e5a27a9191c03c149dd150927ba3c50cb56c5f45d1d4",
+    "lines": 2362
+   }
+  ]
+ }
+}

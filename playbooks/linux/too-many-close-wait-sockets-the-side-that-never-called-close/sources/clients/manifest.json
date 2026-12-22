@@ -1,0 +1,31 @@
+{
+ "package": "CPython",
+ "version": "3.12.16",
+ "source": "/usr/local/lib/python3.12",
+ "files": [
+  {
+   "relative": "cpython-3.12.16/asyncio_selector_events.py",
+   "lines": 1324,
+   "sha256": "b77c4b8a85f1e1e2882a2bf3bd85a4b1c1fcfd7cb37ed0d8d8eb5f9a2ea44231",
+   "mentions_close_wait": 0,
+   "mentions_eof_received": 2,
+   "mentions_shutdown": 14
+  },
+  {
+   "relative": "cpython-3.12.16/http_server.py",
+   "lines": 1335,
+   "sha256": "12f8db637047c12ec053bfaa6671ad1cb7ca9ca8d1dae82b562e5866c5b02990",
+   "mentions_close_wait": 0,
+   "mentions_eof_received": 0,
+   "mentions_shutdown": 0
+  },
+  {
+   "relative": "cpython-3.12.16/socketserver.py",
+   "lines": 863,
+   "sha256": "ecbbe1a633801460399a8f10b39007aa0e13cdbdad507e39414000f097b769b5",
+   "mentions_close_wait": 0,
+   "mentions_eof_received": 0,
+   "mentions_shutdown": 28
+  }
+ ]
+}

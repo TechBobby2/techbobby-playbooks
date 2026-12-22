@@ -1,0 +1,16 @@
+slug: too-many-close-wait-sockets-the-side-that-never-called-close
+category: linux
+article_url: https://techbobby.com/too-many-close-wait-sockets-the-side-that-never-called-close/
+date: 2026-12-22
+python: "3.12"
+tests_count: 32
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  uvicorn: 0.54.0
+  fastapi: 0.162.7
+  gunicorn: 27.0.1
+  flask: 3.1.3

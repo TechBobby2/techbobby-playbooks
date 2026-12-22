@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "attempts": 3,
+  "settle_ms": 150,
+  "tcp6_path": "/proc/net/tcp6",
+  "closewait_reads_tcp6": false
+ },
+ "available": false,
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "error": "OSError(97): Address family not supported by protocol"
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "error": "OSError(97): Address family not supported by protocol"
+  },
+  {
+   "attempt": 3,
+   "ok": false,
+   "error": "OSError(97): Address family not supported by protocol"
+  }
+ ],
+ "error": "OSError(97): Address family not supported by protocol",
+ "errno": 97,
+ "errno_name": "EAFNOSUPPORT",
+ "family_supported": false,
+ "tcp6_exists": false,
+ "measured": false
+}

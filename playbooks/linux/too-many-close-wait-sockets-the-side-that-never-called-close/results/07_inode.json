@@ -1,0 +1,18 @@
+{
+ "meta": {
+  "runs": 3
+ },
+ "during": {
+  "server_state": "FIN_WAIT2",
+  "row_inode_nonzero": true,
+  "row_inode_matches_fd": true
+ },
+ "after": {
+  "server_state": "TIME_WAIT",
+  "row_inode_zero": true,
+  "fd_open": true,
+  "fd_kept_same_socket": true,
+  "held_flag": false
+ },
+ "identical_runs": 3
+}
