@@ -54,6 +54,13 @@ represented there are:
   pages (PSF-2.0); the tcp(7) manual page (Linux man-pages project license); the Linux kernel
   `ip-sysctl` documentation (GPL-2.0); and verbatim copies of installed CPython 3.12.16 stdlib
   files `http/server.py`, `socketserver.py` and `asyncio/selector_events.py` (PSF-2.0).
+- ModuleNotFoundError script root sources
+  (`playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/sources/`):
+  the Python documentation pages for the command line, the module search path, sys.path,
+  site.py, py_compile.py, runpy.py, the import system and venv (PSF-2.0); the PEP 552 text
+  (its own notice); and verbatim copies of installed CPython 3.12.16 stdlib files `site.py`,
+  `runpy.py`, `py_compile.py`, `importlib/_bootstrap.py` and `importlib/_bootstrap_external.py`
+  (PSF-2.0).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
