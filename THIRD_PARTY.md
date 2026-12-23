@@ -68,6 +68,13 @@ represented there are:
   the h11 API page (MIT); and verbatim copies of installed source lines from gunicorn 27.0.1
   (MIT), uvicorn 0.54.0 (BSD-3-Clause), aiohttp 3.14.5 (Apache-2.0), h11 0.16.0 (MIT) and
   CPython 3.12.16 stdlib `http/server.py` and `http/client.py` (PSF-2.0).
+- JSONDecodeError sources
+  (`playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/sources/`):
+  the Python 3.12 json documentation page (PSF-2.0); the RFC 8259 text (IETF Trust); the
+  httpx API page (BSD-3-Clause); the requests API page (Apache-2.0); and verbatim copies of
+  installed source lines from CPython 3.12.16 stdlib `json/decoder.py` and `json/__init__.py`
+  (PSF-2.0), httpx 0.28.1 (BSD-3-Clause), requests 2.34.2 (Apache-2.0), FastAPI 0.162.7
+  (MIT), Starlette 1.10.0 (BSD-3-Clause) and Flask 3.1.3 (BSD-3-Clause).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
