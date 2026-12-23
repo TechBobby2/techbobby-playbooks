@@ -1,0 +1,35 @@
+{
+ "files": [
+  {
+   "name": "json-docs",
+   "url": "https://docs.python.org/3.12/library/json.html",
+   "kind": "html",
+   "html_sha256": "9b817268337ac314642afb473756a25007cee340f5187df3576880b7ff3836c8",
+   "text_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "lines": 3064
+  },
+  {
+   "name": "httpx-api",
+   "url": "https://www.python-httpx.org/api/",
+   "kind": "html",
+   "html_sha256": "61c56d44bb249534abcb5103f7c3631b860cb83dbe920de19119de3eddf328e5",
+   "text_sha256": "3b5a645440cd65edb369c8d47df7d889d9cfe6356927d5d6680b1ad4f72946ec",
+   "lines": 2688
+  },
+  {
+   "name": "requests-api",
+   "url": "https://requests.readthedocs.io/en/latest/api/",
+   "kind": "html",
+   "html_sha256": "20100adc974c2a5d287abde91bd8feb613b7d7b9ee5c152b57cd1b7df8f78038",
+   "text_sha256": "f4445006434baa7e1cec0be36c22dc143c2046b6cbb384d92e790525cc57e792",
+   "lines": 8732
+  },
+  {
+   "name": "rfc8259.txt",
+   "url": "https://www.rfc-editor.org/rfc/rfc8259.txt",
+   "kind": "text",
+   "text_sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+   "lines": 915
+  }
+ ]
+}

@@ -1,0 +1,757 @@
+{
+ "fetched_at": "2026-12-23T22:12:23",
+ "total_posts": 87,
+ "posts_fetched": 88,
+ "excluded_self": 1858,
+ "new_title": "JSONDecodeError: Expecting value: line 1 column 1 (char 0) — not JSON",
+ "new_title_chars": 69,
+ "new_slug": "jsondecodeerror-expecting-value-line-1-column-1-char-0",
+ "slug_collision": false,
+ "title_collision": false,
+ "core_needles": [
+  "expecting value",
+  "unexpected utf-8 bom",
+  "json decode error",
+  "line 1 column 1",
+  "expecting property name enclosed in double quotes",
+  "extra data: line",
+  "unterminated string starting at",
+  "jsondecodeerror: expecting"
+ ],
+ "adjacent_needles": [
+  "jsondecodeerror",
+  "json.loads",
+  "json_invalid",
+  "utf-8-sig",
+  "content-type",
+  "response.json()",
+  "request.json()",
+  "bom"
+ ],
+ "core_hits": [],
+ "adjacent_hits": [
+  {
+   "id": 33,
+   "slug": "python-asyncio-web-scraping-guide",
+   "title": "Python Asyncio Web Scraping & API Automation: How to Process 10,000 Requests in 60 Seconds Safely",
+   "needles": [
+    "jsondecodeerror",
+    "json.loads"
+   ]
+  },
+  {
+   "id": 45,
+   "slug": "postgresql-slow-query-optimization-python-guide",
+   "title": "PostgreSQL Slow Query Optimization for Python Engineers: Triage EXPLAIN ANALYZE, Eliminate Pool Starvation & Fix Index Scans in SQLAlchemy & Asyncpg",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 48,
+   "slug": "redis-caching-distributed-locks-python-production-guide",
+   "title": "Redis Production Architecture in Python & FastAPI: Cache Stampede, Distributed Locks, Eviction & Connection Pools",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 54,
+   "slug": "kubernetes-pod-resource-tuning-oomkilled-fastapi-guide",
+   "title": "Kubernetes Pod Resource Optimization & OOMKilled Defense for Python & FastAPI: Requests vs Limits, cgroups v2 Accounting, glibc vs jemalloc RSS and Zero-Downtime Drain",
+   "needles": [
+    "json.loads",
+    "content-type"
+   ]
+  },
+  {
+   "id": 77,
+   "slug": "fastapi-gunicorn-uvicorn-worker-deadlock-guide",
+   "title": "FastAPI in Production: Gunicorn + UvicornWorker Deadlocks, Event Loop Starvation, Connection Pool Exhaustion & Graceful Shutdown",
+   "needles": [
+    "content-type"
+   ]
+  },
+  {
+   "id": 91,
+   "slug": "httpx-asyncclient-production-pooltimeout-keepalive-retry-storm",
+   "title": "httpx AsyncClient in Production: PoolTimeout, RemoteProtocolError, Keep-Alive Exhaustion & Retry Storm Defense with tenacity",
+   "needles": [
+    "response.json()"
+   ]
+  },
+  {
+   "id": 102,
+   "slug": "pytest-asyncio-production-isolation-cross-loop-futures-leaked-tasks",
+   "title": "pytest-asyncio in Production CI: Cross-Loop Futures, Leaked Tasks and Flaky Async Tests – a Measured Isolation Runbook",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 159,
+   "slug": "processpoolexecutor-brokenprocesspool-hung-workers-fork-deadlock-runbook",
+   "title": "ProcessPoolExecutor in Production: BrokenProcessPool, Hung Workers and Fork Deadlocks – a Measured Runbook for Python 3.12",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 201,
+   "slug": "pydantic-v2-production-schema-compilation-validationerror-serialization",
+   "title": "Pydantic v2 in Production: Schema Compilation Cost, ValidationError Floods and Serialization Bottlenecks – a Measured Runbook",
+   "needles": [
+    "jsondecodeerror",
+    "json.loads",
+    "json_invalid",
+    "request.json()"
+   ]
+  },
+  {
+   "id": 372,
+   "slug": "http2-goaway-drain-last-stream-id-retry-storm-jitter-retry-budget-runbook",
+   "title": "HTTP/2 GOAWAY: What a Drain Drops, Why the Retries Multiply, and How One True Cutoff Ends Both",
+   "needles": [
+    "json.loads",
+    "content-type"
+   ]
+  },
+  {
+   "id": 497,
+   "slug": "python-rss-stays-high-after-free-glibc-heap-slack-malloc-trim",
+   "title": "Python RSS Stays High After Free: When malloc_trim Helps",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 525,
+   "slug": "sigterm-graceful-shutdown-asyncio-in-flight-requests-dropped",
+   "title": "SIGTERM Graceful Shutdown: Why In-Flight Requests Die on Deploy",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 548,
+   "slug": "gunicorn-preload-fork-memory-copy-on-write-gc-freeze-private-dirty",
+   "title": "Gunicorn Preload Memory: Reading Every Record Copies 86 MiB After Fork",
+   "needles": [
+    "json.loads",
+    "content-type"
+   ]
+  },
+  {
+   "id": 576,
+   "slug": "getaddrinfo-stall-search-domains-ndots-event-loop-thread-pool",
+   "title": "getaddrinfo Stalls: 56 ms Loop Freezes, 33 ms Search Paths, 6 Threads",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 628,
+   "slug": "blockingioerror-errno-11-send-buffer-partial-send-pollout-low-water-sendall-timeout",
+   "title": "BlockingIOError Errno 11: 32,768 Bytes Stuck 2 s in a Shrunk Pair",
+   "needles": [
+    "content-type"
+   ]
+  },
+  {
+   "id": 643,
+   "slug": "certificate-verify-failed-verify-code-trust-store-chain-hostname-alerts",
+   "title": "certificate verify failed: 7 OpenSSL Codes, 3 Alerts, and Fixes",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 662,
+   "slug": "brokenpipeerror-errno-32-five-states-one-accepted-write-exit-120",
+   "title": "BrokenPipeError Errno 32: 5 States, 1 Accepted Write, Exit 120",
+   "needles": [
+    "json.loads",
+    "content-type"
+   ]
+  },
+  {
+   "id": 690,
+   "slug": "flock-vs-fcntl-12-lock-states-stray-close-fork-lock-file-runbook",
+   "title": "flock vs fcntl: 12 Lock States and One close() That Drops the Lock",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 745,
+   "slug": "etxtbsy-text-file-busy-7-write-modes-refused-rename-replaces-inode-runbook",
+   "title": "ETXTBSY errno 26: 7 Writes Refused, Rename Works, Scripts Never Locked",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 847,
+   "slug": "enomem-errno-12-cannot-allocate-memory-which-limit-said-no-runbook",
+   "title": "ENOMEM errno 12: Cannot Allocate Memory – The Limit That Said No",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 863,
+   "slug": "eagain-errno-11-resource-temporarily-unavailable-bytes-that-fit-runbook",
+   "title": "EAGAIN errno 11: Resource Temporarily Unavailable – The Bytes That Fit",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 901,
+   "slug": "broken-pipe-errno-32-sigpipe-epipe-and-the-bytes-a-reader-leaves",
+   "title": "Broken pipe errno 32: SIGPIPE, EPIPE, and the Bytes a Reader Leaves",
+   "needles": [
+    "jsondecodeerror",
+    "json.loads"
+   ]
+  },
+  {
+   "id": 945,
+   "slug": "file-too-large-errno-27-rlimit-fsize-sigxfsz-bytes-that-fit",
+   "title": "File too large errno 27: RLIMIT_FSIZE, SIGXFSZ, and the bytes that fit",
+   "needles": [
+    "jsondecodeerror",
+    "json.loads"
+   ]
+  },
+  {
+   "id": 1088,
+   "slug": "enotty-errno-25-inappropriate-ioctl-for-device-and-the-fix",
+   "title": "ENOTTY errno 25: inappropriate ioctl for device, and the fix",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 1101,
+   "slug": "eexist-errno-17-file-exists-which-call-refuses-and-the-fix",
+   "title": "EEXIST errno 17: File exists, which call refuses, and the fix",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 1155,
+   "slug": "502-bad-gateway-vs-504-gateway-timeout-which-upstream-failure-measured",
+   "title": "502 Bad Gateway vs 504 Gateway Timeout: which failure, measured",
+   "needles": [
+    "content-type"
+   ]
+  },
+  {
+   "id": 1267,
+   "slug": "asyncio-event-loop-blocking-lag-probe-offload-measured",
+   "title": "Why Your asyncio Event Loop Stalls: Lag Probes And Offload, Measured",
+   "needles": [
+    "json.loads"
+   ]
+  },
+  {
+   "id": 1608,
+   "slug": "unicodedecodeerror-byte-offset-names-the-codec-not-the-line",
+   "title": "UnicodeDecodeError: the byte offset names the codec, not the line",
+   "needles": [
+    "utf-8-sig",
+    "bom"
+   ]
+  },
+  {
+   "id": 1656,
+   "slug": "ssl-sslv3-alert-handshake-failure-alert-40-five-causes",
+   "title": "SSL: SSLV3_ALERT_HANDSHAKE_FAILURE: alert 40, five causes, one name",
+   "needles": [
+    "content-type"
+   ]
+  },
+  {
+   "id": 1769,
+   "slug": "contentdecodingerror-when-the-gzip-header-and-the-body-disagree",
+   "title": "ContentDecodingError: when the gzip header and the body disagree",
+   "needles": [
+    "jsondecodeerror",
+    "json.loads",
+    "content-type",
+    "bom"
+   ]
+  }
+ ],
+ "recent_six": [
+  {
+   "id": 1730,
+   "title": "curl exit code 7, 52, 56 or 35: which layer ended the request",
+   "excerpt": "The same closing server gives curl 52 when it sends a FIN and 56 when it resets the connection. 62 endings, 434 runs on curl 8.14.1 show which layer each exit code names."
+  },
+  {
+   "id": 1749,
+   "title": "pthread_create failed: RLIMIT_NPROC, RLIMIT_AS or threads-max?",
+   "excerpt": "A failed thread start returns the same EAGAIN whether the per-UID RLIMIT_NPROC, the address space in RLIMIT_AS or the kernel thread table refused it. Measured ceilings: 253 threads at RLIMIT_NPROC 256, 13 at a 128 MB add"
+  },
+  {
+   "id": 1769,
+   "title": "ContentDecodingError: when the gzip header and the body disagree",
+   "excerpt": "The same wrong body raises requests.exceptions.ContentDecodingError, httpx.DecodingError, an aiohttp ClientPayloadError or curl exit 61, while urllib.request returns the bytes untouched and every decoding client hands ba"
+  },
+  {
+   "id": 1785,
+   "title": "Too many CLOSE_WAIT sockets: the side that never called close()",
+   "excerpt": "After clients disconnect, /proc/net/tcp fills with sockets in CLOSE_WAIT and the log stays quiet. 13 loopback cells and 91 runs on Linux 6.12 with CPython 3.12 show which side holds the socket: the endpoint whose process"
+  },
+  {
+   "id": 1812,
+   "title": "ModuleNotFoundError: the script’s folder is not the project root",
+   "excerpt": "python app/main.py puts app/ at the front of sys.path, not the project root, so import app raises ModuleNotFoundError while python -m app.main from the same directory imports fine. 23 launch shapes and 161 runs on CPytho"
+  },
+  {
+   "id": 1841,
+   "title": "431 Request Header Fields Too Large: five servers, five cut points",
+   "excerpt": "A session cookie grows past 8 KB and one Python server answers 431, another 400, and a third lets it through. The header limit is not one line: 20 boundary cells and 140 runs on Linux 6.12.123-guest-1.2 put gunicorn 27.0"
+  }
+ ],
+ "posts": [
+  {
+   "id": 7,
+   "slug": "the-techbobby-stack",
+   "title": "The TechBobby Stack: Minimalist Developer Tools, Automation & Digital Goods for Modern Builders – a Measured Architecture Map"
+  },
+  {
+   "id": 33,
+   "slug": "python-asyncio-web-scraping-guide",
+   "title": "Python Asyncio Web Scraping & API Automation: How to Process 10,000 Requests in 60 Seconds Safely"
+  },
+  {
+   "id": 38,
+   "slug": "python-memory-leaks-celery-asyncio-guide",
+   "title": "Fixing Memory Leaks in Production Python: How to Profile, Detect, and Resolve OOM Errors in Celery & Asyncio Workers"
+  },
+  {
+   "id": 45,
+   "slug": "postgresql-slow-query-optimization-python-guide",
+   "title": "PostgreSQL Slow Query Optimization for Python Engineers: Triage EXPLAIN ANALYZE, Eliminate Pool Starvation & Fix Index Scans in SQLAlchemy & Asyncpg"
+  },
+  {
+   "id": 48,
+   "slug": "redis-caching-distributed-locks-python-production-guide",
+   "title": "Redis Production Architecture in Python & FastAPI: Cache Stampede, Distributed Locks, Eviction & Connection Pools"
+  },
+  {
+   "id": 52,
+   "slug": "docker-production-architecture-python-fastapi-guide",
+   "title": "Docker Architecture & Process Simulation for Python FastAPI: Multi-Stage Builds, PID 1 Signals, Graceful Shutdowns and Zero-Downtime Rollouts"
+  },
+  {
+   "id": 54,
+   "slug": "kubernetes-pod-resource-tuning-oomkilled-fastapi-guide",
+   "title": "Kubernetes Pod Resource Optimization & OOMKilled Defense for Python & FastAPI: Requests vs Limits, cgroups v2 Accounting, glibc vs jemalloc RSS and Zero-Downtime Drain"
+  },
+  {
+   "id": 68,
+   "slug": "celery-production-architecture-python-fastapi-guide",
+   "title": "Production Celery Architecture in Python & FastAPI: Resolving Task Starvation, Worker Deadlocks, Memory Bloat & Duplicate Execution"
+  },
+  {
+   "id": 77,
+   "slug": "fastapi-gunicorn-uvicorn-worker-deadlock-guide",
+   "title": "FastAPI in Production: Gunicorn + UvicornWorker Deadlocks, Event Loop Starvation, Connection Pool Exhaustion & Graceful Shutdown"
+  },
+  {
+   "id": 87,
+   "slug": "sqlalchemy-2-async-production-missinggreenlet-pool-n-plus-one-deadlocks",
+   "title": "SQLAlchemy 2.0 Async in Production: Resolving MissingGreenlet, Connection Pool Leaks, N+1 Queries & Transaction Deadlocks"
+  },
+  {
+   "id": 91,
+   "slug": "httpx-asyncclient-production-pooltimeout-keepalive-retry-storm",
+   "title": "httpx AsyncClient in Production: PoolTimeout, RemoteProtocolError, Keep-Alive Exhaustion & Retry Storm Defense with tenacity"
+  },
+  {
+   "id": 102,
+   "slug": "pytest-asyncio-production-isolation-cross-loop-futures-leaked-tasks",
+   "title": "pytest-asyncio in Production CI: Cross-Loop Futures, Leaked Tasks and Flaky Async Tests – a Measured Isolation Runbook"
+  },
+  {
+   "id": 159,
+   "slug": "processpoolexecutor-brokenprocesspool-hung-workers-fork-deadlock-runbook",
+   "title": "ProcessPoolExecutor in Production: BrokenProcessPool, Hung Workers and Fork Deadlocks – a Measured Runbook for Python 3.12"
+  },
+  {
+   "id": 201,
+   "slug": "pydantic-v2-production-schema-compilation-validationerror-serialization",
+   "title": "Pydantic v2 in Production: Schema Compilation Cost, ValidationError Floods and Serialization Bottlenecks – a Measured Runbook"
+  },
+  {
+   "id": 234,
+   "slug": "fastapi-starlette-streaming-chunk-size-backpressure-disconnected-client",
+   "title": "Streaming in FastAPI and Starlette: Chunk Size, Backpressure and the Abandoned Client – a Measured Runbook"
+  },
+  {
+   "id": 276,
+   "slug": "python-subprocess-pipe-deadlock-64k-zombies-orphan-process-groups-asyncio",
+   "title": "Python subprocess Deadlocks: the 64 KiB Pipe, Zombies, Orphan Process Groups and asyncio Descriptor Leaks – a Measured Runbook"
+  },
+  {
+   "id": 302,
+   "slug": "python-logging-production-rotation-race-fsync-dropped-records-event-loop",
+   "title": "Python Logging in Production: the Rotation Race, 5 ms fsyncs, Dropped Records and the Event Loop – a Measured Runbook"
+  },
+  {
+   "id": 317,
+   "slug": "sqlite-production-database-is-locked-wal-checkpoint-busy-timeout-runbook",
+   "title": "SQLite in Production: database is locked, 37 ms Commits and a WAL That Never Checkpoints – a Measured Runbook"
+  },
+  {
+   "id": 324,
+   "slug": "python-too-many-open-files-emfile-accept-spin-time-wait-descriptor-budget-runbook",
+   "title": "Too Many Open Files: the accept() Spin, the TIME_WAIT Pile, and the Descriptor Budget That Fixes Only the Spin"
+  },
+  {
+   "id": 372,
+   "slug": "http2-goaway-drain-last-stream-id-retry-storm-jitter-retry-budget-runbook",
+   "title": "HTTP/2 GOAWAY: What a Drain Drops, Why the Retries Multiply, and How One True Cutoff Ends Both"
+  },
+  {
+   "id": 397,
+   "slug": "tls13-session-tickets-rotation-handshake-herd-stale-connection-pool-runbook",
+   "title": "TLS 1.3 Session Tickets: Rotation Handshake Herds and Stale Pools"
+  },
+  {
+   "id": 438,
+   "slug": "asyncio-connect-stall-1s-3s-7s-full-listen-backlog-accept-queue-runbook",
+   "title": "asyncio Connect Stalls at 1 s, 3 s and 7 s: the Listen Backlog Is Full"
+  },
+  {
+   "id": 466,
+   "slug": "inotify-config-reload-miss-16384-event-overflow-dead-watch-runbook",
+   "title": "inotify Misses Config Reloads: 16,384-Event Overflow and Dead Watches"
+  },
+  {
+   "id": 497,
+   "slug": "python-rss-stays-high-after-free-glibc-heap-slack-malloc-trim",
+   "title": "Python RSS Stays High After Free: When malloc_trim Helps"
+  },
+  {
+   "id": 525,
+   "slug": "sigterm-graceful-shutdown-asyncio-in-flight-requests-dropped",
+   "title": "SIGTERM Graceful Shutdown: Why In-Flight Requests Die on Deploy"
+  },
+  {
+   "id": 548,
+   "slug": "gunicorn-preload-fork-memory-copy-on-write-gc-freeze-private-dirty",
+   "title": "Gunicorn Preload Memory: Reading Every Record Copies 86 MiB After Fork"
+  },
+  {
+   "id": 576,
+   "slug": "getaddrinfo-stall-search-domains-ndots-event-loop-thread-pool",
+   "title": "getaddrinfo Stalls: 56 ms Loop Freezes, 33 ms Search Paths, 6 Threads"
+  },
+  {
+   "id": 585,
+   "slug": "gil-stalls-1ms-timer-82ms-late-two-busy-threads",
+   "title": "GIL Stalls: 1 ms Timers 5.9 ms Late at p50, 80–150 ms at p99"
+  },
+  {
+   "id": 600,
+   "slug": "epoll-edge-triggered-8-kib-unread-replies-201-ms-late",
+   "title": "epoll Edge Triggered: 8 KiB Unread Leaves Replies 201 ms Late"
+  },
+  {
+   "id": 612,
+   "slug": "connectionreseterror-unread-close-reset-truncated-reply-lingering-descriptor-budget",
+   "title": "ConnectionResetError: 89% of a 1 MiB Reply Lost on Loopback at 20 ms"
+  },
+  {
+   "id": 628,
+   "slug": "blockingioerror-errno-11-send-buffer-partial-send-pollout-low-water-sendall-timeout",
+   "title": "BlockingIOError Errno 11: 32,768 Bytes Stuck 2 s in a Shrunk Pair"
+  },
+  {
+   "id": 643,
+   "slug": "certificate-verify-failed-verify-code-trust-store-chain-hostname-alerts",
+   "title": "certificate verify failed: 7 OpenSSL Codes, 3 Alerts, and Fixes"
+  },
+  {
+   "id": 662,
+   "slug": "brokenpipeerror-errno-32-five-states-one-accepted-write-exit-120",
+   "title": "BrokenPipeError Errno 32: 5 States, 1 Accepted Write, Exit 120"
+  },
+  {
+   "id": 675,
+   "slug": "eaddrinuse-errno-98-twelve-bind-conditions-time-wait-reuseaddr-reuseport",
+   "title": "EADDRINUSE Errno 98: 12 Bind Conditions and the Fixed 60s Timer"
+  },
+  {
+   "id": 690,
+   "slug": "flock-vs-fcntl-12-lock-states-stray-close-fork-lock-file-runbook",
+   "title": "flock vs fcntl: 12 Lock States and One close() That Drops the Lock"
+  },
+  {
+   "id": 703,
+   "slug": "mmap-vs-read-pages-truncate-sigbus-enomem-mapping-limit-runbook",
+   "title": "mmap vs read(): 16,384 Pages, a Truncate SIGBUS, and ENOMEM at 65,482"
+  },
+  {
+   "id": 723,
+   "slug": "argument-list-too-long-e2big-131071-byte-argument-2097152-byte-budget-runbook",
+   "title": "Argument List Too Long (E2BIG): 131,071 Bytes Each, 2,097,152 in Total"
+  },
+  {
+   "id": 745,
+   "slug": "etxtbsy-text-file-busy-7-write-modes-refused-rename-replaces-inode-runbook",
+   "title": "ETXTBSY errno 26: 7 Writes Refused, Rename Works, Scripts Never Locked"
+  },
+  {
+   "id": 761,
+   "slug": "enospc-errno-28-full-blocks-full-inodes-deleted-files-still-open-runbook",
+   "title": "ENOSPC errno 28: Full Blocks, Full Inodes, Deleted Files Still Open"
+  },
+  {
+   "id": 785,
+   "slug": "exdev-errno-18-cross-device-rename-link-mv-safe-fallback-runbook",
+   "title": "EXDEV errno 18: Cross-Device rename, link, mv and a Safe Fallback"
+  },
+  {
+   "id": 806,
+   "slug": "eacces-errno-13-permission-denied-which-bit-directory-runbook",
+   "title": "EACCES errno 13: the Bit, the Directory, and the chmod That Ends It"
+  },
+  {
+   "id": 823,
+   "slug": "ebadf-errno-9-bad-file-descriptor-three-families-one-number",
+   "title": "EBADF errno 9: Bad File Descriptor – Three Families, One Number"
+  },
+  {
+   "id": 847,
+   "slug": "enomem-errno-12-cannot-allocate-memory-which-limit-said-no-runbook",
+   "title": "ENOMEM errno 12: Cannot Allocate Memory – The Limit That Said No"
+  },
+  {
+   "id": 863,
+   "slug": "eagain-errno-11-resource-temporarily-unavailable-bytes-that-fit-runbook",
+   "title": "EAGAIN errno 11: Resource Temporarily Unavailable – The Bytes That Fit"
+  },
+  {
+   "id": 881,
+   "slug": "eloop-errno-40-too-many-levels-of-symbolic-links-40-hop-budget-runbook",
+   "title": "ELOOP errno 40: 40 Hops Work, the 41st Refused – Which Loop You Hit"
+  },
+  {
+   "id": 901,
+   "slug": "broken-pipe-errno-32-sigpipe-epipe-and-the-bytes-a-reader-leaves",
+   "title": "Broken pipe errno 32: SIGPIPE, EPIPE, and the Bytes a Reader Leaves"
+  },
+  {
+   "id": 919,
+   "slug": "connection-refused-errno-111-reset-silence-and-which-retry",
+   "title": "Connection refused errno 111: reset or silence, and which retry"
+  },
+  {
+   "id": 932,
+   "slug": "file-name-too-long-errno-36-255-bytes-in-a-name-4095-in-a-path",
+   "title": "File name too long errno 36: 255 bytes in a name, 4,095 in a path"
+  },
+  {
+   "id": 945,
+   "slug": "file-too-large-errno-27-rlimit-fsize-sigxfsz-bytes-that-fit",
+   "title": "File too large errno 27: RLIMIT_FSIZE, SIGXFSZ, and the bytes that fit"
+  },
+  {
+   "id": 959,
+   "slug": "illegal-seek-errno-29-which-descriptors-refuse-lseek-and-the-fix",
+   "title": "Illegal seek errno 29: which descriptors refuse lseek, and the fix"
+  },
+  {
+   "id": 970,
+   "slug": "too-many-links-errno-31-which-counter-is-full-and-how-to-find-it",
+   "title": "Too many links errno 31: which counter is full, and how to find it"
+  },
+  {
+   "id": 992,
+   "slug": "erofs-errno-30-one-read-only-mount-five-refusals-and-one-probe",
+   "title": "EROFS errno 30: one read-only mount, five refusals, and one probe"
+  },
+  {
+   "id": 1010,
+   "slug": "eisdir-errno-21-is-a-directory-which-call-refuses-and-the-fix",
+   "title": "EISDIR errno 21: Is a directory — which call refuses, and the fix"
+  },
+  {
+   "id": 1022,
+   "slug": "emsgsize-errno-90-which-send-is-too-long-and-the-size-that-fits",
+   "title": "EMSGSIZE errno 90: which send is too long, and the size that fits"
+  },
+  {
+   "id": 1035,
+   "slug": "enoexec-errno-8-exec-format-error-five-files-it-refuses-and-the-fix",
+   "title": "ENOEXEC errno 8: exec format error in Docker and Python, and the fix"
+  },
+  {
+   "id": 1041,
+   "slug": "enotdir-errno-20-which-path-component-refuses-and-how-to-find-it",
+   "title": "ENOTDIR errno 20: which path component refuses, and how to find it"
+  },
+  {
+   "id": 1051,
+   "slug": "esrch-errno-3-no-such-process-and-the-number-that-outlives-the-task",
+   "title": "ESRCH errno 3: no such process, and the number that outlives the task"
+  },
+  {
+   "id": 1062,
+   "slug": "enxio-errno-6-four-open-targets-with-no-device-and-the-fix",
+   "title": "ENXIO errno 6: the four open() targets with no device, and the fix"
+  },
+  {
+   "id": 1071,
+   "slug": "einval-errno-22-which-layer-refuses-an-invalid-argument-and-the-fix",
+   "title": "EINVAL errno 22: which layer refuses an invalid argument, and the fix"
+  },
+  {
+   "id": 1088,
+   "slug": "enotty-errno-25-inappropriate-ioctl-for-device-and-the-fix",
+   "title": "ENOTTY errno 25: inappropriate ioctl for device, and the fix"
+  },
+  {
+   "id": 1101,
+   "slug": "eexist-errno-17-file-exists-which-call-refuses-and-the-fix",
+   "title": "EEXIST errno 17: File exists, which call refuses, and the fix"
+  },
+  {
+   "id": 1114,
+   "slug": "etimedout-errno-110-connection-timed-out-who-waited-and-the-fix",
+   "title": "ETIMEDOUT errno 110: connection timed out, who waited, and the fix"
+  },
+  {
+   "id": 1136,
+   "slug": "enotempty-errno-39-which-call-refuses-a-non-empty-directory-and-the-fix",
+   "title": "ENOTEMPTY errno 39: which call refuses a non-empty directory, and the fix"
+  },
+  {
+   "id": 1155,
+   "slug": "502-bad-gateway-vs-504-gateway-timeout-which-upstream-failure-measured",
+   "title": "502 Bad Gateway vs 504 Gateway Timeout: which failure, measured"
+  },
+  {
+   "id": 1166,
+   "slug": "429-too-many-requests-vs-503-service-unavailable-the-wait-measured",
+   "title": "429 Too Many Requests vs 503 Service Unavailable: the wait, measured"
+  },
+  {
+   "id": 1188,
+   "slug": "unexpected-eof-while-reading-vs-ssleoferror-which-end-closed-tls",
+   "title": "UNEXPECTED_EOF_WHILE_READING vs SSLEOFError: which end closed TLS"
+  },
+  {
+   "id": 1249,
+   "slug": "econnrefused-errno-111-which-layer-sent-the-rst-and-why",
+   "title": "Errno 111 Connection Refused (ECONNREFUSED) on Linux: Find What Refused It"
+  },
+  {
+   "id": 1267,
+   "slug": "asyncio-event-loop-blocking-lag-probe-offload-measured",
+   "title": "Why Your asyncio Event Loop Stalls: Lag Probes And Offload, Measured"
+  },
+  {
+   "id": 1421,
+   "slug": "sqlite-connection-pool-database-is-locked-sizes-budgets-measured",
+   "title": "Why a Pool Does Not Cure “database is locked”: Sizes 1-16 Measured"
+  },
+  {
+   "id": 1444,
+   "slug": "cdn-serves-old-page-after-deploy-age-s-maxage-vary",
+   "title": "Why a CDN Serves the Old Page After Deploy: Age, s-maxage, Vary"
+  },
+  {
+   "id": 1470,
+   "slug": "nginx-499-vs-408-which-side-ended-the-connection",
+   "title": "nginx 499 vs 408: which side ended the connection, and how to tell"
+  },
+  {
+   "id": 1508,
+   "slug": "incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body",
+   "title": "IncompleteRead vs ChunkedEncodingError: four names for one cut body"
+  },
+  {
+   "id": 1537,
+   "slug": "websocket-close-code-1006-endings-not-a-close-frame",
+   "title": "WebSocket close code 1006: the endings that are not a close frame"
+  },
+  {
+   "id": 1563,
+   "slug": "postgresql-53300-too-many-clients-last-slot-and-the-queue",
+   "title": "PostgreSQL 53300: who gets the last connection slot, and who waits"
+  },
+  {
+   "id": 1584,
+   "slug": "exit-137-vs-139-vs-143-signal-vs-shell-code-128-n",
+   "title": "Exit 137 vs 139 vs 143: the kernel’s signal vs the shell’s 128+n"
+  },
+  {
+   "id": 1608,
+   "slug": "unicodedecodeerror-byte-offset-names-the-codec-not-the-line",
+   "title": "UnicodeDecodeError: the byte offset names the codec, not the line"
+  },
+  {
+   "id": 1639,
+   "slug": "redis-oom-command-not-allowed-what-each-maxmemory-policy-does",
+   "title": "Redis OOM command not allowed: what each maxmemory-policy does"
+  },
+  {
+   "id": 1656,
+   "slug": "ssl-sslv3-alert-handshake-failure-alert-40-five-causes",
+   "title": "SSL: SSLV3_ALERT_HANDSHAKE_FAILURE: alert 40, five causes, one name"
+  },
+  {
+   "id": 1679,
+   "slug": "postgresql-deadlock-detected-deadlock-timeout-picks-the-victim",
+   "title": "PostgreSQL deadlock detected: deadlock_timeout times the abort (victim not guaranteed)"
+  },
+  {
+   "id": 1691,
+   "slug": "gunicorn-worker-timeout-stale-heartbeat-sigabrt-sigkill",
+   "title": "Gunicorn WORKER TIMEOUT: a stale heartbeat, one SIGABRT, then SIGKILL"
+  },
+  {
+   "id": 1704,
+   "slug": "task-exception-was-never-retrieved-who-retrieves-the-asyncio-failure",
+   "title": "Task exception was never retrieved: who retrieves the asyncio failure"
+  },
+  {
+   "id": 1730,
+   "slug": "curl-exit-code-7-52-56-35-which-layer-ended-the-request",
+   "title": "curl exit code 7, 52, 56 or 35: which layer ended the request"
+  },
+  {
+   "id": 1749,
+   "slug": "pthread-create-failed-rlimit-nproc-rlimit-as-or-threads-max",
+   "title": "pthread_create failed: RLIMIT_NPROC, RLIMIT_AS or threads-max?"
+  },
+  {
+   "id": 1769,
+   "slug": "contentdecodingerror-when-the-gzip-header-and-the-body-disagree",
+   "title": "ContentDecodingError: when the gzip header and the body disagree"
+  },
+  {
+   "id": 1785,
+   "slug": "too-many-close-wait-sockets-the-side-that-never-called-close",
+   "title": "Too many CLOSE_WAIT sockets: the side that never called close()"
+  },
+  {
+   "id": 1812,
+   "slug": "modulenotfounderror-script-folder-is-not-the-project-root",
+   "title": "ModuleNotFoundError: the script’s folder is not the project root"
+  },
+  {
+   "id": 1841,
+   "slug": "431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp",
+   "title": "431 Request Header Fields Too Large: five servers, five cut points"
+  }
+ ]
+}

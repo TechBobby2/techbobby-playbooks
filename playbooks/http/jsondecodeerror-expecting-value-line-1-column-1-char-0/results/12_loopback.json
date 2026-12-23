@@ -1,0 +1,183 @@
+{
+ "meta": {
+  "cells": 2,
+  "runs_each": 7,
+  "runs_total": 14,
+  "server": "uvicorn 0.54.0",
+  "host": "127.0.0.1",
+  "port": 43839,
+  "client": "httpx 0.28.1"
+ },
+ "cells": {
+  "fastapi_items.invalid_json": {
+   "status": 422,
+   "content_type": "application/json",
+   "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+   "server": "uvicorn",
+   "detail_type": "json_invalid",
+   "detail_loc": "body.9",
+   "detail_msg": "JSON decode error",
+   "detail_error": "Expecting value",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "server": "uvicorn",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "server": "uvicorn",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "server": "uvicorn",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "server": "uvicorn",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "server": "uvicorn",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "server": "uvicorn",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "server": "uvicorn",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    }
+   ]
+  },
+  "fastapi_raw.invalid_json": {
+   "status": 500,
+   "content_type": "text/plain; charset=utf-8",
+   "body_head": "Internal Server Error",
+   "server": "uvicorn",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "server": "uvicorn",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "server": "uvicorn",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "server": "uvicorn",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "server": "uvicorn",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "server": "uvicorn",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "server": "uvicorn",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "server": "uvicorn",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  }
+ },
+ "matches_inprocess": {
+  "fastapi_items.invalid_json": true,
+  "fastapi_raw.invalid_json": true
+ }
+}

@@ -1,0 +1,468 @@
+{
+ "verified_at": "2026-12-23T21:36:46",
+ "total": 20,
+ "verified": 20,
+ "missing": [],
+ "docs_total": 9,
+ "source_total": 11,
+ "quotes": [
+  {
+   "key": "pydoc_jsondecodeerror",
+   "page": "Python 3.12 json — exceptions",
+   "file": "json-docs.txt",
+   "line_start": 1380,
+   "line_end": 1386,
+   "quote": "JSONDecodeError – When the data being deserialized is not a valid JSON document. UnicodeDecodeError – When the data being deserialized does not contain UTF-8, UTF-16 or UTF-32 encoded data.",
+   "must": "When the data being deserialized is not a valid JSON document",
+   "lines": [
+    "JSONDecodeError",
+    "– When the data being deserialized is not a valid JSON document.",
+    "",
+    "",
+    "UnicodeDecodeError",
+    "– When the data being deserialized does not contain",
+    "UTF-8, UTF-16 or UTF-32 encoded data."
+   ],
+   "sha256": "331417a092374df65396c64293d79d82c65c3c671ebdffb676502a2b8af71f32",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "pydoc_loads_raises",
+   "page": "Python 3.12 json — json.loads()",
+   "file": "json-docs.txt",
+   "line_start": 1779,
+   "line_end": 1782,
+   "quote": "If the data being deserialized is not a valid JSON document, a JSONDecodeError will be raised.",
+   "must": "If the data being deserialized is not a valid JSON document, a JSONDecodeError will be raised",
+   "lines": [
+    "If the data being deserialized is not a valid JSON document, a",
+    "",
+    "JSONDecodeError",
+    "will be raised."
+   ],
+   "sha256": "5f9d2acf27a8ce8c2400420749b19cf0e4fb3cc5e38c5712a42a9b9c3e4e44b4",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "pydoc_pos",
+   "page": "Python 3.12 json — JSONDecodeError.pos",
+   "file": "json-docs.txt",
+   "line_start": 2419,
+   "line_end": 2421,
+   "quote": "The start index of doc where parsing failed.",
+   "must": "The start index of doc where parsing failed",
+   "lines": [
+    "The start index of",
+    "doc",
+    "where parsing failed."
+   ],
+   "sha256": "0fce16fa92ef74097ec1e4ee9ceb32e442908d893ea33f47ed0023ce05309a8b",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "pydoc_lineno",
+   "page": "Python 3.12 json — JSONDecodeError.lineno",
+   "file": "json-docs.txt",
+   "line_start": 2434,
+   "line_end": 2436,
+   "quote": "The line corresponding to pos.",
+   "must": "The line corresponding to pos",
+   "lines": [
+    "The line corresponding to",
+    "pos",
+    "."
+   ],
+   "sha256": "d153177ceac7cd2062f0856423c0630d4de1f752ed31dc9fb65199f7526c62f4",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "pydoc_colno",
+   "page": "Python 3.12 json — JSONDecodeError.colno",
+   "file": "json-docs.txt",
+   "line_start": 2449,
+   "line_end": 2451,
+   "quote": "The column corresponding to pos.",
+   "must": "The column corresponding to pos",
+   "lines": [
+    "The column corresponding to",
+    "pos",
+    "."
+   ],
+   "sha256": "71b86b1d6e8b2f180f1ae7f340701d7f1bc0c5ba92a3e87efbd646830d3ba540",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "pydoc_json_intro",
+   "page": "Python 3.12 json — introduction",
+   "file": "json-docs.txt",
+   "line_start": 13,
+   "line_end": 31,
+   "quote": "JSON (JavaScript Object Notation), specified by RFC 7159 (which obsoletes RFC 4627 ) and by ECMA-404, is a lightweight data interchange format inspired by JavaScript object literal syntax (although it is not a strict subset of JavaScript [ 1 ] ).",
+   "must": "is a lightweight data interchange format inspired by JavaScript object literal syntax",
+   "lines": [
+    "JSON (JavaScript Object Notation)",
+    ", specified by",
+    "",
+    "RFC 7159",
+    "(which obsoletes",
+    "RFC 4627",
+    ") and by",
+    "",
+    "ECMA-404",
+    ",",
+    "is a lightweight data interchange format inspired by",
+    "",
+    "JavaScript",
+    "object literal syntax",
+    "(although it is not a strict subset of JavaScript",
+    "[",
+    "1",
+    "]",
+    ")."
+   ],
+   "sha256": "160bdc55993cc6ca91bd78b31f5bdba25c0e36c84c51ccaee9bca9eec07487b0",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "requests_doc_json",
+   "page": "requests API — Response.json()",
+   "file": "requests-api.txt",
+   "line_start": 3760,
+   "line_end": 3786,
+   "quote": "Decodes the JSON response body (if any) as a Python object. This may return a dictionary, list, etc. depending on what is in the response. Parameters: **kwargs – Optional arguments that json.loads takes. Raises: requests.exceptions.JSONDecodeError – If the response body does not contain valid json.",
+   "must": "Decodes the JSON response body (if any) as a Python object",
+   "lines": [
+    "Decodes the JSON response body (if any) as a Python object.",
+    "",
+    "",
+    "This may return a dictionary, list, etc. depending on what is in the response.",
+    "",
+    "",
+    "",
+    "",
+    "Parameters",
+    ":",
+    "",
+    "",
+    "**kwargs",
+    "– Optional arguments that",
+    "json.loads",
+    "takes.",
+    "",
+    "",
+    "",
+    "",
+    "Raises",
+    ":",
+    "",
+    "",
+    "requests.exceptions.JSONDecodeError",
+    "– If the response body does not",
+    "contain valid json."
+   ],
+   "sha256": "3ec441d25fd354bf201a9c22a29fb08d228b62ac8be3184497e27603cfd8e012",
+   "file_sha256": "f4445006434baa7e1cec0be36c22dc143c2046b6cbb384d92e790525cc57e792",
+   "verified": true
+  },
+  {
+   "key": "rfc8259_utf8",
+   "page": "RFC 8259 section 8.1, Character Encoding",
+   "file": "rfc8259.txt",
+   "line_start": 485,
+   "line_end": 486,
+   "quote": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8 [RFC3629].",
+   "must": "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8",
+   "lines": [
+    "   JSON text exchanged between systems that are not part of a closed",
+    "   ecosystem MUST be encoded using UTF-8 [RFC3629]."
+   ],
+   "sha256": "0c5289edb8a779f2724d3d7437b5788f8c29c0d4b57b44b07cc81ae4caa0d22a",
+   "file_sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+   "verified": true
+  },
+  {
+   "key": "rfc8259_bom",
+   "page": "RFC 8259 section 8.1, Character Encoding",
+   "file": "rfc8259.txt",
+   "line_start": 494,
+   "line_end": 498,
+   "quote": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text. In the interests of interoperability, implementations that parse JSON texts MAY ignore the presence of a byte order mark rather than treating it as an error.",
+   "must": "Implementations MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text",
+   "lines": [
+    "   Implementations MUST NOT add a byte order mark (U+FEFF) to the",
+    "   beginning of a networked-transmitted JSON text.  In the interests of",
+    "   interoperability, implementations that parse JSON texts MAY ignore",
+    "   the presence of a byte order mark rather than treating it as an",
+    "   error."
+   ],
+   "sha256": "96b4ae8047ef378b791592a023afa1cccb0a13f62900e03712a7e372642d713b",
+   "file_sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_jsondecodeerror",
+   "page": "CPython 3.12.16, json/decoder.py, JSONDecodeError",
+   "file": "clients/json_decoder.py",
+   "line_start": 31,
+   "line_end": 41,
+   "quote": "def __init__(self, msg, doc, pos): lineno = doc.count('\\n', 0, pos) + 1 colno = pos - doc.rfind('\\n', 0, pos) errmsg = '%s: line %d column %d (char %d)' % (msg, lineno, colno, pos) ValueError.__init__(self, errmsg) self.msg = msg self.doc = doc self.pos = pos self.lineno = lineno self.colno = colno",
+   "must": "lineno = doc.count('\\n', 0, pos) + 1",
+   "lines": [
+    "    def __init__(self, msg, doc, pos):",
+    "        lineno = doc.count('\\n', 0, pos) + 1",
+    "        colno = pos - doc.rfind('\\n', 0, pos)",
+    "        errmsg = '%s: line %d column %d (char %d)' % (msg, lineno, colno, pos)",
+    "        ValueError.__init__(self, errmsg)",
+    "        self.msg = msg",
+    "        self.doc = doc",
+    "        self.pos = pos",
+    "        self.lineno = lineno",
+    "        self.colno = colno",
+    ""
+   ],
+   "sha256": "1b1e1751e0d36f9586e693b7bb9f083dfb7932ff4a5be1520125e37eb65a40f0",
+   "file_sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+   "verified": true
+  },
+  {
+   "key": "src_expecting_value",
+   "page": "CPython 3.12.16, json/decoder.py, _parse_object()",
+   "file": "clients/json_decoder.py",
+   "line_start": 188,
+   "line_end": 189,
+   "quote": "except StopIteration as err: raise JSONDecodeError(\"Expecting value\", s, err.value) from None",
+   "must": "raise JSONDecodeError(\"Expecting value\", s, err.value) from None",
+   "lines": [
+    "        except StopIteration as err:",
+    "            raise JSONDecodeError(\"Expecting value\", s, err.value) from None"
+   ],
+   "sha256": "b0bee3368ca91ed43fb8cde8d76050128a4656ae3ddfabb9b64a8c61f4cababb",
+   "file_sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+   "verified": true
+  },
+  {
+   "key": "src_extra_data",
+   "page": "CPython 3.12.16, json/decoder.py, decode()",
+   "file": "clients/json_decoder.py",
+   "line_start": 340,
+   "line_end": 341,
+   "quote": "if end != len(s): raise JSONDecodeError(\"Extra data\", s, end)",
+   "must": "raise JSONDecodeError(\"Extra data\", s, end)",
+   "lines": [
+    "        if end != len(s):",
+    "            raise JSONDecodeError(\"Extra data\", s, end)"
+   ],
+   "sha256": "ad61bf47fbd1da60711fdb8fe16b4474a2843dcb1fc3dbbf44c4287947293148",
+   "file_sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+   "verified": true
+  },
+  {
+   "key": "src_bom_string",
+   "page": "CPython 3.12.16, json/__init__.py, loads()",
+   "file": "clients/json_init.py",
+   "line_start": 333,
+   "line_end": 336,
+   "quote": "if isinstance(s, str): if s.startswith('\\ufeff'): raise JSONDecodeError(\"Unexpected UTF-8 BOM (decode using utf-8-sig)\", s, 0)",
+   "must": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+   "lines": [
+    "    if isinstance(s, str):",
+    "        if s.startswith('\\ufeff'):",
+    "            raise JSONDecodeError(\"Unexpected UTF-8 BOM (decode using utf-8-sig)\",",
+    "                                  s, 0)"
+   ],
+   "sha256": "74f6b29584e40852d62bcb2b06403e7d1598ee50fa88f0448dc3a02fcd97ef11",
+   "file_sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+   "verified": true
+  },
+  {
+   "key": "src_detect_encoding",
+   "page": "CPython 3.12.16, json/__init__.py, detect_encoding()",
+   "file": "clients/json_init.py",
+   "line_start": 244,
+   "line_end": 252,
+   "quote": "def detect_encoding(b): bstartswith = b.startswith if bstartswith((codecs.BOM_UTF32_BE, codecs.BOM_UTF32_LE)): return 'utf-32' if bstartswith((codecs.BOM_UTF16_BE, codecs.BOM_UTF16_LE)): return 'utf-16' if bstartswith(codecs.BOM_UTF8): return 'utf-8-sig'",
+   "must": "return 'utf-8-sig'",
+   "lines": [
+    "def detect_encoding(b):",
+    "    bstartswith = b.startswith",
+    "    if bstartswith((codecs.BOM_UTF32_BE, codecs.BOM_UTF32_LE)):",
+    "        return 'utf-32'",
+    "    if bstartswith((codecs.BOM_UTF16_BE, codecs.BOM_UTF16_LE)):",
+    "        return 'utf-16'",
+    "    if bstartswith(codecs.BOM_UTF8):",
+    "        return 'utf-8-sig'",
+    ""
+   ],
+   "sha256": "45409818caa0e1444c5e8939d50089824a1e37653d01340bd3d2dc8068e5936f",
+   "file_sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5",
+   "verified": true
+  },
+  {
+   "key": "src_httpx_json",
+   "page": "httpx 0.28.1, _models.py, Response.json()",
+   "file": "clients/httpx_models.py",
+   "line_start": 831,
+   "line_end": 832,
+   "quote": "def json(self, **kwargs: typing.Any) -> typing.Any: return jsonlib.loads(self.content, **kwargs)",
+   "must": "return jsonlib.loads(self.content, **kwargs)",
+   "lines": [
+    "    def json(self, **kwargs: typing.Any) -> typing.Any:",
+    "        return jsonlib.loads(self.content, **kwargs)"
+   ],
+   "sha256": "34510f9d737275bce4e64cb767eb1a18f3f59864c5f44475cadc64a66147bc2b",
+   "file_sha256": "e3ffc6bb2bf580bc6e6428708a6f247d036220e709f5a72b785392babbd97e6b",
+   "verified": true
+  },
+  {
+   "key": "src_requests_json",
+   "page": "requests 2.34.2, models.py, Response.json()",
+   "file": "clients/requests_models.py",
+   "line_start": 1115,
+   "line_end": 1120,
+   "quote": "try: return complexjson.loads(self.text, **kwargs) except JSONDecodeError as e: # Catch JSON-related errors and raise as requests.JSONDecodeError # This aliases json.JSONDecodeError and simplejson.JSONDecodeError raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)",
+   "must": "return complexjson.loads(self.text, **kwargs)",
+   "lines": [
+    "        try:",
+    "            return complexjson.loads(self.text, **kwargs)",
+    "        except JSONDecodeError as e:",
+    "            # Catch JSON-related errors and raise as requests.JSONDecodeError",
+    "            # This aliases json.JSONDecodeError and simplejson.JSONDecodeError",
+    "            raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)"
+   ],
+   "sha256": "dd3978ddb57a8266dbe1f853f32145ba7cd662b537180c9bf3a86390430b037f",
+   "file_sha256": "d1bc0d990abf5d5ebee05f890911b4363fadf2d5264b686a963df47c529b6ace",
+   "verified": true
+  },
+  {
+   "key": "src_requests_exception",
+   "page": "requests 2.34.2, exceptions.py",
+   "file": "clients/requests_exceptions.py",
+   "line_start": 42,
+   "line_end": 43,
+   "quote": "class JSONDecodeError(InvalidJSONError, CompatJSONDecodeError): \"\"\"Couldn't decode the text into json\"\"\"",
+   "must": "class JSONDecodeError(InvalidJSONError, CompatJSONDecodeError):",
+   "lines": [
+    "class JSONDecodeError(InvalidJSONError, CompatJSONDecodeError):",
+    "    \"\"\"Couldn't decode the text into json\"\"\""
+   ],
+   "sha256": "2e0f0a31b84145c3ab4d7339b64c34595d3f542a186b6060e76ca74e19b5afa8",
+   "file_sha256": "c5e18f3352454968e337bb3056f0867df2f37c0a0d2c1a77dc05e7e0b3c0411b",
+   "verified": true
+  },
+  {
+   "key": "src_fastapi_json_invalid",
+   "page": "fastapi 0.162.7, routing.py, get_request_handler()",
+   "file": "clients/fastapi_routing.py",
+   "line_start": 476,
+   "line_end": 491,
+   "quote": "except json.JSONDecodeError as e: validation_error = RequestValidationError( [ { \"type\": \"json_invalid\", \"loc\": (\"body\", e.pos), \"msg\": \"JSON decode error\", \"input\": {}, \"ctx\": {\"error\": e.msg}, } ], body=e.doc, endpoint_ctx=endpoint_ctx, ) _validation_failed(validation_error) raise validation_error from e",
+   "must": "\"type\": \"json_invalid\"",
+   "lines": [
+    "        except json.JSONDecodeError as e:",
+    "            validation_error = RequestValidationError(",
+    "                [",
+    "                    {",
+    "                        \"type\": \"json_invalid\",",
+    "                        \"loc\": (\"body\", e.pos),",
+    "                        \"msg\": \"JSON decode error\",",
+    "                        \"input\": {},",
+    "                        \"ctx\": {\"error\": e.msg},",
+    "                    }",
+    "                ],",
+    "                body=e.doc,",
+    "                endpoint_ctx=endpoint_ctx,",
+    "            )",
+    "            _validation_failed(validation_error)",
+    "            raise validation_error from e"
+   ],
+   "sha256": "20064ad2e3e01bb8485d49d7912ca85dedf2faa2acd356f035b94ac0125290a7",
+   "file_sha256": "ca8791eabd4420688941a1d7e5bbb65a51454409f34ffd0313a27dac6beaf4b8",
+   "verified": true
+  },
+  {
+   "key": "src_starlette_json",
+   "page": "starlette 1.10.0, requests.py, Request.json()",
+   "file": "clients/starlette_requests.py",
+   "line_start": 264,
+   "line_end": 269,
+   "quote": "async def json(self) -> Any: if not hasattr(self, \"_json\"): # pragma: no branch body = await self.body() self._json = json.loads(body) return self._json",
+   "must": "self._json = json.loads(body)",
+   "lines": [
+    "    async def json(self) -> Any:",
+    "        if not hasattr(self, \"_json\"):  # pragma: no branch",
+    "            body = await self.body()",
+    "            self._json = json.loads(body)",
+    "        return self._json",
+    ""
+   ],
+   "sha256": "49b2c23705a41dece62c58cb00deb100394b20aebb041b288af28aa038c6995e",
+   "file_sha256": "86da15ffa9b425831728bde97a8d56f5f80156dfa701ff1aff891e0882820454",
+   "verified": true
+  },
+  {
+   "key": "src_flask_on_failed",
+   "page": "flask 3.1.3, wrappers.py, Request.on_json_loading_failed()",
+   "file": "clients/flask_wrappers.py",
+   "line_start": 212,
+   "line_end": 219,
+   "quote": "def on_json_loading_failed(self, e: ValueError | None) -> t.Any: try: return super().on_json_loading_failed(e) except BadRequest as ebr: if current_app and current_app.debug: raise raise BadRequest() from ebr",
+   "must": "raise BadRequest() from ebr",
+   "lines": [
+    "    def on_json_loading_failed(self, e: ValueError | None) -> t.Any:",
+    "        try:",
+    "            return super().on_json_loading_failed(e)",
+    "        except BadRequest as ebr:",
+    "            if current_app and current_app.debug:",
+    "                raise",
+    "",
+    "            raise BadRequest() from ebr"
+   ],
+   "sha256": "83a5aa04de72b618ebeb86a1a69b283bbe842a90318c8d7e79ab1e7ad55c67b6",
+   "file_sha256": "8d492fe2655e93622ae21c3177846faab20c6faf41bf43c49438162e6779391a",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "files": [
+   {
+    "name": "json-docs",
+    "url": "https://docs.python.org/3.12/library/json.html",
+    "kind": "html",
+    "html_sha256": "9b817268337ac314642afb473756a25007cee340f5187df3576880b7ff3836c8",
+    "text_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+    "lines": 3064
+   },
+   {
+    "name": "httpx-api",
+    "url": "https://www.python-httpx.org/api/",
+    "kind": "html",
+    "html_sha256": "61c56d44bb249534abcb5103f7c3631b860cb83dbe920de19119de3eddf328e5",
+    "text_sha256": "3b5a645440cd65edb369c8d47df7d889d9cfe6356927d5d6680b1ad4f72946ec",
+    "lines": 2688
+   },
+   {
+    "name": "requests-api",
+    "url": "https://requests.readthedocs.io/en/latest/api/",
+    "kind": "html",
+    "html_sha256": "20100adc974c2a5d287abde91bd8feb613b7d7b9ee5c152b57cd1b7df8f78038",
+    "text_sha256": "f4445006434baa7e1cec0be36c22dc143c2046b6cbb384d92e790525cc57e792",
+    "lines": 8732
+   },
+   {
+    "name": "rfc8259.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.txt",
+    "kind": "text",
+    "text_sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+    "lines": 915
+   }
+  ]
+ }
+}

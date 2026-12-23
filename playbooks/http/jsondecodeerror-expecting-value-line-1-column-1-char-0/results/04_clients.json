@@ -1,0 +1,3217 @@
+{
+ "meta": {
+  "cells": 36,
+  "runs_each": 7,
+  "runs_total": 252,
+  "clients": [
+   "httpx",
+   "requests",
+   "urllib"
+  ],
+  "responses": 12
+ },
+ "cells": {
+  "httpx.ok_json": {
+   "client": "httpx",
+   "key": "ok_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "requests.ok_json": {
+   "client": "requests",
+   "key": "ok_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "urllib.ok_json": {
+   "client": "urllib",
+   "key": "ok_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "ok_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "httpx.html_502": {
+   "client": "httpx",
+   "key": "html_502",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "requests.html_502": {
+   "client": "requests",
+   "key": "html_502",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "urllib.html_502": {
+   "client": "urllib",
+   "key": "html_502",
+   "ok": false,
+   "error_type": "HTTPError",
+   "error_module": "urllib.error",
+   "error_message": "HTTP Error 502: Bad Gateway",
+   "is_json_decode_error": false,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "HTTPError",
+     "error_module": "urllib.error",
+     "error_message": "HTTP Error 502: Bad Gateway",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "HTTPError",
+     "error_module": "urllib.error",
+     "error_message": "HTTP Error 502: Bad Gateway",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "HTTPError",
+     "error_module": "urllib.error",
+     "error_message": "HTTP Error 502: Bad Gateway",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "HTTPError",
+     "error_module": "urllib.error",
+     "error_message": "HTTP Error 502: Bad Gateway",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "HTTPError",
+     "error_module": "urllib.error",
+     "error_message": "HTTP Error 502: Bad Gateway",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "HTTPError",
+     "error_module": "urllib.error",
+     "error_message": "HTTP Error 502: Bad Gateway",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "html_502",
+     "ok": false,
+     "error_type": "HTTPError",
+     "error_module": "urllib.error",
+     "error_message": "HTTP Error 502: Bad Gateway",
+     "is_json_decode_error": false
+    }
+   ]
+  },
+  "httpx.html_200": {
+   "client": "httpx",
+   "key": "html_200",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "requests.html_200": {
+   "client": "requests",
+   "key": "html_200",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "urllib.html_200": {
+   "client": "urllib",
+   "key": "html_200",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "html_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "httpx.empty_200": {
+   "client": "httpx",
+   "key": "empty_200",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "requests.empty_200": {
+   "client": "requests",
+   "key": "empty_200",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "urllib.empty_200": {
+   "client": "urllib",
+   "key": "empty_200",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_200",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "httpx.empty_204": {
+   "client": "httpx",
+   "key": "empty_204",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "requests.empty_204": {
+   "client": "requests",
+   "key": "empty_204",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "urllib.empty_204": {
+   "client": "urllib",
+   "key": "empty_204",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "empty_204",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "httpx.bom_json": {
+   "client": "httpx",
+   "key": "bom_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "requests.bom_json": {
+   "client": "requests",
+   "key": "bom_json",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "bom_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "bom_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "bom_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "bom_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "bom_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "bom_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "bom_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Unexpected UTF-8 BOM (decode using utf-8-sig)",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "urllib.bom_json": {
+   "client": "urllib",
+   "key": "bom_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "bom_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "httpx.latin1_json": {
+   "client": "httpx",
+   "key": "latin1_json",
+   "ok": false,
+   "error_type": "UnicodeDecodeError",
+   "error_module": "builtins",
+   "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+   "is_json_decode_error": false,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "httpx",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "httpx",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "httpx",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "httpx",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "httpx",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "httpx",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    }
+   ]
+  },
+  "requests.latin1_json": {
+   "client": "requests",
+   "key": "latin1_json",
+   "ok": true,
+   "value_repr": "{'city': 'café'}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "latin1_json",
+     "ok": true,
+     "value_repr": "{'city': 'café'}"
+    },
+    {
+     "client": "requests",
+     "key": "latin1_json",
+     "ok": true,
+     "value_repr": "{'city': 'café'}"
+    },
+    {
+     "client": "requests",
+     "key": "latin1_json",
+     "ok": true,
+     "value_repr": "{'city': 'café'}"
+    },
+    {
+     "client": "requests",
+     "key": "latin1_json",
+     "ok": true,
+     "value_repr": "{'city': 'café'}"
+    },
+    {
+     "client": "requests",
+     "key": "latin1_json",
+     "ok": true,
+     "value_repr": "{'city': 'café'}"
+    },
+    {
+     "client": "requests",
+     "key": "latin1_json",
+     "ok": true,
+     "value_repr": "{'city': 'café'}"
+    },
+    {
+     "client": "requests",
+     "key": "latin1_json",
+     "ok": true,
+     "value_repr": "{'city': 'café'}"
+    }
+   ]
+  },
+  "urllib.latin1_json": {
+   "client": "urllib",
+   "key": "latin1_json",
+   "ok": false,
+   "error_type": "UnicodeDecodeError",
+   "error_module": "builtins",
+   "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+   "is_json_decode_error": false,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    },
+    {
+     "client": "urllib",
+     "key": "latin1_json",
+     "ok": false,
+     "error_type": "UnicodeDecodeError",
+     "error_module": "builtins",
+     "error_message": "'utf-8' codec can't decode byte 0xe9 in position 13: invalid continuation byte",
+     "is_json_decode_error": false
+    }
+   ]
+  },
+  "httpx.text_plain_json": {
+   "client": "httpx",
+   "key": "text_plain_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "requests.text_plain_json": {
+   "client": "requests",
+   "key": "text_plain_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "requests",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "urllib.text_plain_json": {
+   "client": "urllib",
+   "key": "text_plain_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "text_plain_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "httpx.truncated_json": {
+   "client": "httpx",
+   "key": "truncated_json",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 8 (char 7)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 8,
+   "pos": 7,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "httpx",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "httpx",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "httpx",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "httpx",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "httpx",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "httpx",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    }
+   ]
+  },
+  "requests.truncated_json": {
+   "client": "requests",
+   "key": "truncated_json",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Expecting value: line 1 column 8 (char 7)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 8,
+   "pos": 7,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "requests",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "requests",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "requests",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "requests",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "requests",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "requests",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    }
+   ]
+  },
+  "urllib.truncated_json": {
+   "client": "urllib",
+   "key": "truncated_json",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 8 (char 7)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 8,
+   "pos": 7,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "urllib",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "urllib",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "urllib",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "urllib",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "urllib",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    },
+    {
+     "client": "urllib",
+     "key": "truncated_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 8 (char 7)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7
+    }
+   ]
+  },
+  "httpx.trailing_html": {
+   "client": "httpx",
+   "key": "trailing_html",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Extra data: line 1 column 13 (char 12)",
+   "is_json_decode_error": true,
+   "msg": "Extra data",
+   "lineno": 1,
+   "colno": 13,
+   "pos": 12,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "httpx",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "httpx",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "httpx",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "httpx",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "httpx",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "httpx",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    }
+   ]
+  },
+  "requests.trailing_html": {
+   "client": "requests",
+   "key": "trailing_html",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Extra data: line 1 column 13 (char 12)",
+   "is_json_decode_error": true,
+   "msg": "Extra data",
+   "lineno": 1,
+   "colno": 13,
+   "pos": 12,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "requests",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "requests",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "requests",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "requests",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "requests",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "requests",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    }
+   ]
+  },
+  "urllib.trailing_html": {
+   "client": "urllib",
+   "key": "trailing_html",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Extra data: line 1 column 13 (char 12)",
+   "is_json_decode_error": true,
+   "msg": "Extra data",
+   "lineno": 1,
+   "colno": 13,
+   "pos": 12,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "urllib",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "urllib",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "urllib",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "urllib",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "urllib",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    },
+    {
+     "client": "urllib",
+     "key": "trailing_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Extra data: line 1 column 13 (char 12)",
+     "is_json_decode_error": true,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 13,
+     "pos": 12
+    }
+   ]
+  },
+  "httpx.utf16_json": {
+   "client": "httpx",
+   "key": "utf16_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "httpx",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "requests.utf16_json": {
+   "client": "requests",
+   "key": "utf16_json",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "utf16_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "utf16_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "utf16_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "utf16_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "utf16_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "utf16_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "utf16_json",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "urllib.utf16_json": {
+   "client": "urllib",
+   "key": "utf16_json",
+   "ok": true,
+   "value_repr": "{'ok': True}",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    },
+    {
+     "client": "urllib",
+     "key": "utf16_json",
+     "ok": true,
+     "value_repr": "{'ok': True}"
+    }
+   ]
+  },
+  "httpx.korean_html": {
+   "client": "httpx",
+   "key": "korean_html",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "httpx",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "httpx",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "requests.korean_html": {
+   "client": "requests",
+   "key": "korean_html",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "requests.exceptions",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "requests",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "requests",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "requests.exceptions",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  },
+  "urllib.korean_html": {
+   "client": "urllib",
+   "key": "korean_html",
+   "ok": false,
+   "error_type": "JSONDecodeError",
+   "error_module": "json.decoder",
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "is_json_decode_error": true,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "client": "urllib",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    },
+    {
+     "client": "urllib",
+     "key": "korean_html",
+     "ok": false,
+     "error_type": "JSONDecodeError",
+     "error_module": "json.decoder",
+     "error_message": "Expecting value: line 1 column 1 (char 0)",
+     "is_json_decode_error": true,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0
+    }
+   ]
+  }
+ },
+ "responses": {
+  "ok_json": {
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 12
+  },
+  "html_502": {
+   "status": 502,
+   "content_type": "text/html",
+   "bytes": 108
+  },
+  "html_200": {
+   "status": 200,
+   "content_type": "text/html",
+   "bytes": 40
+  },
+  "empty_200": {
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 0
+  },
+  "empty_204": {
+   "status": 204,
+   "content_type": "application/json",
+   "bytes": 0
+  },
+  "bom_json": {
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 15
+  },
+  "latin1_json": {
+   "status": 200,
+   "content_type": "application/json; charset=latin-1",
+   "bytes": 16
+  },
+  "text_plain_json": {
+   "status": 200,
+   "content_type": "text/plain",
+   "bytes": 12
+  },
+  "truncated_json": {
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 10
+  },
+  "trailing_html": {
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 20
+  },
+  "utf16_json": {
+   "status": 200,
+   "content_type": "application/json",
+   "bytes": 26
+  },
+  "korean_html": {
+   "status": 200,
+   "content_type": "text/html; charset=utf-8",
+   "bytes": 45
+  }
+ }
+}

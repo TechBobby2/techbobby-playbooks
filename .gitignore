@@ -21,5 +21,6 @@ playbooks/*/*/results/*.json
 !playbooks/tls/ssl-sslv3-alert-handshake-failure-alert-40-five-causes/results/*.json
 !playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/results/*.json
 !playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/results/*.json
+!playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/results/*.json
 nginx-src/
 docs/

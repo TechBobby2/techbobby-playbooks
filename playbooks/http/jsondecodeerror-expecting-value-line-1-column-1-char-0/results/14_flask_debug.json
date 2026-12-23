@@ -1,0 +1,247 @@
+{
+ "meta": {
+  "cells": 4,
+  "runs_each": 7,
+  "runs_total": 28,
+  "flask": "3.1.3"
+ },
+ "cells": {
+  "debug_off.invalid_json": {
+   "status": 400,
+   "content_type": "text/html; charset=utf-8",
+   "description": "The browser (or proxy) sent a request that this server could not understand.",
+   "named_the_parser": false,
+   "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    }
+   ]
+  },
+  "debug_off.empty": {
+   "status": 400,
+   "content_type": "text/html; charset=utf-8",
+   "description": "The browser (or proxy) sent a request that this server could not understand.",
+   "named_the_parser": false,
+   "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "The browser (or proxy) sent a request that this server could not understand.",
+     "named_the_parser": false,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n"
+    }
+   ]
+  },
+  "debug_on.invalid_json": {
+   "status": 400,
+   "content_type": "text/html; charset=utf-8",
+   "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+   "named_the_parser": true,
+   "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 10 (char 9)</p>\n"
+    }
+   ]
+  },
+  "debug_on.empty": {
+   "status": 400,
+   "content_type": "text/html; charset=utf-8",
+   "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+   "named_the_parser": true,
+   "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n"
+    },
+    {
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "description": "Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)",
+     "named_the_parser": true,
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Failed to decode JSON object: Expecting value: line 1 column 1 (char 0)</p>\n"
+    }
+   ]
+  }
+ },
+ "status_same": true
+}

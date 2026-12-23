@@ -1,0 +1,13 @@
+{
+ "request": "GET /bom_json (HTTP 200 application/json, UTF-8 BOM), then load_json(response, log)",
+ "runs": 7,
+ "identical_runs": 7,
+ "status": 200,
+ "content_type": "application/json",
+ "bytes": 15,
+ "client_raised": "JSONDecodeError",
+ "line": "response.json() failed: 200 application/json | 15 bytes | bom | client raised JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0) | bytes parse: {'ok': True}",
+ "valid_json_claim": false,
+ "has_client_raised": true,
+ "has_bytes_parse": true
+}

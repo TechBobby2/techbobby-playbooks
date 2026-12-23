@@ -1,0 +1,1051 @@
+{
+ "meta": {
+  "cells": 9,
+  "runs_each": 7,
+  "runs_total": 63,
+  "lines": [
+   "{\"id\": 1}",
+   "{\"id\": 2}",
+   "{\"id\": ",
+   "{\"id\": 4}"
+  ],
+  "buffer": "{\"a\": 1}{\"b\": 2}{\"c\": "
+ },
+ "cells": {
+  "ndjson_line1": {
+   "key": "ndjson_line1",
+   "chars": 9,
+   "ok": true,
+   "value_repr": "{'id': 1}",
+   "msg": null,
+   "lineno": null,
+   "colno": null,
+   "pos": null,
+   "error_message": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "ndjson_line1",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line1",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line1",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line1",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line1",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line1",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line1",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    }
+   ]
+  },
+  "ndjson_line2": {
+   "key": "ndjson_line2",
+   "chars": 9,
+   "ok": true,
+   "value_repr": "{'id': 2}",
+   "msg": null,
+   "lineno": null,
+   "colno": null,
+   "pos": null,
+   "error_message": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "ndjson_line2",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line2",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line2",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line2",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line2",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line2",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line2",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    }
+   ]
+  },
+  "ndjson_line3_broken": {
+   "key": "ndjson_line3_broken",
+   "chars": 7,
+   "ok": false,
+   "value_repr": null,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 8,
+   "pos": 7,
+   "error_message": "Expecting value: line 1 column 8 (char 7)",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "ndjson_line3_broken",
+     "chars": 7,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7,
+     "error_message": "Expecting value: line 1 column 8 (char 7)"
+    },
+    {
+     "key": "ndjson_line3_broken",
+     "chars": 7,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7,
+     "error_message": "Expecting value: line 1 column 8 (char 7)"
+    },
+    {
+     "key": "ndjson_line3_broken",
+     "chars": 7,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7,
+     "error_message": "Expecting value: line 1 column 8 (char 7)"
+    },
+    {
+     "key": "ndjson_line3_broken",
+     "chars": 7,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7,
+     "error_message": "Expecting value: line 1 column 8 (char 7)"
+    },
+    {
+     "key": "ndjson_line3_broken",
+     "chars": 7,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7,
+     "error_message": "Expecting value: line 1 column 8 (char 7)"
+    },
+    {
+     "key": "ndjson_line3_broken",
+     "chars": 7,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7,
+     "error_message": "Expecting value: line 1 column 8 (char 7)"
+    },
+    {
+     "key": "ndjson_line3_broken",
+     "chars": 7,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 8,
+     "pos": 7,
+     "error_message": "Expecting value: line 1 column 8 (char 7)"
+    }
+   ]
+  },
+  "ndjson_line4": {
+   "key": "ndjson_line4",
+   "chars": 9,
+   "ok": true,
+   "value_repr": "{'id': 4}",
+   "msg": null,
+   "lineno": null,
+   "colno": null,
+   "pos": null,
+   "error_message": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "ndjson_line4",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 4}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line4",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 4}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line4",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 4}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line4",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 4}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line4",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 4}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line4",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 4}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    },
+    {
+     "key": "ndjson_line4",
+     "chars": 9,
+     "ok": true,
+     "value_repr": "{'id': 4}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null,
+     "error_message": null
+    }
+   ]
+  },
+  "ndjson_whole": {
+   "key": "ndjson_whole",
+   "chars": 37,
+   "ok": false,
+   "value_repr": null,
+   "msg": "Extra data",
+   "lineno": 2,
+   "colno": 1,
+   "pos": 10,
+   "error_message": "Extra data: line 2 column 1 (char 10)",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "ndjson_whole",
+     "chars": 37,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 2,
+     "colno": 1,
+     "pos": 10,
+     "error_message": "Extra data: line 2 column 1 (char 10)"
+    },
+    {
+     "key": "ndjson_whole",
+     "chars": 37,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 2,
+     "colno": 1,
+     "pos": 10,
+     "error_message": "Extra data: line 2 column 1 (char 10)"
+    },
+    {
+     "key": "ndjson_whole",
+     "chars": 37,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 2,
+     "colno": 1,
+     "pos": 10,
+     "error_message": "Extra data: line 2 column 1 (char 10)"
+    },
+    {
+     "key": "ndjson_whole",
+     "chars": 37,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 2,
+     "colno": 1,
+     "pos": 10,
+     "error_message": "Extra data: line 2 column 1 (char 10)"
+    },
+    {
+     "key": "ndjson_whole",
+     "chars": 37,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 2,
+     "colno": 1,
+     "pos": 10,
+     "error_message": "Extra data: line 2 column 1 (char 10)"
+    },
+    {
+     "key": "ndjson_whole",
+     "chars": 37,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 2,
+     "colno": 1,
+     "pos": 10,
+     "error_message": "Extra data: line 2 column 1 (char 10)"
+    },
+    {
+     "key": "ndjson_whole",
+     "chars": 37,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 2,
+     "colno": 1,
+     "pos": 10,
+     "error_message": "Extra data: line 2 column 1 (char 10)"
+    }
+   ]
+  },
+  "sse_data_line": {
+   "key": "sse_data_line",
+   "chars": 15,
+   "ok": false,
+   "value_repr": null,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "sse_data_line",
+     "chars": 15,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_data_line",
+     "chars": 15,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_data_line",
+     "chars": 15,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_data_line",
+     "chars": 15,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_data_line",
+     "chars": 15,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_data_line",
+     "chars": 15,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_data_line",
+     "chars": 15,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    }
+   ]
+  },
+  "sse_blank_line": {
+   "key": "sse_blank_line",
+   "chars": 0,
+   "ok": false,
+   "value_repr": null,
+   "msg": "Expecting value",
+   "lineno": 1,
+   "colno": 1,
+   "pos": 0,
+   "error_message": "Expecting value: line 1 column 1 (char 0)",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "sse_blank_line",
+     "chars": 0,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_blank_line",
+     "chars": 0,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_blank_line",
+     "chars": 0,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_blank_line",
+     "chars": 0,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_blank_line",
+     "chars": 0,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_blank_line",
+     "chars": 0,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+     "key": "sse_blank_line",
+     "chars": 0,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 1,
+     "pos": 0,
+     "error_message": "Expecting value: line 1 column 1 (char 0)"
+    }
+   ]
+  },
+  "truncated_pair": {
+   "key": "truncated_pair",
+   "chars": 16,
+   "ok": false,
+   "value_repr": null,
+   "msg": "Extra data",
+   "lineno": 1,
+   "colno": 10,
+   "pos": 9,
+   "error_message": "Extra data: line 1 column 10 (char 9)",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "truncated_pair",
+     "chars": 16,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 10,
+     "pos": 9,
+     "error_message": "Extra data: line 1 column 10 (char 9)"
+    },
+    {
+     "key": "truncated_pair",
+     "chars": 16,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 10,
+     "pos": 9,
+     "error_message": "Extra data: line 1 column 10 (char 9)"
+    },
+    {
+     "key": "truncated_pair",
+     "chars": 16,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 10,
+     "pos": 9,
+     "error_message": "Extra data: line 1 column 10 (char 9)"
+    },
+    {
+     "key": "truncated_pair",
+     "chars": 16,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 10,
+     "pos": 9,
+     "error_message": "Extra data: line 1 column 10 (char 9)"
+    },
+    {
+     "key": "truncated_pair",
+     "chars": 16,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 10,
+     "pos": 9,
+     "error_message": "Extra data: line 1 column 10 (char 9)"
+    },
+    {
+     "key": "truncated_pair",
+     "chars": 16,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 10,
+     "pos": 9,
+     "error_message": "Extra data: line 1 column 10 (char 9)"
+    },
+    {
+     "key": "truncated_pair",
+     "chars": 16,
+     "ok": false,
+     "value_repr": null,
+     "msg": "Extra data",
+     "lineno": 1,
+     "colno": 10,
+     "pos": 9,
+     "error_message": "Extra data: line 1 column 10 (char 9)"
+    }
+   ]
+  },
+  "raw_decode": {
+   "key": "raw_decode",
+   "steps": [
+    {
+     "step": 1,
+     "ok": true,
+     "start": 0,
+     "end": 8,
+     "value_repr": "{'a': 1}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null
+    },
+    {
+     "step": 2,
+     "ok": true,
+     "start": 8,
+     "end": 16,
+     "value_repr": "{'b': 2}",
+     "msg": null,
+     "lineno": null,
+     "colno": null,
+     "pos": null
+    },
+    {
+     "step": 3,
+     "ok": false,
+     "start": 16,
+     "end": null,
+     "value_repr": null,
+     "msg": "Expecting value",
+     "lineno": 1,
+     "colno": 23,
+     "pos": 22
+    }
+   ],
+   "identical_runs": 7,
+   "runs": [
+    {
+     "key": "raw_decode",
+     "steps": [
+      {
+       "step": 1,
+       "ok": true,
+       "start": 0,
+       "end": 8,
+       "value_repr": "{'a': 1}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 2,
+       "ok": true,
+       "start": 8,
+       "end": 16,
+       "value_repr": "{'b': 2}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 3,
+       "ok": false,
+       "start": 16,
+       "end": null,
+       "value_repr": null,
+       "msg": "Expecting value",
+       "lineno": 1,
+       "colno": 23,
+       "pos": 22
+      }
+     ]
+    },
+    {
+     "key": "raw_decode",
+     "steps": [
+      {
+       "step": 1,
+       "ok": true,
+       "start": 0,
+       "end": 8,
+       "value_repr": "{'a': 1}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 2,
+       "ok": true,
+       "start": 8,
+       "end": 16,
+       "value_repr": "{'b': 2}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 3,
+       "ok": false,
+       "start": 16,
+       "end": null,
+       "value_repr": null,
+       "msg": "Expecting value",
+       "lineno": 1,
+       "colno": 23,
+       "pos": 22
+      }
+     ]
+    },
+    {
+     "key": "raw_decode",
+     "steps": [
+      {
+       "step": 1,
+       "ok": true,
+       "start": 0,
+       "end": 8,
+       "value_repr": "{'a': 1}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 2,
+       "ok": true,
+       "start": 8,
+       "end": 16,
+       "value_repr": "{'b': 2}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 3,
+       "ok": false,
+       "start": 16,
+       "end": null,
+       "value_repr": null,
+       "msg": "Expecting value",
+       "lineno": 1,
+       "colno": 23,
+       "pos": 22
+      }
+     ]
+    },
+    {
+     "key": "raw_decode",
+     "steps": [
+      {
+       "step": 1,
+       "ok": true,
+       "start": 0,
+       "end": 8,
+       "value_repr": "{'a': 1}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 2,
+       "ok": true,
+       "start": 8,
+       "end": 16,
+       "value_repr": "{'b': 2}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 3,
+       "ok": false,
+       "start": 16,
+       "end": null,
+       "value_repr": null,
+       "msg": "Expecting value",
+       "lineno": 1,
+       "colno": 23,
+       "pos": 22
+      }
+     ]
+    },
+    {
+     "key": "raw_decode",
+     "steps": [
+      {
+       "step": 1,
+       "ok": true,
+       "start": 0,
+       "end": 8,
+       "value_repr": "{'a': 1}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 2,
+       "ok": true,
+       "start": 8,
+       "end": 16,
+       "value_repr": "{'b': 2}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 3,
+       "ok": false,
+       "start": 16,
+       "end": null,
+       "value_repr": null,
+       "msg": "Expecting value",
+       "lineno": 1,
+       "colno": 23,
+       "pos": 22
+      }
+     ]
+    },
+    {
+     "key": "raw_decode",
+     "steps": [
+      {
+       "step": 1,
+       "ok": true,
+       "start": 0,
+       "end": 8,
+       "value_repr": "{'a': 1}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 2,
+       "ok": true,
+       "start": 8,
+       "end": 16,
+       "value_repr": "{'b': 2}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 3,
+       "ok": false,
+       "start": 16,
+       "end": null,
+       "value_repr": null,
+       "msg": "Expecting value",
+       "lineno": 1,
+       "colno": 23,
+       "pos": 22
+      }
+     ]
+    },
+    {
+     "key": "raw_decode",
+     "steps": [
+      {
+       "step": 1,
+       "ok": true,
+       "start": 0,
+       "end": 8,
+       "value_repr": "{'a': 1}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 2,
+       "ok": true,
+       "start": 8,
+       "end": 16,
+       "value_repr": "{'b': 2}",
+       "msg": null,
+       "lineno": null,
+       "colno": null,
+       "pos": null
+      },
+      {
+       "step": 3,
+       "ok": false,
+       "start": 16,
+       "end": null,
+       "value_repr": null,
+       "msg": "Expecting value",
+       "lineno": 1,
+       "colno": 23,
+       "pos": 22
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

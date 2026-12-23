@@ -1,0 +1,11 @@
+{
+ "command": "python3 jsonfail.py --status 502 --content-type text/html < body.html",
+ "combined": "502 text/html | 108 bytes | html | Expecting value at line 1, column 1 (char 0, byte 0) | <<HERE>><!DOCTYPE html><html><he\nkind=html bytes=108 line=1 column=1 char=0 byte_offset=0\npreview: <!DOCTYPE html><html><head><title>502 Bad Gateway</title></h",
+ "exit": 1,
+ "korean_command": "python3 jsonfail.py --status 200 --content-type application/json",
+ "combined_korean": "200 application/json | 25 bytes | json | Expecting value at line 1, column 21 (char 20, byte 24) | {\"city\": \"서울\", \"x\": <<HERE>>}\nkind=json bytes=25 line=1 column=21 char=20 byte_offset=24\npreview: {\"city\": \"서울\", \"x\": }",
+ "korean_exit": 1,
+ "fits_command": "python3 jsonfail.py --status 200 --content-type application/json",
+ "combined_fits": "200 application/json | 12 bytes | json | valid JSON: {'ok': True}",
+ "fits_exit": 0
+}

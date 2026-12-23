@@ -1,0 +1,20 @@
+slug: jsondecodeerror-expecting-value-line-1-column-1-char-0
+category: http
+article_url: https://techbobby.com/jsondecodeerror-expecting-value-line-1-column-1-char-0/
+date: 2026-12-23
+python: "3.12"
+tests_count: 42
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  httpx: 0.28.1
+  requests: 2.34.2
+  fastapi: 0.162.7
+  starlette: 1.10.0
+  pydantic: 2.14.3
+  flask: 3.1.3
+  uvicorn: 0.54.0
+  gunicorn: 27.0.1

@@ -1,0 +1,1928 @@
+{
+ "meta": {
+  "cells": 21,
+  "runs_each": 7,
+  "runs_total": 147,
+  "targets": 3,
+  "bodies": 7
+ },
+ "cells": {
+  "fastapi_items.valid": {
+   "target": "fastapi_items",
+   "body": "valid",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"got\":\"x\"}",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":\"x\"}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":\"x\"}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":\"x\"}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":\"x\"}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":\"x\"}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":\"x\"}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":\"x\"}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_items.invalid_json": {
+   "target": "fastapi_items",
+   "body": "invalid_json",
+   "status": 422,
+   "content_type": "application/json",
+   "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+   "detail_type": "json_invalid",
+   "detail_loc": "body.9",
+   "detail_msg": "JSON decode error",
+   "detail_error": "Expecting value",
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_items",
+     "body": "invalid_json",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "target": "fastapi_items",
+     "body": "invalid_json",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "target": "fastapi_items",
+     "body": "invalid_json",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "target": "fastapi_items",
+     "body": "invalid_json",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "target": "fastapi_items",
+     "body": "invalid_json",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "target": "fastapi_items",
+     "body": "invalid_json",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    },
+    {
+     "target": "fastapi_items",
+     "body": "invalid_json",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",9],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}",
+     "detail_type": "json_invalid",
+     "detail_loc": "body.9",
+     "detail_msg": "JSON decode error",
+     "detail_error": "Expecting value"
+    }
+   ]
+  },
+  "fastapi_items.empty": {
+   "target": "fastapi_items",
+   "body": "empty",
+   "status": 422,
+   "content_type": "application/json",
+   "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+   "detail_type": "missing",
+   "detail_loc": "body",
+   "detail_msg": "Field required",
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_items",
+     "body": "empty",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+     "detail_type": "missing",
+     "detail_loc": "body",
+     "detail_msg": "Field required",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "empty",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+     "detail_type": "missing",
+     "detail_loc": "body",
+     "detail_msg": "Field required",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "empty",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+     "detail_type": "missing",
+     "detail_loc": "body",
+     "detail_msg": "Field required",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "empty",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+     "detail_type": "missing",
+     "detail_loc": "body",
+     "detail_msg": "Field required",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "empty",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+     "detail_type": "missing",
+     "detail_loc": "body",
+     "detail_msg": "Field required",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "empty",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+     "detail_type": "missing",
+     "detail_loc": "body",
+     "detail_msg": "Field required",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "empty",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+     "detail_type": "missing",
+     "detail_loc": "body",
+     "detail_msg": "Field required",
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_items.text_plain": {
+   "target": "fastapi_items",
+   "body": "text_plain",
+   "status": 422,
+   "content_type": "application/json",
+   "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+   "detail_type": "model_attributes_type",
+   "detail_loc": "body",
+   "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_items",
+     "body": "text_plain",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "text_plain",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "text_plain",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "text_plain",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "text_plain",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "text_plain",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "text_plain",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"name\\\": \\\"x\\\"}\"}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_items.null": {
+   "target": "fastapi_items",
+   "body": "null",
+   "status": 422,
+   "content_type": "application/json",
+   "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+   "detail_type": "model_attributes_type",
+   "detail_loc": "body",
+   "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_items",
+     "body": "null",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "null",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "null",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "null",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "null",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "null",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "null",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":null}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_items.array": {
+   "target": "fastapi_items",
+   "body": "array",
+   "status": 422,
+   "content_type": "application/json",
+   "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+   "detail_type": "model_attributes_type",
+   "detail_loc": "body",
+   "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_items",
+     "body": "array",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "array",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "array",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "array",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "array",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "array",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "array",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":[]}]}",
+     "detail_type": "model_attributes_type",
+     "detail_loc": "body",
+     "detail_msg": "Input should be a valid dictionary or object to extract fields from",
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_items.wrong_type": {
+   "target": "fastapi_items",
+   "body": "wrong_type",
+   "status": 422,
+   "content_type": "application/json",
+   "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+   "detail_type": "string_type",
+   "detail_loc": "body.name",
+   "detail_msg": "Input should be a valid string",
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_items",
+     "body": "wrong_type",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+     "detail_type": "string_type",
+     "detail_loc": "body.name",
+     "detail_msg": "Input should be a valid string",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "wrong_type",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+     "detail_type": "string_type",
+     "detail_loc": "body.name",
+     "detail_msg": "Input should be a valid string",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "wrong_type",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+     "detail_type": "string_type",
+     "detail_loc": "body.name",
+     "detail_msg": "Input should be a valid string",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "wrong_type",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+     "detail_type": "string_type",
+     "detail_loc": "body.name",
+     "detail_msg": "Input should be a valid string",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "wrong_type",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+     "detail_type": "string_type",
+     "detail_loc": "body.name",
+     "detail_msg": "Input should be a valid string",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "wrong_type",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+     "detail_type": "string_type",
+     "detail_loc": "body.name",
+     "detail_msg": "Input should be a valid string",
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_items",
+     "body": "wrong_type",
+     "status": 422,
+     "content_type": "application/json",
+     "body_head": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"name\"],\"msg\":\"Input should be a valid string\",\"input\":5}]}",
+     "detail_type": "string_type",
+     "detail_loc": "body.name",
+     "detail_msg": "Input should be a valid string",
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_raw.valid": {
+   "target": "fastapi_raw",
+   "body": "valid",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"keys\":[\"name\"]}",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_raw",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_raw.invalid_json": {
+   "target": "fastapi_raw",
+   "body": "invalid_json",
+   "status": 500,
+   "content_type": "text/plain; charset=utf-8",
+   "body_head": "Internal Server Error",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_raw",
+     "body": "invalid_json",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "invalid_json",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "invalid_json",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "invalid_json",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "invalid_json",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "invalid_json",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "invalid_json",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_raw.empty": {
+   "target": "fastapi_raw",
+   "body": "empty",
+   "status": 500,
+   "content_type": "text/plain; charset=utf-8",
+   "body_head": "Internal Server Error",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_raw",
+     "body": "empty",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "empty",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "empty",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "empty",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "empty",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "empty",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "empty",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_raw.text_plain": {
+   "target": "fastapi_raw",
+   "body": "text_plain",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"keys\":[\"name\"]}",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_raw",
+     "body": "text_plain",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "text_plain",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "text_plain",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "text_plain",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "text_plain",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "text_plain",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "text_plain",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_raw.null": {
+   "target": "fastapi_raw",
+   "body": "null",
+   "status": 500,
+   "content_type": "text/plain; charset=utf-8",
+   "body_head": "Internal Server Error",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_raw",
+     "body": "null",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "null",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "null",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "null",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "null",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "null",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "null",
+     "status": 500,
+     "content_type": "text/plain; charset=utf-8",
+     "body_head": "Internal Server Error",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_raw.array": {
+   "target": "fastapi_raw",
+   "body": "array",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"keys\":[]}",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_raw",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "fastapi_raw.wrong_type": {
+   "target": "fastapi_raw",
+   "body": "wrong_type",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"keys\":[\"name\"]}",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "fastapi_raw",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "fastapi_raw",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"keys\":[\"name\"]}",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "flask_items.valid": {
+   "target": "flask_items",
+   "body": "valid",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "flask_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "valid",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":\"x\"}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "flask_items.invalid_json": {
+   "target": "flask_items",
+   "body": "invalid_json",
+   "status": 400,
+   "content_type": "text/html; charset=utf-8",
+   "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "flask_items",
+     "body": "invalid_json",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "invalid_json",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "invalid_json",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "invalid_json",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "invalid_json",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "invalid_json",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "invalid_json",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "flask_items.empty": {
+   "target": "flask_items",
+   "body": "empty",
+   "status": 400,
+   "content_type": "text/html; charset=utf-8",
+   "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "flask_items",
+     "body": "empty",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "empty",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "empty",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "empty",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "empty",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "empty",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "empty",
+     "status": 400,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>The browser (or proxy) sent a request that this server could not understand.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "flask_items.text_plain": {
+   "target": "flask_items",
+   "body": "text_plain",
+   "status": 415,
+   "content_type": "text/html; charset=utf-8",
+   "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "flask_items",
+     "body": "text_plain",
+     "status": 415,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "text_plain",
+     "status": 415,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "text_plain",
+     "status": 415,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "text_plain",
+     "status": 415,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "text_plain",
+     "status": 415,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "text_plain",
+     "status": 415,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "text_plain",
+     "status": 415,
+     "content_type": "text/html; charset=utf-8",
+     "body_head": "<!doctype html>\n<html lang=en>\n<title>415 Unsupported Media Type</title>\n<h1>Unsupported Media Type</h1>\n<p>Did not attempt to load JSON data because the request Content-Type was not &#39;application/json&#39;.</p>\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "flask_items.null": {
+   "target": "flask_items",
+   "body": "null",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"got\":null}\n",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "flask_items",
+     "body": "null",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":null}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "null",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":null}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "null",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":null}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "null",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":null}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "null",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":null}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "null",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":null}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "null",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":null}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "flask_items.array": {
+   "target": "flask_items",
+   "body": "array",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"got\":[]}\n",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "flask_items",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":[]}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":[]}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":[]}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":[]}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":[]}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":[]}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "array",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":[]}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  },
+  "flask_items.wrong_type": {
+   "target": "flask_items",
+   "body": "wrong_type",
+   "status": 200,
+   "content_type": "application/json",
+   "body_head": "{\"got\":{\"name\":5}}\n",
+   "detail_type": null,
+   "detail_loc": null,
+   "detail_msg": null,
+   "detail_error": null,
+   "identical_runs": 7,
+   "runs": [
+    {
+     "target": "flask_items",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":5}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":5}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":5}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":5}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":5}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":5}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    },
+    {
+     "target": "flask_items",
+     "body": "wrong_type",
+     "status": 200,
+     "content_type": "application/json",
+     "body_head": "{\"got\":{\"name\":5}}\n",
+     "detail_type": null,
+     "detail_loc": null,
+     "detail_msg": null,
+     "detail_error": null
+    }
+   ]
+  }
+ },
+ "frameworks": {
+  "fastapi": "0.162.7",
+  "starlette": "1.10.0",
+  "flask": "3.1.3",
+  "pydantic": "2.14.3"
+ }
+}
