@@ -138,7 +138,7 @@ network; the records and tests do not.
     python3 probes/05_pycache.py      # 13 bytecode cells x 7 runs
     python3 probes/06_timing.py       # 12 timings, 7 runs each
     python3 probes/07_sources.py      # verify the 25 quotations (18 docs + 7 stdlib lines)
-    python3 probes/08_preexisting.py  # overlap check against published posts
+    WP_APP_PASSWORD='<application password>' python3 probes/08_preexisting.py  # overlap check against published posts
     python3 probes/09_example.py      # record pathdoctor output on the failing script
     python3 probes/11_uncaught.py     # 10 uncaught-exit cells x 7 runs
     python3 probes/12_packaging.py    # 8 zipapp/editable cells x 7 runs

@@ -1,12 +1,16 @@
 """Check the 85 published posts for overlap with article 86's topic and title/slug.
 
-    python3 probes/08_preexisting.py   # GET /wp/v2/posts?per_page=100 -> results/10_preexisting.json
+    WP_APP_PASSWORD='<WordPress application password>' python3 probes/08_preexisting.py
+    # GET /wp/v2/posts?per_page=100 -> results/10_preexisting.json
+
+Credentials come from the environment: WP_USER (default techbobby) and WP_APP_PASSWORD.
 """
 from __future__ import annotations
 
 import base64
 import html
 import json
+import os
 import pathlib
 import re
 import time
@@ -25,7 +29,9 @@ CORE_NEEDLES = ["modulenotfounderror", "no module named", "sys.path[0]", "sys._p
 ADJACENT_NEEDLES = ["__pycache__", ".pyc", "sys.path", "site-packages", "venv", "python -m",
                     "shebang", "importerror", "pycache_prefix"]
 
-AUTH = base64.b64encode(b"techbobby:ZZ5zKwUxA0hyyVpdZHoC62hp").decode("utf-8")
+WP_USER = os.environ.get("WP_USER", "techbobby")
+WP_APP_PASSWORD = os.environ["WP_APP_PASSWORD"]
+AUTH = base64.b64encode(f"{WP_USER}:{WP_APP_PASSWORD}".encode("utf-8")).decode("utf-8")
 HEADERS = {"Authorization": f"Basic {AUTH}", "User-Agent": "Mozilla/5.0",
            "Accept": "application/json"}
 
