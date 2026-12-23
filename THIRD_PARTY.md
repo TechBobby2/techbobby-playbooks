@@ -61,6 +61,13 @@ represented there are:
   (its own notice); and verbatim copies of installed CPython 3.12.16 stdlib files `site.py`,
   `runpy.py`, `py_compile.py`, `importlib/_bootstrap.py` and `importlib/_bootstrap_external.py`
   (PSF-2.0).
+- 431 header limit sources
+  (`playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/sources/`):
+  the RFC 9110 and RFC 6585 texts (IETF Trust); the Gunicorn settings page (Gunicorn's MIT
+  license); the Uvicorn settings page (BSD-3-Clause); the aiohttp web reference (Apache-2.0);
+  the h11 API page (MIT); and verbatim copies of installed source lines from gunicorn 27.0.1
+  (MIT), uvicorn 0.54.0 (BSD-3-Clause), aiohttp 3.14.5 (Apache-2.0), h11 0.16.0 (MIT) and
+  CPython 3.12.16 stdlib `http/server.py` and `http/client.py` (PSF-2.0).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.

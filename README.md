@@ -1,14 +1,14 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 16/16 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 17/17 playbooks)
 
-Sixteen reproductions of operational errors. Each playbook has a probe that records its
+Seventeen reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
-  CLOSE_WAIT and ModuleNotFoundError playbooks; loopback
+  CLOSE_WAIT, ModuleNotFoundError and 431 header-limit playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -25,7 +25,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all sixteen playbooks.
+runs all seventeen playbooks.
 
 ## What a measurement looks like
 
@@ -68,6 +68,7 @@ the READMEs keep the recorded precision.
 | `ContentDecodingError`, `httpx.DecodingError`, `aiohttp.ClientPayloadError`, curl exit `61`, `incorrect header check` / `incorrect data check`, or a gzip body cut in half with no error | [Content-Encoding gzip](playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/) | The header says gzip and the body is not, or is cut: five decoding clients raise on a plain body, but a stream cut in half (40-byte prefix) or missing its trailer (145 bytes) comes back with no error. Decode strictly and require the `eof` flag. |
 | `CLOSE_WAIT` rows piling up in `/proc/net/tcp`, one side never calling `close()`, `FIN_WAIT2` or `TIME_WAIT` mistaken for the leak | [CLOSE_WAIT sockets](playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/) | The state sits on the side that has not called `close()`: held rows carry a non-zero inode and an open fd, unaccepted backlog rows print inode 0 beside a LISTEN row. Without `SO_KEEPALIVE` no sysctl expires an idle CLOSE_WAIT socket; close in `finally` and run `find_owners()` as root. |
 | `ModuleNotFoundError: No module named 'app'` from a script path while `python -m app.main` works from the root | [ModuleNotFoundError script root](playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/) | A script launch prepends the script's folder at sys.path[0], not the project root; run `python -m app.main` from the root, put the root on `PYTHONPATH`, or insert it at the top of the script. `-P` and `PYTHONSAFEPATH` drop entry 0; `-I` ignores `PYTHONPATH` too. |
+| `431 Request Header Fields Too Large`, `414 URI Too Long`, or `400` from uvicorn or aiohttp on a large header | [431 header limits](playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/) | gunicorn stops a field line at 8,188 bytes and 100 fields (414/431), aiohttp answers 400 at 8,203 line / 8,198 field / 128 headers, http.server allows 65,534 and 99 fields, and uvicorn httptools stops the line at 65,548 while a plain pip install picks h11 (16,384-byte buffer). gunicorn's `--limit-request-field_size 0` does nothing. |
 
 ## Recorded with
 
@@ -79,14 +80,16 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 |---|---|---|
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
-| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError |
+| Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation, Content-Encoding |
 | urllib3 | 2.8.0 | HTTP truncation, Content-Encoding |
-| httpx | 0.28.1 | HTTP truncation, Content-Encoding |
-| h11 | 0.16.0 | HTTP truncation, WebSocket, Content-Encoding |
-| aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding |
+| httpx | 0.28.1 | HTTP truncation, Content-Encoding, 431 header limits |
+| h11 | 0.16.0 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits |
+| aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits |
+| httptools | 0.9.0 | 431 header limits |
+| starlette | 1.10.0 | 431 header limits |
 | websockets | 17.4 | WebSocket |
 | nginx source | `release-1.27.3` decision table (Python model, no nginx binary) | nginx 499/408 |
 | nginx | 1.26.3 binary (gzip on, gzip_proxied any, loopback) | Content-Encoding |
@@ -98,14 +101,14 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | pgserver | 0.1.4 | PostgreSQL deadlock live tests |
 | `/bin/dash`, bash | dash, 5.2.37 | Linux exits |
 | GNU coreutils `timeout` | 9.7 | Linux exits |
-| Gunicorn | 27.0.1 | Gunicorn timeout, CLOSE_WAIT |
-| uvicorn | 0.54.0 | Gunicorn timeout, CLOSE_WAIT |
+| Gunicorn | 27.0.1 | Gunicorn timeout, CLOSE_WAIT, 431 header limits |
+| uvicorn | 0.54.0 | Gunicorn timeout, CLOSE_WAIT, 431 header limits |
 | FastAPI | 0.162.7 | CLOSE_WAIT framework cells |
 | Flask | 3.1.3 | CLOSE_WAIT framework cells |
 | Redis | 6.2.14 (redislite 6.2.912183 wheel binary) | Redis OOM |
 | redis-py | 8.1.0 | Redis OOM |
 | OpenSSL | 3.5.7 (Python `ssl` module and CLI) | TLS alert 40 |
-| curl | 8.14.1 | curl exit codes, Content-Encoding |
+| curl | 8.14.1 | curl exit codes, Content-Encoding, 431 header limits |
 | OpenSSL | 3.5.10 (curl build) | curl exit codes |
 
 ## Tests and CI
@@ -133,7 +136,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [Content-Encoding gzip](playbooks/http/contentdecodingerror-when-the-gzip-header-and-the-body-disagree/) | 38 | 9 | 47 |
 | [CLOSE_WAIT sockets](playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/) | 29 | 5 | 34 |
 | [ModuleNotFoundError script root](playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/) | 29 | 4 | 33 |
-| **Total** | **811** | **101** | **912** |
+| [431 header limits](playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/) | 36 | 3 | 39 |
+| **Total** | **847** | **104** | **951** |
 
 What the live tests start:
 
@@ -161,18 +165,20 @@ What the live tests start:
 - ModuleNotFoundError: 4 tests start child interpreters on a fresh fixture project: a script
   launch fails, `-m` from the root imports, `-P -m` fails, and the quick fix makes the script
   import.
+- 431 header limits: 3 tests start gunicorn 27.0.1, aiohttp 3.14.5 and http.server on loopback
+  and re-search one boundary each.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 16 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 17 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
-exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets
-and ModuleNotFoundError script root) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 16 run
+exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
+ModuleNotFoundError script root and 431 header limits) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 17 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 16 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 17 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -201,11 +207,14 @@ playbook pins requests 2.34.2, urllib3 2.8.0, httpx 0.28.1, h11 0.16.0, aiohttp 
 playbook needs only pytest: its tests replay the recorded cells, quotations and table rows and
 re-run five light cells over loopback while reading `/proc/net/tcp`. The ModuleNotFoundError
 playbook needs only pytest: its tests replay the recorded cells, quotations and table rows and
-start four child interpreters on a fresh fixture project.
+start four child interpreters on a fresh fixture project. The 431 header limits playbook pins
+gunicorn 27.0.1, uvicorn 0.54.0, aiohttp 3.14.5, h11 0.16.0, httptools 0.9.0, starlette 1.10.0,
+httpx 0.28.1 and pytest 8.3.4; its 39 checks are 36 replay tests and 3 live cells that start a
+loopback gunicorn, aiohttp and http.server.
 
 ## Layout
 
-    run_all.sh          run all 16 playbooks
+    run_all.sh          run all 17 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
