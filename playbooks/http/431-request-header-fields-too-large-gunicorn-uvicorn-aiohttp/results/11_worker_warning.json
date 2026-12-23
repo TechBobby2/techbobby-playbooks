@@ -1,0 +1,52 @@
+{
+ "log_error": {
+  "log_level": "error",
+  "pythonwarnings": null,
+  "status": 200,
+  "stderr_bytes": 0,
+  "stdout_bytes": 0,
+  "warning_lines": [],
+  "warning_observed": false,
+  "stderr_first_lines": []
+ },
+ "log_info": {
+  "log_level": "info",
+  "pythonwarnings": null,
+  "status": 200,
+  "stderr_bytes": 1175,
+  "stdout_bytes": 0,
+  "warning_lines": [],
+  "warning_observed": false,
+  "stderr_first_lines": [
+   "[2026-12-23 12:18:31 +0900] [17] [INFO] Starting gunicorn 27.0.1",
+   "[2026-12-23 12:18:31 +0900] [17] [INFO] Listening at: http://127.0.0.1:53471 (17)",
+   "[2026-12-23 12:18:31 +0900] [17] [INFO] Using worker: uvicorn.workers.UvicornWorker",
+   "[2026-12-23 12:18:31 +0900] [18] [INFO] Booting worker with pid: 18",
+   "[2026-12-23 12:18:31 +0900] [18] [INFO] Started server process [18]",
+   "[2026-12-23 12:18:31 +0900] [18] [INFO] Waiting for application startup.",
+   "[2026-12-23 12:18:31 +0900] [18] [INFO] Application startup complete.",
+   "[2026-12-23 12:18:31 +0900] [17] [INFO] Handling signal: term"
+  ]
+ },
+ "log_info_warnings_default": {
+  "log_level": "info",
+  "pythonwarnings": "default",
+  "status": 200,
+  "stderr_bytes": 1435,
+  "stdout_bytes": 0,
+  "warning_lines": [
+   "/workspace/.local/lib/python3.12/site-packages/uvicorn/workers.py:17: DeprecationWarning: The `uvicorn.workers` module is deprecated. Please use `uvicorn-worker` package instead."
+  ],
+  "warning_observed": true,
+  "stderr_first_lines": [
+   "/workspace/.local/lib/python3.12/site-packages/uvicorn/workers.py:17: DeprecationWarning: The `uvicorn.workers` module is deprecated. Please use `uvicorn-worker` package instead.",
+   "For more details, see https://github.com/Kludex/uvicorn-worker.",
+   "  warnings.warn(",
+   "[2026-12-23 12:18:32 +0900] [20] [INFO] Starting gunicorn 27.0.1",
+   "[2026-12-23 12:18:32 +0900] [20] [INFO] Listening at: http://127.0.0.1:43963 (20)",
+   "[2026-12-23 12:18:32 +0900] [20] [INFO] Using worker: uvicorn.workers.UvicornWorker",
+   "[2026-12-23 12:18:32 +0900] [21] [INFO] Booting worker with pid: 21",
+   "[2026-12-23 12:18:32 +0900] [21] [INFO] Started server process [21]"
+  ]
+ }
+}

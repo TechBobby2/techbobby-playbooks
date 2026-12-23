@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "size_bytes": 98918,
+  "runs": 40,
+  "endpoint_runs": 20,
+  "split_runs": 7,
+  "split_pause_ms": 5.0
+ },
+ "single": {
+  "bytes": 98918,
+  "runs_total": 40,
+  "runs": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   400,
+   200,
+   200,
+   200,
+   400,
+   200,
+   400,
+   400,
+   400,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   400,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   400
+  ],
+  "accepted_runs": 33,
+  "rejected_runs": 7,
+  "accepted_response_ms_median": 0.78,
+  "rejected_response_ms_median": 0.07,
+  "accepted_send_ms_median": 0.017,
+  "rejected_send_ms_median": 0.023
+ },
+ "endpoints": {
+  "65951": {
+   "bytes": 65951,
+   "runs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    400,
+    200,
+    200,
+    400,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "accepted_runs": 18,
+   "rejected_runs": 2
+  },
+  "131917": {
+   "bytes": 131917,
+   "runs": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "accepted_runs": 0,
+   "rejected_runs": 20
+  }
+ },
+ "split": {
+  "8192": {
+   "first_bytes": 8192,
+   "pause_ms": 5.0,
+   "runs": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    200,
+    200
+   ],
+   "accepted_runs": 2,
+   "rejected_runs": 5
+  },
+  "16384": {
+   "first_bytes": 16384,
+   "pause_ms": 5.0,
+   "runs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "accepted_runs": 7,
+   "rejected_runs": 0
+  },
+  "16385": {
+   "first_bytes": 16385,
+   "pause_ms": 5.0,
+   "runs": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "accepted_runs": 0,
+   "rejected_runs": 7
+  },
+  "20480": {
+   "first_bytes": 20480,
+   "pause_ms": 5.0,
+   "runs": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "accepted_runs": 0,
+   "rejected_runs": 7
+  }
+ }
+}

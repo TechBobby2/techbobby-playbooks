@@ -1,0 +1,24 @@
+{
+ "scenario": [
+  "--line",
+  "42",
+  "--field",
+  "8200",
+  "--count",
+  "30",
+  "--total",
+  "8400"
+ ],
+ "over": {
+  "rc": 1,
+  "out": "gunicorn                 431  field 8200 > 8188\ngunicorn_asgi            431  field 8200 > 8188\ngunicorn_uvicorn_worker  ok   (fits every limit)\nuvicorn_httptools        ok   (fits every limit)\nuvicorn_h11              ok   (fits the buffer)\naiohttp                  400  field_value 8192 > 8190\nhttp_server              ok   (fits every limit)",
+  "err": ""
+ },
+ "fits": {
+  "rc": 0,
+  "out": "gunicorn                 ok   (fits every limit)\ngunicorn_asgi            ok   (fits every limit)\ngunicorn_uvicorn_worker  ok   (fits every limit)\nuvicorn_httptools        ok   (fits every limit)\nuvicorn_h11              ok   (fits the buffer)\naiohttp                  ok   (fits every limit)\nhttp_server              ok   (fits every limit)",
+  "err": ""
+ },
+ "combined": "gunicorn                 431  field 8200 > 8188\ngunicorn_asgi            431  field 8200 > 8188\ngunicorn_uvicorn_worker  ok   (fits every limit)\nuvicorn_httptools        ok   (fits every limit)\nuvicorn_h11              ok   (fits the buffer)\naiohttp                  400  field_value 8192 > 8190\nhttp_server              ok   (fits every limit)",
+ "combined_fits": "gunicorn                 ok   (fits every limit)\ngunicorn_asgi            ok   (fits every limit)\ngunicorn_uvicorn_worker  ok   (fits every limit)\nuvicorn_httptools        ok   (fits every limit)\nuvicorn_h11              ok   (fits the buffer)\naiohttp                  ok   (fits every limit)\nhttp_server              ok   (fits every limit)"
+}

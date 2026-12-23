@@ -1,0 +1,237 @@
+{
+ "meta": {
+  "cells": 12,
+  "runs_each": 7,
+  "runs_total": 84
+ },
+ "cells": {
+  "gunicorn_line_8190": {
+   "profile": "gunicorn",
+   "dimension": "line",
+   "change": "--limit-request-line 8190",
+   "runs": [
+    8190,
+    8190,
+    8190,
+    8190,
+    8190,
+    8190,
+    8190
+   ],
+   "boundary": 8190,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 100000,
+   "first_reject_status": 414
+  },
+  "gunicorn_line_0": {
+   "profile": "gunicorn",
+   "dimension": "line",
+   "change": "--limit-request-line 0",
+   "runs": [
+    2000014,
+    2000014,
+    2000014,
+    2000014,
+    2000014,
+    2000014,
+    2000014
+   ],
+   "boundary": 2000014,
+   "identical_runs": 7,
+   "capped": true,
+   "cap": 2000000,
+   "first_reject_status": null
+  },
+  "gunicorn_line_9000": {
+   "profile": "gunicorn",
+   "dimension": "line",
+   "change": "--limit-request-line 9000",
+   "runs": [
+    8190,
+    8190,
+    8190,
+    8190,
+    8190,
+    8190,
+    8190
+   ],
+   "boundary": 8190,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 100000,
+   "first_reject_status": 414
+  },
+  "gunicorn_field_16384": {
+   "profile": "gunicorn",
+   "dimension": "field",
+   "change": "--limit-request-field_size 16384",
+   "runs": [
+    16382,
+    16382,
+    16382,
+    16382,
+    16382,
+    16382,
+    16382
+   ],
+   "boundary": 16382,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 100000,
+   "first_reject_status": 431
+  },
+  "gunicorn_field_0": {
+   "profile": "gunicorn",
+   "dimension": "field",
+   "change": "--limit-request-field_size 0",
+   "runs": [
+    8188,
+    8188,
+    8188,
+    8188,
+    8188,
+    8188,
+    8188
+   ],
+   "boundary": 8188,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 100000,
+   "first_reject_status": 431
+  },
+  "gunicorn_fields_200": {
+   "profile": "gunicorn",
+   "dimension": "count",
+   "change": "--limit-request-fields 200",
+   "runs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "boundary": 200,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 5000,
+   "first_reject_status": 431
+  },
+  "gunicorn_fields_300": {
+   "profile": "gunicorn",
+   "dimension": "count",
+   "change": "--limit-request-fields 300",
+   "runs": [
+    300,
+    300,
+    300,
+    300,
+    300,
+    300,
+    300
+   ],
+   "boundary": 300,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 5000,
+   "first_reject_status": 431
+  },
+  "uvworker_line_100": {
+   "profile": "gunicorn_uvicorn_worker",
+   "dimension": "line",
+   "change": "-k uvicorn.workers.UvicornWorker --limit-request-line 100",
+   "runs": [
+    65548,
+    65548,
+    65548,
+    65548,
+    65548,
+    65548,
+    65548
+   ],
+   "boundary": 65548,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 100000,
+   "first_reject_status": 400
+  },
+  "uvworker_field_100": {
+   "profile": "gunicorn_uvicorn_worker",
+   "dimension": "field",
+   "change": "-k uvicorn.workers.UvicornWorker --limit-request-field_size 100",
+   "runs": [
+    300008,
+    300008,
+    300008,
+    300008,
+    300008,
+    300008,
+    300008
+   ],
+   "boundary": 300008,
+   "identical_runs": 7,
+   "capped": true,
+   "cap": 300000,
+   "first_reject_status": null
+  },
+  "aiohttp_line_16384": {
+   "profile": "aiohttp",
+   "dimension": "line",
+   "change": "AppRunner max_line_size=16384",
+   "runs": [
+    16397,
+    16397,
+    16397,
+    16397,
+    16397,
+    16397,
+    16397
+   ],
+   "boundary": 16397,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 60000,
+   "first_reject_status": 400
+  },
+  "aiohttp_field_16384": {
+   "profile": "aiohttp",
+   "dimension": "field",
+   "change": "AppRunner max_field_size=16384",
+   "runs": [
+    16392,
+    16392,
+    16392,
+    16392,
+    16392,
+    16392,
+    16392
+   ],
+   "boundary": 16392,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 60000,
+   "first_reject_status": 400
+  },
+  "aiohttp_headers_256": {
+   "profile": "aiohttp",
+   "dimension": "count",
+   "change": "AppRunner max_headers=256",
+   "runs": [
+    256,
+    256,
+    256,
+    256,
+    256,
+    256,
+    256
+   ],
+   "boundary": 256,
+   "identical_runs": 7,
+   "capped": false,
+   "cap": 1000,
+   "first_reject_status": 400
+  }
+ }
+}

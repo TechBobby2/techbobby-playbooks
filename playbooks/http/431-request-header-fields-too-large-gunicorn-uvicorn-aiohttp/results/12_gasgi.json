@@ -1,0 +1,280 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "profiles": 1,
+  "dimensions": 4,
+  "cells": 4,
+  "tuning_cells": 7,
+  "refusal_cells": 3,
+  "worker": "gunicorn.workers.gasgi.ASGIWorker (-k asgi)",
+  "server_header": "gunicorn/asgi"
+ },
+ "cells": {
+  "gunicorn_asgi.line": {
+   "profile": "gunicorn_asgi",
+   "dimension": "line",
+   "runs": [
+    4094,
+    4094,
+    4094,
+    4094,
+    4094,
+    4094,
+    4094
+   ],
+   "boundary": 4094,
+   "identical_runs": 7,
+   "first_reject_status": 414,
+   "capped": false,
+   "cap": 200000
+  },
+  "gunicorn_asgi.field": {
+   "profile": "gunicorn_asgi",
+   "dimension": "field",
+   "runs": [
+    8188,
+    8188,
+    8188,
+    8188,
+    8188,
+    8188,
+    8188
+   ],
+   "boundary": 8188,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 1000000
+  },
+  "gunicorn_asgi.count": {
+   "profile": "gunicorn_asgi",
+   "dimension": "count",
+   "runs": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "boundary": 100,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 20000
+  },
+  "gunicorn_asgi.total": {
+   "profile": "gunicorn_asgi",
+   "dimension": "total",
+   "runs": [
+    98918,
+    98918,
+    98918,
+    98918,
+    98918,
+    98918,
+    98918
+   ],
+   "boundary": 98918,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 2000000
+  }
+ },
+ "tuning": {
+  "asgi_line_100": {
+   "change": "-k asgi --limit-request-line 100",
+   "dimension": "line",
+   "extra": [
+    "--limit-request-line",
+    "100"
+   ],
+   "runs": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "boundary": 100,
+   "identical_runs": 7,
+   "first_reject_status": 414,
+   "capped": false,
+   "cap": 100000
+  },
+  "asgi_line_8190": {
+   "change": "-k asgi --limit-request-line 8190",
+   "dimension": "line",
+   "extra": [
+    "--limit-request-line",
+    "8190"
+   ],
+   "runs": [
+    8190,
+    8190,
+    8190,
+    8190,
+    8190,
+    8190,
+    8190
+   ],
+   "boundary": 8190,
+   "identical_runs": 7,
+   "first_reject_status": 414,
+   "capped": false,
+   "cap": 100000
+  },
+  "asgi_line_0": {
+   "change": "-k asgi --limit-request-line 0",
+   "dimension": "line",
+   "extra": [
+    "--limit-request-line",
+    "0"
+   ],
+   "runs": [
+    1120323,
+    1200014,
+    1200014,
+    1200014,
+    1200014,
+    1200014,
+    1200014
+   ],
+   "boundary": 1200014,
+   "identical_runs": 6,
+   "first_reject_status": 200,
+   "capped": false,
+   "cap": 1200000
+  },
+  "asgi_field_16384": {
+   "change": "-k asgi --limit-request-field_size 16384",
+   "dimension": "field",
+   "extra": [
+    "--limit-request-field_size",
+    "16384"
+   ],
+   "runs": [
+    16382,
+    16382,
+    16382,
+    16382,
+    16382,
+    16382,
+    16382
+   ],
+   "boundary": 16382,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 100000
+  },
+  "asgi_field_0": {
+   "change": "-k asgi --limit-request-field_size 0",
+   "dimension": "field",
+   "extra": [
+    "--limit-request-field_size",
+    "0"
+   ],
+   "runs": [
+    100008,
+    100008,
+    100008,
+    100008,
+    100008,
+    100008,
+    100008
+   ],
+   "boundary": 100008,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 100000
+  },
+  "asgi_fields_200": {
+   "change": "-k asgi --limit-request-fields 200",
+   "dimension": "count",
+   "extra": [
+    "--limit-request-fields",
+    "200"
+   ],
+   "runs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "boundary": 200,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 5000
+  },
+  "asgi_fields_0": {
+   "change": "-k asgi --limit-request-fields 0",
+   "dimension": "count",
+   "extra": [
+    "--limit-request-fields",
+    "0"
+   ],
+   "runs": [
+    40001,
+    40001,
+    40001,
+    40001,
+    40001,
+    40001,
+    40001
+   ],
+   "boundary": 40001,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 40000
+  }
+ },
+ "refusals": {
+  "gunicorn_asgi.line": {
+   "profile": "gunicorn_asgi",
+   "dimension": "line",
+   "status": 414,
+   "reason": "URI Too Long",
+   "status_line": "HTTP/1.1 414 URI Too Long",
+   "body_head": "Request line is too large",
+   "body_bytes": 25,
+   "connection_header": "close",
+   "closed_after": true,
+   "identical_runs": 7
+  },
+  "gunicorn_asgi.field": {
+   "profile": "gunicorn_asgi",
+   "dimension": "field",
+   "status": 431,
+   "reason": "Request Header Fields Too Large",
+   "status_line": "HTTP/1.1 431 Request Header Fields Too Large",
+   "body_head": "Request header field is too large",
+   "body_bytes": 33,
+   "connection_header": "close",
+   "closed_after": true,
+   "identical_runs": 7
+  },
+  "gunicorn_asgi.count": {
+   "profile": "gunicorn_asgi",
+   "dimension": "count",
+   "status": 431,
+   "reason": "Request Header Fields Too Large",
+   "status_line": "HTTP/1.1 431 Request Header Fields Too Large",
+   "body_head": "Too many headers",
+   "body_bytes": 16,
+   "connection_header": "close",
+   "closed_after": true,
+   "identical_runs": 7
+  }
+ }
+}

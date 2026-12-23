@@ -1,0 +1,18 @@
+slug: 431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp
+category: http
+article_url: https://techbobby.com/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/
+date: 2026-12-23
+python: "3.12"
+tests_count: 39
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  gunicorn: 27.0.1
+  uvicorn: 0.54.0
+  aiohttp: 3.14.5
+  h11: 0.16.0
+  httptools: 0.9.0
+  starlette: 1.10.0

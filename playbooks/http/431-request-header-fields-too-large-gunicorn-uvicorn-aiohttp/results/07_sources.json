@@ -1,0 +1,646 @@
+{
+ "verified_at": "2026-12-23T13:04:57",
+ "total": 29,
+ "verified": 29,
+ "missing": [],
+ "docs_total": 10,
+ "source_total": 19,
+ "quotes": [
+  {
+   "key": "gunicorn_line",
+   "page": "gunicorn settings, limit_request_line",
+   "file": "gunicorn-settings.txt",
+   "line_start": 2299,
+   "line_end": 2309,
+   "quote": "The maximum size of HTTP request line in bytes. This parameter is used to limit the allowed size of a client's HTTP request-line. Since the request-line consists of the HTTP method, URI, and protocol version, this directive places a restriction on the length of a request-URI allowed for a request on the server. A server needs this value to be large enough to hold any of its resource names, including any information that might be passed in the query part of a GET request. Value is a number from 0 (unlimited) to 8190.",
+   "must": "Value is a number from 0 (unlimited) to 8190",
+   "lines": [
+    "The maximum size of HTTP request line in bytes.",
+    "",
+    "",
+    "This parameter is used to limit the allowed size of a client's",
+    "HTTP request-line. Since the request-line consists of the HTTP",
+    "method, URI, and protocol version, this directive places a",
+    "restriction on the length of a request-URI allowed for a request",
+    "on the server. A server needs this value to be large enough to",
+    "hold any of its resource names, including any information that",
+    "might be passed in the query part of a GET request. Value is a number",
+    "from 0 (unlimited) to 8190."
+   ],
+   "sha256": "f4160b95160e4c63491b27d869570a4f61e011ce5aaba4bcb1135c00daa64259",
+   "file_sha256": "63a3a298a0a4ce7a9a9d354bdd815199c46e0301b1b268b8a6dd216e3936bf67",
+   "verified": true
+  },
+  {
+   "key": "gunicorn_fields",
+   "page": "gunicorn settings, limit_request_fields",
+   "file": "gunicorn-settings.txt",
+   "line_start": 2336,
+   "line_end": 2337,
+   "quote": "more safety. By default this value is 100 and can't be larger than 32768.",
+   "must": "By default this value is 100 and can't be larger than 32768",
+   "lines": [
+    "more safety. By default this value is 100 and can't be larger than",
+    "32768."
+   ],
+   "sha256": "b5c75aa4c3577b9bd7d68878e6437439e9718f985eef03026d3d945f20a101d3",
+   "file_sha256": "63a3a298a0a4ce7a9a9d354bdd815199c46e0301b1b268b8a6dd216e3936bf67",
+   "verified": true
+  },
+  {
+   "key": "gunicorn_field_size",
+   "page": "gunicorn settings, limit_request_field_size",
+   "file": "gunicorn-settings.txt",
+   "line_start": 2357,
+   "line_end": 2358,
+   "quote": "Value is a positive number or 0. Setting it to 0 will allow unlimited header field sizes.",
+   "must": "Setting it to 0 will allow unlimited header field sizes",
+   "lines": [
+    "Value is a positive number or 0. Setting it to 0 will allow unlimited",
+    "header field sizes."
+   ],
+   "sha256": "07fd4a925f397c446454900ec72c24fd3f2d3572cc22848611bdf55c511c0801",
+   "file_sha256": "63a3a298a0a4ce7a9a9d354bdd815199c46e0301b1b268b8a6dd216e3936bf67",
+   "verified": true
+  },
+  {
+   "key": "uvicorn_http",
+   "page": "uvicorn settings, --http",
+   "file": "uvicorn-settings.txt",
+   "line_start": 436,
+   "line_end": 446,
+   "quote": "--http <str> - Set the HTTP protocol implementation . The httptools implementation provides greater performance, but is not compatible with PyPy. The zttp implementation is experimental and requires the zttp package ( pip install zttp ). Options: 'auto', 'h11', 'httptools', 'zttp'.",
+   "must": "The httptools implementation provides greater performance",
+   "lines": [
+    "--http <str>",
+    "- Set the",
+    "HTTP protocol implementation",
+    ". The httptools implementation provides greater performance, but is not compatible with PyPy. The zttp implementation is experimental and requires the",
+    "zttp",
+    "package (",
+    "pip install zttp",
+    ").",
+    "Options:",
+    "",
+    "'auto', 'h11', 'httptools', 'zttp'."
+   ],
+   "sha256": "e32ae5e03f004f32b27522986c40cf7cd0d342b6b5a21e9a4152d39219bcd4d8",
+   "file_sha256": "03eeadc972f73cd1c3b77d0ddc6b4eb989c43f3870c30676b048aa654ba77aef",
+   "verified": true
+  },
+  {
+   "key": "uvicorn_h11max",
+   "page": "uvicorn settings, --h11-max-incomplete-event-size",
+   "file": "uvicorn-settings.txt",
+   "line_start": 546,
+   "line_end": 553,
+   "quote": "--h11-max-incomplete-event-size <int> - Set the maximum number of bytes to buffer of an incomplete event. Only available for h11 HTTP protocol implementation. Default: 16384 (16 KB).",
+   "must": "maximum number of bytes to buffer of an incomplete event",
+   "lines": [
+    "--h11-max-incomplete-event-size <int>",
+    "- Set the maximum number of bytes to buffer of an incomplete event. Only available for",
+    "h11",
+    "HTTP protocol implementation.",
+    "Default:",
+    "",
+    "16384",
+    "(16 KB)."
+   ],
+   "sha256": "83aa0900bf356b203bfa04817bf36650a3b62747c3f99e8d77fe694750a59e40",
+   "file_sha256": "03eeadc972f73cd1c3b77d0ddc6b4eb989c43f3870c30676b048aa654ba77aef",
+   "verified": true
+  },
+  {
+   "key": "aiohttp_sizes",
+   "page": "aiohttp web reference, RequestHandler",
+   "file": "aiohttp-web-reference.txt",
+   "line_start": 11565,
+   "line_end": 11589,
+   "quote": "max_line_size ( int ) – Optional maximum header line size. Default: 8190 . max_field_size ( int ) – Optional maximum header combined name and value size. Default: 8190 . max_headers ( int ) – Optional maximum number of headers and trailers combined. Default: 128 .",
+   "must": "Optional maximum header combined name and value size. Default: 8190",
+   "lines": [
+    "max_line_size",
+    "(",
+    "int",
+    ") – Optional maximum header line size. Default:",
+    "",
+    "8190",
+    ".",
+    "",
+    "",
+    "max_field_size",
+    "(",
+    "int",
+    ") – Optional maximum header combined name and value size. Default:",
+    "",
+    "8190",
+    ".",
+    "",
+    "",
+    "max_headers",
+    "(",
+    "int",
+    ") – Optional maximum number of headers and trailers combined. Default:",
+    "",
+    "128",
+    "."
+   ],
+   "sha256": "78e700fe8b0e00588a2be51de5598a6779bc88d170cd0b376b4dd8b741e13f42",
+   "file_sha256": "2f60cd8a607ebfa24739b521281ccef5f9b9c10b987012ecfe77713ad4796493",
+   "verified": true
+  },
+  {
+   "key": "h11_max_incomplete",
+   "page": "h11 API, the Connection object",
+   "file": "h11-api.txt",
+   "line_start": 2140,
+   "line_end": 2151,
+   "quote": "max_incomplete_event_size ( int ) – The maximum number of bytes we’re willing to buffer of an incomplete event. In practice this mostly sets a limit on the maximum size of the request/response line + headers. If this is exceeded, then next_event() will raise RemoteProtocolError .",
+   "must": "The maximum number of bytes we’re willing to buffer of an incomplete event",
+   "lines": [
+    "max_incomplete_event_size",
+    "(",
+    "int",
+    ") – The maximum number of bytes we’re willing to buffer of an",
+    "incomplete event. In practice this mostly sets a limit on the",
+    "maximum size of the request/response line + headers. If this is",
+    "exceeded, then",
+    "next_event()",
+    "will raise",
+    "",
+    "RemoteProtocolError",
+    "."
+   ],
+   "sha256": "2c86f0e0aab8da6a995cc05e301846e271437f4b637194c60f2a8a6a6d59f85e",
+   "file_sha256": "9d32b4f33b9be9102fbb8cd4a1ba7de2741bce3d1b6a5c35bea12dfdbfa676c2",
+   "verified": true
+  },
+  {
+   "key": "rfc431",
+   "page": "RFC 6585 section 5, 431 Request Header Fields Too Large",
+   "file": "rfc6585.txt",
+   "line_start": 177,
+   "line_end": 184,
+   "quote": "The 431 status code indicates that the server is unwilling to process the request because its header fields are too large. The request MAY be resubmitted after reducing the size of the request header fields. It can be used both when the set of request header fields in total is too large, and when a single header field is at fault. In the latter case, the response representation SHOULD specify which header field was too large.",
+   "must": "The 431 status code indicates that the server is unwilling to process",
+   "lines": [
+    "   The 431 status code indicates that the server is unwilling to process",
+    "   the request because its header fields are too large.  The request MAY",
+    "   be resubmitted after reducing the size of the request header fields.",
+    "",
+    "   It can be used both when the set of request header fields in total is",
+    "   too large, and when a single header field is at fault.  In the latter",
+    "   case, the response representation SHOULD specify which header field",
+    "   was too large."
+   ],
+   "sha256": "e4afae1f6dddcdbffdd8b0d57b88a56579b7450b475b7af9d649beee766d8ee2",
+   "file_sha256": "f6d55d1b491cd515c35827cf9181753b23b2a68c4df14e56d83dc445b3876e58",
+   "verified": true
+  },
+  {
+   "key": "rfc431_not_required",
+   "page": "RFC 6585 section 7.3, 431 Request Header Fields Too Large",
+   "file": "rfc6585.txt",
+   "line_start": 306,
+   "line_end": 308,
+   "quote": "Servers are not required to use the 431 status code; when under attack, it may be more appropriate to just drop connections, or take other steps.",
+   "must": "Servers are not required to use the 431 status code",
+   "lines": [
+    "   Servers are not required to use the 431 status code; when under",
+    "   attack, it may be more appropriate to just drop connections, or take",
+    "   other steps."
+   ],
+   "sha256": "b7a6bbee70134c49320ea652601c19d78ec7055fe7ca900391eee7699efa13e6",
+   "file_sha256": "f6d55d1b491cd515c35827cf9181753b23b2a68c4df14e56d83dc445b3876e58",
+   "verified": true
+  },
+  {
+   "key": "rfc414",
+   "page": "RFC 9110 section 15.5.15, 414 URI Too Long",
+   "file": "rfc9110.txt",
+   "line_start": 7722,
+   "line_end": 7730,
+   "quote": "The 414 (URI Too Long) status code indicates that the server is refusing to service the request because the target URI is longer than the server is willing to interpret. This rare condition is only likely to occur when a client has improperly converted a POST request to a GET request with long query information, when the client has descended into an infinite loop of redirection (e.g., a redirected URI prefix that points to a suffix of itself) or when the server is under attack by a client attempting to exploit potential security holes.",
+   "must": "The 414 (URI Too Long) status code indicates that the server is refusing",
+   "lines": [
+    "   The 414 (URI Too Long) status code indicates that the server is",
+    "   refusing to service the request because the target URI is longer than",
+    "   the server is willing to interpret.  This rare condition is only",
+    "   likely to occur when a client has improperly converted a POST request",
+    "   to a GET request with long query information, when the client has",
+    "   descended into an infinite loop of redirection (e.g., a redirected",
+    "   URI prefix that points to a suffix of itself) or when the server is",
+    "   under attack by a client attempting to exploit potential security",
+    "   holes."
+   ],
+   "sha256": "7cf5e86ffd575d99eb83b6796302e174d626bda33abf57b838d1eb086454e8a6",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_gunicorn_consts",
+   "page": "gunicorn 27.0.1, http/message.py",
+   "file": "clients/gunicorn_message.py",
+   "line_start": 123,
+   "line_end": 125,
+   "quote": "MAX_REQUEST_LINE = 8190 MAX_HEADERS = 32768 DEFAULT_MAX_HEADERFIELD_SIZE = 8190",
+   "must": "MAX_REQUEST_LINE = 8190",
+   "lines": [
+    "MAX_REQUEST_LINE = 8190",
+    "MAX_HEADERS = 32768",
+    "DEFAULT_MAX_HEADERFIELD_SIZE = 8190"
+   ],
+   "sha256": "2bdfc78daef39763baf0ba39f4b22c38a18cb724d5b2669ca553d4077479fc0d",
+   "file_sha256": "408e5f03f30353f9cd8358046157ddbc1da793ab5f092761e6e711c40e310368",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_field_reset",
+   "page": "gunicorn 27.0.1, http/message.py",
+   "file": "clients/gunicorn_message.py",
+   "line_start": 315,
+   "line_end": 317,
+   "quote": "self.limit_request_field_size = cfg.limit_request_field_size if self.limit_request_field_size <= 0: self.limit_request_field_size = DEFAULT_MAX_HEADERFIELD_SIZE",
+   "must": "self.limit_request_field_size = DEFAULT_MAX_HEADERFIELD_SIZE",
+   "lines": [
+    "        self.limit_request_field_size = cfg.limit_request_field_size",
+    "        if self.limit_request_field_size <= 0:",
+    "            self.limit_request_field_size = DEFAULT_MAX_HEADERFIELD_SIZE"
+   ],
+   "sha256": "426981ededf7465e26d69744445a08a6cc045594c4fc39998bcbd444844368c4",
+   "file_sha256": "408e5f03f30353f9cd8358046157ddbc1da793ab5f092761e6e711c40e310368",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_line_clamp",
+   "page": "gunicorn 27.0.1, http/message.py",
+   "file": "clients/gunicorn_message.py",
+   "line_start": 513,
+   "line_end": 515,
+   "quote": "elif self.limit_request_line >= MAX_REQUEST_LINE: self._fast_limit_request_line = MAX_REQUEST_LINE self.limit_request_line = MAX_REQUEST_LINE",
+   "must": "self.limit_request_line = MAX_REQUEST_LINE",
+   "lines": [
+    "        elif self.limit_request_line >= MAX_REQUEST_LINE:",
+    "            self._fast_limit_request_line = MAX_REQUEST_LINE",
+    "            self.limit_request_line = MAX_REQUEST_LINE"
+   ],
+   "sha256": "f4339f5282c6e42a762199e5ea42b061d462eb4383cd56afca1d2c42d24c2a5f",
+   "file_sha256": "408e5f03f30353f9cd8358046157ddbc1da793ab5f092761e6e711c40e310368",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_line_zero",
+   "page": "gunicorn 27.0.1, http/message.py",
+   "file": "clients/gunicorn_message.py",
+   "line_start": 511,
+   "line_end": 512,
+   "quote": "if self.limit_request_line == 0: self._fast_limit_request_line = 1024 * 1024 # 1MB",
+   "must": "1024 * 1024",
+   "lines": [
+    "        if self.limit_request_line == 0:",
+    "            self._fast_limit_request_line = 1024 * 1024  # 1MB"
+   ],
+   "sha256": "8ef40604d92cb8dab718024979144cf2a7d15774605968371b9e1710731bfa36",
+   "file_sha256": "408e5f03f30353f9cd8358046157ddbc1da793ab5f092761e6e711c40e310368",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_414",
+   "page": "gunicorn 27.0.1, workers/base.py",
+   "file": "clients/gunicorn_worker_base.py",
+   "line_start": 243,
+   "line_end": 246,
+   "quote": "elif isinstance(exc, LimitRequestLine): mesg = \"%s\" % str(exc) status_int = 414 reason = \"URI Too Long\"",
+   "must": "status_int = 414",
+   "lines": [
+    "            elif isinstance(exc, LimitRequestLine):",
+    "                mesg = \"%s\" % str(exc)",
+    "                status_int = 414",
+    "                reason = \"URI Too Long\""
+   ],
+   "sha256": "13aa9e2d100e68012592e11438a15f687636385c28d6dc92cd5696fdd080227c",
+   "file_sha256": "9a39e0e16d6233298a3db01442c7913f17329e05caff9eb3263edc9037f50ed3",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_431",
+   "page": "gunicorn 27.0.1, workers/base.py",
+   "file": "clients/gunicorn_worker_base.py",
+   "line_start": 251,
+   "line_end": 254,
+   "quote": "elif isinstance(exc, LimitRequestHeaders): reason = \"Request Header Fields Too Large\" mesg = \"Error parsing headers: '%s'\" % str(exc) status_int = 431",
+   "must": "status_int = 431",
+   "lines": [
+    "            elif isinstance(exc, LimitRequestHeaders):",
+    "                reason = \"Request Header Fields Too Large\"",
+    "                mesg = \"Error parsing headers: '%s'\" % str(exc)",
+    "                status_int = 431"
+   ],
+   "sha256": "aa55a4009bbb936e69563576cabd9e5569ca295675ca28ecd46abe55fe875a74",
+   "file_sha256": "9a39e0e16d6233298a3db01442c7913f17329e05caff9eb3263edc9037f50ed3",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_config_line",
+   "page": "gunicorn 27.0.1, config.py",
+   "file": "clients/gunicorn_config.py",
+   "line_start": 985,
+   "line_end": 986,
+   "quote": "might be passed in the query part of a GET request. Value is a number from 0 (unlimited) to 8190.",
+   "must": "from 0 (unlimited) to 8190",
+   "lines": [
+    "        might be passed in the query part of a GET request. Value is a number",
+    "        from 0 (unlimited) to 8190."
+   ],
+   "sha256": "da81006c612e51526dc68c0bca1c8dc5468d476a4988a166a8d1676664d2cb28",
+   "file_sha256": "d7609a46b5e88df488d1f83dcc4c99ef44ae510e81bd53f8b6d04db62071fcd5",
+   "verified": true
+  },
+  {
+   "key": "src_h11_default",
+   "page": "h11 0.16.0, _connection.py",
+   "file": "clients/h11_connection.py",
+   "line_start": 69,
+   "line_end": 69,
+   "quote": "DEFAULT_MAX_INCOMPLETE_EVENT_SIZE = 16 * 1024",
+   "must": "DEFAULT_MAX_INCOMPLETE_EVENT_SIZE = 16 * 1024",
+   "lines": [
+    "DEFAULT_MAX_INCOMPLETE_EVENT_SIZE = 16 * 1024"
+   ],
+   "sha256": "8ce60ac5b9987184bdab9c9beece8c21bd94cb4407c4cc5d5e8cbebb52a36c7b",
+   "file_sha256": "93d61155fea4a19a9bb6d056dfac5259a26959d6706bec50554f401c4a3d0ee2",
+   "verified": true
+  },
+  {
+   "key": "src_h11_check",
+   "page": "h11 0.16.0, _connection.py",
+   "file": "clients/h11_connection.py",
+   "line_start": 484,
+   "line_end": 491,
+   "quote": "if event is NEED_DATA: if len(self._receive_buffer) > self._max_incomplete_event_size: # 431 is \"Request header fields too large\" which is pretty # much the only situation where we can get here raise RemoteProtocolError( \"Receive buffer too long\", error_status_hint=431 ) if self._receive_buffer_closed:",
+   "must": "Receive buffer too long",
+   "lines": [
+    "            if event is NEED_DATA:",
+    "                if len(self._receive_buffer) > self._max_incomplete_event_size:",
+    "                    # 431 is \"Request header fields too large\" which is pretty",
+    "                    # much the only situation where we can get here",
+    "                    raise RemoteProtocolError(",
+    "                        \"Receive buffer too long\", error_status_hint=431",
+    "                    )",
+    "                if self._receive_buffer_closed:"
+   ],
+   "sha256": "3d79fc89b7b31473a1f048414c00addd6f07e6e4c8deefad2fc2cc197a9cfa39",
+   "file_sha256": "93d61155fea4a19a9bb6d056dfac5259a26959d6706bec50554f401c4a3d0ee2",
+   "verified": true
+  },
+  {
+   "key": "src_uvicorn_400",
+   "page": "uvicorn 0.54.0, protocols/http/h11_impl.py",
+   "file": "clients/uvicorn_h11_impl.py",
+   "line_start": 179,
+   "line_end": 185,
+   "quote": "while True: try: event = self.conn.next_event() except h11.RemoteProtocolError: msg = \"Invalid HTTP request received.\" self.logger.warning(msg) self.send_400_response(msg)",
+   "must": "Invalid HTTP request received.",
+   "lines": [
+    "        while True:",
+    "            try:",
+    "                event = self.conn.next_event()",
+    "            except h11.RemoteProtocolError:",
+    "                msg = \"Invalid HTTP request received.\"",
+    "                self.logger.warning(msg)",
+    "                self.send_400_response(msg)"
+   ],
+   "sha256": "372fa3872fccbcf99421b22108485efba969f7f5ee3fe10b43f30187f7b27865",
+   "file_sha256": "a3154a6c2cfaaaebe19ac7aa255dfe9b6b7b490de1da95274c033aa093e8c322",
+   "verified": true
+  },
+  {
+   "key": "src_uvicorn_auto",
+   "page": "uvicorn 0.54.0, protocols/http/auto.py",
+   "file": "clients/uvicorn_auto.py",
+   "line_start": 6,
+   "line_end": 15,
+   "quote": "try: import httptools # noqa except ImportError: # pragma: no cover from uvicorn.protocols.http.h11_impl import H11Protocol AutoHTTPProtocol = H11Protocol else: # pragma: no cover from uvicorn.protocols.http.httptools_impl import HttpToolsProtocol AutoHTTPProtocol = HttpToolsProtocol",
+   "must": "AutoHTTPProtocol = H11Protocol",
+   "lines": [
+    "try:",
+    "    import httptools  # noqa",
+    "except ImportError:  # pragma: no cover",
+    "    from uvicorn.protocols.http.h11_impl import H11Protocol",
+    "",
+    "    AutoHTTPProtocol = H11Protocol",
+    "else:  # pragma: no cover",
+    "    from uvicorn.protocols.http.httptools_impl import HttpToolsProtocol",
+    "",
+    "    AutoHTTPProtocol = HttpToolsProtocol"
+   ],
+   "sha256": "7f64ffd0be0a4e2002b6ea607e1300a319f04c7ef65a0617d742facae58a01a8",
+   "file_sha256": "61f5c6cb359369a136a7f8e44cf5ab2425ecc446909c2dcd2b4f86ed68269e5b",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_defaults",
+   "page": "aiohttp 3.14.5, web_protocol.py",
+   "file": "clients/aiohttp_web_protocol.py",
+   "line_start": 189,
+   "line_end": 191,
+   "quote": "max_line_size: int = 8190, max_headers: int = 128, max_field_size: int = 8190,",
+   "must": "max_headers: int = 128",
+   "lines": [
+    "        max_line_size: int = 8190,",
+    "        max_headers: int = 128,",
+    "        max_field_size: int = 8190,"
+   ],
+   "sha256": "7a234fa392e0a4cd5ffec6fa281458d0f7a9527d8810fb1d250c21e17b713a99",
+   "file_sha256": "64a27fa5d0ae7906d705dd95318601a59908f74b2594d99d5c4ae5bf72e28f80",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_field",
+   "page": "aiohttp 3.14.5, http_parser.py",
+   "file": "clients/aiohttp_http_parser.py",
+   "line_start": 228,
+   "line_end": 234,
+   "quote": "while continuation: header_length += len(line) if header_length > self.max_field_size: header_line = bname + b\": \" + b\"\".join(bvalue_lst) raise LineTooLong( header_line[:100] + b\"...\", self.max_field_size )",
+   "must": "header_length > self.max_field_size",
+   "lines": [
+    "                while continuation:",
+    "                    header_length += len(line)",
+    "                    if header_length > self.max_field_size:",
+    "                        header_line = bname + b\": \" + b\"\".join(bvalue_lst)",
+    "                        raise LineTooLong(",
+    "                            header_line[:100] + b\"...\", self.max_field_size",
+    "                        )"
+   ],
+   "sha256": "592c30dfa638fb82dbaeb3a97907233f0a6e32f5636353ce67376e234347f313",
+   "file_sha256": "0f8ff5637605c4ec879330a9785744fc1d50e621e8c36d38d2539d3c0bf97da6",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_count",
+   "page": "aiohttp 3.14.5, http_parser.py",
+   "file": "clients/aiohttp_http_parser.py",
+   "line_start": 411,
+   "line_end": 412,
+   "quote": "if len(self._lines) > self.max_headers: raise BadHttpMessage(\"Too many headers received\")",
+   "must": "Too many headers received",
+   "lines": [
+    "                    if len(self._lines) > self.max_headers:",
+    "                        raise BadHttpMessage(\"Too many headers received\")"
+   ],
+   "sha256": "2b97934a7fea19dee3f3e33eb199368b5b8a4f4c0cefe6b0f2bc6837a64132ea",
+   "file_sha256": "0f8ff5637605c4ec879330a9785744fc1d50e621e8c36d38d2539d3c0bf97da6",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_message",
+   "page": "aiohttp 3.14.5, http_exceptions.py",
+   "file": "clients/aiohttp_http_exceptions.py",
+   "line_start": 87,
+   "line_end": 87,
+   "quote": "super().__init__(f\"Got more than {limit} bytes when reading: {line!r}.\")",
+   "must": "Got more than {limit} bytes when reading",
+   "lines": [
+    "        super().__init__(f\"Got more than {limit} bytes when reading: {line!r}.\")"
+   ],
+   "sha256": "d072ebd32eb4f3463e85636bbdecb60219d48206cbc7b6e2f479f6c5a73b9f67",
+   "file_sha256": "2359f2a29b75b185741aaa56dab6b8a670a615c3aa3280c2e1d10b821124da52",
+   "verified": true
+  },
+  {
+   "key": "src_http_line",
+   "page": "CPython 3.12.16, http/server.py",
+   "file": "clients/http_server.py",
+   "line_start": 408,
+   "line_end": 413,
+   "quote": "self.raw_requestline = self.rfile.readline(65537) if len(self.raw_requestline) > 65536: self.requestline = '' self.request_version = '' self.command = '' self.send_error(HTTPStatus.REQUEST_URI_TOO_LONG)",
+   "must": "len(self.raw_requestline) > 65536",
+   "lines": [
+    "            self.raw_requestline = self.rfile.readline(65537)",
+    "            if len(self.raw_requestline) > 65536:",
+    "                self.requestline = ''",
+    "                self.request_version = ''",
+    "                self.command = ''",
+    "                self.send_error(HTTPStatus.REQUEST_URI_TOO_LONG)"
+   ],
+   "sha256": "c28aa8a7741227af2be31c7e5f0348b07120eeccf101b86089759cb2bd747b41",
+   "file_sha256": "12f8db637047c12ec053bfaa6671ad1cb7ca9ca8d1dae82b562e5866c5b02990",
+   "verified": true
+  },
+  {
+   "key": "src_http_431",
+   "page": "CPython 3.12.16, http/server.py",
+   "file": "clients/http_server.py",
+   "line_start": 352,
+   "line_end": 363,
+   "quote": "except http.client.LineTooLong as err: self.send_error( HTTPStatus.REQUEST_HEADER_FIELDS_TOO_LARGE, \"Line too long\", str(err)) return False except http.client.HTTPException as err: self.send_error( HTTPStatus.REQUEST_HEADER_FIELDS_TOO_LARGE, \"Too many headers\", str(err) )",
+   "must": "Line too long",
+   "lines": [
+    "        except http.client.LineTooLong as err:",
+    "            self.send_error(",
+    "                HTTPStatus.REQUEST_HEADER_FIELDS_TOO_LARGE,",
+    "                \"Line too long\",",
+    "                str(err))",
+    "            return False",
+    "        except http.client.HTTPException as err:",
+    "            self.send_error(",
+    "                HTTPStatus.REQUEST_HEADER_FIELDS_TOO_LARGE,",
+    "                \"Too many headers\",",
+    "                str(err)",
+    "            )"
+   ],
+   "sha256": "c0bf080cc824a0a08de6b8165750c8eca04387281b767f80a5e096b678802cf2",
+   "file_sha256": "12f8db637047c12ec053bfaa6671ad1cb7ca9ca8d1dae82b562e5866c5b02990",
+   "verified": true
+  },
+  {
+   "key": "src_httpclient_max",
+   "page": "CPython 3.12.16, http/client.py",
+   "file": "clients/http_client.py",
+   "line_start": 111,
+   "line_end": 112,
+   "quote": "_MAXLINE = 65536 _MAXHEADERS = 100",
+   "must": "_MAXLINE = 65536",
+   "lines": [
+    "_MAXLINE = 65536",
+    "_MAXHEADERS = 100"
+   ],
+   "sha256": "937bb4d6b3a517ea1354c11a7cff9647b9ab8fe5f8e6ab4b9b4e571cc90a2a6c",
+   "file_sha256": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+   "verified": true
+  },
+  {
+   "key": "src_httpclient_check",
+   "page": "CPython 3.12.16, http/client.py",
+   "file": "clients/http_client.py",
+   "line_start": 233,
+   "line_end": 239,
+   "quote": "line = fp.readline(_MAXLINE + 1) if len(line) > _MAXLINE: raise LineTooLong(\"header line\") headers.append(line) if len(headers) > _MAXHEADERS: raise HTTPException(\"got more than %d headers\" % _MAXHEADERS) if line in (b'\\r\\n', b'\\n', b''):",
+   "must": "got more than %d headers",
+   "lines": [
+    "        line = fp.readline(_MAXLINE + 1)",
+    "        if len(line) > _MAXLINE:",
+    "            raise LineTooLong(\"header line\")",
+    "        headers.append(line)",
+    "        if len(headers) > _MAXHEADERS:",
+    "            raise HTTPException(\"got more than %d headers\" % _MAXHEADERS)",
+    "        if line in (b'\\r\\n', b'\\n', b''):"
+   ],
+   "sha256": "6aa02361efe7f53543fea0099443a39139e7490a94e4bda87a481ead3bd5a1c1",
+   "file_sha256": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "files": [
+   {
+    "name": "gunicorn-settings",
+    "url": "https://gunicorn.org/reference/settings/",
+    "kind": "html",
+    "html_sha256": "b96f9ee31768e8b094cc4a9b3d2b1ae999de090939fc476919331599880d0f5f",
+    "text_sha256": "63a3a298a0a4ce7a9a9d354bdd815199c46e0301b1b268b8a6dd216e3936bf67",
+    "lines": 5031
+   },
+   {
+    "name": "uvicorn-settings",
+    "url": "https://uvicorn.dev/settings/",
+    "kind": "html",
+    "html_sha256": "314466301662b9c626a48a021a1955173472d53f43dd888d8660280ff2d577d4",
+    "text_sha256": "03eeadc972f73cd1c3b77d0ddc6b4eb989c43f3870c30676b048aa654ba77aef",
+    "lines": 841
+   },
+   {
+    "name": "aiohttp-web-reference",
+    "url": "https://docs.aiohttp.org/en/stable/web_reference.html",
+    "kind": "html",
+    "html_sha256": "65f762189d469c83e600389fc8bc6a0d152095262ff0a83d8e5daeb1fb56c431",
+    "text_sha256": "2f60cd8a607ebfa24739b521281ccef5f9b9c10b987012ecfe77713ad4796493",
+    "lines": 13032
+   },
+   {
+    "name": "h11-api",
+    "url": "https://h11.readthedocs.io/en/latest/api.html",
+    "kind": "html",
+    "html_sha256": "b6125d9bad04fcd10f379504c11978edac95d6978d2312737ad3097392c711bd",
+    "text_sha256": "9d32b4f33b9be9102fbb8cd4a1ba7de2741bce3d1b6a5c35bea12dfdbfa676c2",
+    "lines": 4673
+   },
+   {
+    "name": "rfc9110",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+    "kind": "text",
+    "text_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+    "lines": 10785
+   },
+   {
+    "name": "rfc6585",
+    "url": "https://www.rfc-editor.org/rfc/rfc6585.txt",
+    "kind": "text",
+    "text_sha256": "f6d55d1b491cd515c35827cf9181753b23b2a68c4df14e56d83dc445b3876e58",
+    "lines": 573
+   }
+  ]
+ }
+}

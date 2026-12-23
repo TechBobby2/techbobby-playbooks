@@ -1,0 +1,204 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "chunks": [
+   4096,
+   8192,
+   16384
+  ],
+  "single_sizes": 6,
+  "flag": 65536,
+  "cells": 13
+ },
+ "cells": {
+  "drip.4096.line": {
+   "chunk": 4096,
+   "dimension": "line",
+   "runs": [
+    20480,
+    20480,
+    20480,
+    20480,
+    20480,
+    20480,
+    20480
+   ],
+   "boundary": 20480,
+   "identical_runs": 7
+  },
+  "drip.4096.field": {
+   "chunk": 4096,
+   "dimension": "field",
+   "runs": [
+    20480,
+    20480,
+    20480,
+    20480,
+    20480,
+    20480,
+    20480
+   ],
+   "boundary": 20480,
+   "identical_runs": 7
+  },
+  "drip.4096.total": {
+   "chunk": 4096,
+   "dimension": "total",
+   "runs": [
+    19997,
+    19997,
+    19997,
+    19997,
+    19997,
+    19997,
+    19997
+   ],
+   "boundary": 19997,
+   "identical_runs": 7
+  },
+  "drip.8192.total": {
+   "chunk": 8192,
+   "dimension": "total",
+   "runs": [
+    23993,
+    23993,
+    23993,
+    23993,
+    23993,
+    23993,
+    23993
+   ],
+   "boundary": 23993,
+   "identical_runs": 7
+  },
+  "drip.16384.total": {
+   "chunk": 16384,
+   "dimension": "total",
+   "runs": [
+    31985,
+    31985,
+    31985,
+    31985,
+    31985,
+    31985,
+    31985
+   ],
+   "boundary": 31985,
+   "identical_runs": 7
+  },
+  "single.32984": {
+   "bytes": 32984,
+   "runs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "accepted_runs": 7,
+   "rejected_runs": 0
+  },
+  "single.49967": {
+   "bytes": 49967,
+   "runs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "accepted_runs": 7,
+   "rejected_runs": 0
+  },
+  "single.65951": {
+   "bytes": 65951,
+   "runs": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "accepted_runs": 7,
+   "rejected_runs": 0
+  },
+  "single.98918": {
+   "bytes": 98918,
+   "runs": [
+    400,
+    200,
+    400,
+    400,
+    200,
+    200,
+    200
+   ],
+   "accepted_runs": 4,
+   "rejected_runs": 3
+  },
+  "single.131917": {
+   "bytes": 131917,
+   "runs": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "accepted_runs": 0,
+   "rejected_runs": 7
+  },
+  "single.163917": {
+   "bytes": 163917,
+   "runs": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "accepted_runs": 0,
+   "rejected_runs": 7
+  },
+  "flag65536.drip.4096.total": {
+   "chunk": 4096,
+   "flag": 65536,
+   "runs": [
+    68948,
+    68948,
+    68948,
+    68948,
+    68948,
+    68948,
+    68948
+   ],
+   "boundary": 68948,
+   "identical_runs": 7
+  },
+  "flag65536.drip.8192.total": {
+   "chunk": 8192,
+   "flag": 65536,
+   "runs": [
+    72944,
+    72944,
+    72944,
+    72944,
+    72944,
+    72944,
+    72944
+   ],
+   "boundary": 72944,
+   "identical_runs": 7
+  }
+ }
+}

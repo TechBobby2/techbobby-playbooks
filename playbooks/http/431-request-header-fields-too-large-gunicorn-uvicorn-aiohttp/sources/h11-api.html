@@ -1,0 +1,1505 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API documentation &#8212; h11 0.16.0+dev documentation</title>
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="stylesheet" href="_static/alabaster.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/facebox.css" />
+    <script id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/show-code.js"></script>
+    <script src="_static/facebox.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples" href="examples.html" />
+    <link rel="prev" title="Getting started: Writing your own HTTP/1.1 client" href="basic-usage.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="h11" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/api.html" /><meta name="readthedocs-http-status" content="200" /></head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <div class="section" id="module-h11">
+<span id="id1"></span><span id="api-documentation"></span><h1><a class="toc-backref" href="#id6">API documentation</a><a class="headerlink" href="#module-h11" title="Permalink to this headline">¶</a></h1>
+<div class="contents topic" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#module-h11" id="id6">API documentation</a></p>
+<ul>
+<li><p><a class="reference internal" href="#events" id="id7">Events</a></p></li>
+<li><p><a class="reference internal" href="#the-state-machine" id="id8">The state machine</a></p></li>
+<li><p><a class="reference internal" href="#special-constants" id="id9">Special constants</a></p></li>
+<li><p><a class="reference internal" href="#the-connection-object" id="id10">The Connection object</a></p></li>
+<li><p><a class="reference internal" href="#error-handling" id="id11">Error handling</a></p></li>
+<li><p><a class="reference internal" href="#message-body-framing-content-length-and-all-that" id="id12">Message body framing: <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> and all that</a></p></li>
+<li><p><a class="reference internal" href="#re-using-a-connection-keep-alive-and-pipelining" id="id13">Re-using a connection: keep-alive and pipelining</a></p></li>
+<li><p><a class="reference internal" href="#flow-control" id="id14">Flow control</a></p></li>
+<li><p><a class="reference internal" href="#closing-connections" id="id15">Closing connections</a></p></li>
+<li><p><a class="reference internal" href="#switching-protocols" id="id16">Switching protocols</a></p></li>
+<li><p><a class="reference internal" href="#support-for-sendfile" id="id17">Support for <code class="docutils literal notranslate"><span class="pre">sendfile()</span></code></a></p></li>
+<li><p><a class="reference internal" href="#identifying-h11-in-requests-and-responses" id="id18">Identifying h11 in requests and responses</a></p></li>
+<li><p><a class="reference internal" href="#chunked-transfer-encoding-delimiters" id="id19">Chunked Transfer Encoding Delimiters</a></p></li>
+</ul>
+</li>
+</ul>
+</div>
+<p>h11 has a fairly small public API, with all public symbols available
+directly at the top level:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="kn">import</span><span class="w"> </span><span class="nn">h11</span>
+
+<span class="gp">In [2]: </span><span class="n">h11</span><span class="o">.&lt;</span><span class="n">TAB</span><span class="o">&gt;</span>
+<span class="go">h11.CLIENT                 h11.MUST_CLOSE</span>
+<span class="go">h11.CLOSED                 h11.NEED_DATA</span>
+<span class="go">h11.Connection             h11.PAUSED</span>
+<span class="go">h11.ConnectionClosed       h11.PRODUCT_ID</span>
+<span class="go">h11.Data                   h11.ProtocolError</span>
+<span class="go">h11.DONE                   h11.RemoteProtocolError</span>
+<span class="go">h11.EndOfMessage           h11.Request</span>
+<span class="go">h11.ERROR                  h11.Response</span>
+<span class="go">h11.IDLE                   h11.SEND_BODY</span>
+<span class="go">h11.InformationalResponse  h11.SEND_RESPONSE</span>
+<span class="go">h11.LocalProtocolError     h11.SERVER</span>
+<span class="go">h11.MIGHT_SWITCH_PROTOCOL  h11.SWITCHED_PROTOCOL</span>
+</pre></div>
+</div>
+<p>These symbols fall into three main categories: event classes, special
+constants used to track different connection states, and the
+<a class="reference internal" href="#h11.Connection" title="h11.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a> class itself. We’ll describe them in that order.</p>
+<div class="section" id="events">
+<span id="id2"></span><h2><a class="toc-backref" href="#id7">Events</a><a class="headerlink" href="#events" title="Permalink to this headline">¶</a></h2>
+<p><em>Events</em> are the core of h11: the whole point of h11 is to let you
+think about HTTP transactions as being a series of events sent back
+and forth between a client and a server, instead of thinking in terms
+of bytes.</p>
+<p>All events behave in essentially similar ways. Let’s take
+<a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a> as an example. Like all events, this is a “final”
+class – you cannot subclass it. And like all events, it has several
+fields. For <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a>, there are four of them:
+<a class="reference internal" href="#h11.Request.method" title="h11.Request.method"><code class="xref py py-attr docutils literal notranslate"><span class="pre">method</span></code></a>, <a class="reference internal" href="#h11.Request.target" title="h11.Request.target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">target</span></code></a>,
+<a class="reference internal" href="#h11.Request.headers" title="h11.Request.headers"><code class="xref py py-attr docutils literal notranslate"><span class="pre">headers</span></code></a>, and
+<a class="reference internal" href="#h11.Request.http_version" title="h11.Request.http_version"><code class="xref py py-attr docutils literal notranslate"><span class="pre">http_version</span></code></a>. <a class="reference internal" href="#h11.Request.http_version" title="h11.Request.http_version"><code class="xref py py-attr docutils literal notranslate"><span class="pre">http_version</span></code></a>
+defaults to <code class="docutils literal notranslate"><span class="pre">b&quot;1.1&quot;</span></code>; the rest have no default, so to create a
+<a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a> you have to specify their values:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [3]: </span><span class="n">req</span> <span class="o">=</span> <span class="n">h11</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span>
+<span class="gp">   ...: </span>                  <span class="n">target</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span>
+<span class="gp">   ...: </span>                  <span class="n">headers</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;Host&quot;</span><span class="p">,</span> <span class="s2">&quot;example.com&quot;</span><span class="p">)])</span>
+<span class="gp">   ...: </span>
+</pre></div>
+</div>
+<p>Event constructors accept only keyword arguments, not positional arguments.</p>
+<p>Events have a useful repr:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [4]: </span><span class="n">req</span>
+<span class="gh">Out[4]: </span><span class="go">Request(method=b&#39;GET&#39;, headers=&lt;Headers([(b&#39;host&#39;, b&#39;example.com&#39;)])&gt;, target=b&#39;/&#39;, http_version=b&#39;1.1&#39;)</span>
+</pre></div>
+</div>
+<p>And their fields are available as regular attributes:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">req</span><span class="o">.</span><span class="n">method</span>
+<span class="gh">Out[5]: </span><span class="go">b&#39;GET&#39;</span>
+
+<span class="gp">In [6]: </span><span class="n">req</span><span class="o">.</span><span class="n">target</span>
+<span class="gh">Out[6]: </span><span class="go">b&#39;/&#39;</span>
+
+<span class="gp">In [7]: </span><span class="n">req</span><span class="o">.</span><span class="n">headers</span>
+<span class="gh">Out[7]: </span><span class="go">&lt;Headers([(b&#39;host&#39;, b&#39;example.com&#39;)])&gt;</span>
+
+<span class="gp">In [8]: </span><span class="n">req</span><span class="o">.</span><span class="n">http_version</span>
+<span class="gh">Out[8]: </span><span class="go">b&#39;1.1&#39;</span>
+</pre></div>
+</div>
+<p>Notice that these attributes have been normalized to byte-strings. In
+general, events normalize and validate their fields when they’re
+constructed. Some of these normalizations and checks are specific to a
+particular event – for example, <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a> enforces RFC 7230’s
+requirement that HTTP/1.1 requests must always contain a <code class="docutils literal notranslate"><span class="pre">&quot;Host&quot;</span></code>
+header:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="go"># HTTP/1.0 requests don&#39;t require a Host: header</span>
+<span class="gp">In [9]: </span><span class="n">h11</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">[],</span> <span class="n">http_version</span><span class="o">=</span><span class="s2">&quot;1.0&quot;</span><span class="p">)</span>
+<span class="gh">Out[9]: </span><span class="go">Request(method=b&#39;GET&#39;, headers=&lt;Headers([])&gt;, target=b&#39;/&#39;, http_version=b&#39;1.0&#39;)</span>
+</pre></div>
+</div>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="go"># But HTTP/1.1 requests do</span>
+<span class="gp">In [10]: </span><span class="n">h11</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">[])</span>
+<span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">LocalProtocolError</span><span class="g g-Whitespace">                        </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">h11</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">[])</span>
+
+<span class="nn">File ~/checkouts/h11/envs/latest/lib/python3.8/site-packages/h11/_events.py:117,</span> in <span class="ni">Request.__init__</span><span class="nt">(self, method, headers, target, http_version, _parsed)</span>
+<span class="g g-Whitespace">    </span><span class="mi">115</span>         <span class="n">host_count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="g g-Whitespace">    </span><span class="mi">116</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">http_version</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">&quot;1.1&quot;</span> <span class="ow">and</span> <span class="n">host_count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">117</span>     <span class="k">raise</span> <span class="n">LocalProtocolError</span><span class="p">(</span><span class="s2">&quot;Missing mandatory Host: header&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">118</span> <span class="k">if</span> <span class="n">host_count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">119</span>     <span class="k">raise</span> <span class="n">LocalProtocolError</span><span class="p">(</span><span class="s2">&quot;Found multiple Host: headers&quot;</span><span class="p">)</span>
+
+<span class="ne">LocalProtocolError</span>: Missing mandatory Host: header
+</pre></div>
+</div>
+<p>This helps protect you from accidentally violating the protocol, and
+also helps protect you from remote peers who attempt to violate the
+protocol.</p>
+<p>A few of these normalization rules are standard across multiple
+events, so we document them here:</p>
+<p id="headers-format"><code class="xref py py-attr docutils literal notranslate"><span class="pre">headers</span></code>: In h11, headers are represented internally as a list
+of (<em>name</em>, <em>value</em>) pairs, where <em>name</em> and <em>value</em> are both
+byte-strings, <em>name</em> is always lowercase, and <em>name</em> and <em>value</em> are
+both guaranteed not to have any leading or trailing whitespace. When
+constructing an event, we accept any iterable of pairs like this, and
+will automatically convert native strings containing ascii or
+<a class="reference external" href="https://docs.python.org/3.5/glossary.html#term-bytes-like-object" title="(in Python v3.5)"><span class="xref std std-term">bytes-like object</span></a>s to byte-strings and convert names to
+lowercase:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [11]: </span><span class="n">original_headers</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;HOST&quot;</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;Example.Com&quot;</span><span class="p">))]</span>
+
+<span class="gp">In [12]: </span><span class="n">req</span> <span class="o">=</span> <span class="n">h11</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">original_headers</span><span class="p">)</span>
+
+<span class="gp">In [13]: </span><span class="n">original_headers</span>
+<span class="gh">Out[13]: </span><span class="go">[(&#39;HOST&#39;, bytearray(b&#39;Example.Com&#39;))]</span>
+
+<span class="gp">In [14]: </span><span class="n">req</span><span class="o">.</span><span class="n">headers</span>
+<span class="gh">Out[14]: </span><span class="go">&lt;Headers([(b&#39;host&#39;, b&#39;Example.Com&#39;)])&gt;</span>
+</pre></div>
+</div>
+<p>If any names are detected with leading or trailing whitespace, then
+this is an error (“in the past, differences in the handling of such
+whitespace have led to security vulnerabilities” – <a class="reference external" href="https://tools.ietf.org/html/rfc7230#section-3.2.4">RFC 7230</a>). We also check
+for certain other protocol violations, e.g. it’s always illegal to
+have a newline inside a header value, and <code class="docutils literal notranslate"><span class="pre">Content-Length:</span> <span class="pre">hello</span></code> is
+an error because <cite>Content-Length</cite> should always be an integer. We may
+add additional checks in the future.</p>
+<p>While we make sure to expose header names as lowercased bytes, we also
+preserve the original header casing that is used. Compliant HTTP
+agents should always treat headers in a case insensitive manner, but
+this may not always be the case. When sending bytes over the wire we
+send headers preserving whatever original header casing was used.</p>
+<p>It is possible to access the headers in their raw original casing,
+which may be useful for some user output or debugging purposes.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [15]: </span><span class="n">original_headers</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;Host&quot;</span><span class="p">,</span> <span class="s2">&quot;example.com&quot;</span><span class="p">)]</span>
+
+<span class="gp">In [16]: </span><span class="n">req</span> <span class="o">=</span> <span class="n">h11</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">original_headers</span><span class="p">)</span>
+
+<span class="gp">In [17]: </span><span class="n">req</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">raw_items</span><span class="p">()</span>
+<span class="gh">Out[17]: </span><span class="go">[(b&#39;Host&#39;, b&#39;example.com&#39;)]</span>
+</pre></div>
+</div>
+<p id="http-version-format">It’s not just headers we normalize to being byte-strings: the same
+type-conversion logic is also applied to the <a class="reference internal" href="#h11.Request.method" title="h11.Request.method"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Request.method</span></code></a>
+and <a class="reference internal" href="#h11.Request.target" title="h11.Request.target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Request.target</span></code></a> field, and – for consistency – all
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">http_version</span></code> fields. In particular, we always represent HTTP
+version numbers as byte-strings like <code class="docutils literal notranslate"><span class="pre">b&quot;1.1&quot;</span></code>. <span class="xref std std-term">Bytes-like
+object</span>s and native strings will be automatically converted to byte
+strings. Note that the HTTP standard <a class="reference external" href="https://tools.ietf.org/html/rfc7230#section-2.6">specifically guarantees</a> that all HTTP
+version numbers will consist of exactly two digits separated by a dot,
+so comparisons like <code class="docutils literal notranslate"><span class="pre">req.http_version</span> <span class="pre">&lt;</span> <span class="pre">b&quot;1.1&quot;</span></code> are safe and valid.</p>
+<p>When manually constructing an event, you generally shouldn’t specify
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">http_version</span></code>, because it defaults to <code class="docutils literal notranslate"><span class="pre">b&quot;1.1&quot;</span></code>, and if you
+attempt to override this to some other value then
+<a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a> will reject your event – h11 only speaks
+HTTP/1.1. But it does understand other versions of HTTP, so you might
+receive events with other <code class="docutils literal notranslate"><span class="pre">http_version</span></code> values from remote peers.</p>
+<p>Here’s the complete set of events supported by h11:</p>
+<dl class="py class">
+<dt id="h11.Request">
+<em class="property"><span class="pre">class</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">Request</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._headers.Headers</span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_version</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">b'1.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_parsed</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><span class="pre">bool</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_events.html#Request"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Request" title="Permalink to this definition">¶</a></dt>
+<dd><p>The beginning of an HTTP request.</p>
+<p>Fields:</p>
+<dl class="py attribute">
+<dt id="h11.Request.method">
+<code class="sig-name descname"><span class="pre">method</span></code><a class="headerlink" href="#h11.Request.method" title="Permalink to this definition">¶</a></dt>
+<dd><p>An HTTP method, e.g. <code class="docutils literal notranslate"><span class="pre">b&quot;GET&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">b&quot;POST&quot;</span></code>. Always a byte
+string. <a class="reference external" href="https://docs.python.org/3.5/glossary.html#term-bytes-like-object" title="(in Python v3.5)"><span class="xref std std-term">Bytes-like objects</span></a> and native
+strings containing only ascii characters will be automatically
+converted to byte strings.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Request.target">
+<code class="sig-name descname"><span class="pre">target</span></code><a class="headerlink" href="#h11.Request.target" title="Permalink to this definition">¶</a></dt>
+<dd><p>The target of an HTTP request, e.g. <code class="docutils literal notranslate"><span class="pre">b&quot;/index.html&quot;</span></code>, or one of the
+more exotic formats described in <a class="reference external" href="https://tools.ietf.org/html/rfc7230#section-5.3">RFC 7320, section 5.3</a>. Always a byte
+string. <a class="reference external" href="https://docs.python.org/3.5/glossary.html#term-bytes-like-object" title="(in Python v3.5)"><span class="xref std std-term">Bytes-like objects</span></a> and native
+strings containing only ascii characters will be automatically
+converted to byte strings.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Request.headers">
+<code class="sig-name descname"><span class="pre">headers</span></code><a class="headerlink" href="#h11.Request.headers" title="Permalink to this definition">¶</a></dt>
+<dd><p>Request headers, represented as a list of (name, value) pairs. See
+<a class="reference internal" href="#headers-format"><span class="std std-ref">the header normalization rules</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Request.http_version">
+<code class="sig-name descname"><span class="pre">http_version</span></code><a class="headerlink" href="#h11.Request.http_version" title="Permalink to this definition">¶</a></dt>
+<dd><p>The HTTP protocol version, represented as a byte string like
+<code class="docutils literal notranslate"><span class="pre">b&quot;1.1&quot;</span></code>. See <a class="reference internal" href="#http-version-format"><span class="std std-ref">the HTTP version normalization rules</span></a> for details.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="h11.InformationalResponse">
+<em class="property"><span class="pre">class</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">InformationalResponse</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._headers.Headers</span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status_code</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#int" title="(in Python v3.5)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_version</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">b'1.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">b''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_parsed</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><span class="pre">bool</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_events.html#InformationalResponse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.InformationalResponse" title="Permalink to this definition">¶</a></dt>
+<dd><p>An HTTP informational response.</p>
+<p>Fields:</p>
+<dl class="py attribute">
+<dt id="h11.InformationalResponse.status_code">
+<code class="sig-name descname"><span class="pre">status_code</span></code><a class="headerlink" href="#h11.InformationalResponse.status_code" title="Permalink to this definition">¶</a></dt>
+<dd><p>The status code of this response, as an integer. For an
+<a class="reference internal" href="#h11.InformationalResponse" title="h11.InformationalResponse"><code class="xref py py-class docutils literal notranslate"><span class="pre">InformationalResponse</span></code></a>, this is always in the range [100,
+200).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.InformationalResponse.headers">
+<code class="sig-name descname"><span class="pre">headers</span></code><a class="headerlink" href="#h11.InformationalResponse.headers" title="Permalink to this definition">¶</a></dt>
+<dd><p>Request headers, represented as a list of (name, value) pairs. See
+<a class="reference internal" href="#headers-format"><span class="std std-ref">the header normalization rules</span></a> for
+details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.InformationalResponse.http_version">
+<code class="sig-name descname"><span class="pre">http_version</span></code><a class="headerlink" href="#h11.InformationalResponse.http_version" title="Permalink to this definition">¶</a></dt>
+<dd><p>The HTTP protocol version, represented as a byte string like
+<code class="docutils literal notranslate"><span class="pre">b&quot;1.1&quot;</span></code>. See <a class="reference internal" href="#http-version-format"><span class="std std-ref">the HTTP version normalization rules</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.InformationalResponse.reason">
+<code class="sig-name descname"><span class="pre">reason</span></code><a class="headerlink" href="#h11.InformationalResponse.reason" title="Permalink to this definition">¶</a></dt>
+<dd><p>The reason phrase of this response, as a byte string. For example:
+<code class="docutils literal notranslate"><span class="pre">b&quot;OK&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">b&quot;Not</span> <span class="pre">Found&quot;</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="h11.Response">
+<em class="property"><span class="pre">class</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">Response</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._headers.Headers</span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status_code</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#int" title="(in Python v3.5)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_version</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">b'1.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">b''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_parsed</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><span class="pre">bool</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_events.html#Response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Response" title="Permalink to this definition">¶</a></dt>
+<dd><p>The beginning of an HTTP response.</p>
+<p>Fields:</p>
+<dl class="py attribute">
+<dt id="h11.Response.status_code">
+<code class="sig-name descname"><span class="pre">status_code</span></code><a class="headerlink" href="#h11.Response.status_code" title="Permalink to this definition">¶</a></dt>
+<dd><p>The status code of this response, as an integer. For an
+<a class="reference internal" href="#h11.Response" title="h11.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a>, this is always in the range [200,
+1000).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Response.headers">
+<code class="sig-name descname"><span class="pre">headers</span></code><a class="headerlink" href="#h11.Response.headers" title="Permalink to this definition">¶</a></dt>
+<dd><p>Request headers, represented as a list of (name, value) pairs. See
+<a class="reference internal" href="#headers-format"><span class="std std-ref">the header normalization rules</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Response.http_version">
+<code class="sig-name descname"><span class="pre">http_version</span></code><a class="headerlink" href="#h11.Response.http_version" title="Permalink to this definition">¶</a></dt>
+<dd><p>The HTTP protocol version, represented as a byte string like
+<code class="docutils literal notranslate"><span class="pre">b&quot;1.1&quot;</span></code>. See <a class="reference internal" href="#http-version-format"><span class="std std-ref">the HTTP version normalization rules</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Response.reason">
+<code class="sig-name descname"><span class="pre">reason</span></code><a class="headerlink" href="#h11.Response.reason" title="Permalink to this definition">¶</a></dt>
+<dd><p>The reason phrase of this response, as a byte string. For example:
+<code class="docutils literal notranslate"><span class="pre">b&quot;OK&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">b&quot;Not</span> <span class="pre">Found&quot;</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="h11.Data">
+<em class="property"><span class="pre">class</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">Data</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunk_start</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><span class="pre">bool</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunk_end</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><span class="pre">bool</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_events.html#Data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Data" title="Permalink to this definition">¶</a></dt>
+<dd><p>Part of an HTTP message body.</p>
+<p>Fields:</p>
+<dl class="py attribute">
+<dt id="h11.Data.data">
+<code class="sig-name descname"><span class="pre">data</span></code><a class="headerlink" href="#h11.Data.data" title="Permalink to this definition">¶</a></dt>
+<dd><p>A <a class="reference external" href="https://docs.python.org/3.5/glossary.html#term-bytes-like-object" title="(in Python v3.5)"><span class="xref std std-term">bytes-like object</span></a> containing part of a message body. Or, if
+using the <code class="docutils literal notranslate"><span class="pre">combine=False</span></code> argument to <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a>, then
+any object that your socket writing code knows what to do with, and for
+which calling <a class="reference external" href="https://docs.python.org/3.5/library/functions.html#len" title="(in Python v3.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">len()</span></code></a> returns the number of bytes that will be
+written – see <a class="reference internal" href="#sendfile"><span class="std std-ref">Support for sendfile()</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Data.chunk_start">
+<code class="sig-name descname"><span class="pre">chunk_start</span></code><a class="headerlink" href="#h11.Data.chunk_start" title="Permalink to this definition">¶</a></dt>
+<dd><p>A marker that indicates whether this data object is from the start of a
+chunked transfer encoding chunk. This field is ignored when when a Data
+event is provided to <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a>: it is only valid on
+events emitted from <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.next_event()</span></code></a>. You probably
+shouldn’t use this attribute at all; see
+<a class="reference internal" href="#chunk-delimiters-are-bad"><span class="std std-ref">Chunked Transfer Encoding Delimiters</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Data.chunk_end">
+<code class="sig-name descname"><span class="pre">chunk_end</span></code><a class="headerlink" href="#h11.Data.chunk_end" title="Permalink to this definition">¶</a></dt>
+<dd><p>A marker that indicates whether this data object is the last for a
+given chunked transfer encoding chunk. This field is ignored when when
+a Data event is provided to <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a>: it is only valid
+on events emitted from <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.next_event()</span></code></a>. You probably
+shouldn’t use this attribute at all; see
+<a class="reference internal" href="#chunk-delimiters-are-bad"><span class="std std-ref">Chunked Transfer Encoding Delimiters</span></a> for details.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="h11.EndOfMessage">
+<em class="property"><span class="pre">class</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">EndOfMessage</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._headers.Headers</span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span> </span><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_parsed</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bool" title="(in Python v3.5)"><span class="pre">bool</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_events.html#EndOfMessage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.EndOfMessage" title="Permalink to this definition">¶</a></dt>
+<dd><p>The end of an HTTP message.</p>
+<p>Fields:</p>
+<dl class="py attribute">
+<dt id="h11.EndOfMessage.headers">
+<code class="sig-name descname"><span class="pre">headers</span></code><a class="headerlink" href="#h11.EndOfMessage.headers" title="Permalink to this definition">¶</a></dt>
+<dd><p>Default value: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
+<p>Any trailing headers attached to this message, represented as a list of
+(name, value) pairs. See <a class="reference internal" href="#headers-format"><span class="std std-ref">the header normalization rules</span></a> for details.</p>
+<p>Must be empty unless <code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code> is in use.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt id="h11.ConnectionClosed">
+<em class="property"><span class="pre">class</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">ConnectionClosed</span></code><a class="reference internal" href="_modules/h11/_events.html#ConnectionClosed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.ConnectionClosed" title="Permalink to this definition">¶</a></dt>
+<dd><p>This event indicates that the sender has closed their outgoing
+connection.</p>
+<p>Note that this does not necessarily mean that they can’t <em>receive</em> further
+data, because TCP connections are composed to two one-way channels which
+can be closed independently. See <a class="reference internal" href="#closing"><span class="std std-ref">Closing connections</span></a> for details.</p>
+<p>No fields.</p>
+</dd></dl>
+
+</div>
+<div class="section" id="the-state-machine">
+<span id="state-machine"></span><h2><a class="toc-backref" href="#id8">The state machine</a><a class="headerlink" href="#the-state-machine" title="Permalink to this headline">¶</a></h2>
+<p>Now that you know what the different events are, the next question is:
+what can you do with them?</p>
+<p>A basic HTTP request/response cycle looks like this:</p>
+<ul class="simple">
+<li><p>The client sends:</p>
+<ul>
+<li><p>one <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a> event with request metadata and headers,</p></li>
+<li><p>zero or more <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> events with the request body (if any),</p></li>
+<li><p>and an <a class="reference internal" href="#h11.EndOfMessage" title="h11.EndOfMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndOfMessage</span></code></a> event.</p></li>
+</ul>
+</li>
+<li><p>And then the server replies with:</p>
+<ul>
+<li><p>zero or more <a class="reference internal" href="#h11.InformationalResponse" title="h11.InformationalResponse"><code class="xref py py-class docutils literal notranslate"><span class="pre">InformationalResponse</span></code></a> events,</p></li>
+<li><p>one <a class="reference internal" href="#h11.Response" title="h11.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a> event,</p></li>
+<li><p>zero or more <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> events with the response body (if any),</p></li>
+<li><p>and a <a class="reference internal" href="#h11.EndOfMessage" title="h11.EndOfMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndOfMessage</span></code></a> event.</p></li>
+</ul>
+</li>
+</ul>
+<p>And once that’s finished, both sides either close the connection, or
+they go back to the top and re-use it for another request/response
+cycle.</p>
+<p>To coordinate this interaction, the h11 <a class="reference internal" href="#h11.Connection" title="h11.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a> object
+maintains several state machines: one that tracks what the client is
+doing, one that tracks what the server is doing, and a few more tiny
+ones to track whether <a class="reference internal" href="#keepalive-and-pipelining"><span class="std std-ref">keep-alive</span></a> is
+enabled and whether the client has proposed to <a class="reference internal" href="#switching-protocols"><span class="std std-ref">switch protocols</span></a>. h11 always keeps track of all of these state
+machines, regardless of whether it’s currently playing the client or
+server role.</p>
+<p>The state machines look like this (click on each to expand):</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="_static/CLIENT.svg"><img alt="client-image" class="align-top" src="_images/CLIENT.svg" width="100%" /></a></p></td>
+<td><p><a class="reference external" href="_static/SERVER.svg"><img alt="server-image" class="align-top" src="_images/SERVER.svg" width="100%" /></a></p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p><a class="reference external" href="_static/special-states.svg"><img alt="special-image" src="_images/special-states.svg" width="100%" /></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>If you squint at the first two diagrams, you can see the client’s IDLE
+-&gt; SEND_BODY -&gt; DONE path and the server’s IDLE -&gt; SEND_RESPONSE -&gt;
+SEND_BODY -&gt; DONE path, which encode the basic sequence of events we
+described above. But there’s a fair amount of other stuff going on
+here as well.</p>
+<p>The first thing you should notice is the different colors. These
+correspond to the different ways that our state machines can change
+state.</p>
+<ul class="simple">
+<li><p>Dark blue arcs are <em>event-triggered transitions</em>: if we’re in state
+A, and this event happens, when we switch to state B. For the client
+machine, these transitions always happen when the client <em>sends</em> an
+event. For the server machine, most of them involve the server
+sending an event, except that the server also goes from IDLE -&gt;
+SEND_RESPONSE when the client sends a <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a>.</p></li>
+<li><p>Green arcs are <em>state-triggered transitions</em>: these are somewhat
+unusual, and are used to couple together the different state
+machines – if, at any moment, one machine is in state A and another
+machine is in state B, then the first machine immediately
+transitions to state C. For example, if the CLIENT machine is in
+state DONE, and the SERVER machine is in the CLOSED state, then the
+CLIENT machine transitions to MUST_CLOSE. And the same thing happens
+if the CLIENT machine is in the state DONE and the keep-alive
+machine is in the state disabled.</p></li>
+<li><p>There are also two purple arcs labeled
+<a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a>: these correspond to an explicit
+method call documented below.</p></li>
+</ul>
+<p>Here’s why we have all the stuff in those diagrams above, beyond
+what’s needed to handle the basic request/response cycle:</p>
+<ul class="simple">
+<li><p>Server sending a <a class="reference internal" href="#h11.Response" title="h11.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a> directly from <a class="reference internal" href="#h11.IDLE" title="h11.IDLE"><code class="xref py py-data docutils literal notranslate"><span class="pre">IDLE</span></code></a>: This
+is used for error responses, when the client’s request never arrived
+(e.g. 408 Request Timed Out) or was unparseable gibberish (400 Bad
+Request) and thus didn’t register with our state machine as a real
+<a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a>.</p></li>
+<li><p>The transitions involving <a class="reference internal" href="#h11.MUST_CLOSE" title="h11.MUST_CLOSE"><code class="xref py py-data docutils literal notranslate"><span class="pre">MUST_CLOSE</span></code></a> and <code class="xref py py-data docutils literal notranslate"><span class="pre">CLOSE</span></code>:
+keep-alive and shutdown handling; see
+<a class="reference internal" href="#keepalive-and-pipelining"><span class="std std-ref">Re-using a connection: keep-alive and pipelining</span></a> and <a class="reference internal" href="#closing"><span class="std std-ref">Closing connections</span></a>.</p></li>
+<li><p>The transitions involving <a class="reference internal" href="#h11.MIGHT_SWITCH_PROTOCOL" title="h11.MIGHT_SWITCH_PROTOCOL"><code class="xref py py-data docutils literal notranslate"><span class="pre">MIGHT_SWITCH_PROTOCOL</span></code></a> and
+<a class="reference internal" href="#h11.SWITCHED_PROTOCOL" title="h11.SWITCHED_PROTOCOL"><code class="xref py py-data docutils literal notranslate"><span class="pre">SWITCHED_PROTOCOL</span></code></a>: See <a class="reference internal" href="#switching-protocols"><span class="std std-ref">Switching protocols</span></a>.</p></li>
+<li><p>That weird <a class="reference internal" href="#h11.ERROR" title="h11.ERROR"><code class="xref py py-data docutils literal notranslate"><span class="pre">ERROR</span></code></a> state hanging out all lonely on the bottom:
+to avoid cluttering the diagram, we don’t draw any arcs coming into
+this node, but that doesn’t mean it can’t be entered. In fact, it
+can be entered from any state: if any exception occurs while trying
+to send/receive data, then the corresponding machine will transition
+directly to this state. Once there, though, it can never leave –
+that part of the diagram is accurate. See <a class="reference internal" href="#error-handling"><span class="std std-ref">Error handling</span></a>.</p></li>
+</ul>
+<p>And finally, note that in these diagrams, all the labels that are in
+<em>italics</em> are informal English descriptions of things that happen in
+the code, while the labels in upright text correspond to actual
+objects in the public API. You’ve already seen the event objects like
+<a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a> and <a class="reference internal" href="#h11.Response" title="h11.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a>; there are also a set of opaque
+sentinel values that you can use to track and query the client and
+server’s states.</p>
+</div>
+<div class="section" id="special-constants">
+<h2><a class="toc-backref" href="#id9">Special constants</a><a class="headerlink" href="#special-constants" title="Permalink to this headline">¶</a></h2>
+<p>h11 exposes some special constants corresponding to the different
+states in the client and server state machines described above. The
+complete list is:</p>
+<dl class="py data">
+<dt id="h11.IDLE">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">IDLE</span></code><a class="reference internal" href="_modules/h11/_state.html#IDLE"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.IDLE" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.SEND_RESPONSE">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">SEND_RESPONSE</span></code><a class="reference internal" href="_modules/h11/_state.html#SEND_RESPONSE"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.SEND_RESPONSE" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.SEND_BODY">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">SEND_BODY</span></code><a class="reference internal" href="_modules/h11/_state.html#SEND_BODY"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.SEND_BODY" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.DONE">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">DONE</span></code><a class="reference internal" href="_modules/h11/_state.html#DONE"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.DONE" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.MUST_CLOSE">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">MUST_CLOSE</span></code><a class="reference internal" href="_modules/h11/_state.html#MUST_CLOSE"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.MUST_CLOSE" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.CLOSED">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">CLOSED</span></code><a class="reference internal" href="_modules/h11/_state.html#CLOSED"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.CLOSED" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.MIGHT_SWITCH_PROTOCOL">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">MIGHT_SWITCH_PROTOCOL</span></code><a class="reference internal" href="_modules/h11/_state.html#MIGHT_SWITCH_PROTOCOL"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.MIGHT_SWITCH_PROTOCOL" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.SWITCHED_PROTOCOL">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">SWITCHED_PROTOCOL</span></code><a class="reference internal" href="_modules/h11/_state.html#SWITCHED_PROTOCOL"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.SWITCHED_PROTOCOL" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.ERROR">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">ERROR</span></code><a class="reference internal" href="_modules/h11/_state.html#ERROR"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.ERROR" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>For example, we can see that initially the client and server start in
+state <a class="reference internal" href="#h11.IDLE" title="h11.IDLE"><code class="xref py py-data docutils literal notranslate"><span class="pre">IDLE</span></code></a> / <a class="reference internal" href="#h11.IDLE" title="h11.IDLE"><code class="xref py py-data docutils literal notranslate"><span class="pre">IDLE</span></code></a>:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [18]: </span><span class="n">conn</span> <span class="o">=</span> <span class="n">h11</span><span class="o">.</span><span class="n">Connection</span><span class="p">(</span><span class="n">our_role</span><span class="o">=</span><span class="n">h11</span><span class="o">.</span><span class="n">CLIENT</span><span class="p">)</span>
+
+<span class="gp">In [19]: </span><span class="n">conn</span><span class="o">.</span><span class="n">states</span>
+<span class="gh">Out[19]: </span><span class="go">{CLIENT: IDLE, SERVER: IDLE}</span>
+</pre></div>
+</div>
+<p>And then if the client sends a <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a>, then the client
+switches to state <a class="reference internal" href="#h11.SEND_BODY" title="h11.SEND_BODY"><code class="xref py py-data docutils literal notranslate"><span class="pre">SEND_BODY</span></code></a>, while the server switches to
+state <a class="reference internal" href="#h11.SEND_RESPONSE" title="h11.SEND_RESPONSE"><code class="xref py py-data docutils literal notranslate"><span class="pre">SEND_RESPONSE</span></code></a>:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [20]: </span><span class="n">conn</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">h11</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;Host&quot;</span><span class="p">,</span> <span class="s2">&quot;example.com&quot;</span><span class="p">)]));</span>
+
+<span class="gp">In [21]: </span><span class="n">conn</span><span class="o">.</span><span class="n">states</span>
+<span class="gh">Out[21]: </span><span class="go">{CLIENT: SEND_BODY, SERVER: SEND_RESPONSE}</span>
+</pre></div>
+</div>
+<p>And we can test these values directly using constants like <a class="reference internal" href="#h11.SEND_BODY" title="h11.SEND_BODY"><code class="xref py py-data docutils literal notranslate"><span class="pre">SEND_BODY</span></code></a>:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [22]: </span><span class="n">conn</span><span class="o">.</span><span class="n">states</span><span class="p">[</span><span class="n">h11</span><span class="o">.</span><span class="n">CLIENT</span><span class="p">]</span> <span class="ow">is</span> <span class="n">h11</span><span class="o">.</span><span class="n">SEND_BODY</span>
+<span class="gh">Out[22]: </span><span class="go">True</span>
+</pre></div>
+</div>
+<p>This shows how the <a class="reference internal" href="#h11.Connection" title="h11.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a> type tracks these state
+machines and lets you query their current state.</p>
+<p>The above also showed the special constants that can be used to
+indicate the two different roles that a peer can play in an HTTP
+connection:</p>
+<dl class="py data">
+<dt id="h11.CLIENT">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">CLIENT</span></code><a class="reference internal" href="_modules/h11/_state.html#CLIENT"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.CLIENT" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.SERVER">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">SERVER</span></code><a class="reference internal" href="_modules/h11/_state.html#SERVER"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.SERVER" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>And finally, there are also two special constants that can be returned
+from <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.next_event()</span></code></a>:</p>
+<dl class="py data">
+<dt id="h11.NEED_DATA">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">NEED_DATA</span></code><a class="reference internal" href="_modules/h11/_connection.html#NEED_DATA"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.NEED_DATA" title="Permalink to this definition">¶</a></dt>
+<dt id="h11.PAUSED">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">PAUSED</span></code><a class="reference internal" href="_modules/h11/_connection.html#PAUSED"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.PAUSED" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>All of these behave the same, and their behavior is modeled after
+<a class="reference external" href="https://docs.python.org/3.5/library/constants.html#None" title="(in Python v3.5)"><code class="xref py py-data docutils literal notranslate"><span class="pre">None</span></code></a>: they’re opaque singletons, their <code class="xref py py-meth docutils literal notranslate"><span class="pre">__repr__()</span></code> is
+their name, and you compare them with <code class="docutils literal notranslate"><span class="pre">is</span></code>.</p>
+<p id="sentinel-type-trickiness">Finally, h11’s constants have a quirky feature that can sometimes be
+useful: they are instances of themselves.</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [23]: </span><span class="nb">type</span><span class="p">(</span><span class="n">h11</span><span class="o">.</span><span class="n">NEED_DATA</span><span class="p">)</span> <span class="ow">is</span> <span class="n">h11</span><span class="o">.</span><span class="n">NEED_DATA</span>
+<span class="gh">Out[23]: </span><span class="go">True</span>
+
+<span class="gp">In [24]: </span><span class="nb">type</span><span class="p">(</span><span class="n">h11</span><span class="o">.</span><span class="n">PAUSED</span><span class="p">)</span> <span class="ow">is</span> <span class="n">h11</span><span class="o">.</span><span class="n">PAUSED</span>
+<span class="gh">Out[24]: </span><span class="go">True</span>
+</pre></div>
+</div>
+<p>The main application of this is that when handling the return value
+from <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.next_event()</span></code></a>, which is sometimes an instance of
+an event class and sometimes <a class="reference internal" href="#h11.NEED_DATA" title="h11.NEED_DATA"><code class="xref py py-data docutils literal notranslate"><span class="pre">NEED_DATA</span></code></a> or <a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a>, you
+can always call <code class="docutils literal notranslate"><span class="pre">type(event)</span></code> to get something useful to dispatch
+one, using e.g. a handler table, <a class="reference external" href="https://docs.python.org/3.5/library/functools.html#functools.singledispatch" title="(in Python v3.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">functools.singledispatch()</span></code></a>, or
+calling <code class="docutils literal notranslate"><span class="pre">getattr(some_object,</span> <span class="pre">&quot;handle_&quot;</span> <span class="pre">+</span>
+<span class="pre">type(event).__name__)</span></code>. Not that this kind of dispatch-based strategy
+is always the best approach – but the option is there if you want it.</p>
+</div>
+<div class="section" id="the-connection-object">
+<h2><a class="toc-backref" href="#id10">The Connection object</a><a class="headerlink" href="#the-connection-object" title="Permalink to this headline">¶</a></h2>
+<dl class="py class">
+<dt id="h11.Connection">
+<em class="property"><span class="pre">class</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">Connection</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">our_role</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._util.Sentinel</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_incomplete_event_size</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#int" title="(in Python v3.5)"><span class="pre">int</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">16384</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_connection.html#Connection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Connection" title="Permalink to this definition">¶</a></dt>
+<dd><p>An object encapsulating the state of an HTTP connection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>our_role</strong> – If you’re implementing a client, pass <a class="reference internal" href="#h11.CLIENT" title="h11.CLIENT"><code class="xref py py-data docutils literal notranslate"><span class="pre">h11.CLIENT</span></code></a>. If
+you’re implementing a server, pass <a class="reference internal" href="#h11.SERVER" title="h11.SERVER"><code class="xref py py-data docutils literal notranslate"><span class="pre">h11.SERVER</span></code></a>.</p></li>
+<li><p><strong>max_incomplete_event_size</strong> (<a class="reference external" href="https://docs.python.org/3.5/library/functions.html#int" title="(in Python v3.5)"><em>int</em></a>) – The maximum number of bytes we’re willing to buffer of an
+incomplete event. In practice this mostly sets a limit on the
+maximum size of the request/response line + headers. If this is
+exceeded, then <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a> will raise
+<a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RemoteProtocolError</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt id="h11.Connection.receive_data">
+<code class="sig-name descname"><span class="pre">receive_data</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a></span></em><span class="sig-paren">)</span> &#x2192; <a class="reference external" href="https://docs.python.org/3.5/library/constants.html#None" title="(in Python v3.5)"><span class="pre">None</span></a><a class="reference internal" href="_modules/h11/_connection.html#Connection.receive_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Connection.receive_data" title="Permalink to this definition">¶</a></dt>
+<dd><p>Add data to our internal receive buffer.</p>
+<p>This does not actually do any processing on the data, just stores
+it. To trigger processing, you have to call <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3.5/glossary.html#term-bytes-like-object" title="(in Python v3.5)"><span class="xref std std-term">bytes-like object</span></a>) – <p>The new data that was just received.</p>
+<p>Special case: If <em>data</em> is an empty byte-string like <code class="docutils literal notranslate"><span class="pre">b&quot;&quot;</span></code>,
+then this indicates that the remote side has closed the
+connection (end of file). Normally this is convenient, because
+standard Python APIs like <code class="xref py py-meth docutils literal notranslate"><span class="pre">file.read()</span></code> or
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">socket.recv()</span></code> use <code class="docutils literal notranslate"><span class="pre">b&quot;&quot;</span></code> to indicate end-of-file, while
+other failures to read are indicated using other mechanisms
+like raising <a class="reference external" href="https://docs.python.org/3.5/library/exceptions.html#TimeoutError" title="(in Python v3.5)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TimeoutError</span></code></a>. When using such an API you
+can just blindly pass through whatever you get from <code class="docutils literal notranslate"><span class="pre">read</span></code>
+to <a class="reference internal" href="#h11.Connection.receive_data" title="h11.Connection.receive_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">receive_data()</span></code></a>, and everything will work.</p>
+<p>But, if you have an API where reading an empty string is a
+valid non-EOF condition, then you need to be aware of this and
+make sure to check for such strings and avoid passing them to
+<a class="reference internal" href="#h11.Connection.receive_data" title="h11.Connection.receive_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">receive_data()</span></code></a>.</p>
+</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>Nothing, but after calling this you should call <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a>
+to parse the newly received data.</p>
+</dd>
+<dt class="field-odd">Raises</dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.5/library/exceptions.html#RuntimeError" title="(in Python v3.5)"><strong>RuntimeError</strong></a> – Raised if you pass an empty <em>data</em>, indicating EOF, and then
+    pass a non-empty <em>data</em>, indicating more data that somehow
+    arrived after the EOF.
+    
+    (Calling <code class="docutils literal notranslate"><span class="pre">receive_data(b&quot;&quot;)</span></code> multiple times is fine,
+    and equivalent to calling it once.)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt id="h11.Connection.next_event">
+<code class="sig-name descname"><span class="pre">next_event</span></code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; <span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._events.Event</span><span class="p"><span class="pre">,</span> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._connection.NEED_DATA</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._connection.PAUSED</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><a class="reference internal" href="_modules/h11/_connection.html#Connection.next_event"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Connection.next_event" title="Permalink to this definition">¶</a></dt>
+<dd><p>Parse the next event out of our receive buffer, update our internal
+state, and return it.</p>
+<p>This is a mutating operation – think of it like calling <a class="reference external" href="https://docs.python.org/3.5/library/functions.html#next" title="(in Python v3.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">next()</span></code></a>
+on an iterator.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns</dt>
+<dd class="field-odd"><p><p>One of three things:</p>
+<ol class="arabic simple">
+<li><p>An event object – see <a class="reference internal" href="#events"><span class="std std-ref">Events</span></a>.</p></li>
+<li><p>The special constant <a class="reference internal" href="#h11.NEED_DATA" title="h11.NEED_DATA"><code class="xref py py-data docutils literal notranslate"><span class="pre">NEED_DATA</span></code></a>, which indicates that
+you need to read more data from your socket and pass it to
+<a class="reference internal" href="#h11.Connection.receive_data" title="h11.Connection.receive_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">receive_data()</span></code></a> before this method will be able to return
+any more events.</p></li>
+<li><p>The special constant <a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a>, which indicates that we
+are not in a state where we can process incoming data (usually
+because the peer has finished their part of the current
+request/response cycle, and you have not yet called
+<a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a>). See <a class="reference internal" href="#flow-control"><span class="std std-ref">Flow control</span></a> for details.</p></li>
+</ol>
+</p>
+</dd>
+<dt class="field-even">Raises</dt>
+<dd class="field-even"><p><a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><strong>RemoteProtocolError</strong></a> – The peer has misbehaved. You should close the connection
+    (possibly after sending some kind of 4xx response).</p>
+</dd>
+</dl>
+<p>Once this method returns <a class="reference internal" href="#h11.ConnectionClosed" title="h11.ConnectionClosed"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConnectionClosed</span></code></a> once, then all
+subsequent calls will also return <a class="reference internal" href="#h11.ConnectionClosed" title="h11.ConnectionClosed"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConnectionClosed</span></code></a>.</p>
+<p>If this method raises any exception besides <a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RemoteProtocolError</span></code></a>
+then that’s a bug – if it happens please file a bug report!</p>
+<p>If this method raises any exception then it also sets
+<a class="reference internal" href="#h11.Connection.their_state" title="h11.Connection.their_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.their_state</span></code></a> to <a class="reference internal" href="#h11.ERROR" title="h11.ERROR"><code class="xref py py-data docutils literal notranslate"><span class="pre">ERROR</span></code></a> – see
+<a class="reference internal" href="#error-handling"><span class="std std-ref">Error handling</span></a> for discussion.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="h11.Connection.send">
+<code class="sig-name descname"><span class="pre">send</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">h11._events.ConnectionClosed</span></span></em><span class="sig-paren">)</span> &#x2192; <a class="reference external" href="https://docs.python.org/3.5/library/constants.html#None" title="(in Python v3.5)"><span class="pre">None</span></a><a class="reference internal" href="_modules/h11/_connection.html#Connection.send"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Connection.send" title="Permalink to this definition">¶</a></dt>
+<dt>
+<code class="sig-name descname"><span class="pre">send</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">Union</span><span class="p"><span class="pre">[</span></span><span class="pre">h11._events.Request</span><span class="p"><span class="pre">,</span> </span><span class="pre">h11._events.InformationalResponse</span><span class="p"><span class="pre">,</span> </span><span class="pre">h11._events.Response</span><span class="p"><span class="pre">,</span> </span><span class="pre">h11._events.Data</span><span class="p"><span class="pre">,</span> </span><span class="pre">h11._events.EndOfMessage</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> &#x2192; <a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a></dt>
+<dt>
+<code class="sig-name descname"><span class="pre">send</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">h11._events.Event</span></span></em><span class="sig-paren">)</span> &#x2192; <span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">]</span></span></dt>
+<dd><p>Convert a high-level event into bytes that can be sent to the peer,
+while updating our internal state machine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters</dt>
+<dd class="field-odd"><p><strong>event</strong> – The <a class="reference internal" href="#events"><span class="std std-ref">event</span></a> to send.</p>
+</dd>
+<dt class="field-even">Returns</dt>
+<dd class="field-even"><p>If <code class="docutils literal notranslate"><span class="pre">type(event)</span> <span class="pre">is</span> <span class="pre">ConnectionClosed</span></code>, then returns
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. Otherwise, returns a <a class="reference external" href="https://docs.python.org/3.5/glossary.html#term-bytes-like-object" title="(in Python v3.5)"><span class="xref std std-term">bytes-like object</span></a>.</p>
+</dd>
+<dt class="field-odd">Raises</dt>
+<dd class="field-odd"><p><a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><strong>LocalProtocolError</strong></a> – Sending this event at this time would violate our
+    understanding of the HTTP/1.1 protocol.</p>
+</dd>
+</dl>
+<p>If this method raises any exception then it also sets
+<a class="reference internal" href="#h11.Connection.our_state" title="h11.Connection.our_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.our_state</span></code></a> to <a class="reference internal" href="#h11.ERROR" title="h11.ERROR"><code class="xref py py-data docutils literal notranslate"><span class="pre">ERROR</span></code></a> – see
+<a class="reference internal" href="#error-handling"><span class="std std-ref">Error handling</span></a> for discussion.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="h11.Connection.send_with_data_passthrough">
+<code class="sig-name descname"><span class="pre">send_with_data_passthrough</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><span class="pre">h11._events.Event</span></span></em><span class="sig-paren">)</span> &#x2192; <span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#bytes" title="(in Python v3.5)"><span class="pre">bytes</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><a class="reference internal" href="_modules/h11/_connection.html#Connection.send_with_data_passthrough"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Connection.send_with_data_passthrough" title="Permalink to this definition">¶</a></dt>
+<dd><p>Identical to <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">send()</span></code></a>, except that in situations where
+<a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">send()</span></code></a> returns a single <a class="reference external" href="https://docs.python.org/3.5/glossary.html#term-bytes-like-object" title="(in Python v3.5)"><span class="xref std std-term">bytes-like object</span></a>, this instead
+returns a list of them – and when sending a <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> event, this
+list is guaranteed to contain the exact object you passed in as
+<a class="reference internal" href="#h11.Data.data" title="h11.Data.data"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Data.data</span></code></a>. See <a class="reference internal" href="#sendfile"><span class="std std-ref">Support for sendfile()</span></a> for discussion.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="h11.Connection.send_failed">
+<code class="sig-name descname"><span class="pre">send_failed</span></code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; <a class="reference external" href="https://docs.python.org/3.5/library/constants.html#None" title="(in Python v3.5)"><span class="pre">None</span></a><a class="reference internal" href="_modules/h11/_connection.html#Connection.send_failed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Connection.send_failed" title="Permalink to this definition">¶</a></dt>
+<dd><p>Notify the state machine that we failed to send the data it gave
+us.</p>
+<p>This causes <a class="reference internal" href="#h11.Connection.our_state" title="h11.Connection.our_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.our_state</span></code></a> to immediately become
+<a class="reference internal" href="#h11.ERROR" title="h11.ERROR"><code class="xref py py-data docutils literal notranslate"><span class="pre">ERROR</span></code></a> – see <a class="reference internal" href="#error-handling"><span class="std std-ref">Error handling</span></a> for discussion.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt id="h11.Connection.start_next_cycle">
+<code class="sig-name descname"><span class="pre">start_next_cycle</span></code><span class="sig-paren">(</span><span class="sig-paren">)</span> &#x2192; <a class="reference external" href="https://docs.python.org/3.5/library/constants.html#None" title="(in Python v3.5)"><span class="pre">None</span></a><a class="reference internal" href="_modules/h11/_connection.html#Connection.start_next_cycle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.Connection.start_next_cycle" title="Permalink to this definition">¶</a></dt>
+<dd><p>Attempt to reset our connection state for a new request/response
+cycle.</p>
+<p>If both client and server are in <a class="reference internal" href="#h11.DONE" title="h11.DONE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DONE</span></code></a> state, then resets them
+both to <a class="reference internal" href="#h11.IDLE" title="h11.IDLE"><code class="xref py py-data docutils literal notranslate"><span class="pre">IDLE</span></code></a> state in preparation for a new request/response
+cycle on this same connection. Otherwise, raises a
+<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>.</p>
+<p>See <a class="reference internal" href="#keepalive-and-pipelining"><span class="std std-ref">Re-using a connection: keep-alive and pipelining</span></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.our_role">
+<code class="sig-name descname"><span class="pre">our_role</span></code><a class="headerlink" href="#h11.Connection.our_role" title="Permalink to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="#h11.CLIENT" title="h11.CLIENT"><code class="xref py py-data docutils literal notranslate"><span class="pre">CLIENT</span></code></a> if this is a client; <a class="reference internal" href="#h11.SERVER" title="h11.SERVER"><code class="xref py py-data docutils literal notranslate"><span class="pre">SERVER</span></code></a> if this is a server.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.their_role">
+<code class="sig-name descname"><span class="pre">their_role</span></code><a class="headerlink" href="#h11.Connection.their_role" title="Permalink to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="#h11.SERVER" title="h11.SERVER"><code class="xref py py-data docutils literal notranslate"><span class="pre">SERVER</span></code></a> if this is a client; <a class="reference internal" href="#h11.CLIENT" title="h11.CLIENT"><code class="xref py py-data docutils literal notranslate"><span class="pre">CLIENT</span></code></a> if this is a server.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.states">
+<code class="sig-name descname"><span class="pre">states</span></code><a class="headerlink" href="#h11.Connection.states" title="Permalink to this definition">¶</a></dt>
+<dd><p>A dictionary like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">CLIENT</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">client</span> <span class="n">state</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">SERVER</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">server</span> <span class="n">state</span><span class="o">&gt;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="#state-machine"><span class="std std-ref">The state machine</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.our_state">
+<code class="sig-name descname"><span class="pre">our_state</span></code><a class="headerlink" href="#h11.Connection.our_state" title="Permalink to this definition">¶</a></dt>
+<dd><p>The current state of whichever role we are playing. See
+<a class="reference internal" href="#state-machine"><span class="std std-ref">The state machine</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.their_state">
+<code class="sig-name descname"><span class="pre">their_state</span></code><a class="headerlink" href="#h11.Connection.their_state" title="Permalink to this definition">¶</a></dt>
+<dd><p>The current state of whichever role we are NOT playing. See
+<a class="reference internal" href="#state-machine"><span class="std std-ref">The state machine</span></a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.their_http_version">
+<code class="sig-name descname"><span class="pre">their_http_version</span></code><a class="headerlink" href="#h11.Connection.their_http_version" title="Permalink to this definition">¶</a></dt>
+<dd><p>The version of HTTP that our peer claims to support. <code class="docutils literal notranslate"><span class="pre">None</span></code> if
+we haven’t yet received a request/response.</p>
+<p>This is preserved by <a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a>, so it can be
+handy for a client making multiple requests on the same
+connection: normally you don’t know what version of HTTP the
+server supports until after you do a request and get a response
+– so on an initial request you might have to assume the
+worst. But on later requests on the same connection, the
+information will be available here.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.client_is_waiting_for_100_continue">
+<code class="sig-name descname"><span class="pre">client_is_waiting_for_100_continue</span></code><a class="headerlink" href="#h11.Connection.client_is_waiting_for_100_continue" title="Permalink to this definition">¶</a></dt>
+<dd><p>True if the client sent a request with the <code class="docutils literal notranslate"><span class="pre">Expect:</span>
+<span class="pre">100-continue</span></code> header, and is still waiting for a response
+(i.e., the server has not sent a 100 Continue or any other kind
+of response, and the client has not gone ahead and started
+sending the body anyway).</p>
+<p>See <a class="reference external" href="https://tools.ietf.org/html/rfc7231#section-5.1.1">RFC 7231 section 5.1.1</a> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.they_are_waiting_for_100_continue">
+<code class="sig-name descname"><span class="pre">they_are_waiting_for_100_continue</span></code><a class="headerlink" href="#h11.Connection.they_are_waiting_for_100_continue" title="Permalink to this definition">¶</a></dt>
+<dd><p>True if <a class="reference internal" href="#h11.Connection.their_role" title="h11.Connection.their_role"><code class="xref py py-attr docutils literal notranslate"><span class="pre">their_role</span></code></a> is <a class="reference internal" href="#h11.CLIENT" title="h11.CLIENT"><code class="xref py py-data docutils literal notranslate"><span class="pre">CLIENT</span></code></a> and
+<a class="reference internal" href="#h11.Connection.client_is_waiting_for_100_continue" title="h11.Connection.client_is_waiting_for_100_continue"><code class="xref py py-attr docutils literal notranslate"><span class="pre">client_is_waiting_for_100_continue</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt id="h11.Connection.trailing_data">
+<code class="sig-name descname"><span class="pre">trailing_data</span></code><a class="headerlink" href="#h11.Connection.trailing_data" title="Permalink to this definition">¶</a></dt>
+<dd><p>Data that has been received, but not yet processed, represented as
+a tuple with two elements, where the first is a byte-string containing
+the unprocessed data itself, and the second is a bool that is True if
+the receive connection was closed.</p>
+<p>See <a class="reference internal" href="#switching-protocols"><span class="std std-ref">Switching protocols</span></a> for discussion of why you’d want this.</p>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="section" id="error-handling">
+<span id="id3"></span><h2><a class="toc-backref" href="#id11">Error handling</a><a class="headerlink" href="#error-handling" title="Permalink to this headline">¶</a></h2>
+<p>Given the vagaries of networks and the folks on the other side of
+them, it’s extremely important to be prepared for errors.</p>
+<p>Most errors in h11 are signaled by raising one of
+<a class="reference internal" href="#h11.ProtocolError" title="h11.ProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ProtocolError</span></code></a>’s two concrete base classes,
+<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a> and <a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RemoteProtocolError</span></code></a>:</p>
+<dl class="py exception">
+<dt id="h11.ProtocolError">
+<em class="property"><span class="pre">exception</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">ProtocolError</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_status_hint</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#int" title="(in Python v3.5)"><span class="pre">int</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">400</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_util.html#ProtocolError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.ProtocolError" title="Permalink to this definition">¶</a></dt>
+<dd><p>Exception indicating a violation of the HTTP/1.1 protocol.</p>
+<p>This as an abstract base class, with two concrete base classes:
+<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>, which indicates that you tried to do something
+that HTTP/1.1 says is illegal, and <a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RemoteProtocolError</span></code></a>, which
+indicates that the remote peer tried to do something that HTTP/1.1 says is
+illegal. See <a class="reference internal" href="#error-handling"><span class="std std-ref">Error handling</span></a> for details.</p>
+<p>In addition to the normal <a class="reference external" href="https://docs.python.org/3.5/library/exceptions.html#Exception" title="(in Python v3.5)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">Exception</span></code></a> features, it has one attribute:</p>
+<dl class="py attribute">
+<dt id="h11.ProtocolError.error_status_hint">
+<code class="sig-name descname"><span class="pre">error_status_hint</span></code><a class="headerlink" href="#h11.ProtocolError.error_status_hint" title="Permalink to this definition">¶</a></dt>
+<dd><p>This gives a suggestion as to what status code a server might use if
+this error occurred as part of a request.</p>
+<p>For a <a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RemoteProtocolError</span></code></a>, this is useful as a suggestion for
+how you might want to respond to a misbehaving peer, if you’re
+implementing a server.</p>
+<p>For a <a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>, this can be taken as a suggestion for
+how your peer might have responded to <em>you</em> if h11 had allowed you to
+continue.</p>
+<p>The default is 400 Bad Request, a generic catch-all for protocol
+violations.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt id="h11.LocalProtocolError">
+<em class="property"><span class="pre">exception</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">LocalProtocolError</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_status_hint</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#int" title="(in Python v3.5)"><span class="pre">int</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">400</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_util.html#LocalProtocolError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.LocalProtocolError" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py exception">
+<dt id="h11.RemoteProtocolError">
+<em class="property"><span class="pre">exception</span> </em><code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">RemoteProtocolError</span></code><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/stdtypes.html#str" title="(in Python v3.5)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_status_hint</span></span><span class="p"><span class="pre">:</span></span> <span class="n"><a class="reference external" href="https://docs.python.org/3.5/library/functions.html#int" title="(in Python v3.5)"><span class="pre">int</span></a></span> <span class="o"><span class="pre">=</span></span> <span class="default_value"><span class="pre">400</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/h11/_util.html#RemoteProtocolError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#h11.RemoteProtocolError" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>There are four cases where these exceptions might be raised:</p>
+<ul class="simple">
+<li><p>When trying to instantiate an event object
+(<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>): This indicates that something about
+your event is invalid. Your event wasn’t constructed, but there are
+no other consequences – feel free to try again.</p></li>
+<li><p>When calling <a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.start_next_cycle()</span></code></a>
+(<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>): This indicates that the connection is
+not ready to be re-used, because one or both of the peers are not in
+the <a class="reference internal" href="#h11.DONE" title="h11.DONE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DONE</span></code></a> state. The <a class="reference internal" href="#h11.Connection" title="h11.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a> object remains
+usable, and you can try again later.</p></li>
+<li><p>When calling <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.next_event()</span></code></a>
+(<a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RemoteProtocolError</span></code></a>): This indicates that the remote peer
+has violated our protocol assumptions. This is unrecoverable – we
+don’t know what they’re doing and we cannot safely
+proceed. <a class="reference internal" href="#h11.Connection.their_state" title="h11.Connection.their_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.their_state</span></code></a> immediately becomes
+<a class="reference internal" href="#h11.ERROR" title="h11.ERROR"><code class="xref py py-data docutils literal notranslate"><span class="pre">ERROR</span></code></a>, and all further calls to
+<a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a> will also raise
+<a class="reference internal" href="#h11.RemoteProtocolError" title="h11.RemoteProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RemoteProtocolError</span></code></a>. <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a> still works as
+normal, so if you’re implementing a server and this happens then you
+have an opportunity to send back a 400 Bad Request response. But
+aside from that, your only real option is to close your socket and
+make a new connection.</p></li>
+<li><p>When calling <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a> or
+<a class="reference internal" href="#h11.Connection.send_with_data_passthrough" title="h11.Connection.send_with_data_passthrough"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send_with_data_passthrough()</span></code></a>
+(<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>): This indicates that <em>you</em> violated our
+protocol assumptions. This is also unrecoverable – h11 doesn’t know
+what you’re doing, its internal state may be inconsistent, and we
+cannot safely proceed. <a class="reference internal" href="#h11.Connection.our_state" title="h11.Connection.our_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.our_state</span></code></a> immediately
+becomes <a class="reference internal" href="#h11.ERROR" title="h11.ERROR"><code class="xref py py-data docutils literal notranslate"><span class="pre">ERROR</span></code></a>, and all further calls to
+<a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">send()</span></code></a> will also raise
+<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>. The only thing you can reasonably due at
+this point is to close your socket and make a new connection.</p></li>
+</ul>
+<p>So that’s how h11 tells you about errors that it detects. In some
+cases, it’s also useful to be able to tell h11 about an error that you
+detected. In particular, the <a class="reference internal" href="#h11.Connection" title="h11.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a> object assumes that
+after you call <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a>, you actually send that data to
+the remote peer. But sometimes, for one reason or another, this
+doesn’t actually happen.</p>
+<p>Here’s a concrete example. Suppose you’re using h11 to implement an
+HTTP client that keeps a pool of connections so it can re-use them
+when possible (see <a class="reference internal" href="#keepalive-and-pipelining"><span class="std std-ref">Re-using a connection: keep-alive and pipelining</span></a>). You take a
+connection from the pool, and start to do a large upload… but then
+for some reason this gets cancelled (maybe you have a GUI and a user
+clicked “cancel”). This can cause h11’s model of this connection to
+diverge from reality: for example, h11 might think that you
+successfully sent the full request, because you passed an
+<a class="reference internal" href="#h11.EndOfMessage" title="h11.EndOfMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndOfMessage</span></code></a> object to <a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send()</span></code></a>, but in fact
+you didn’t, because you never sent the resulting bytes. And then –
+here’s the really tricky part! – if you’re not careful, you might
+think that it’s OK to put this connection back into the connection
+pool and re-use it, because h11 is telling you that a full
+request/response cycle was completed. But this is wrong; in fact you
+have to close this connection and open a new one.</p>
+<p>The solution is simple: call <a class="reference internal" href="#h11.Connection.send_failed" title="h11.Connection.send_failed"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.send_failed()</span></code></a>, and now
+h11 knows that your send failed. In this case,
+<a class="reference internal" href="#h11.Connection.our_state" title="h11.Connection.our_state"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.our_state</span></code></a> immediately becomes <a class="reference internal" href="#h11.ERROR" title="h11.ERROR"><code class="xref py py-data docutils literal notranslate"><span class="pre">ERROR</span></code></a>, just
+like if you had tried to do something that violated the protocol.</p>
+</div>
+<div class="section" id="message-body-framing-content-length-and-all-that">
+<span id="framing"></span><h2><a class="toc-backref" href="#id12">Message body framing: <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> and all that</a><a class="headerlink" href="#message-body-framing-content-length-and-all-that" title="Permalink to this headline">¶</a></h2>
+<p>There are two different headers that HTTP/1.1 uses to indicate a
+framing mechanism for request/response bodies: <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Transfer-Encoding</span></code>. Our general philosophy is that the way you tell
+h11 what configuration you want to use is by setting the appropriate
+headers in your request / response, and then h11 will both pass those
+headers on to the peer and encode the body appropriately.</p>
+<p>Currently, the only supported <code class="docutils literal notranslate"><span class="pre">Transfer-Encoding</span></code> is <code class="docutils literal notranslate"><span class="pre">chunked</span></code>.</p>
+<p>On requests, this means:</p>
+<ul>
+<li><p>No <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> or <code class="docutils literal notranslate"><span class="pre">Transfer-Encoding</span></code>: no body, equivalent
+to <code class="docutils literal notranslate"><span class="pre">Content-Length:</span> <span class="pre">0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Content-Length:</span> <span class="pre">...</span></code>: You’re going to send exactly the specified
+number of bytes. h11 will keep track and signal an error if your
+<a class="reference internal" href="#h11.EndOfMessage" title="h11.EndOfMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndOfMessage</span></code></a> doesn’t happen at the right place.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code>: You’re going to send a variable /
+not yet known number of bytes.</p>
+<p>Note 1: only HTTP/1.1 servers are required to support
+<code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code>, and as a client you have to decide
+whether to send this header before you get to see what protocol
+version the server is using.</p>
+<p>Note 2: even though HTTP/1.1 servers are required to support
+<code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code>, this doesn’t necessarily mean that
+they actually do – e.g., applications using Python’s standard WSGI
+API cannot accept chunked requests.</p>
+<p>Nonetheless, this is the only way to send request where you don’t
+know the size of the body ahead of time, so if that’s the situation
+you find yourself in then you might as well try it and hope.</p>
+</li>
+</ul>
+<p>On responses, things are a bit more subtle. There are effectively two
+cases:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Content-Length:</span> <span class="pre">...</span></code>: You’re going to send exactly the specified
+number of bytes. h11 will keep track and signal an error if your
+<a class="reference internal" href="#h11.EndOfMessage" title="h11.EndOfMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndOfMessage</span></code></a> doesn’t happen at the right place.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code>, <em>or</em>, neither framing header is
+provided: These two cases are handled differently at the wire level,
+but as far as the application is concerned they provide (almost)
+exactly the same semantics: in either case, you’ll send a variable /
+not yet known number of bytes. The difference between them is that
+<code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code> works better (compatible with
+keep-alive, allows trailing headers, clearly distinguishes between
+successful completion and network errors), but requires an HTTP/1.1
+client; for HTTP/1.0 clients the only option is the no-headers
+approach where you have to close the socket to indicate completion.</p>
+<p>Since this is (almost) entirely a wire-level-encoding concern, h11
+abstracts it: when sending a response you can set either
+<code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code> or leave off both framing headers,
+and h11 will treat both cases identically: it will automatically
+pick the best option given the client’s advertised HTTP protocol
+level.</p>
+<p>You need to watch out for this if you’re using trailing headers
+(i.e., a non-empty <code class="docutils literal notranslate"><span class="pre">headers</span></code> attribute on <a class="reference internal" href="#h11.EndOfMessage" title="h11.EndOfMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndOfMessage</span></code></a>),
+since trailing headers are only legal if we actually ended up using
+<code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code>. Trying to send a non-empty set of
+trailing headers to a HTTP/1.0 client will raise a
+<a class="reference internal" href="#h11.LocalProtocolError" title="h11.LocalProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">LocalProtocolError</span></code></a>. If this use case is important to you, check
+<a class="reference internal" href="#h11.Connection.their_http_version" title="h11.Connection.their_http_version"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.their_http_version</span></code></a> to confirm that the client
+speaks HTTP/1.1 before you attempt to send any trailing headers.</p>
+</li>
+</ul>
+</div>
+<div class="section" id="re-using-a-connection-keep-alive-and-pipelining">
+<span id="keepalive-and-pipelining"></span><h2><a class="toc-backref" href="#id13">Re-using a connection: keep-alive and pipelining</a><a class="headerlink" href="#re-using-a-connection-keep-alive-and-pipelining" title="Permalink to this headline">¶</a></h2>
+<p>HTTP/1.1 allows a connection to be re-used for multiple
+request/response cycles (also known as “keep-alive”). This can make
+things faster by letting us skip the costly connection setup, but it
+does create some complexities: we have to keep track of whether a
+connection is reusable, and when there are multiple requests and
+responses flowing through the same connection we need to be careful
+not to get confused about which request goes with which response.</p>
+<p>h11 considers a connection to be reusable if, and only if, both
+sides (a) speak HTTP/1.1 (HTTP/1.0 did have some complex and fragile
+support for keep-alive bolted on, but h11 currently doesn’t support
+that – possibly this will be added in the future), and (b) neither
+side has explicitly disabled keep-alive by sending a <code class="docutils literal notranslate"><span class="pre">Connection:</span>
+<span class="pre">close</span></code> header.</p>
+<p>If you plan to make only a single request or response and then close
+the connection, you should manually set the <code class="docutils literal notranslate"><span class="pre">Connection:</span> <span class="pre">close</span></code>
+header in your request/response. h11 will notice and update its state
+appropriately.</p>
+<p>There are also some situations where you are required to send a
+<code class="docutils literal notranslate"><span class="pre">Connection:</span> <span class="pre">close</span></code> header, e.g. if you are a server talking to a
+client that doesn’t support keep-alive. You don’t need to worry about
+these cases – h11 will automatically add this header when
+necessary. Just worry about setting it when it’s actually something
+that you’re actively choosing.</p>
+<p>If you want to re-use a connection, you have to wait until both the
+request and the response have been completed, bringing both the client
+and server to the <a class="reference internal" href="#h11.DONE" title="h11.DONE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DONE</span></code></a> state. Once this has happened, you can
+explicitly call <a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Connection.start_next_cycle()</span></code></a> to reset both
+sides back to the <a class="reference internal" href="#h11.IDLE" title="h11.IDLE"><code class="xref py py-data docutils literal notranslate"><span class="pre">IDLE</span></code></a> state. This makes sure that the client
+and server remain synched up.</p>
+<p>If keep-alive is disabled for whatever reason – someone set
+<code class="docutils literal notranslate"><span class="pre">Connection:</span> <span class="pre">close</span></code>, lack of protocol support, one of the sides just
+unilaterally closed the connection – then the state machines will
+skip past the <a class="reference internal" href="#h11.DONE" title="h11.DONE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DONE</span></code></a> state directly to the <a class="reference internal" href="#h11.MUST_CLOSE" title="h11.MUST_CLOSE"><code class="xref py py-data docutils literal notranslate"><span class="pre">MUST_CLOSE</span></code></a> or
+<a class="reference internal" href="#h11.CLOSED" title="h11.CLOSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">CLOSED</span></code></a> states. In this case, trying to call
+<a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a> will raise an error, and the only
+thing you can legally do is to close this connection and make a new
+one.</p>
+<p>HTTP/1.1 also allows for a more aggressive form of connection re-use,
+in which a client sends multiple requests in quick succession, and
+then waits for the responses to stream back in order
+(“pipelining”). This is generally considered to have been a bad idea,
+because it makes things like error recovery very complicated.</p>
+<p>As a client, h11 does not support pipelining. This is enforced by the
+structure of the state machine: after sending one <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a>,
+you can’t send another until after calling
+<a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a>, and you can’t call
+<a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a> until the server has entered the
+<a class="reference internal" href="#h11.DONE" title="h11.DONE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DONE</span></code></a> state, which requires reading the server’s full
+response.</p>
+<p>As a server, h11 provides the minimal support for pipelining required
+to comply with the HTTP/1.1 standard: if the client sends multiple
+pipelined requests, then we handle the first request until we reach the
+<a class="reference internal" href="#h11.DONE" title="h11.DONE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DONE</span></code></a> state, and then <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a> will
+pause and refuse to parse any more events until the response is
+completed and <a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a> is called. See the
+next section for more details.</p>
+</div>
+<div class="section" id="flow-control">
+<span id="id4"></span><h2><a class="toc-backref" href="#id14">Flow control</a><a class="headerlink" href="#flow-control" title="Permalink to this headline">¶</a></h2>
+<p>Presumably you know when you want to send things, and the
+<a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">send()</span></code></a> interface is very simple: it just immediately
+returns all the data you need to send for the given event, so you can
+apply whatever send buffer strategy you want. But reading from the
+remote peer is a bit trickier: you don’t want to read data from the
+remote peer if it can’t be processed (i.e., you want to apply
+backpressure and avoid building arbitrarily large in-memory buffers),
+and you definitely don’t want to block waiting on data from the remote
+peer at the same time that it’s blocked waiting for you, because that
+will cause a deadlock.</p>
+<p>One complication here is that if you’re implementing a server, you
+have to be prepared to handle <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a>s that have an
+<code class="docutils literal notranslate"><span class="pre">Expect:</span> <span class="pre">100-continue</span></code> header. You can <a class="reference external" href="https://tools.ietf.org/html/rfc7231#section-5.1.1">read the spec</a> for the full
+details, but basically what this header means is that after sending
+the <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a>, the client plans to pause and wait until they
+see some response from the server before they send that request’s
+<a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a>. The server’s response would normally be an
+<a class="reference internal" href="#h11.InformationalResponse" title="h11.InformationalResponse"><code class="xref py py-class docutils literal notranslate"><span class="pre">InformationalResponse</span></code></a> with status <code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">Continue</span></code>, but it
+could be anything really (e.g. a full <a class="reference internal" href="#h11.Response" title="h11.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a> with a 4xx
+status code). The crucial thing as a server, though, is that you
+should never block trying to read a request body if the client is
+blocked waiting for you to tell them to send the request body.</p>
+<p>Fortunately, h11 makes this easy, because it tracks whether the client
+is in the waiting-for-100-continue state, and exposes this as
+<a class="reference internal" href="#h11.Connection.they_are_waiting_for_100_continue" title="h11.Connection.they_are_waiting_for_100_continue"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.they_are_waiting_for_100_continue</span></code></a>. So you don’t
+have to pay attention to the <code class="docutils literal notranslate"><span class="pre">Expect</span></code> header yourself; you just have
+to make sure that before you block waiting to read a request body, you
+execute some code like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">conn</span><span class="o">.</span><span class="n">they_are_waiting_for_100_continue</span><span class="p">:</span>
+    <span class="n">do_send</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">h11</span><span class="o">.</span><span class="n">InformationalResponse</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">]))</span>
+<span class="n">do_read</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In fact, if you’re lazy (and what programmer isn’t?) then you can just
+do this check before all reads – it’s mandatory before blocking to
+read a request body, but it’s safe at any time.</p>
+<p>And the other thing you want to pay attention to is the special values
+that <a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a> might return: <a class="reference internal" href="#h11.NEED_DATA" title="h11.NEED_DATA"><code class="xref py py-data docutils literal notranslate"><span class="pre">NEED_DATA</span></code></a>
+and <a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a>.</p>
+<p><a class="reference internal" href="#h11.NEED_DATA" title="h11.NEED_DATA"><code class="xref py py-data docutils literal notranslate"><span class="pre">NEED_DATA</span></code></a> is what it sounds like: it means that
+<a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a> is guaranteed not to return any more
+real events until you’ve called <a class="reference internal" href="#h11.Connection.receive_data" title="h11.Connection.receive_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">receive_data()</span></code></a> at
+least once.</p>
+<p><a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a> is a little more subtle: it means that
+<a class="reference internal" href="#h11.Connection.next_event" title="h11.Connection.next_event"><code class="xref py py-meth docutils literal notranslate"><span class="pre">next_event()</span></code></a> is guaranteed not to return any more
+real events until something else has happened to clear up the paused
+state. There are three cases where this can happen:</p>
+<ol class="arabic simple">
+<li><p>We received a full request/response from the remote peer, and then
+we received some more data after that. (The main situation where
+this might happen is a server responding to a pipelining client.)
+The <a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a> state will go away after you call
+<a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a>.</p></li>
+<li><p>A successful <code class="docutils literal notranslate"><span class="pre">CONNECT</span></code> or <code class="docutils literal notranslate"><span class="pre">Upgrade:</span></code> request has caused the
+connection to switch to some other protocol (see
+<a class="reference internal" href="#switching-protocols"><span class="std std-ref">Switching protocols</span></a>). This <a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a> state is
+permanent; you should abandon this <a class="reference internal" href="#h11.Connection" title="h11.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a> and go do
+whatever it is you’re going to do with your new protocol.</p></li>
+<li><p>We’re a server, and the client we’re talking to proposed to switch
+protocols (see <a class="reference internal" href="#switching-protocols"><span class="std std-ref">Switching protocols</span></a>), and now is waiting to
+find out whether their request was successful or not. Once we
+either accept or deny their request then this will turn into one of
+the above two states, so you probably don’t need to worry about
+handling it specially.</p></li>
+</ol>
+<p>Putting all this together –</p>
+<p>If your I/O is organized around a “pull” strategy, where your code
+requests events as its ready to handle them (e.g. classic synchronous
+code, or asyncio’s <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">loop.sock_recv(...)</span></code>, or <a class="reference external" href="http://https://trio.readthedocs.io/en/latest/reference-io.html#the-abstract-stream-api">Trio’s streams</a>),
+then you’ll probably want logic that looks something like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Replace do_sendall and do_recv with your I/O code</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_next_event</span><span class="p">():</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">event</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">next_event</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">event</span> <span class="ow">is</span> <span class="n">h11</span><span class="o">.</span><span class="n">NEED_DATA</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">conn</span><span class="o">.</span><span class="n">they_are_waiting_for_100_continue</span><span class="p">:</span>
+                <span class="n">do_sendall</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">h11</span><span class="o">.</span><span class="n">InformationalResponse</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="o">...</span><span class="p">))</span>
+            <span class="n">conn</span><span class="o">.</span><span class="n">receive_data</span><span class="p">(</span><span class="n">do_recv</span><span class="p">())</span>
+            <span class="k">continue</span>
+        <span class="k">return</span> <span class="n">event</span>
+</pre></div>
+</div>
+<p>And then your code that calls this will need to make sure to call it
+only at appropriate times (e.g., not immediately after receiving
+<a class="reference internal" href="#h11.EndOfMessage" title="h11.EndOfMessage"><code class="xref py py-class docutils literal notranslate"><span class="pre">EndOfMessage</span></code></a> or <a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a>).</p>
+<p>If your I/O is organized around a “push” strategy, where the network
+drives processing (e.g. you’re using <a class="reference external" href="https://twistedmatrix.com/">Twisted</a>, or implementing an
+<a class="reference external" href="https://docs.python.org/3.5/library/asyncio-protocol.html#asyncio.Protocol" title="(in Python v3.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">asyncio.Protocol</span></code></a>), then you’ll want to internally apply
+back-pressure whenever you see <a class="reference internal" href="#h11.PAUSED" title="h11.PAUSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">PAUSED</span></code></a>, remove back-pressure
+when you call <a class="reference internal" href="#h11.Connection.start_next_cycle" title="h11.Connection.start_next_cycle"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_next_cycle()</span></code></a>, and otherwise just
+deliver events as they arrive. Something like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">HTTPProtocol</span><span class="p">(</span><span class="n">asyncio</span><span class="o">.</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="c1"># Save the transport for later -- needed to access the</span>
+    <span class="c1"># backpressure API.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">connection_made</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">transport</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_transport</span> <span class="o">=</span> <span class="n">transport</span>
+
+    <span class="c1"># Internal helper function -- deliver all pending events</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_deliver_events</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">event</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">next_event</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">event</span> <span class="ow">is</span> <span class="n">h11</span><span class="o">.</span><span class="n">NEED_DATA</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="k">elif</span> <span class="n">event</span> <span class="ow">is</span> <span class="n">h11</span><span class="o">.</span><span class="n">PAUSED</span><span class="p">:</span>
+                <span class="c1"># Apply back-pressure</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_transport</span><span class="o">.</span><span class="n">pause_reading</span><span class="p">()</span>
+                <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">event_received</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+
+    <span class="c1"># Called by &quot;someone&quot; whenever new data appears on our socket</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">data_received</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">receive_data</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_deliver_events</span><span class="p">()</span>
+
+    <span class="c1"># Called by &quot;someone&quot; whenever the peer closes their socket</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eof_received</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">receive_data</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_deliver_events</span><span class="p">()</span>
+        <span class="c1"># asyncio will close our socket unless we return True here.</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="c1"># Called by your code when its ready to start a new</span>
+    <span class="c1"># request/response cycle</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start_next_cycle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conn</span><span class="o">.</span><span class="n">start_next_cycle</span><span class="p">()</span>
+        <span class="c1"># New events might have been buffered internally, and only</span>
+        <span class="c1"># become deliverable after calling start_next_cycle</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_deliver_events</span><span class="p">()</span>
+        <span class="c1"># Remove back-pressure</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_transport</span><span class="o">.</span><span class="n">resume_reading</span><span class="p">()</span>
+
+    <span class="c1"># Fill in your code here</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">event_received</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+<p>And your code that uses this will have to remember to check for
+<a class="reference internal" href="#h11.Connection.they_are_waiting_for_100_continue" title="h11.Connection.they_are_waiting_for_100_continue"><code class="xref py py-attr docutils literal notranslate"><span class="pre">they_are_waiting_for_100_continue</span></code></a> at the
+appropriate time.</p>
+</div>
+<div class="section" id="closing-connections">
+<span id="closing"></span><h2><a class="toc-backref" href="#id15">Closing connections</a><a class="headerlink" href="#closing-connections" title="Permalink to this headline">¶</a></h2>
+<p>h11 represents a connection shutdown with the special event type
+<a class="reference internal" href="#h11.ConnectionClosed" title="h11.ConnectionClosed"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConnectionClosed</span></code></a>. You can send this event, in which case
+<a class="reference internal" href="#h11.Connection.send" title="h11.Connection.send"><code class="xref py py-meth docutils literal notranslate"><span class="pre">send()</span></code></a> will simply update the state machine and
+then return <code class="docutils literal notranslate"><span class="pre">None</span></code>. You can receive this event, if you call
+<code class="docutils literal notranslate"><span class="pre">conn.receive_data(b&quot;&quot;)</span></code>. (The actual receipt might be delayed if
+the connection is <a class="reference internal" href="#flow-control"><span class="std std-ref">paused</span></a>.) It’s safe and legal
+to call <code class="docutils literal notranslate"><span class="pre">conn.receive_data(b&quot;&quot;)</span></code> multiple times, and once you’ve
+done this once, then all future calls to
+<a class="reference internal" href="#h11.Connection.receive_data" title="h11.Connection.receive_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">receive_data()</span></code></a> will also return
+<code class="docutils literal notranslate"><span class="pre">ConnectionClosed()</span></code>:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [25]: </span><span class="n">conn</span> <span class="o">=</span> <span class="n">h11</span><span class="o">.</span><span class="n">Connection</span><span class="p">(</span><span class="n">our_role</span><span class="o">=</span><span class="n">h11</span><span class="o">.</span><span class="n">CLIENT</span><span class="p">)</span>
+
+<span class="gp">In [26]: </span><span class="n">conn</span><span class="o">.</span><span class="n">receive_data</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+<span class="gp">In [27]: </span><span class="n">conn</span><span class="o">.</span><span class="n">receive_data</span><span class="p">(</span><span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+
+<span class="gp">In [28]: </span><span class="n">conn</span><span class="o">.</span><span class="n">receive_data</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>(Or if you try to actually pass new data in after calling
+<code class="docutils literal notranslate"><span class="pre">conn.receive_data(b&quot;&quot;)</span></code>, that will raise an exception.)</p>
+<p>h11 is careful about interpreting connection closure in a <em>half-duplex
+fashion</em>. TCP sockets pretend to be a two-way connection, but really
+they’re two one-way connections. In particular, it’s possible for one
+party to shut down their sending connection – which causes the other
+side to be notified that the connection has closed via the usual
+<code class="docutils literal notranslate"><span class="pre">socket.recv(...)</span> <span class="pre">-&gt;</span> <span class="pre">b&quot;&quot;</span></code> mechanism – while still being able to
+read from their receiving connection. (On Unix, this is generally
+accomplished via the <code class="docutils literal notranslate"><span class="pre">shutdown(2)</span></code> system call.) So, for example, a
+client could send a request, and then close their socket for writing
+to indicate that they won’t be sending any more requests, and then
+read the response. It’s this kind of closure that is indicated by
+h11’s <a class="reference internal" href="#h11.ConnectionClosed" title="h11.ConnectionClosed"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConnectionClosed</span></code></a>: it means that this party will not be
+sending any more data – nothing more, nothing less. You can see this
+reflected in the <a class="reference internal" href="#state-machine"><span class="std std-ref">state machine</span></a>, in which one
+party transitioning to <a class="reference internal" href="#h11.CLOSED" title="h11.CLOSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">CLOSED</span></code></a> doesn’t immediately halt the
+connection, but merely prevents it from continuing for another
+request/response cycle.</p>
+<p>The state machine also indicates that <a class="reference internal" href="#h11.ConnectionClosed" title="h11.ConnectionClosed"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConnectionClosed</span></code></a> events
+can only happen in certain states. This isn’t true, of course – any
+party can close their connection at any time, and h11 can’t stop
+them. But what h11 can do is distinguish between clean and unclean
+closes. For example, if both sides complete a request/response cycle
+and then close the connection, that’s a clean closure and everyone
+will transition to the <a class="reference internal" href="#h11.CLOSED" title="h11.CLOSED"><code class="xref py py-data docutils literal notranslate"><span class="pre">CLOSED</span></code></a> state in an orderly fashion. On
+the other hand, if one party suddenly closes the connection while
+they’re in the middle of sending a chunked response body, or when they
+promised a <code class="docutils literal notranslate"><span class="pre">Content-Length:</span></code> of 1000 bytes but have only sent 500,
+then h11 knows that this is a violation of the HTTP protocol, and will
+raise a <a class="reference internal" href="#h11.ProtocolError" title="h11.ProtocolError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ProtocolError</span></code></a>. Basically h11 treats an unexpected
+close the same way it would treat unexpected, uninterpretable data
+arriving – it lets you know that something has gone wrong.</p>
+<p>As a client, the proper way to perform a single request and then close
+the connection is:</p>
+<ol class="arabic simple">
+<li><p>Send a <a class="reference internal" href="#h11.Request" title="h11.Request"><code class="xref py py-class docutils literal notranslate"><span class="pre">Request</span></code></a> with <code class="docutils literal notranslate"><span class="pre">Connection:</span> <span class="pre">close</span></code></p></li>
+<li><p>Send the rest of the request body</p></li>
+<li><p>Read the server’s <a class="reference internal" href="#h11.Response" title="h11.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a> and body</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conn.our_state</span> <span class="pre">is</span> <span class="pre">h11.MUST_CLOSE</span></code> will now be true. Call
+<code class="docutils literal notranslate"><span class="pre">conn.send(ConnectionClosed())</span></code> and then close the socket. Or
+really you could just close the socket – the thing calling
+<code class="docutils literal notranslate"><span class="pre">send</span></code> will do is raise an error if you’re not in
+<a class="reference internal" href="#h11.MUST_CLOSE" title="h11.MUST_CLOSE"><code class="xref py py-data docutils literal notranslate"><span class="pre">MUST_CLOSE</span></code></a> as expected. So it’s between you and your
+conscience and your code reviewers.</p></li>
+</ol>
+<p>(Technically it would also be legal to shutdown your socket for
+writing as step 2.5, but this doesn’t serve any purpose and some
+buggy servers might get annoyed, so it’s not recommended.)</p>
+<p>As a server, the proper way to perform a response is:</p>
+<ol class="arabic simple">
+<li><p>Send your <a class="reference internal" href="#h11.Response" title="h11.Response"><code class="xref py py-class docutils literal notranslate"><span class="pre">Response</span></code></a> and body</p></li>
+<li><p>Check if <code class="docutils literal notranslate"><span class="pre">conn.our_state</span> <span class="pre">is</span> <span class="pre">h11.MUST_CLOSE</span></code>. This might happen
+for a variety of reasons; for example, if the response had unknown
+length and the client speaks only HTTP/1.0, then the client will
+not consider the connection complete until we issue a close.</p></li>
+</ol>
+<p>You should be particularly careful to take into consideration the
+following note fromx <a class="reference external" href="https://tools.ietf.org/html/rfc7230#section-6.6">RFC 7230 section 6.6</a>:</p>
+<blockquote>
+<div><p>If a server performs an immediate close of a TCP connection, there is
+a significant risk that the client will not be able to read the last
+HTTP response.  If the server receives additional data from the
+client on a fully closed connection, such as another request that was
+sent by the client before receiving the server’s response, the
+server’s TCP stack will send a reset packet to the client;
+unfortunately, the reset packet might erase the client’s
+unacknowledged input buffers before they can be read and interpreted
+by the client’s HTTP parser.</p>
+<p>To avoid the TCP reset problem, servers typically close a connection
+in stages.  First, the server performs a half-close by closing only
+the write side of the read/write connection.  The server then
+continues to read from the connection until it receives a
+corresponding close by the client, or until the server is reasonably
+certain that its own TCP stack has received the client’s
+acknowledgement of the packet(s) containing the server’s last
+response.  Finally, the server fully closes the connection.</p>
+</div></blockquote>
+</div>
+<div class="section" id="switching-protocols">
+<span id="id5"></span><h2><a class="toc-backref" href="#id16">Switching protocols</a><a class="headerlink" href="#switching-protocols" title="Permalink to this headline">¶</a></h2>
+<p>h11 supports two kinds of “protocol switches”: requests with method
+<code class="docutils literal notranslate"><span class="pre">CONNECT</span></code>, and the newer <code class="docutils literal notranslate"><span class="pre">Upgrade:</span></code> header, most commonly used for
+negotiating WebSocket connections. Both follow the same pattern: the
+client proposes that they switch from regular HTTP to some other kind
+of interaction, and then the server either rejects the suggestion –
+in which case we return to regular HTTP rules – or else accepts
+it. (For <code class="docutils literal notranslate"><span class="pre">CONNECT</span></code>, acceptance means a response with 2xx status
+code; for <code class="docutils literal notranslate"><span class="pre">Upgrade:</span></code>, acceptance means an
+<a class="reference internal" href="#h11.InformationalResponse" title="h11.InformationalResponse"><code class="xref py py-class docutils literal notranslate"><span class="pre">InformationalResponse</span></code></a> with status <code class="docutils literal notranslate"><span class="pre">101</span> <span class="pre">Switching</span>
+<span class="pre">Protocols</span></code>) If the proposal is accepted, then both sides switch to
+doing something else with their socket, and h11’s job is done.</p>
+<p>As a developer using h11, it’s your responsibility to send and
+interpret the actual <code class="docutils literal notranslate"><span class="pre">CONNECT</span></code> or <code class="docutils literal notranslate"><span class="pre">Upgrade:</span></code> request and response,
+and to figure out what to do after the handover; it’s h11’s job to
+understand what’s going on, and help you make the handover
+smoothly.</p>
+<p>Specifically, what h11 does is <a class="reference internal" href="#flow-control"><span class="std std-ref">pause</span></a> parsing
+incoming data at the boundary between the two protocols, and then you
+can retrieve any unprocessed data from the
+<a class="reference internal" href="#h11.Connection.trailing_data" title="h11.Connection.trailing_data"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Connection.trailing_data</span></code></a> attribute.</p>
+</div>
+<div class="section" id="support-for-sendfile">
+<span id="sendfile"></span><h2><a class="toc-backref" href="#id17">Support for <code class="docutils literal notranslate"><span class="pre">sendfile()</span></code></a><a class="headerlink" href="#support-for-sendfile" title="Permalink to this headline">¶</a></h2>
+<p>Many networking APIs provide some efficient way to send particular
+data, e.g. asking the operating system to stream files directly off of
+the disk and into a socket without passing through userspace.</p>
+<p>It’s possible to use these APIs together with h11. The basic strategy
+is:</p>
+<ul class="simple">
+<li><p>Create some placeholder object representing the special data, that
+your networking code knows how to “send” by invoking whatever the
+appropriate underlying APIs are.</p></li>
+<li><p>Make sure your placeholder object implements a <code class="docutils literal notranslate"><span class="pre">__len__</span></code> method
+returning its size in bytes.</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">conn.send_with_data_passthrough(Data(data=&lt;your</span> <span class="pre">placeholder</span>
+<span class="pre">object&gt;))</span></code></p></li>
+<li><p>This returns a list whose contents are a mixture of (a) bytes-like
+objects, and (b) your placeholder object. You should send them to
+the network in order.</p></li>
+</ul>
+<p>Here’s a sketch of what this might look like:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">FilePlaceholder</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="n">file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">=</span> <span class="n">offset</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="n">count</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">count</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">send_data</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">FilePlaceholder</span><span class="p">):</span>
+        <span class="c1"># socket.sendfile added in Python 3.5</span>
+        <span class="n">sock</span><span class="o">.</span><span class="n">sendfile</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">file</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">offset</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># data is a bytes-like object to be sent directly</span>
+        <span class="n">sock</span><span class="o">.</span><span class="n">sendall</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="n">placeholder</span> <span class="o">=</span> <span class="n">FilePlaceholder</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s2">&quot;...&quot;</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">conn</span><span class="o">.</span><span class="n">send_with_data_passthrough</span><span class="p">(</span><span class="n">Data</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">placeholder</span><span class="p">)):</span>
+    <span class="n">send_data</span><span class="p">(</span><span class="n">sock</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This works with all the different framing modes (<code class="docutils literal notranslate"><span class="pre">Content-Length</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Transfer-Encoding:</span> <span class="pre">chunked</span></code>, etc.) – h11 will add any necessary
+framing data, update its internal state, and away you go.</p>
+</div>
+<div class="section" id="identifying-h11-in-requests-and-responses">
+<h2><a class="toc-backref" href="#id18">Identifying h11 in requests and responses</a><a class="headerlink" href="#identifying-h11-in-requests-and-responses" title="Permalink to this headline">¶</a></h2>
+<p>According to RFC 7231, client requests are supposed to include a
+<code class="docutils literal notranslate"><span class="pre">User-Agent:</span></code> header identifying what software they’re using, and
+servers are supposed to respond with a <code class="docutils literal notranslate"><span class="pre">Server:</span></code> header doing the
+same. h11 doesn’t construct these headers for you, but to make it
+easier for you to construct this header, it provides:</p>
+<dl class="py data">
+<dt id="h11.PRODUCT_ID">
+<code class="sig-prename descclassname"><span class="pre">h11.</span></code><code class="sig-name descname"><span class="pre">PRODUCT_ID</span></code><a class="headerlink" href="#h11.PRODUCT_ID" title="Permalink to this definition">¶</a></dt>
+<dd><p>A string suitable for identifying the current version of h11 in a
+<code class="docutils literal notranslate"><span class="pre">User-Agent:</span></code> or <code class="docutils literal notranslate"><span class="pre">Server:</span></code> header.</p>
+<p>The version of h11 that was used to build these docs identified
+itself as:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [29]: </span><span class="n">h11</span><span class="o">.</span><span class="n">PRODUCT_ID</span>
+<span class="gh">Out[29]: </span><span class="go">&#39;python-h11/0.16.0+dev&#39;</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</div>
+<div class="section" id="chunked-transfer-encoding-delimiters">
+<span id="chunk-delimiters-are-bad"></span><h2><a class="toc-backref" href="#id19">Chunked Transfer Encoding Delimiters</a><a class="headerlink" href="#chunked-transfer-encoding-delimiters" title="Permalink to this headline">¶</a></h2>
+<div class="versionadded">
+<p><span class="versionmodified added">New in version 0.7.0.</span></p>
+</div>
+<p>HTTP/1.1 allows for the use of Chunked Transfer Encoding to frame request and
+response bodies. This form of transfer encoding allows the implementation to
+provide its body data in the form of length-prefixed “chunks” of data.</p>
+<p>RFC 7230 is extremely clear that the breaking points between chunks of data are
+non-semantic: that is, users should not rely on them or assign any meaning to
+them. This is particularly important given that RFC 7230 also allows
+intermediaries such as proxies and caches to change the chunk boundaries as
+they see fit, or even to remove the chunked transfer encoding entirely.</p>
+<p>However, for some applications it is valuable or essential to see the chunk
+boundaries because the peer implementation has assigned meaning to them. While
+this is against the specification, if you do really need access to this
+information h11 makes it available to you in the form of the
+<a class="reference internal" href="#h11.Data.chunk_start" title="h11.Data.chunk_start"><code class="xref py py-data docutils literal notranslate"><span class="pre">Data.chunk_start</span></code></a> and <a class="reference internal" href="#h11.Data.chunk_end" title="h11.Data.chunk_end"><code class="xref py py-data docutils literal notranslate"><span class="pre">Data.chunk_end</span></code></a> properties of the
+<a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> event.</p>
+<p><a class="reference internal" href="#h11.Data.chunk_start" title="h11.Data.chunk_start"><code class="xref py py-data docutils literal notranslate"><span class="pre">Data.chunk_start</span></code></a> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> for the first <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> event
+for a given chunk of data. <a class="reference internal" href="#h11.Data.chunk_end" title="h11.Data.chunk_end"><code class="xref py py-data docutils literal notranslate"><span class="pre">Data.chunk_end</span></code></a> is set to <code class="docutils literal notranslate"><span class="pre">True</span></code> for the
+last <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> event that is emitted for a given chunk of data. h11
+guarantees that it will always emit at least one <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> event for each
+chunk of data received from the remote peer, but due to its internal buffering
+logic it may return more than one. It is possible for a single <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a>
+event to have both <a class="reference internal" href="#h11.Data.chunk_start" title="h11.Data.chunk_start"><code class="xref py py-data docutils literal notranslate"><span class="pre">Data.chunk_start</span></code></a> and <a class="reference internal" href="#h11.Data.chunk_end" title="h11.Data.chunk_end"><code class="xref py py-data docutils literal notranslate"><span class="pre">Data.chunk_end</span></code></a> set to
+<code class="docutils literal notranslate"><span class="pre">True</span></code>, in which case it will be the only <a class="reference internal" href="#h11.Data" title="h11.Data"><code class="xref py py-class docutils literal notranslate"><span class="pre">Data</span></code></a> event for that chunk
+of data.</p>
+<p>Again, it is <em>strongly encouraged</em> that you avoid relying on this information
+if at all possible. This functionality should be considered an escape hatch for
+when there is no alternative but to rely on the information, rather than a
+general source of data that is worth relying on.</p>
+</div>
+</div>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">h11</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="basic-usage.html">Getting started: Writing your own HTTP/1.1 client</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#events">Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-state-machine">The state machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#special-constants">Special constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-connection-object">The Connection object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#error-handling">Error handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#message-body-framing-content-length-and-all-that">Message body framing: <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> and all that</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#re-using-a-connection-keep-alive-and-pipelining">Re-using a connection: keep-alive and pipelining</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#flow-control">Flow control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#closing-connections">Closing connections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#switching-protocols">Switching protocols</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#support-for-sendfile">Support for <code class="docutils literal notranslate"><span class="pre">sendfile()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#identifying-h11-in-requests-and-responses">Identifying h11 in requests and responses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#chunked-transfer-encoding-delimiters">Chunked Transfer Encoding Delimiters</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported-http.html">Details of our HTTP support for HTTP nerds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">History of changes</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="basic-usage.html" title="previous chapter">Getting started: Writing your own HTTP/1.1 client</a></li>
+      <li>Next: <a href="examples.html" title="next chapter">Examples</a></li>
+  </ul></li>
+</ul>
+</div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" />
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;2016, Nathaniel J. Smith.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 3.5.4</a>
+      &amp; <a href="https://github.com/bitprophet/alabaster">Alabaster 0.7.13</a>
+      
+      |
+      <a href="_sources/api.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

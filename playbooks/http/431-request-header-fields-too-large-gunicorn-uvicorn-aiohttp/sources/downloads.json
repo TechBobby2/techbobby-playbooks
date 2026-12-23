@@ -1,0 +1,50 @@
+{
+ "files": [
+  {
+   "name": "gunicorn-settings",
+   "url": "https://gunicorn.org/reference/settings/",
+   "kind": "html",
+   "html_sha256": "b96f9ee31768e8b094cc4a9b3d2b1ae999de090939fc476919331599880d0f5f",
+   "text_sha256": "63a3a298a0a4ce7a9a9d354bdd815199c46e0301b1b268b8a6dd216e3936bf67",
+   "lines": 5031
+  },
+  {
+   "name": "uvicorn-settings",
+   "url": "https://uvicorn.dev/settings/",
+   "kind": "html",
+   "html_sha256": "314466301662b9c626a48a021a1955173472d53f43dd888d8660280ff2d577d4",
+   "text_sha256": "03eeadc972f73cd1c3b77d0ddc6b4eb989c43f3870c30676b048aa654ba77aef",
+   "lines": 841
+  },
+  {
+   "name": "aiohttp-web-reference",
+   "url": "https://docs.aiohttp.org/en/stable/web_reference.html",
+   "kind": "html",
+   "html_sha256": "65f762189d469c83e600389fc8bc6a0d152095262ff0a83d8e5daeb1fb56c431",
+   "text_sha256": "2f60cd8a607ebfa24739b521281ccef5f9b9c10b987012ecfe77713ad4796493",
+   "lines": 13032
+  },
+  {
+   "name": "h11-api",
+   "url": "https://h11.readthedocs.io/en/latest/api.html",
+   "kind": "html",
+   "html_sha256": "b6125d9bad04fcd10f379504c11978edac95d6978d2312737ad3097392c711bd",
+   "text_sha256": "9d32b4f33b9be9102fbb8cd4a1ba7de2741bce3d1b6a5c35bea12dfdbfa676c2",
+   "lines": 4673
+  },
+  {
+   "name": "rfc9110",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+   "kind": "text",
+   "text_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "lines": 10785
+  },
+  {
+   "name": "rfc6585",
+   "url": "https://www.rfc-editor.org/rfc/rfc6585.txt",
+   "kind": "text",
+   "text_sha256": "f6d55d1b491cd515c35827cf9181753b23b2a68c4df14e56d83dc445b3876e58",
+   "lines": 573
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "meta": {
+  "runs_each": 7,
+  "value_bytes": 200000,
+  "profiles": 6,
+  "conditions": [
+   {
+    "name": "4k_1ms",
+    "label": "4 KiB chunk, 1 ms check",
+    "chunk": 4096,
+    "pause_ms": 1.0
+   },
+   {
+    "name": "1k_0ms",
+    "label": "1 KiB chunk, no pause",
+    "chunk": 1024,
+    "pause_ms": 0.0
+   }
+  ]
+ },
+ "cells": {
+  "4k_1ms": {
+   "gunicorn": {
+    "chunk": 4096,
+    "pause_ms": 1.0,
+    "runs": [
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036
+    ],
+    "statuses": [
+     431,
+     431,
+     431,
+     431,
+     431,
+     431,
+     431
+    ],
+    "point": 200036,
+    "min": 200036,
+    "max": 200036,
+    "status": 431,
+    "early": false,
+    "early_runs": 0,
+    "identical_runs": 7
+   },
+   "aiohttp": {
+    "chunk": 4096,
+    "pause_ms": 1.0,
+    "runs": [
+     16384,
+     12288,
+     12288,
+     12288,
+     12288,
+     12288,
+     12288
+    ],
+    "statuses": [
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400
+    ],
+    "point": 12288,
+    "min": 12288,
+    "max": 16384,
+    "status": 400,
+    "early": true,
+    "early_runs": 7,
+    "identical_runs": 1
+   },
+   "http_server": {
+    "chunk": 4096,
+    "pause_ms": 1.0,
+    "runs": [
+     69632,
+     69632,
+     69632,
+     69632,
+     69632,
+     69632,
+     69632
+    ],
+    "statuses": [
+     431,
+     431,
+     431,
+     431,
+     431,
+     431,
+     431
+    ],
+    "point": 69632,
+    "min": 69632,
+    "max": 69632,
+    "status": 431,
+    "early": true,
+    "early_runs": 7,
+    "identical_runs": 7
+   },
+   "uvicorn_h11": {
+    "chunk": 4096,
+    "pause_ms": 1.0,
+    "runs": [
+     20480,
+     20480,
+     20480,
+     20480,
+     20480,
+     20480,
+     20480
+    ],
+    "statuses": [
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400
+    ],
+    "point": 20480,
+    "min": 20480,
+    "max": 20480,
+    "status": 400,
+    "early": true,
+    "early_runs": 7,
+    "identical_runs": 7
+   },
+   "uvicorn_httptools": {
+    "chunk": 4096,
+    "pause_ms": 1.0,
+    "runs": [
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036
+    ],
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "point": 200036,
+    "min": 200036,
+    "max": 200036,
+    "status": 200,
+    "early": false,
+    "early_runs": 0,
+    "identical_runs": 7
+   },
+   "gunicorn_uvicorn_worker": {
+    "chunk": 4096,
+    "pause_ms": 1.0,
+    "runs": [
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036
+    ],
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "point": 200036,
+    "min": 200036,
+    "max": 200036,
+    "status": 200,
+    "early": false,
+    "early_runs": 0,
+    "identical_runs": 7
+   }
+  },
+  "1k_0ms": {
+   "gunicorn": {
+    "chunk": 1024,
+    "pause_ms": 0.0,
+    "runs": [
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036
+    ],
+    "statuses": [
+     431,
+     431,
+     431,
+     431,
+     431,
+     431,
+     431
+    ],
+    "point": 200036,
+    "min": 200036,
+    "max": 200036,
+    "status": 431,
+    "early": false,
+    "early_runs": 0,
+    "identical_runs": 7
+   },
+   "aiohttp": {
+    "chunk": 1024,
+    "pause_ms": 0.0,
+    "runs": [
+     200036,
+     150528,
+     79872,
+     66560,
+     78848,
+     33792,
+     99328
+    ],
+    "statuses": [
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400
+    ],
+    "point": 79872,
+    "min": 33792,
+    "max": 200036,
+    "status": 400,
+    "early": true,
+    "early_runs": 6,
+    "identical_runs": 1
+   },
+   "http_server": {
+    "chunk": 1024,
+    "pause_ms": 0.0,
+    "runs": [
+     200036,
+     101376,
+     93184,
+     122880,
+     122880,
+     99328,
+     79872
+    ],
+    "statuses": [
+     431,
+     431,
+     431,
+     431,
+     431,
+     431,
+     431
+    ],
+    "point": 101376,
+    "min": 79872,
+    "max": 200036,
+    "status": 431,
+    "early": true,
+    "early_runs": 6,
+    "identical_runs": 1
+   },
+   "uvicorn_h11": {
+    "chunk": 1024,
+    "pause_ms": 0.0,
+    "runs": [
+     132096,
+     97280,
+     40960,
+     33792,
+     40960,
+     33792,
+     33792
+    ],
+    "statuses": [
+     400,
+     400,
+     400,
+     400,
+     400,
+     400,
+     400
+    ],
+    "point": 40960,
+    "min": 33792,
+    "max": 132096,
+    "status": 400,
+    "early": true,
+    "early_runs": 7,
+    "identical_runs": 1
+   },
+   "uvicorn_httptools": {
+    "chunk": 1024,
+    "pause_ms": 0.0,
+    "runs": [
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036
+    ],
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "point": 200036,
+    "min": 200036,
+    "max": 200036,
+    "status": 200,
+    "early": false,
+    "early_runs": 0,
+    "identical_runs": 7
+   },
+   "gunicorn_uvicorn_worker": {
+    "chunk": 1024,
+    "pause_ms": 0.0,
+    "runs": [
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036,
+     200036
+    ],
+    "statuses": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "point": 200036,
+    "min": 200036,
+    "max": 200036,
+    "status": 200,
+    "early": false,
+    "early_runs": 0,
+    "identical_runs": 7
+   }
+  }
+ }
+}

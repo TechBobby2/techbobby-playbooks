@@ -1,0 +1,391 @@
+{
+ "meta": {
+  "profiles": 5,
+  "dimensions": 4,
+  "cells": 20,
+  "runs_each": 7,
+  "runs_total": 140
+ },
+ "cells": {
+  "gunicorn.line": {
+   "profile": "gunicorn",
+   "dimension": "line",
+   "what": "request line bytes, CRLF excluded: GET <target> HTTP/1.1",
+   "runs": [
+    4094,
+    4094,
+    4094,
+    4094,
+    4094,
+    4094,
+    4094
+   ],
+   "boundary": 4094,
+   "identical_runs": 7,
+   "first_reject_status": 414,
+   "capped": false,
+   "cap": 200000
+  },
+  "gunicorn.field": {
+   "profile": "gunicorn",
+   "dimension": "field",
+   "what": "one header field line bytes, CRLF excluded: X-Test: <value>",
+   "runs": [
+    8188,
+    8188,
+    8188,
+    8188,
+    8188,
+    8188,
+    8188
+   ],
+   "boundary": 8188,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 1000000
+  },
+  "gunicorn.count": {
+   "profile": "gunicorn",
+   "dimension": "count",
+   "what": "header fields, the Host header included",
+   "runs": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "boundary": 100,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 20000
+  },
+  "gunicorn.total": {
+   "profile": "gunicorn",
+   "dimension": "total",
+   "what": "whole request bytes with ~1 KB headers",
+   "runs": [
+    98918,
+    98918,
+    98918,
+    98918,
+    98918,
+    98918,
+    98918
+   ],
+   "boundary": 98918,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 2000000
+  },
+  "aiohttp.line": {
+   "profile": "aiohttp",
+   "dimension": "line",
+   "what": "request line bytes, CRLF excluded: GET <target> HTTP/1.1",
+   "runs": [
+    8203,
+    8203,
+    8203,
+    8203,
+    8203,
+    8203,
+    8203
+   ],
+   "boundary": 8203,
+   "identical_runs": 7,
+   "first_reject_status": 400,
+   "capped": false,
+   "cap": 200000
+  },
+  "aiohttp.field": {
+   "profile": "aiohttp",
+   "dimension": "field",
+   "what": "one header field line bytes, CRLF excluded: X-Test: <value>",
+   "runs": [
+    8198,
+    8198,
+    8198,
+    8198,
+    8198,
+    8198,
+    8198
+   ],
+   "boundary": 8198,
+   "identical_runs": 7,
+   "first_reject_status": 400,
+   "capped": false,
+   "cap": 1000000
+  },
+  "aiohttp.count": {
+   "profile": "aiohttp",
+   "dimension": "count",
+   "what": "header fields, the Host header included",
+   "runs": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+   ],
+   "boundary": 128,
+   "identical_runs": 7,
+   "first_reject_status": 400,
+   "capped": false,
+   "cap": 20000
+  },
+  "aiohttp.total": {
+   "profile": "aiohttp",
+   "dimension": "total",
+   "what": "whole request bytes with ~1 KB headers",
+   "runs": [
+    126917,
+    126917,
+    126917,
+    126917,
+    126917,
+    126917,
+    126917
+   ],
+   "boundary": 126917,
+   "identical_runs": 7,
+   "first_reject_status": 400,
+   "capped": false,
+   "cap": 2000000
+  },
+  "http_server.line": {
+   "profile": "http_server",
+   "dimension": "line",
+   "what": "request line bytes, CRLF excluded: GET <target> HTTP/1.1",
+   "runs": [
+    65534,
+    65534,
+    65534,
+    65534,
+    65534,
+    65534,
+    65534
+   ],
+   "boundary": 65534,
+   "identical_runs": 7,
+   "first_reject_status": 414,
+   "capped": false,
+   "cap": 200000
+  },
+  "http_server.field": {
+   "profile": "http_server",
+   "dimension": "field",
+   "what": "one header field line bytes, CRLF excluded: X-Test: <value>",
+   "runs": [
+    65534,
+    65534,
+    65534,
+    65534,
+    65534,
+    65534,
+    65534
+   ],
+   "boundary": 65534,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 1000000
+  },
+  "http_server.count": {
+   "profile": "http_server",
+   "dimension": "count",
+   "what": "header fields, the Host header included",
+   "runs": [
+    99,
+    99,
+    99,
+    99,
+    99,
+    99,
+    99
+   ],
+   "boundary": 99,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 20000
+  },
+  "http_server.total": {
+   "profile": "http_server",
+   "dimension": "total",
+   "what": "whole request bytes with ~1 KB headers",
+   "runs": [
+    97919,
+    97919,
+    97919,
+    97919,
+    97919,
+    97919,
+    97919
+   ],
+   "boundary": 97919,
+   "identical_runs": 7,
+   "first_reject_status": 431,
+   "capped": false,
+   "cap": 2000000
+  },
+  "uvicorn_httptools.line": {
+   "profile": "uvicorn_httptools",
+   "dimension": "line",
+   "what": "request line bytes, CRLF excluded: GET <target> HTTP/1.1",
+   "runs": [
+    65548,
+    65548,
+    65548,
+    65548,
+    65548,
+    65548,
+    65548
+   ],
+   "boundary": 65548,
+   "identical_runs": 7,
+   "first_reject_status": 400,
+   "capped": false,
+   "cap": 200000
+  },
+  "uvicorn_httptools.field": {
+   "profile": "uvicorn_httptools",
+   "dimension": "field",
+   "what": "one header field line bytes, CRLF excluded: X-Test: <value>",
+   "runs": [
+    1000008,
+    1000008,
+    1000008,
+    1000008,
+    1000008,
+    1000008,
+    1000008
+   ],
+   "boundary": 1000008,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 1000000
+  },
+  "uvicorn_httptools.count": {
+   "profile": "uvicorn_httptools",
+   "dimension": "count",
+   "what": "header fields, the Host header included",
+   "runs": [
+    20001,
+    20001,
+    20001,
+    20001,
+    20001,
+    20001,
+    20001
+   ],
+   "boundary": 20001,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 20000
+  },
+  "uvicorn_httptools.total": {
+   "profile": "uvicorn_httptools",
+   "dimension": "total",
+   "what": "whole request bytes with ~1 KB headers",
+   "runs": [
+    2000000,
+    2000000,
+    2000000,
+    2000000,
+    2000000,
+    2000000,
+    2000000
+   ],
+   "boundary": 2000000,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 2000000
+  },
+  "gunicorn_uvicorn_worker.line": {
+   "profile": "gunicorn_uvicorn_worker",
+   "dimension": "line",
+   "what": "request line bytes, CRLF excluded: GET <target> HTTP/1.1",
+   "runs": [
+    65548,
+    65548,
+    65548,
+    65548,
+    65548,
+    65548,
+    65548
+   ],
+   "boundary": 65548,
+   "identical_runs": 7,
+   "first_reject_status": 400,
+   "capped": false,
+   "cap": 200000
+  },
+  "gunicorn_uvicorn_worker.field": {
+   "profile": "gunicorn_uvicorn_worker",
+   "dimension": "field",
+   "what": "one header field line bytes, CRLF excluded: X-Test: <value>",
+   "runs": [
+    1000008,
+    1000008,
+    1000008,
+    1000008,
+    1000008,
+    1000008,
+    1000008
+   ],
+   "boundary": 1000008,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 1000000
+  },
+  "gunicorn_uvicorn_worker.count": {
+   "profile": "gunicorn_uvicorn_worker",
+   "dimension": "count",
+   "what": "header fields, the Host header included",
+   "runs": [
+    20001,
+    20001,
+    20001,
+    20001,
+    20001,
+    20001,
+    20001
+   ],
+   "boundary": 20001,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 20000
+  },
+  "gunicorn_uvicorn_worker.total": {
+   "profile": "gunicorn_uvicorn_worker",
+   "dimension": "total",
+   "what": "whole request bytes with ~1 KB headers",
+   "runs": [
+    2000000,
+    2000000,
+    2000000,
+    2000000,
+    2000000,
+    2000000,
+    2000000
+   ],
+   "boundary": 2000000,
+   "identical_runs": 7,
+   "first_reject_status": null,
+   "capped": true,
+   "cap": 2000000
+  }
+ }
+}
