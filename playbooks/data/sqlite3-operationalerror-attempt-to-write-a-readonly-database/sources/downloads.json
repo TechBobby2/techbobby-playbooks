@@ -1,0 +1,144 @@
+{
+ "fetched_at": "2026-12-24T14:03:25",
+ "sources": [
+  {
+   "name": "rescode",
+   "url": "https://www.sqlite.org/rescode.html"
+  },
+  {
+   "name": "wal",
+   "url": "https://www.sqlite.org/wal.html"
+  },
+  {
+   "name": "uri",
+   "url": "https://www.sqlite.org/uri.html"
+  },
+  {
+   "name": "pragma",
+   "url": "https://www.sqlite.org/pragma.html"
+  },
+  {
+   "name": "pysqlite",
+   "url": "https://docs.python.org/3/library/sqlite3.html"
+  },
+  {
+   "name": "howtocorrupt",
+   "url": "https://www.sqlite.org/howtocorrupt.html"
+  },
+  {
+   "name": "sqlite_src",
+   "url": "https://github.com/sqlite/sqlite/tree/version-3.46.1/src"
+  },
+  {
+   "name": "cpython_src",
+   "url": "https://github.com/python/cpython/tree/v3.12.16/Modules/_sqlite"
+  }
+ ],
+ "files": [
+  {
+   "name": "howtocorrupt.html",
+   "bytes": 46737,
+   "sha256": "e00709e3f37e95332d8e6df243510665e9cab1d7938d4fd85cbf5f47648a50bf"
+  },
+  {
+   "name": "howtocorrupt.txt",
+   "bytes": 36091,
+   "sha256": "dbd88e7b4410e4c23232765f5b1c51187b70ecea516966c6a06676d7022ac388"
+  },
+  {
+   "name": "pragma.html",
+   "bytes": 141439,
+   "sha256": "9d107d4aa2397ae860a30f5d7a62007ac520103e6aaab511f9b48dbd9a399ece"
+  },
+  {
+   "name": "pragma.txt",
+   "bytes": 94625,
+   "sha256": "f8a7f9d2c1311084884c7dea11564460d721fcf335ff6b7bf267578f2c448569"
+  },
+  {
+   "name": "pysqlite.html",
+   "bytes": 315130,
+   "sha256": "5a7651a96920955d4d8a9f7620740f10c98d525b89c57fd2591089c63cc14dfc"
+  },
+  {
+   "name": "pysqlite.txt",
+   "bytes": 76919,
+   "sha256": "b8cf862b5b54cf9573a1cb27d703b446c1c2301ebf1bb213a1d5b6fdc7a0ccb6"
+  },
+  {
+   "name": "rescode.html",
+   "bytes": 73321,
+   "sha256": "173f00db6a4c328966336e079210143fc91db651fa860e91cc899de2a15335fd"
+  },
+  {
+   "name": "rescode.txt",
+   "bytes": 44318,
+   "sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c"
+  },
+  {
+   "name": "src/cpython_sqlite_connection.c",
+   "bytes": 78209,
+   "sha256": "3f231359af5c4c7c48579015892ee66e22a4136e407be5a830254f3a70c84037"
+  },
+  {
+   "name": "src/cpython_sqlite_util.c",
+   "bytes": 4965,
+   "sha256": "49ab3d1ee334dc10feb4225a6f180a5484e860f4c88ed34bbfa551ffb3aa0381"
+  },
+  {
+   "name": "src/sqlite_h.in",
+   "bytes": 526581,
+   "sha256": "f06c5401b1aa27c8aba0d1869c589316923c9fb9c425dced6e5dc0d4c648c1fb"
+  },
+  {
+   "name": "src/sqlite_main.c",
+   "bytes": 167222,
+   "sha256": "737c8f425acc046b1ca76fbbf6474cb4b5a68c3def652a982d4a1fef0ccb431e"
+  },
+  {
+   "name": "src/sqlite_os_unix.c",
+   "bytes": 283843,
+   "sha256": "83e4f995c0cfc1362b46320d979b38349ac5b1c6a7c0b12cbc2c4577c6c13ef9"
+  },
+  {
+   "name": "src/sqlite_pager.c",
+   "bytes": 301478,
+   "sha256": "fe9f99091954927153daa559435e8ce5ca4b34f681c315c7cddbadf9ad135772"
+  },
+  {
+   "name": "src/sqlite_util.c",
+   "bytes": 51716,
+   "sha256": "93318efdd7140bbb7cba31f341b29eff558d9efd7f4543e001d043e73ca733eb"
+  },
+  {
+   "name": "src/sqlite_vdbe.c",
+   "bytes": 311739,
+   "sha256": "8a007b99a21888ba0e41c063b259d2e6165c75a3e113a5a485ba861a568809fc"
+  },
+  {
+   "name": "src/sqlite_wal.c",
+   "bytes": 174376,
+   "sha256": "d4a104b5f3cb807e026a9dbcdb77519358b06b66f76cb6b6ef70e3793379dd62"
+  },
+  {
+   "name": "uri.html",
+   "bytes": 15837,
+   "sha256": "9f8f3de7a68782938f7af2567821ce0eee9c529369ee1da2d224d23c594699d2"
+  },
+  {
+   "name": "uri.txt",
+   "bytes": 11218,
+   "sha256": "6e8d0a7e820ca9023866b22a59b775aa0775050c4f6b3ab580400ea2ab18550f"
+  },
+  {
+   "name": "wal.html",
+   "bytes": 43006,
+   "sha256": "b413239fcbc674c5738d53e9c81da7777e15a55720e2a8aeee68e92f57a09ba7"
+  },
+  {
+   "name": "wal.txt",
+   "bytes": 34199,
+   "sha256": "54789ccb5b4299bc4448cd2cef57f700d5e1e30bce6ba4cfc87a4095304bbba0"
+  }
+ ]
+}
