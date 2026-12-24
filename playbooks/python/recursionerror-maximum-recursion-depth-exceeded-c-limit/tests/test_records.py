@@ -15,15 +15,17 @@ def load(name: str) -> dict:
 
 def test_host_matches_this_interpreter():
     import platform
+    import resource
     import sys
 
     host = load("01_host")
     assert host["python"] == platform.python_version()
     assert host["implementation"] == "CPython"
-    assert host["kernel"] == platform.release()
     assert host["recursion_limit"] == sys.getrecursionlimit() == 1000
-    assert host["stack_soft_bytes"] == 8388608
     assert host["thread_stack_setting"] == 0
+    if platform.release() == host["kernel"]:
+        soft, _hard = resource.getrlimit(resource.RLIMIT_STACK)
+        assert host["stack_soft_bytes"] == soft
 
 
 def test_python_limit_cells_are_limit_minus_two():

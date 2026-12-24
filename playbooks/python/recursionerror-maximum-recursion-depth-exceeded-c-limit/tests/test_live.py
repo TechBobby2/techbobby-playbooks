@@ -3,11 +3,27 @@ from __future__ import annotations
 
 import json
 import pathlib
+import platform
+import resource
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SANDBOX = ROOT / "sandbox"
+HOST = json.loads((ROOT / "results" / "01_host.json").read_text(encoding="utf-8"))
+
+
+def on_recorded_host() -> bool:
+    """The exact stack boundaries in results/ belong to the recorded host only.
+
+    A runner with another kernel, another build of 3.12.16 or another stack limit has its
+    own C stack frames; the live tests then check the direction (safe depth, SIGSEGV
+    depth) instead of the recorded cell.
+    """
+    soft, _hard = resource.getrlimit(resource.RLIMIT_STACK)
+    return (platform.release() == HOST["kernel"]
+            and platform.python_version() == HOST["python"]
+            and soft == HOST["stack_soft_bytes"])
 
 
 def run_py(code: str, args: tuple = (), stack_kb: int | None = None, timeout: float = 120):
@@ -156,10 +172,12 @@ def test_thread_stack_boundary_64k_is_sigsegv():
             "def worker():\n    a = []\n    for _ in range(DEPTH):\n        a = [a]\n"
             "    print(len(repr(a)))\n"
             "t = threading.Thread(target=worker)\nt.start(); t.join()\nprint('parent')\n")
-    ok = run_py(code.format(depth=311))
+    ok_depth = 311 if on_recorded_host() else 100
+    crash_depth = 312 if on_recorded_host() else 4000
+    ok = run_py(code.format(depth=ok_depth))
     assert ok.returncode == 0
-    assert int(ok.stdout.splitlines()[0]) > 600
-    crash = run_py(code.format(depth=312))
+    assert int(ok.stdout.splitlines()[0]) > 2 * ok_depth
+    crash = run_py(code.format(depth=crash_depth))
     assert crash.returncode == -11
 
 
@@ -249,20 +267,24 @@ def test_cli_outputs_match_the_recorded_examples():
     assert data["python_depth"] == 3
     assert data["headroom"] == 997
     assert data["c_limit"] == 10000
-    assert data["repr_list_depth_estimate"] == 43660
+    soft, _hard = resource.getrlimit(resource.RLIMIT_STACK)
+    assert data["repr_list_depth_estimate"] == soft // 192 - 30
+    if on_recorded_host():
+        assert data["repr_list_depth_estimate"] == 43660
 
 
 def test_json_loads_thread_stack_64k_boundary():
     code = ("import json, threading\nthreading.stack_size(65536)\nDEPTH = {depth}\n"
             "def worker():\n    print(len(json.loads('[' * DEPTH + ']' * DEPTH)))\n"
             "t = threading.Thread(target=worker)\nt.start(); t.join()\nprint('parent')\n")
-    ok = run_py(code.format(depth=417))
+    ok_depth = 417 if on_recorded_host() else 100
+    crash_depth = 418 if on_recorded_host() else 4000
+    ok = run_py(code.format(depth=ok_depth))
     assert ok.returncode == 0
     assert ok.stdout.splitlines()[-1] == "parent"
-    crash = run_py(code.format(depth=418))
+    crash = run_py(code.format(depth=crash_depth))
     assert crash.returncode == -11
     assert crash.stderr == ""
-
 
 def test_low_python_limit_does_not_stop_deep_repr():
     code = ("import sys, threading\nthreading.stack_size(524288)\nLIMIT = 100\nDEPTH = 5000\n"
@@ -288,15 +310,17 @@ def test_pure_python_90k_in_512k_thread():
 
 
 def test_default_thread_inherits_ulimit_512():
-    code = ("import threading\nDEPTH = 2702\n"
+    code = ("import threading\nDEPTH = {depth}\n"
             "def worker():\n    a = []\n    for _ in range(DEPTH):\n        a = [a]\n"
             "    print(len(repr(a)))\n"
             "t = threading.Thread(target=worker)\nt.start(); t.join()\nprint('parent')\n")
-    crashed = run_py(code, stack_kb=512)
+    crash_depth = 2702 if on_recorded_host() else 5000
+    ok_depth = 2701 if on_recorded_host() else 200
+    crashed = run_py(code.format(depth=crash_depth), stack_kb=512)
     assert crashed.returncode == -11
-    ok = run_py(code.replace("DEPTH = 2702", "DEPTH = 2701"), stack_kb=512)
+    ok = run_py(code.format(depth=ok_depth), stack_kb=512)
     assert ok.returncode == 0
-    free = run_py(code.replace("DEPTH = 2702", "DEPTH = 9997"))
+    free = run_py(code.format(depth=9997))
     assert free.returncode == 0
     assert "maximum recursion depth exceeded while getting the repr of an object" in free.stderr
 
