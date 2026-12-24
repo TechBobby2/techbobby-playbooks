@@ -1,0 +1,2958 @@
+{
+ "meta": {
+  "cells": 26,
+  "runs_each": 5,
+  "runs_total": 130,
+  "rows_seeded": 3
+ },
+ "cells": {
+  "writable": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": true,
+    "value": 1
+   },
+   "key": "writable",
+   "label": "0644 file, 0755 dir, DELETE journal",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "writable",
+     "label": "0644 file, 0755 dir, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "writable",
+     "label": "0644 file, 0755 dir, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "writable",
+     "label": "0644 file, 0755 dir, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "writable",
+     "label": "0644 file, 0755 dir, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "writable",
+     "label": "0644 file, 0755 dir, DELETE journal",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "none"
+  },
+  "file_0444": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "file_0444",
+   "label": "0444 file, DELETE journal",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444",
+     "label": "0444 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444",
+     "label": "0444 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444",
+     "label": "0444 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444",
+     "label": "0444 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444",
+     "label": "0444 file, DELETE journal",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "file_0400": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "file_0400",
+   "label": "0400 file, DELETE journal",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0400",
+     "label": "0400 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0400",
+     "label": "0400 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0400",
+     "label": "0400 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0400",
+     "label": "0400 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0400",
+     "label": "0400 file, DELETE journal",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "file_0000": {
+   "connect": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "unable to open database file",
+    "sqlite_errorcode": 14,
+    "sqlite_errorname": "SQLITE_CANTOPEN"
+   },
+   "key": "file_0000",
+   "label": "0000 file, DELETE journal",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "file_0000",
+     "label": "0000 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "file_0000",
+     "label": "0000 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "file_0000",
+     "label": "0000 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "file_0000",
+     "label": "0000 file, DELETE journal",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "file_0000",
+     "label": "0000 file, DELETE journal",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "connect"
+  },
+  "file_0444_wal": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "file_0444_wal",
+   "label": "0444 file, WAL mode",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_wal",
+     "label": "0444 file, WAL mode",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_wal",
+     "label": "0444 file, WAL mode",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_wal",
+     "label": "0444 file, WAL mode",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_wal",
+     "label": "0444 file, WAL mode",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_wal",
+     "label": "0444 file, WAL mode",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "dir_0555_delete": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 1544,
+    "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+   },
+   "key": "dir_0555_delete",
+   "label": "0644 file, 0555 dir, DELETE journal",
+   "kind": "directory",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_delete",
+     "label": "0644 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_delete",
+     "label": "0644 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_delete",
+     "label": "0644 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_delete",
+     "label": "0644 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_delete",
+     "label": "0644 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "dir_0555_wal": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 1544,
+    "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 1544,
+    "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+   },
+   "key": "dir_0555_wal",
+   "label": "0644 file, 0555 dir, WAL, no -wal/-shm",
+   "kind": "directory",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_wal",
+     "label": "0644 file, 0555 dir, WAL, no -wal/-shm",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_wal",
+     "label": "0644 file, 0555 dir, WAL, no -wal/-shm",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_wal",
+     "label": "0644 file, 0555 dir, WAL, no -wal/-shm",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_wal",
+     "label": "0644 file, 0555 dir, WAL, no -wal/-shm",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dir_0555_wal",
+     "label": "0644 file, 0555 dir, WAL, no -wal/-shm",
+     "kind": "directory"
+    }
+   ],
+   "first_failure": "read"
+  },
+  "dir_0555_wal_shm": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 4
+   },
+   "write": {
+    "ok": true,
+    "value": 1
+   },
+   "key": "dir_0555_wal_shm",
+   "label": "0644 file, 0555 dir, WAL, -wal and -shm exist",
+   "kind": "directory",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "dir_0555_wal_shm",
+     "label": "0644 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "dir_0555_wal_shm",
+     "label": "0644 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "dir_0555_wal_shm",
+     "label": "0644 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "dir_0555_wal_shm",
+     "label": "0644 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "dir_0555_wal_shm",
+     "label": "0644 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    }
+   ],
+   "first_failure": "none"
+  },
+  "dir_0555_wal_shm_0444": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 4
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "dir_0555_wal_shm_0444",
+   "label": "0444 file, 0555 dir, WAL, -wal and -shm exist",
+   "kind": "directory",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "dir_0555_wal_shm_0444",
+     "label": "0444 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "dir_0555_wal_shm_0444",
+     "label": "0444 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "dir_0555_wal_shm_0444",
+     "label": "0444 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "dir_0555_wal_shm_0444",
+     "label": "0444 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 4
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "dir_0555_wal_shm_0444",
+     "label": "0444 file, 0555 dir, WAL, -wal and -shm exist",
+     "kind": "directory"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "file_0444_dir_0555": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "file_0444_dir_0555",
+   "label": "0444 file, 0555 dir, DELETE journal",
+   "kind": "directory",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_dir_0555",
+     "label": "0444 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_dir_0555",
+     "label": "0444 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_dir_0555",
+     "label": "0444 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_dir_0555",
+     "label": "0444 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "file_0444_dir_0555",
+     "label": "0444 file, 0555 dir, DELETE journal",
+     "kind": "directory"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "uri_mode_ro": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "uri_mode_ro",
+   "label": "file:...?mode=ro on a 0644 file",
+   "kind": "connection",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "uri_mode_ro",
+     "label": "file:...?mode=ro on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "uri_mode_ro",
+     "label": "file:...?mode=ro on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "uri_mode_ro",
+     "label": "file:...?mode=ro on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "uri_mode_ro",
+     "label": "file:...?mode=ro on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "uri_mode_ro",
+     "label": "file:...?mode=ro on a 0644 file",
+     "kind": "connection"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "pragma_query_only": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "pragma_query_only",
+   "label": "PRAGMA query_only=ON on a 0644 file",
+   "kind": "connection",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "pragma_query_only",
+     "label": "PRAGMA query_only=ON on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "pragma_query_only",
+     "label": "PRAGMA query_only=ON on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "pragma_query_only",
+     "label": "PRAGMA query_only=ON on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "pragma_query_only",
+     "label": "PRAGMA query_only=ON on a 0644 file",
+     "kind": "connection"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "pragma_query_only",
+     "label": "PRAGMA query_only=ON on a 0644 file",
+     "kind": "connection"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "symlink_0444": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "symlink_0444",
+   "label": "symlink to a 0444 file",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "symlink_0444",
+     "label": "symlink to a 0444 file",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "symlink_0444",
+     "label": "symlink to a 0444 file",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "symlink_0444",
+     "label": "symlink to a 0444 file",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "symlink_0444",
+     "label": "symlink to a 0444 file",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "symlink_0444",
+     "label": "symlink to a 0444 file",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "dbmoved_unlink": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 1032,
+    "sqlite_errorname": "SQLITE_READONLY_DBMOVED"
+   },
+   "key": "dbmoved_unlink",
+   "label": "0644 file, unlinked after connect",
+   "kind": "moved",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1032,
+      "sqlite_errorname": "SQLITE_READONLY_DBMOVED"
+     },
+     "key": "dbmoved_unlink",
+     "label": "0644 file, unlinked after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1032,
+      "sqlite_errorname": "SQLITE_READONLY_DBMOVED"
+     },
+     "key": "dbmoved_unlink",
+     "label": "0644 file, unlinked after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1032,
+      "sqlite_errorname": "SQLITE_READONLY_DBMOVED"
+     },
+     "key": "dbmoved_unlink",
+     "label": "0644 file, unlinked after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1032,
+      "sqlite_errorname": "SQLITE_READONLY_DBMOVED"
+     },
+     "key": "dbmoved_unlink",
+     "label": "0644 file, unlinked after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1032,
+      "sqlite_errorname": "SQLITE_READONLY_DBMOVED"
+     },
+     "key": "dbmoved_unlink",
+     "label": "0644 file, unlinked after connect",
+     "kind": "moved"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "hot_journal_0444": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 5
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "journal_bytes": 4616,
+   "journal_first_byte": 0,
+   "key": "hot_journal_0444",
+   "label": "0444 file, killed writer: journal first byte 0 (not hot)",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 5
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "journal_bytes": 4616,
+     "journal_first_byte": 0,
+     "key": "hot_journal_0444",
+     "label": "0444 file, killed writer: journal first byte 0 (not hot)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 5
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "journal_bytes": 4616,
+     "journal_first_byte": 0,
+     "key": "hot_journal_0444",
+     "label": "0444 file, killed writer: journal first byte 0 (not hot)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 5
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "journal_bytes": 4616,
+     "journal_first_byte": 0,
+     "key": "hot_journal_0444",
+     "label": "0444 file, killed writer: journal first byte 0 (not hot)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 5
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "journal_bytes": 4616,
+     "journal_first_byte": 0,
+     "key": "hot_journal_0444",
+     "label": "0444 file, killed writer: journal first byte 0 (not hot)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 5
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "journal_bytes": 4616,
+     "journal_first_byte": 0,
+     "key": "hot_journal_0444",
+     "label": "0444 file, killed writer: journal first byte 0 (not hot)",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "hot_journal_synced_0444": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 776,
+    "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 776,
+    "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+   },
+   "journal_bytes": 1235816,
+   "journal_first_byte": 217,
+   "journal_magic": "d9d505f920a163d7",
+   "killed_after_sync": true,
+   "recovered": {
+    "ok": true,
+    "value": 1500
+   },
+   "key": "hot_journal_synced_0444",
+   "label": "0444 file with a synced hot journal (magic set)",
+   "kind": "permission",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "journal_bytes": 1235816,
+     "journal_first_byte": 217,
+     "journal_magic": "d9d505f920a163d7",
+     "killed_after_sync": true,
+     "recovered": {
+      "ok": true,
+      "value": 1500
+     },
+     "key": "hot_journal_synced_0444",
+     "label": "0444 file with a synced hot journal (magic set)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "journal_bytes": 1235816,
+     "journal_first_byte": 217,
+     "journal_magic": "d9d505f920a163d7",
+     "killed_after_sync": true,
+     "recovered": {
+      "ok": true,
+      "value": 1500
+     },
+     "key": "hot_journal_synced_0444",
+     "label": "0444 file with a synced hot journal (magic set)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "journal_bytes": 1235816,
+     "journal_first_byte": 217,
+     "journal_magic": "d9d505f920a163d7",
+     "killed_after_sync": true,
+     "recovered": {
+      "ok": true,
+      "value": 1500
+     },
+     "key": "hot_journal_synced_0444",
+     "label": "0444 file with a synced hot journal (magic set)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "journal_bytes": 1235816,
+     "journal_first_byte": 217,
+     "journal_magic": "d9d505f920a163d7",
+     "killed_after_sync": true,
+     "recovered": {
+      "ok": true,
+      "value": 1500
+     },
+     "key": "hot_journal_synced_0444",
+     "label": "0444 file with a synced hot journal (magic set)",
+     "kind": "permission"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 776,
+      "sqlite_errorname": "SQLITE_READONLY_ROLLBACK"
+     },
+     "journal_bytes": 1235816,
+     "journal_first_byte": 217,
+     "journal_magic": "d9d505f920a163d7",
+     "killed_after_sync": true,
+     "recovered": {
+      "ok": true,
+      "value": 1500
+     },
+     "key": "hot_journal_synced_0444",
+     "label": "0444 file with a synced hot journal (magic set)",
+     "kind": "permission"
+    }
+   ],
+   "first_failure": "read"
+  },
+  "chmod_after_connect": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": true,
+    "value": 1
+   },
+   "key": "chmod_after_connect",
+   "label": "0644 connect, chmod 0444 before the write",
+   "kind": "fix",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "chmod_after_connect",
+     "label": "0644 connect, chmod 0444 before the write",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "chmod_after_connect",
+     "label": "0644 connect, chmod 0444 before the write",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "chmod_after_connect",
+     "label": "0644 connect, chmod 0444 before the write",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "chmod_after_connect",
+     "label": "0644 connect, chmod 0444 before the write",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "chmod_after_connect",
+     "label": "0644 connect, chmod 0444 before the write",
+     "kind": "fix"
+    }
+   ],
+   "first_failure": "none"
+  },
+  "fix_same_connection": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "fix_same_connection",
+   "label": "opened on 0444, chmod 0644, same connection",
+   "kind": "fix",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "fix_same_connection",
+     "label": "opened on 0444, chmod 0644, same connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "fix_same_connection",
+     "label": "opened on 0444, chmod 0644, same connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "fix_same_connection",
+     "label": "opened on 0444, chmod 0644, same connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "fix_same_connection",
+     "label": "opened on 0444, chmod 0644, same connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "fix_same_connection",
+     "label": "opened on 0444, chmod 0644, same connection",
+     "kind": "fix"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "fix_new_connection": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": true,
+    "value": 1
+   },
+   "key": "fix_new_connection",
+   "label": "opened on 0444, chmod 0644, new connection",
+   "kind": "fix",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "fix_new_connection",
+     "label": "opened on 0444, chmod 0644, new connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "fix_new_connection",
+     "label": "opened on 0444, chmod 0644, new connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "fix_new_connection",
+     "label": "opened on 0444, chmod 0644, new connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "fix_new_connection",
+     "label": "opened on 0444, chmod 0644, new connection",
+     "kind": "fix"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "fix_new_connection",
+     "label": "opened on 0444, chmod 0644, new connection",
+     "kind": "fix"
+    }
+   ],
+   "first_failure": "none"
+  },
+  "zero_byte_0444": {
+   "connect": {
+    "ok": true
+   },
+   "read": null,
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 8,
+    "sqlite_errorname": "SQLITE_READONLY"
+   },
+   "key": "zero_byte_0444",
+   "label": "empty 0444 file: CREATE TABLE",
+   "kind": "boundary",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "zero_byte_0444",
+     "label": "empty 0444 file: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "zero_byte_0444",
+     "label": "empty 0444 file: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "zero_byte_0444",
+     "label": "empty 0444 file: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "zero_byte_0444",
+     "label": "empty 0444 file: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 8,
+      "sqlite_errorname": "SQLITE_READONLY"
+     },
+     "key": "zero_byte_0444",
+     "label": "empty 0444 file: CREATE TABLE",
+     "kind": "boundary"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "uri_mode_ro_missing": {
+   "connect": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "unable to open database file",
+    "sqlite_errorcode": 14,
+    "sqlite_errorname": "SQLITE_CANTOPEN"
+   },
+   "key": "uri_mode_ro_missing",
+   "label": "file:missing.db?mode=ro",
+   "kind": "boundary",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "uri_mode_ro_missing",
+     "label": "file:missing.db?mode=ro",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "uri_mode_ro_missing",
+     "label": "file:missing.db?mode=ro",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "uri_mode_ro_missing",
+     "label": "file:missing.db?mode=ro",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "uri_mode_ro_missing",
+     "label": "file:missing.db?mode=ro",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "uri_mode_ro_missing",
+     "label": "file:missing.db?mode=ro",
+     "kind": "boundary"
+    }
+   ],
+   "first_failure": "connect"
+  },
+  "path_is_dir": {
+   "connect": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "unable to open database file",
+    "sqlite_errorcode": 14,
+    "sqlite_errorname": "SQLITE_CANTOPEN"
+   },
+   "key": "path_is_dir",
+   "label": "connect() on a directory path",
+   "kind": "boundary",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "path_is_dir",
+     "label": "connect() on a directory path",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "path_is_dir",
+     "label": "connect() on a directory path",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "path_is_dir",
+     "label": "connect() on a directory path",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "path_is_dir",
+     "label": "connect() on a directory path",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "path_is_dir",
+     "label": "connect() on a directory path",
+     "kind": "boundary"
+    }
+   ],
+   "first_failure": "connect"
+  },
+  "wal_copy_no_shm": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "unable to open database file",
+    "sqlite_errorcode": 14,
+    "sqlite_errorname": "SQLITE_CANTOPEN"
+   },
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "unable to open database file",
+    "sqlite_errorcode": 14,
+    "sqlite_errorname": "SQLITE_CANTOPEN"
+   },
+   "key": "wal_copy_no_shm",
+   "label": "0644 WAL db + -wal, 0555 dir, no -shm",
+   "kind": "boundary",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "wal_copy_no_shm",
+     "label": "0644 WAL db + -wal, 0555 dir, no -shm",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "wal_copy_no_shm",
+     "label": "0644 WAL db + -wal, 0555 dir, no -shm",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "wal_copy_no_shm",
+     "label": "0644 WAL db + -wal, 0555 dir, no -shm",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "wal_copy_no_shm",
+     "label": "0644 WAL db + -wal, 0555 dir, no -shm",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "unable to open database file",
+      "sqlite_errorcode": 14,
+      "sqlite_errorname": "SQLITE_CANTOPEN"
+     },
+     "key": "wal_copy_no_shm",
+     "label": "0644 WAL db + -wal, 0555 dir, no -shm",
+     "kind": "boundary"
+    }
+   ],
+   "first_failure": "read"
+  },
+  "dev_null": {
+   "connect": {
+    "ok": true
+   },
+   "read": null,
+   "write": {
+    "ok": false,
+    "error_type": "OperationalError",
+    "error_message": "attempt to write a readonly database",
+    "sqlite_errorcode": 1544,
+    "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+   },
+   "key": "dev_null",
+   "label": "/dev/null: CREATE TABLE",
+   "kind": "boundary",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dev_null",
+     "label": "/dev/null: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dev_null",
+     "label": "/dev/null: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dev_null",
+     "label": "/dev/null: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dev_null",
+     "label": "/dev/null: CREATE TABLE",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": null,
+     "write": {
+      "ok": false,
+      "error_type": "OperationalError",
+      "error_message": "attempt to write a readonly database",
+      "sqlite_errorcode": 1544,
+      "sqlite_errorname": "SQLITE_READONLY_DIRECTORY"
+     },
+     "key": "dev_null",
+     "label": "/dev/null: CREATE TABLE",
+     "kind": "boundary"
+    }
+   ],
+   "first_failure": "write"
+  },
+  "not_a_database": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": false,
+    "error_type": "DatabaseError",
+    "error_message": "file is not a database",
+    "sqlite_errorcode": 26,
+    "sqlite_errorname": "SQLITE_NOTADB"
+   },
+   "write": {
+    "ok": false,
+    "error_type": "DatabaseError",
+    "error_message": "file is not a database",
+    "sqlite_errorcode": 26,
+    "sqlite_errorname": "SQLITE_NOTADB"
+   },
+   "key": "not_a_database",
+   "label": "a text file connected as a database",
+   "kind": "boundary",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "key": "not_a_database",
+     "label": "a text file connected as a database",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "key": "not_a_database",
+     "label": "a text file connected as a database",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "key": "not_a_database",
+     "label": "a text file connected as a database",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "key": "not_a_database",
+     "label": "a text file connected as a database",
+     "kind": "boundary"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "write": {
+      "ok": false,
+      "error_type": "DatabaseError",
+      "error_message": "file is not a database",
+      "sqlite_errorcode": 26,
+      "sqlite_errorname": "SQLITE_NOTADB"
+     },
+     "key": "not_a_database",
+     "label": "a text file connected as a database",
+     "kind": "boundary"
+    }
+   ],
+   "first_failure": "read"
+  },
+  "wal_rename_away": {
+   "connect": {
+    "ok": true
+   },
+   "read": {
+    "ok": true,
+    "value": 3
+   },
+   "write": {
+    "ok": true,
+    "value": 1
+   },
+   "key": "wal_rename_away",
+   "label": "0644 WAL db, renamed after connect",
+   "kind": "moved",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "wal_rename_away",
+     "label": "0644 WAL db, renamed after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "wal_rename_away",
+     "label": "0644 WAL db, renamed after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "wal_rename_away",
+     "label": "0644 WAL db, renamed after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "wal_rename_away",
+     "label": "0644 WAL db, renamed after connect",
+     "kind": "moved"
+    },
+    {
+     "connect": {
+      "ok": true
+     },
+     "read": {
+      "ok": true,
+      "value": 3
+     },
+     "write": {
+      "ok": true,
+      "value": 1
+     },
+     "key": "wal_rename_away",
+     "label": "0644 WAL db, renamed after connect",
+     "kind": "moved"
+    }
+   ],
+   "first_failure": "none"
+  }
+ }
+}

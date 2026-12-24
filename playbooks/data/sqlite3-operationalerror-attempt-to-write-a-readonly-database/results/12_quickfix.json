@@ -1,0 +1,196 @@
+{
+ "block": "ls -ld /srv/app /srv/app/app.db /srv/app/app.db-wal /srv/app/app.db-shm\nid\nchown app:app /srv/app /srv/app/app.db /srv/app/app.db-wal /srv/app/app.db-shm   # st_uid is not your uid\nchmod u+rwx /srv/app && chmod u+rw /srv/app/app.db /srv/app/app.db-wal /srv/app/app.db-shm   # you own it\nsudo -u app sqlite3 /srv/app/app.db 'BEGIN IMMEDIATE; CREATE TABLE _probe(x); ROLLBACK;'   # a NEW connection after the fix",
+ "lines": [
+  "ls -ld /srv/app /srv/app/app.db /srv/app/app.db-wal /srv/app/app.db-shm",
+  "id",
+  "chown app:app /srv/app /srv/app/app.db /srv/app/app.db-wal /srv/app/app.db-shm   # st_uid is not your uid",
+  "chmod u+rwx /srv/app && chmod u+rw /srv/app/app.db /srv/app/app.db-wal /srv/app/app.db-shm   # you own it",
+  "sudo -u app sqlite3 /srv/app/app.db 'BEGIN IMMEDIATE; CREATE TABLE _probe(x); ROLLBACK;'   # a NEW connection after the fix"
+ ],
+ "checks": {
+  "five_lines": true,
+  "ls_dir_and_db": true,
+  "id_line": true,
+  "chown_dir_and_db": true,
+  "chmod_dir_and_db": true,
+  "probe_command": true,
+  "probe_as_service_user": true,
+  "probe_db_path": true,
+  "new_connection": true,
+  "no_quick_check": true,
+  "old_path_gone": true,
+  "every_path_under_srv_app": true
+ },
+ "cases": {
+  "file_0444": {
+   "ls": {
+    "found": {
+     "/srv/app": {
+      "mode": "755",
+      "uid": 1000,
+      "is_dir": true
+     },
+     "/srv/app/app.db": {
+      "mode": "444",
+      "uid": 1000,
+      "is_dir": false
+     }
+    },
+    "missing": [
+     "/srv/app/app.db-wal",
+     "/srv/app/app.db-shm"
+    ]
+   },
+   "id": {
+    "uid": 1000,
+    "euid": 1000
+   },
+   "probe_before_fix": {
+    "ok": false,
+    "code": 8,
+    "name": "SQLITE_READONLY",
+    "message": "attempt to write a readonly database"
+   },
+   "chmod": {
+    "applied": [
+     "/srv/app",
+     "/srv/app/app.db"
+    ],
+    "missing": [
+     "/srv/app/app.db-wal",
+     "/srv/app/app.db-shm"
+    ]
+   },
+   "probe_after_fix": {
+    "ok": true,
+    "code": null,
+    "name": null,
+    "message": null
+   },
+   "unchanged_after_probe": true,
+   "mode_after": "644",
+   "ok": true
+  },
+  "dir_0555": {
+   "probe_before_fix": {
+    "ok": false,
+    "code": 1544,
+    "name": "SQLITE_READONLY_DIRECTORY",
+    "message": "attempt to write a readonly database"
+   },
+   "chmod": {
+    "applied": [
+     "/srv/app",
+     "/srv/app/app.db"
+    ],
+    "missing": [
+     "/srv/app/app.db-wal",
+     "/srv/app/app.db-shm"
+    ]
+   },
+   "probe_after_fix": {
+    "ok": true,
+    "code": null,
+    "name": null,
+    "message": null
+   },
+   "unchanged_after_probe": true,
+   "dir_mode_after": "755",
+   "ok": true
+  },
+  "writable": {
+   "ls": {
+    "found": {
+     "/srv/app": {
+      "mode": "755",
+      "uid": 1000,
+      "is_dir": true
+     },
+     "/srv/app/app.db": {
+      "mode": "644",
+      "uid": 1000,
+      "is_dir": false
+     }
+    },
+    "missing": [
+     "/srv/app/app.db-wal",
+     "/srv/app/app.db-shm"
+    ]
+   },
+   "probe": {
+    "ok": true,
+    "code": null,
+    "name": null,
+    "message": null
+   },
+   "unchanged_after_probe": true,
+   "quick_check": "ok",
+   "ok": true
+  },
+  "wal_sidecars": {
+   "ls": {
+    "found": {
+     "/srv/app": {
+      "mode": "755",
+      "uid": 1000,
+      "is_dir": true
+     },
+     "/srv/app/app.db": {
+      "mode": "644",
+      "uid": 1000,
+      "is_dir": false
+     },
+     "/srv/app/app.db-wal": {
+      "mode": "644",
+      "uid": 1000,
+      "is_dir": false
+     },
+     "/srv/app/app.db-shm": {
+      "mode": "644",
+      "uid": 1000,
+      "is_dir": false
+     }
+    },
+    "missing": []
+   },
+   "probe": {
+    "ok": true,
+    "code": null,
+    "name": null,
+    "message": null
+   },
+   "ok": true
+  },
+  "old_layout": {
+   "old_db_mode_still": "444",
+   "probe_before": {
+    "ok": false,
+    "code": 8,
+    "name": "SQLITE_READONLY",
+    "message": "attempt to write a readonly database"
+   },
+   "probe_after_chmodding_the_unrelated_folder": {
+    "ok": false,
+    "code": 8,
+    "name": "SQLITE_READONLY",
+    "message": "attempt to write a readonly database"
+   },
+   "new_layout_probe_before": {
+    "ok": false,
+    "code": 8,
+    "name": "SQLITE_READONLY",
+    "message": "attempt to write a readonly database"
+   },
+   "new_layout_probe_after_chmod": {
+    "ok": true,
+    "code": null,
+    "name": null,
+    "message": null
+   },
+   "ok": true
+  }
+ },
+ "simulated_root": "temporary directory with /srv/app mapped inside it",
+ "note": "chown is a no-op in the replay (the process owns the staged files); the second-uid branch is unit-tested with a substituted euid in tests/test_sqlguard.py",
+ "all_ok": true
+}

@@ -260,7 +260,7 @@ def test_read_only_wal_file_alone_is_named(tmp_path):
         report = sqlguard.preflight(str(path))
         assert report["ok"] is False and report["problems"] == ["wal files"]
         detail = next(c["detail"] for c in report["checks"] if c["name"] == "wal files")
-        assert "-wal mode 444, uid 1000 NOT writable" in detail
+        assert f"-wal mode 444, uid {os.geteuid()} NOT writable" in detail
         con = sqlite3.connect(path, timeout=1)
         try:
             assert con.execute("SELECT count(*) FROM t").fetchone()[0] == 4

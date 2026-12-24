@@ -1,0 +1,938 @@
+{
+ "verified_at": "2026-12-24T14:03:25",
+ "total": 34,
+ "verified": 34,
+ "missing": [],
+ "docs_total": 18,
+ "source_total": 16,
+ "quotes": [
+  {
+   "key": "rescode_readonly",
+   "page": "SQLite result codes — SQLITE_READONLY (8)",
+   "file": "rescode.txt",
+   "line_start": 469,
+   "line_end": 473,
+   "quote": "(8) SQLITE_READONLY The SQLITE_READONLY result code is returned when an attempt is made to alter some data for which the current database connection does not have write permission.",
+   "must": "the current database connection does not have write permission",
+   "lines": [
+    "(8) SQLITE_READONLY",
+    "",
+    "  The SQLITE_READONLY result code is returned when an attempt is made to ",
+    "  alter some data for which the current database connection does not have",
+    "  write permission."
+   ],
+   "sha256": "9962fc3603bb1170e1b65d4e8011cfdbacf8364d7422a38cbfc9c81c46225487",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "rescode_busy_recovery",
+   "page": "SQLite result codes — SQLITE_BUSY_RECOVERY (261)",
+   "file": "rescode.txt",
+   "line_start": 798,
+   "line_end": 804,
+   "quote": "(261) SQLITE_BUSY_RECOVERY The SQLITE_BUSY_RECOVERY error code is an extended error code for SQLITE_BUSY that indicates that an operation could not continue because another process is busy recovering a WAL mode database file following a crash. The SQLITE_BUSY_RECOVERY error code only occurs on WAL mode databases.",
+   "must": "because another process is busy recovering a WAL mode database file following a crash",
+   "lines": [
+    "(261) SQLITE_BUSY_RECOVERY",
+    "",
+    "  The SQLITE_BUSY_RECOVERY error code is an extended error code",
+    "  for SQLITE_BUSY that indicates that an operation could not continue",
+    "  because another process is busy recovering a WAL mode database file",
+    "  following a crash.  The SQLITE_BUSY_RECOVERY error code only occurs",
+    "  on WAL mode databases."
+   ],
+   "sha256": "ef6934734f76779b465eda82fe4a3b195a63d98d797c1e0cb991362a76eb7f1e",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "rescode_recovery",
+   "page": "SQLite result codes — SQLITE_READONLY_RECOVERY (264)",
+   "file": "rescode.txt",
+   "line_start": 823,
+   "line_end": 829,
+   "quote": "(264) SQLITE_READONLY_RECOVERY The SQLITE_READONLY_RECOVERY error code is an extended error code for SQLITE_READONLY. The SQLITE_READONLY_RECOVERY error code indicates that a WAL mode database cannot be opened because the database file needs to be recovered and recovery requires write access but only read access is available.",
+   "must": "needs to be recovered and recovery requires write access but only read access is available",
+   "lines": [
+    "(264) SQLITE_READONLY_RECOVERY",
+    "",
+    "  The SQLITE_READONLY_RECOVERY error code is an extended error code",
+    "  for SQLITE_READONLY.  The SQLITE_READONLY_RECOVERY error code indicates",
+    "  that a WAL mode database cannot be opened because the database file",
+    "  needs to be recovered and recovery requires write access but only",
+    "  read access is available."
+   ],
+   "sha256": "f3bb0eaf732b464d5ea11676e754034d23549244f816173ff85c4333d9de43eb",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "rescode_cantlock",
+   "page": "SQLite result codes — SQLITE_READONLY_CANTLOCK (520)",
+   "file": "rescode.txt",
+   "line_start": 963,
+   "line_end": 968,
+   "quote": "(520) SQLITE_READONLY_CANTLOCK The SQLITE_READONLY_CANTLOCK error code is an extended error code for SQLITE_READONLY. The SQLITE_READONLY_CANTLOCK error code indicates that SQLite is unable to obtain a read lock on a WAL mode database because the shared-memory file associated with that database is read-only.",
+   "must": "the shared-memory file associated with that database is read-only",
+   "lines": [
+    "(520) SQLITE_READONLY_CANTLOCK",
+    "",
+    "  The SQLITE_READONLY_CANTLOCK error code is an extended error code",
+    "  for SQLITE_READONLY.  The SQLITE_READONLY_CANTLOCK error code indicates",
+    "  that SQLite is unable to obtain a read lock on a WAL mode database",
+    "  because the shared-memory file associated with that database is read-only."
+   ],
+   "sha256": "b8d8b9fd24c96ba9cd83442284ead9e2a9fbad69805385aba93013c5ae818dc2",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "rescode_rollback",
+   "page": "SQLite result codes — SQLITE_READONLY_ROLLBACK (776)",
+   "file": "rescode.txt",
+   "line_start": 1051,
+   "line_end": 1056,
+   "quote": "(776) SQLITE_READONLY_ROLLBACK The SQLITE_READONLY_ROLLBACK error code is an extended error code for SQLITE_READONLY. The SQLITE_READONLY_ROLLBACK error code indicates that a database cannot be opened because it has a hot journal that needs to be rolled back but cannot because the database is readonly.",
+   "must": "it has a hot journal that needs to be rolled back but cannot because the database is readonly",
+   "lines": [
+    "(776) SQLITE_READONLY_ROLLBACK",
+    "",
+    "  The SQLITE_READONLY_ROLLBACK error code is an extended error code",
+    "  for SQLITE_READONLY.  The SQLITE_READONLY_ROLLBACK error code indicates",
+    "  that a database cannot be opened because it has a hot journal that",
+    "  needs to be rolled back but cannot because the database is readonly."
+   ],
+   "sha256": "44f6d2fca90f351af01119b99e2ba3b82e6e33711e397c183fee30c0b3782079",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "rescode_dbmoved",
+   "page": "SQLite result codes — SQLITE_READONLY_DBMOVED (1032)",
+   "file": "rescode.txt",
+   "line_start": 1102,
+   "line_end": 1109,
+   "quote": "(1032) SQLITE_READONLY_DBMOVED The SQLITE_READONLY_DBMOVED error code is an extended error code for SQLITE_READONLY. The SQLITE_READONLY_DBMOVED error code indicates that a database cannot be modified because the database file has been moved since it was opened, and so any attempt to modify the database might result in database corruption if the processes crashes because the rollback journal would not be correctly named.",
+   "must": "the database file has been moved since it was opened",
+   "lines": [
+    "(1032) SQLITE_READONLY_DBMOVED",
+    "",
+    "  The SQLITE_READONLY_DBMOVED error code is an extended error code",
+    "  for SQLITE_READONLY.  The SQLITE_READONLY_DBMOVED error code indicates",
+    "  that a database cannot be modified because the database file has been",
+    "  moved since it was opened, and so any attempt to modify the database",
+    "  might result in database corruption if the processes crashes because the",
+    "  rollback journal would not be correctly named."
+   ],
+   "sha256": "cf878a08a9a4f897ae14a7bd3f6bb6129c2c126a9edb8da5159d7d974af833ce",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "rescode_cantinit",
+   "page": "SQLite result codes — SQLITE_READONLY_CANTINIT (1288)",
+   "file": "rescode.txt",
+   "line_start": 1145,
+   "line_end": 1154,
+   "quote": "(1288) SQLITE_READONLY_CANTINIT The SQLITE_READONLY_CANTINIT result code originates in the xShmMap method of a VFS to indicate that the shared memory region used by WAL mode exists buts its content is unreliable and unusable by the current process since the current process does not have write permission on the shared memory region. (The shared memory region for WAL mode is normally a file with a \"-wal\" suffix that is mmapped into the process space. If the current process does not have write permission on that file, then it cannot write into shared memory.)",
+   "must": "the current process does not have write permission on the shared memory region",
+   "lines": [
+    "(1288) SQLITE_READONLY_CANTINIT",
+    "",
+    "  The SQLITE_READONLY_CANTINIT result code originates in the xShmMap method",
+    "  of a VFS to indicate that the shared memory region used by WAL mode",
+    "  exists buts its content is unreliable and unusable by the current process",
+    "  since the current process does not have write permission on the shared",
+    "  memory region.  (The shared memory region for WAL mode is normally a",
+    "  file with a \"-wal\" suffix that is mmapped into the process space.  If",
+    "  the current process does not have write permission on that file, then it",
+    "  cannot write into shared memory.)"
+   ],
+   "sha256": "e54594c8025decfc0105e5f53e9b47fd8e507319ca0fa86b0773007a7b1b88f7",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "rescode_directory",
+   "page": "SQLite result codes — SQLITE_READONLY_DIRECTORY (1544)",
+   "file": "rescode.txt",
+   "line_start": 1193,
+   "line_end": 1198,
+   "quote": "(1544) SQLITE_READONLY_DIRECTORY The SQLITE_READONLY_DIRECTORY result code indicates that the database is read-only because process does not have permission to create a journal file in the same directory as the database and the creation of a journal file is a prerequisite for writing.",
+   "must": "does not have permission to create a journal file in the same directory",
+   "lines": [
+    "(1544) SQLITE_READONLY_DIRECTORY",
+    "",
+    "  The SQLITE_READONLY_DIRECTORY result code indicates that the database",
+    "  is read-only because process does not have permission to create",
+    "  a journal file in the same directory as the database and the creation of",
+    "  a journal file is a prerequisite for writing."
+   ],
+   "sha256": "2b8253ba3260bf3a820df83f7a8fcddf627b825a42dfdabf856342844c0d278b",
+   "file_sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c",
+   "verified": true
+  },
+  {
+   "key": "wal_readonly",
+   "page": "SQLite — Write-Ahead Logging, 5. Read-Only Databases",
+   "file": "wal.txt",
+   "line_start": 510,
+   "line_end": 526,
+   "quote": "5. Read-Only Databases Older versions of SQLite could not read a WAL-mode database that was read-only. In other words, write access was required in order to read a WAL-mode database. This constraint was relaxed beginning with SQLite version 3.22.0 (2018-01-22). On newer versions of SQLite, a WAL-mode database on read-only media, or a WAL-mode database that lacks write permission, can still be read as long as one or more of the following conditions are met: The -shm and -wal files already exist and are readable. There is write permission on the directory containing the database so that the -shm and -wal files can be created. The database connection is opened using the immutable query parameter.",
+   "must": "The -shm and -wal files already exist and are readable",
+   "lines": [
+    "5. Read-Only Databases",
+    "",
+    "Older versions of SQLite could not read a WAL-mode database that was",
+    "read-only.  In other words, write access was required in order to read a",
+    "WAL-mode database.  This constraint was relaxed beginning with",
+    "SQLite version 3.22.0 (2018-01-22).",
+    "",
+    "On newer versions of SQLite,",
+    "a WAL-mode database on read-only media, or a WAL-mode database that lacks",
+    "write permission, can still be read as long as one or more of the following",
+    "conditions are met:",
+    "",
+    "The -shm and -wal files already exist and are readable.",
+    "There is write permission on the directory containing the database so",
+    "    that the -shm and -wal files can be created.",
+    "The database connection is opened using the",
+    "    immutable query parameter."
+   ],
+   "sha256": "53c0a834b73bc75bbc2014dec762da27ceb3fd8e29c2d4e1832ac2f9fceb8eb2",
+   "file_sha256": "54789ccb5b4299bc4448cd2cef57f700d5e1e30bce6ba4cfc87a4095304bbba0",
+   "verified": true
+  },
+  {
+   "key": "wal_file_keep",
+   "page": "SQLite — Write-Ahead Logging, 4. The WAL File",
+   "file": "wal.txt",
+   "line_start": 497,
+   "line_end": 501,
+   "quote": "been closed. The WAL file is part of the persistent state of the database and should be kept with the database if the database is copied or moved. If a database file is separated from its WAL file, then transactions that were previously committed to the database might be lost, or the database file might become corrupted.",
+   "must": "If a database file is separated from its WAL file",
+   "lines": [
+    "been closed.  The WAL file is part of the persistent state of the",
+    "database and should be kept with the database if the database is copied",
+    "or moved.  If a database file is separated from its WAL file, then",
+    "transactions that were previously committed to the database might be lost,",
+    "or the database file might become corrupted."
+   ],
+   "sha256": "334815794d599bf64e1ca210f4b1bea3191dd3d2cc9884eb9cc38588d5dcf7f2",
+   "file_sha256": "54789ccb5b4299bc4448cd2cef57f700d5e1e30bce6ba4cfc87a4095304bbba0",
+   "verified": true
+  },
+  {
+   "key": "corrupt_backup_safe",
+   "page": "SQLite — How To Corrupt An SQLite Database File, 1.2",
+   "file": "howtocorrupt.txt",
+   "line_start": 236,
+   "line_end": 256,
+   "quote": "There are multiple safe approaches to making backup copies of SQLite databases - safe in the sense that they are generate a correct, uncorrupted backup. In no particular order: The sqlite3_rsync utility program (available beginning with SQLite 3.47.0 (2024-10-21) and later) will make a copy of a live SQLite over SSH using a bandwidth-efficient protocol. The VACUUM INTO filename command copies out the current state of an SQLite database into a separate file. The backup API is a C-language interface that can make a consistent copy of an SQLite database. Any of the above approaches will work even on a live database.",
+   "must": "The VACUUM INTO filename command copies out the current state of an SQLite database into a separate file",
+   "lines": [
+    "There are multiple safe approaches to making backup copies of",
+    "SQLite databases - safe in the sense that they are generate a correct,",
+    "uncorrupted backup.  In no particular order:",
+    "",
+    "",
+    "",
+    "      The sqlite3_rsync utility program (available beginning with",
+    "      SQLite 3.47.0 (2024-10-21) and later) will make a copy",
+    "      of a live SQLite over SSH using a bandwidth-efficient protocol.",
+    "",
+    "",
+    "      The VACUUM INTO filename command copies out",
+    "      the current state of an SQLite database into a separate file.",
+    "",
+    "",
+    "      The backup API is a C-language interface that can make a",
+    "      consistent copy of an SQLite database.",
+    "",
+    "",
+    "",
+    "Any of the above approaches will work even on a live database."
+   ],
+   "sha256": "795274f95d81a0376011460dd6a1e7c70877bc088b114fbb1fd95a2a3fd5cb17",
+   "file_sha256": "dbd88e7b4410e4c23232765f5b1c51187b70ecea516966c6a06676d7022ac388",
+   "verified": true
+  },
+  {
+   "key": "pydoc_backup",
+   "page": "Python 3.12 sqlite3 — sqlite3.Connection.backup()",
+   "file": "pysqlite.txt",
+   "line_start": 1317,
+   "line_end": 1319,
+   "quote": "Create a backup of an SQLite database. Works even if the database is being accessed by other clients or concurrently by the same connection.",
+   "must": "Create a backup of an SQLite database",
+   "lines": [
+    "Create a backup of an SQLite database.",
+    "Works even if the database is being accessed by other clients",
+    "or concurrently by the same connection."
+   ],
+   "sha256": "8529c03fd0c43870c32929dccf92d7831ef387109b5f508c99e6e0ab255444b8",
+   "file_sha256": "b8cf862b5b54cf9573a1cb27d703b446c1c2301ebf1bb213a1d5b6fdc7a0ccb6",
+   "verified": true
+  },
+  {
+   "key": "uri_mode_ro",
+   "page": "SQLite — Uniform Resource Identifiers, section 1",
+   "file": "uri.txt",
+   "line_start": 141,
+   "line_end": 142,
+   "quote": "Or the database can be opened read-only by using \"mode=ro\" as a query parameter.",
+   "must": "the database can be opened read-only by using \"mode=ro\" as a query parameter",
+   "lines": [
+    "Or the database can be opened read-only by using \"mode=ro\" as a query",
+    "parameter."
+   ],
+   "sha256": "8f69b8034b9a2808bf753ac20fb2b754ad05ffc6380eb6a1997a21ba17add721",
+   "file_sha256": "6e8d0a7e820ca9023866b22a59b775aa0775050c4f6b3ab580400ea2ab18550f",
+   "verified": true
+  },
+  {
+   "key": "uri_immutable",
+   "page": "SQLite — Uniform Resource Identifiers, immutable=1",
+   "file": "uri.txt",
+   "line_start": 313,
+   "line_end": 323,
+   "quote": "immutable=1 The immutable query parameter is a boolean that signals to SQLite that the underlying database file is held on read-only media and cannot be modified, even by another process with elevated privileges. SQLite always opens immutable database files read-only and it skips all file locking and change detection on immutable database files. If this query parameter (or the SQLITE_IOCAP_IMMUTABLE bit in xDeviceCharacteristics) asserts that a database file is immutable and that file changes anyhow, then SQLite might return incorrect query results and/or SQLITE_CORRUPT errors.",
+   "must": "it skips all file locking and change detection",
+   "lines": [
+    "immutable=1",
+    "The immutable query parameter is a boolean that signals to",
+    "SQLite that the underlying database file is held on read-only media",
+    "and cannot be modified, even by another process with elevated",
+    "privileges.  SQLite always opens immutable database files",
+    "read-only and it skips all file locking and change detection",
+    "on immutable database files.  If this query parameter (or",
+    "the SQLITE_IOCAP_IMMUTABLE bit in xDeviceCharacteristics)",
+    "asserts that a database file is immutable and that file",
+    "changes anyhow, then SQLite might return incorrect query",
+    "results and/or SQLITE_CORRUPT errors."
+   ],
+   "sha256": "d8c2b97e9a0025c40a8f9a1f5714fa2f4c543ec90eb82de94b771ed6e156885f",
+   "file_sha256": "6e8d0a7e820ca9023866b22a59b775aa0775050c4f6b3ab580400ea2ab18550f",
+   "verified": true
+  },
+  {
+   "key": "pragma_query_only",
+   "page": "SQLite — PRAGMA query_only",
+   "file": "pragma.txt",
+   "line_start": 1659,
+   "line_end": 1668,
+   "quote": "PRAGMA query_only PRAGMA query_only; PRAGMA query_only = boolean; The query_only pragma prevents data changes on database files when enabled. When this pragma is enabled, any attempt to CREATE, DELETE, DROP, INSERT, or UPDATE will result in an SQLITE_READONLY error. However, the database is not truly read-only. You can still run a checkpoint or a COMMIT and the return value of the sqlite3_db_readonly() routine is not affected.",
+   "must": "any attempt to CREATE, DELETE, DROP, INSERT, or UPDATE will result in an SQLITE_READONLY error",
+   "lines": [
+    " PRAGMA query_only",
+    "    PRAGMA query_only;",
+    "      PRAGMA query_only = boolean;",
+    "",
+    "    The query_only pragma prevents data changes on database files when",
+    "    enabled.  When this pragma is enabled, any attempt to CREATE, DELETE,",
+    "    DROP, INSERT, or UPDATE will result in an SQLITE_READONLY error.",
+    "    However, the database is not truly read-only.  You can still run",
+    "    a checkpoint or a COMMIT and the return value of the",
+    "    sqlite3_db_readonly() routine is not affected."
+   ],
+   "sha256": "3bb2e8935a17d3e4db707660f0fe279a5ee92f45f8d4ae9c07de2caa5913819c",
+   "file_sha256": "f8a7f9d2c1311084884c7dea11564460d721fcf335ff6b7bf267578f2c448569",
+   "verified": true
+  },
+  {
+   "key": "pydoc_errorcode",
+   "page": "Python 3.12 sqlite3 — sqlite_errorcode and sqlite_errorname",
+   "file": "pysqlite.txt",
+   "line_start": 2039,
+   "line_end": 2053,
+   "quote": "sqlite_errorcode¶ The numeric error code from the SQLite API Added in version 3.11. sqlite_errorname¶ The symbolic name of the numeric error code from the SQLite API Added in version 3.11.",
+   "must": "The symbolic name of the numeric error code",
+   "lines": [
+    "sqlite_errorcode¶",
+    "The numeric error code from the",
+    "SQLite API",
+    "",
+    "Added in version 3.11.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "sqlite_errorname¶",
+    "The symbolic name of the numeric error code",
+    "from the SQLite API",
+    "",
+    "Added in version 3.11."
+   ],
+   "sha256": "8c581882f4edbf8f3601273263a017ab0dad866433043810de97685fa7b1e8ad",
+   "file_sha256": "b8cf862b5b54cf9573a1cb27d703b446c1c2301ebf1bb213a1d5b6fdc7a0ccb6",
+   "verified": true
+  },
+  {
+   "key": "pydoc_operational",
+   "page": "Python 3.12 sqlite3 — exception sqlite3.OperationalError",
+   "file": "pysqlite.txt",
+   "line_start": 2087,
+   "line_end": 2092,
+   "quote": "exception sqlite3.OperationalError¶ Exception raised for errors that are related to the database’s operation, and not necessarily under the control of the programmer. For example, the database path is not found, or a transaction could not be processed. OperationalError is a subclass of DatabaseError.",
+   "must": "OperationalError is a subclass of DatabaseError",
+   "lines": [
+    "exception sqlite3.OperationalError¶",
+    "Exception raised for errors that are related to the database’s operation,",
+    "and not necessarily under the control of the programmer.",
+    "For example, the database path is not found,",
+    "or a transaction could not be processed.",
+    "OperationalError is a subclass of DatabaseError."
+   ],
+   "sha256": "c42491c23cbae88f45810216086d7844af5d1ef54fd924c15a0431e153509e50",
+   "file_sha256": "b8cf862b5b54cf9573a1cb27d703b446c1c2301ebf1bb213a1d5b6fdc7a0ccb6",
+   "verified": true
+  },
+  {
+   "key": "pydoc_uri_example",
+   "page": "Python 3.12 sqlite3 — How to work with SQLite URIs",
+   "file": "pysqlite.txt",
+   "line_start": 2557,
+   "line_end": 2573,
+   "quote": "Open a database in read-only mode: >>> con = sqlite3.connect(\"file:tutorial.db?mode=ro\", uri=True) >>> con.execute(\"CREATE TABLE readonly(data)\") Traceback (most recent call last): OperationalError: attempt to write a readonly database >>> con.close() Open an existing database in read/write mode. If the file does not exist, connect() raises OperationalError: >>> con = sqlite3.connect(\"file:nosuchdb.db?mode=rw\", uri=True) Traceback (most recent call last): OperationalError: unable to open database file",
+   "must": "OperationalError: attempt to write a readonly database",
+   "lines": [
+    "Open a database in read-only mode:",
+    "",
+    ">>> con = sqlite3.connect(\"file:tutorial.db?mode=ro\", uri=True)",
+    ">>> con.execute(\"CREATE TABLE readonly(data)\")",
+    "Traceback (most recent call last):",
+    "OperationalError: attempt to write a readonly database",
+    ">>> con.close()",
+    "",
+    "",
+    "",
+    "Open an existing database in read/write mode.",
+    "If the file does not exist, connect() raises OperationalError:",
+    "",
+    ">>> con = sqlite3.connect(\"file:nosuchdb.db?mode=rw\", uri=True)",
+    "Traceback (most recent call last):",
+    "OperationalError: unable to open database file",
+    ""
+   ],
+   "sha256": "6a1d28892f8e6add0483834133c7af059652f3cb075fb6429cfc617c389551ad",
+   "file_sha256": "b8cf862b5b54cf9573a1cb27d703b446c1c2301ebf1bb213a1d5b6fdc7a0ccb6",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_errstr",
+   "page": "SQLite 3.46.1, src/main.c, sqlite3ErrStr[]",
+   "file": "src/sqlite_main.c",
+   "line_start": 1662,
+   "line_end": 1665,
+   "quote": "/* SQLITE_BUSY */ \"database is locked\", /* SQLITE_LOCKED */ \"database table is locked\", /* SQLITE_NOMEM */ \"out of memory\", /* SQLITE_READONLY */ \"attempt to write a readonly database\",",
+   "must": "/* SQLITE_READONLY    */ \"attempt to write a readonly database\",",
+   "lines": [
+    "    /* SQLITE_BUSY        */ \"database is locked\",",
+    "    /* SQLITE_LOCKED      */ \"database table is locked\",",
+    "    /* SQLITE_NOMEM       */ \"out of memory\",",
+    "    /* SQLITE_READONLY    */ \"attempt to write a readonly database\","
+   ],
+   "sha256": "71ea61a962e60eb15578f78bc710db57c2cb51296e00746cfcae17ed63ef0730",
+   "file_sha256": "737c8f425acc046b1ca76fbbf6474cb4b5a68c3def652a982d4a1fef0ccb431e",
+   "verified": true
+  },
+  {
+   "key": "src_cantinit",
+   "page": "SQLite 3.46.1, src/os_unix.c, unixShmLock()",
+   "file": "src/sqlite_os_unix.c",
+   "line_start": 4601,
+   "line_end": 4606,
+   "quote": "if( osFcntl(pShmNode->hShm, F_GETLK, &lock)!=0 ) { rc = SQLITE_IOERR_LOCK; }else if( lock.l_type==F_UNLCK ){ if( pShmNode->isReadonly ){ pShmNode->isUnlocked = 1; rc = SQLITE_READONLY_CANTINIT;",
+   "must": "rc = SQLITE_READONLY_CANTINIT;",
+   "lines": [
+    "  if( osFcntl(pShmNode->hShm, F_GETLK, &lock)!=0 ) {",
+    "    rc = SQLITE_IOERR_LOCK;",
+    "  }else if( lock.l_type==F_UNLCK ){",
+    "    if( pShmNode->isReadonly ){",
+    "      pShmNode->isUnlocked = 1;",
+    "      rc = SQLITE_READONLY_CANTINIT;"
+   ],
+   "sha256": "6a9662fd3a709f5ba11157844352bdee879863055e4fbd920e7d6e3463aae2e9",
+   "file_sha256": "83e4f995c0cfc1362b46320d979b38349ac5b1c6a7c0b12cbc2c4577c6c13ef9",
+   "verified": true
+  },
+  {
+   "key": "src_shm_readonly",
+   "page": "SQLite 3.46.1, src/os_unix.c, unixShmMap()",
+   "file": "src/sqlite_os_unix.c",
+   "line_start": 4956,
+   "line_end": 4963,
+   "quote": "if( pShmNode->nRegion>iRegion ){ *pp = pShmNode->apRegion[iRegion]; }else{ *pp = 0; } if( pShmNode->isReadonly && rc==SQLITE_OK ) rc = SQLITE_READONLY; sqlite3_mutex_leave(pShmNode->pShmMutex); return rc;",
+   "must": "if( pShmNode->isReadonly && rc==SQLITE_OK ) rc = SQLITE_READONLY;",
+   "lines": [
+    "  if( pShmNode->nRegion>iRegion ){",
+    "    *pp = pShmNode->apRegion[iRegion];",
+    "  }else{",
+    "    *pp = 0;",
+    "  }",
+    "  if( pShmNode->isReadonly && rc==SQLITE_OK ) rc = SQLITE_READONLY;",
+    "  sqlite3_mutex_leave(pShmNode->pShmMutex);",
+    "  return rc;"
+   ],
+   "sha256": "e5ea85d1c572db56c050a4ab1b2ea5163cf668cc3baadfb56b7287b0b6f75674",
+   "file_sha256": "83e4f995c0cfc1362b46320d979b38349ac5b1c6a7c0b12cbc2c4577c6c13ef9",
+   "verified": true
+  },
+  {
+   "key": "src_readonly_directory",
+   "page": "SQLite 3.46.1, src/os_unix.c, unixOpen()",
+   "file": "src/sqlite_os_unix.c",
+   "line_start": 6395,
+   "line_end": 6398,
+   "quote": "if( isNewJrnl && errno==EACCES && osAccess(zName, F_OK) ){ /* If unable to create a journal because the directory is not ** writable, change the error code to indicate that. */ rc = SQLITE_READONLY_DIRECTORY;",
+   "must": "rc = SQLITE_READONLY_DIRECTORY;",
+   "lines": [
+    "      if( isNewJrnl && errno==EACCES && osAccess(zName, F_OK) ){",
+    "        /* If unable to create a journal because the directory is not",
+    "        ** writable, change the error code to indicate that. */",
+    "        rc = SQLITE_READONLY_DIRECTORY;"
+   ],
+   "sha256": "4db8d7a0460c74773ec3ca8090d781fe1718be8ddbe44f464f8f06a36d735c38",
+   "file_sha256": "83e4f995c0cfc1362b46320d979b38349ac5b1c6a7c0b12cbc2c4577c6c13ef9",
+   "verified": true
+  },
+  {
+   "key": "src_readonly_fallback",
+   "page": "SQLite 3.46.1, src/os_unix.c, unixOpen()",
+   "file": "src/sqlite_os_unix.c",
+   "line_start": 6400,
+   "line_end": 6406,
+   "quote": "/* Failed to open the file for read/write access. Try read-only. */ UnixUnusedFd *pReadonly = 0; flags &= ~(SQLITE_OPEN_READWRITE|SQLITE_OPEN_CREATE); openFlags &= ~(O_RDWR|O_CREAT); flags |= SQLITE_OPEN_READONLY; openFlags |= O_RDONLY; isReadonly = 1;",
+   "must": "Failed to open the file for read/write access. Try read-only.",
+   "lines": [
+    "        /* Failed to open the file for read/write access. Try read-only. */",
+    "        UnixUnusedFd *pReadonly = 0;",
+    "        flags &= ~(SQLITE_OPEN_READWRITE|SQLITE_OPEN_CREATE);",
+    "        openFlags &= ~(O_RDWR|O_CREAT);",
+    "        flags |= SQLITE_OPEN_READONLY;",
+    "        openFlags |= O_RDONLY;",
+    "        isReadonly = 1;"
+   ],
+   "sha256": "b9774073e7ea55442d676a1b4bc1a99069467ff8a7f9af0fd4400a6dfa0d6588",
+   "file_sha256": "83e4f995c0cfc1362b46320d979b38349ac5b1c6a7c0b12cbc2c4577c6c13ef9",
+   "verified": true
+  },
+  {
+   "key": "src_readonly_operr",
+   "page": "CPython 3.12.16, Modules/_sqlite/util.c, get_exception_class()",
+   "file": "src/cpython_sqlite_util.c",
+   "line_start": 45,
+   "line_end": 53,
+   "quote": "case SQLITE_READONLY: case SQLITE_INTERRUPT: case SQLITE_IOERR: case SQLITE_FULL: case SQLITE_CANTOPEN: case SQLITE_PROTOCOL: case SQLITE_EMPTY: case SQLITE_SCHEMA: return state->OperationalError;",
+   "must": "case SQLITE_READONLY:",
+   "lines": [
+    "        case SQLITE_READONLY:",
+    "        case SQLITE_INTERRUPT:",
+    "        case SQLITE_IOERR:",
+    "        case SQLITE_FULL:",
+    "        case SQLITE_CANTOPEN:",
+    "        case SQLITE_PROTOCOL:",
+    "        case SQLITE_EMPTY:",
+    "        case SQLITE_SCHEMA:",
+    "            return state->OperationalError;"
+   ],
+   "sha256": "b3d4bd3cf8b30c6931e92fb13a2b520703ca4048f969bdcfc467df4829f5dbf6",
+   "file_sha256": "49ab3d1ee334dc10feb4225a6f180a5484e860f4c88ed34bbfa551ffb3aa0381",
+   "verified": true
+  },
+  {
+   "key": "src_pysqlite_code",
+   "page": "CPython 3.12.16, Modules/_sqlite/util.c, raise_exception()",
+   "file": "src/cpython_sqlite_util.c",
+   "line_start": 83,
+   "line_end": 91,
+   "quote": "PyObject *code = PyLong_FromLong(errcode); if (code == NULL) { goto exit; } int rc = PyObject_SetAttrString(exc, \"sqlite_errorcode\", code); Py_DECREF(code); if (rc < 0) { goto exit; }",
+   "must": "PyObject_SetAttrString(exc, \"sqlite_errorcode\", code)",
+   "lines": [
+    "    PyObject *code = PyLong_FromLong(errcode);",
+    "    if (code == NULL) {",
+    "        goto exit;",
+    "    }",
+    "    int rc = PyObject_SetAttrString(exc, \"sqlite_errorcode\", code);",
+    "    Py_DECREF(code);",
+    "    if (rc < 0) {",
+    "        goto exit;",
+    "    }"
+   ],
+   "sha256": "5fe88836bb8a9196fc1a6cc9dc69f7190f196455e5042516839d9d3745508c24",
+   "file_sha256": "49ab3d1ee334dc10feb4225a6f180a5484e860f4c88ed34bbfa551ffb3aa0381",
+   "verified": true
+  },
+  {
+   "key": "src_pysqlite_name",
+   "page": "CPython 3.12.16, Modules/_sqlite/util.c, raise_exception()",
+   "file": "src/cpython_sqlite_util.c",
+   "line_start": 93,
+   "line_end": 104,
+   "quote": "const char *error_name = pysqlite_error_name(errcode); PyObject *name; if (error_name) { name = PyUnicode_FromString(error_name); } else { name = PyUnicode_InternFromString(\"unknown\"); } if (name == NULL) { goto exit; } rc = PyObject_SetAttrString(exc, \"sqlite_errorname\", name);",
+   "must": "PyObject_SetAttrString(exc, \"sqlite_errorname\", name)",
+   "lines": [
+    "    const char *error_name = pysqlite_error_name(errcode);",
+    "    PyObject *name;",
+    "    if (error_name) {",
+    "        name = PyUnicode_FromString(error_name);",
+    "    }",
+    "    else {",
+    "        name = PyUnicode_InternFromString(\"unknown\");",
+    "    }",
+    "    if (name == NULL) {",
+    "        goto exit;",
+    "    }",
+    "    rc = PyObject_SetAttrString(exc, \"sqlite_errorname\", name);"
+   ],
+   "sha256": "9bf3fa6d5cbd6c5b2050f0df204841ba6911533b3119a6903edaa575ccfc649b",
+   "file_sha256": "49ab3d1ee334dc10feb4225a6f180a5484e860f4c88ed34bbfa551ffb3aa0381",
+   "verified": true
+  },
+  {
+   "key": "src_pysqlite_seterror",
+   "page": "CPython 3.12.16, Modules/_sqlite/util.c, _pysqlite_seterror()",
+   "file": "src/cpython_sqlite_util.c",
+   "line_start": 121,
+   "line_end": 136,
+   "quote": "_pysqlite_seterror(pysqlite_state *state, sqlite3 *db) { int errorcode = sqlite3_errcode(db); PyObject *exc_class = get_exception_class(state, errorcode); if (exc_class == NULL) { // No new exception need be raised; just pass the error code return errorcode; } /* Create and set the exception. */ int extended_errcode = sqlite3_extended_errcode(db); // sqlite3_errmsg() always returns an UTF-8 encoded message const char *errmsg = sqlite3_errmsg(db); raise_exception(exc_class, extended_errcode, errmsg); return extended_errcode; }",
+   "must": "raise_exception(exc_class, extended_errcode, errmsg);",
+   "lines": [
+    "_pysqlite_seterror(pysqlite_state *state, sqlite3 *db)",
+    "{",
+    "    int errorcode = sqlite3_errcode(db);",
+    "    PyObject *exc_class = get_exception_class(state, errorcode);",
+    "    if (exc_class == NULL) {",
+    "        // No new exception need be raised; just pass the error code",
+    "        return errorcode;",
+    "    }",
+    "",
+    "    /* Create and set the exception. */",
+    "    int extended_errcode = sqlite3_extended_errcode(db);",
+    "    // sqlite3_errmsg() always returns an UTF-8 encoded message",
+    "    const char *errmsg = sqlite3_errmsg(db);",
+    "    raise_exception(exc_class, extended_errcode, errmsg);",
+    "    return extended_errcode;",
+    "}"
+   ],
+   "sha256": "efd6b40fc0008f1044c8e73af74e9b7ea590e199e2925ce1e58e92d16559c9a9",
+   "file_sha256": "49ab3d1ee334dc10feb4225a6f180a5484e860f4c88ed34bbfa551ffb3aa0381",
+   "verified": true
+  },
+  {
+   "key": "src_header_codes",
+   "page": "SQLite 3.46.1, src/sqlite.h.in, extended result code constants",
+   "file": "src/sqlite_h.in",
+   "line_start": 548,
+   "line_end": 552,
+   "quote": "#define SQLITE_READONLY_RECOVERY (SQLITE_READONLY | (1<<8)) #define SQLITE_READONLY_CANTLOCK (SQLITE_READONLY | (2<<8)) #define SQLITE_READONLY_ROLLBACK (SQLITE_READONLY | (3<<8)) #define SQLITE_READONLY_DBMOVED (SQLITE_READONLY | (4<<8)) #define SQLITE_READONLY_CANTINIT (SQLITE_READONLY | (5<<8))",
+   "must": "#define SQLITE_READONLY_CANTLOCK       (SQLITE_READONLY | (2<<8))",
+   "lines": [
+    "#define SQLITE_READONLY_RECOVERY       (SQLITE_READONLY | (1<<8))",
+    "#define SQLITE_READONLY_CANTLOCK       (SQLITE_READONLY | (2<<8))",
+    "#define SQLITE_READONLY_ROLLBACK       (SQLITE_READONLY | (3<<8))",
+    "#define SQLITE_READONLY_DBMOVED        (SQLITE_READONLY | (4<<8))",
+    "#define SQLITE_READONLY_CANTINIT       (SQLITE_READONLY | (5<<8))"
+   ],
+   "sha256": "7c49ad089af5493c76fdde3abb041fc7b6dbd41e90473d7c44c1e033de905629",
+   "file_sha256": "f06c5401b1aa27c8aba0d1869c589316923c9fb9c425dced6e5dc0d4c648c1fb",
+   "verified": true
+  },
+  {
+   "key": "src_shm_readonly_open",
+   "page": "SQLite 3.46.1, src/os_unix.c, unixOpenSharedMemory()",
+   "file": "src/sqlite_os_unix.c",
+   "line_start": 4757,
+   "line_end": 4769,
+   "quote": "if( 0==sqlite3_uri_boolean(pDbFd->zPath, \"readonly_shm\", 0) ){ pShmNode->hShm = robust_open(zShm, O_RDWR|O_CREAT|O_NOFOLLOW, (sStat.st_mode&0777)); } if( pShmNode->hShm<0 ){ pShmNode->hShm = robust_open(zShm, O_RDONLY|O_NOFOLLOW, (sStat.st_mode&0777)); if( pShmNode->hShm<0 ){ rc = unixLogError(SQLITE_CANTOPEN_BKPT, \"open\", zShm); goto shm_open_err; } pShmNode->isReadonly = 1; }",
+   "must": "pShmNode->isReadonly = 1;",
+   "lines": [
+    "      if( 0==sqlite3_uri_boolean(pDbFd->zPath, \"readonly_shm\", 0) ){",
+    "        pShmNode->hShm = robust_open(zShm, O_RDWR|O_CREAT|O_NOFOLLOW,",
+    "                                     (sStat.st_mode&0777));",
+    "      }",
+    "      if( pShmNode->hShm<0 ){",
+    "        pShmNode->hShm = robust_open(zShm, O_RDONLY|O_NOFOLLOW,",
+    "                                     (sStat.st_mode&0777));",
+    "        if( pShmNode->hShm<0 ){",
+    "          rc = unixLogError(SQLITE_CANTOPEN_BKPT, \"open\", zShm);",
+    "          goto shm_open_err;",
+    "        }",
+    "        pShmNode->isReadonly = 1;",
+    "      }"
+   ],
+   "sha256": "d7187eb02c8bc86807a5dac1298ea8a8ef72e9856f93b4a91e83b46437fc7bee",
+   "file_sha256": "83e4f995c0cfc1362b46320d979b38349ac5b1c6a7c0b12cbc2c4577c6c13ef9",
+   "verified": true
+  },
+  {
+   "key": "src_wal_cantinit_fallback",
+   "page": "SQLite 3.46.1, src/wal.c, walIndexReadHdr()",
+   "file": "src/sqlite_wal.c",
+   "line_start": 2643,
+   "line_end": 2655,
+   "quote": "if( rc==SQLITE_READONLY_CANTINIT ){ /* The SQLITE_READONLY_CANTINIT return means that the shared-memory ** was openable but is not writable, and this thread is unable to ** confirm that another write-capable connection has the shared-memory ** open, and hence the content of the shared-memory is unreliable, ** since the shared-memory might be inconsistent with the WAL file ** and there is no writer on hand to fix it. */ assert( page0==0 ); assert( pWal->writeLock==0 ); assert( pWal->readOnly & WAL_SHM_RDONLY ); pWal->bShmUnreliable = 1; pWal->exclusiveMode = WAL_HEAPMEMORY_MODE; *pChanged = 1;",
+   "must": "pWal->exclusiveMode = WAL_HEAPMEMORY_MODE;",
+   "lines": [
+    "    if( rc==SQLITE_READONLY_CANTINIT ){",
+    "      /* The SQLITE_READONLY_CANTINIT return means that the shared-memory",
+    "      ** was openable but is not writable, and this thread is unable to",
+    "      ** confirm that another write-capable connection has the shared-memory",
+    "      ** open, and hence the content of the shared-memory is unreliable,",
+    "      ** since the shared-memory might be inconsistent with the WAL file",
+    "      ** and there is no writer on hand to fix it. */",
+    "      assert( page0==0 );",
+    "      assert( pWal->writeLock==0 );",
+    "      assert( pWal->readOnly & WAL_SHM_RDONLY );",
+    "      pWal->bShmUnreliable = 1;",
+    "      pWal->exclusiveMode = WAL_HEAPMEMORY_MODE;",
+    "      *pChanged = 1;"
+   ],
+   "sha256": "3f13ee4c8007f9c1f90add850690ee31da61ce0501b2ecc19a493a9350ae6bb0",
+   "file_sha256": "d4a104b5f3cb807e026a9dbcdb77519358b06b66f76cb6b6ef70e3793379dd62",
+   "verified": true
+  },
+  {
+   "key": "src_wal_recovery",
+   "page": "SQLite 3.46.1, src/wal.c, walIndexReadHdr()",
+   "file": "src/sqlite_wal.c",
+   "line_start": 2676,
+   "line_end": 2681,
+   "quote": "if( badHdr ){ if( pWal->bShmUnreliable==0 && (pWal->readOnly & WAL_SHM_RDONLY) ){ if( SQLITE_OK==(rc = walLockShared(pWal, WAL_WRITE_LOCK)) ){ walUnlockShared(pWal, WAL_WRITE_LOCK); rc = SQLITE_READONLY_RECOVERY; }",
+   "must": "rc = SQLITE_READONLY_RECOVERY;",
+   "lines": [
+    "  if( badHdr ){",
+    "    if( pWal->bShmUnreliable==0 && (pWal->readOnly & WAL_SHM_RDONLY) ){",
+    "      if( SQLITE_OK==(rc = walLockShared(pWal, WAL_WRITE_LOCK)) ){",
+    "        walUnlockShared(pWal, WAL_WRITE_LOCK);",
+    "        rc = SQLITE_READONLY_RECOVERY;",
+    "      }"
+   ],
+   "sha256": "7ba2513988ec608cb8f5f1947b1f60848c0ec75d3fbc40ec2a8ba4031c57f97b",
+   "file_sha256": "d4a104b5f3cb807e026a9dbcdb77519358b06b66f76cb6b6ef70e3793379dd62",
+   "verified": true
+  },
+  {
+   "key": "src_pager_hotjournal",
+   "page": "SQLite 3.46.1, src/pager.c, hasHotJournal()",
+   "file": "src/sqlite_pager.c",
+   "line_start": 5159,
+   "line_end": 5177,
+   "quote": "** or greater lock on the database file. Now check that there is ** at least one non-zero bytes at the start of the journal file. ** If there is, then we consider this journal to be hot. If not, ** it can be ignored. */ if( !jrnlOpen ){ int f = SQLITE_OPEN_READONLY|SQLITE_OPEN_MAIN_JOURNAL; rc = sqlite3OsOpen(pVfs, pPager->zJournal, pPager->jfd, f, &f); } if( rc==SQLITE_OK ){ u8 first = 0; rc = sqlite3OsRead(pPager->jfd, (void *)&first, 1, 0); if( rc==SQLITE_IOERR_SHORT_READ ){ rc = SQLITE_OK; } if( !jrnlOpen ){ sqlite3OsClose(pPager->jfd); } *pExists = (first!=0);",
+   "must": "*pExists = (first!=0);",
+   "lines": [
+    "          ** or greater lock on the database file. Now check that there is",
+    "          ** at least one non-zero bytes at the start of the journal file.",
+    "          ** If there is, then we consider this journal to be hot. If not,",
+    "          ** it can be ignored.",
+    "          */",
+    "          if( !jrnlOpen ){",
+    "            int f = SQLITE_OPEN_READONLY|SQLITE_OPEN_MAIN_JOURNAL;",
+    "            rc = sqlite3OsOpen(pVfs, pPager->zJournal, pPager->jfd, f, &f);",
+    "          }",
+    "          if( rc==SQLITE_OK ){",
+    "            u8 first = 0;",
+    "            rc = sqlite3OsRead(pPager->jfd, (void *)&first, 1, 0);",
+    "            if( rc==SQLITE_IOERR_SHORT_READ ){",
+    "              rc = SQLITE_OK;",
+    "            }",
+    "            if( !jrnlOpen ){",
+    "              sqlite3OsClose(pPager->jfd);",
+    "            }",
+    "            *pExists = (first!=0);"
+   ],
+   "sha256": "5ca75ca419266197c4719d4f1e69bf12bd9c38b80e7bfc0e404aabadbe2fc549",
+   "file_sha256": "fe9f99091954927153daa559435e8ce5ca4b34f681c315c7cddbadf9ad135772",
+   "verified": true
+  },
+  {
+   "key": "src_pager_journal_zero",
+   "page": "SQLite 3.46.1, src/pager.c, writeJournalHdr()",
+   "file": "src/sqlite_pager.c",
+   "line_start": 1485,
+   "line_end": 1492,
+   "quote": "if( pPager->noSync || (pPager->journalMode==PAGER_JOURNALMODE_MEMORY) || (sqlite3OsDeviceCharacteristics(pPager->fd)&SQLITE_IOCAP_SAFE_APPEND) ){ memcpy(zHeader, aJournalMagic, sizeof(aJournalMagic)); put32bits(&zHeader[sizeof(aJournalMagic)], 0xffffffff); }else{ memset(zHeader, 0, sizeof(aJournalMagic)+4); }",
+   "must": "memset(zHeader, 0, sizeof(aJournalMagic)+4);",
+   "lines": [
+    "  if( pPager->noSync || (pPager->journalMode==PAGER_JOURNALMODE_MEMORY)",
+    "   || (sqlite3OsDeviceCharacteristics(pPager->fd)&SQLITE_IOCAP_SAFE_APPEND)",
+    "  ){",
+    "    memcpy(zHeader, aJournalMagic, sizeof(aJournalMagic));",
+    "    put32bits(&zHeader[sizeof(aJournalMagic)], 0xffffffff);",
+    "  }else{",
+    "    memset(zHeader, 0, sizeof(aJournalMagic)+4);",
+    "  }"
+   ],
+   "sha256": "401b5eab4221f8c0135352bf09e087d50f03e5cf8d9e92ea3ab5b0a881a74a89",
+   "file_sha256": "fe9f99091954927153daa559435e8ce5ca4b34f681c315c7cddbadf9ad135772",
+   "verified": true
+  },
+  {
+   "key": "src_pager_rollback",
+   "page": "SQLite 3.46.1, src/pager.c, sqlite3PagerSharedLock()",
+   "file": "src/sqlite_pager.c",
+   "line_start": 5259,
+   "line_end": 5263,
+   "quote": "if( bHotJournal ){ if( pPager->readOnly ){ rc = SQLITE_READONLY_ROLLBACK; goto failed; }",
+   "must": "rc = SQLITE_READONLY_ROLLBACK;",
+   "lines": [
+    "    if( bHotJournal ){",
+    "      if( pPager->readOnly ){",
+    "        rc = SQLITE_READONLY_ROLLBACK;",
+    "        goto failed;",
+    "      }"
+   ],
+   "sha256": "3b5018545086a767cb6654097a6101c09d1e7c62c77e311a920abcc636de044e",
+   "file_sha256": "fe9f99091954927153daa559435e8ce5ca4b34f681c315c7cddbadf9ad135772",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "fetched_at": "2026-12-24T14:03:25",
+  "sources": [
+   {
+    "name": "rescode",
+    "url": "https://www.sqlite.org/rescode.html"
+   },
+   {
+    "name": "wal",
+    "url": "https://www.sqlite.org/wal.html"
+   },
+   {
+    "name": "uri",
+    "url": "https://www.sqlite.org/uri.html"
+   },
+   {
+    "name": "pragma",
+    "url": "https://www.sqlite.org/pragma.html"
+   },
+   {
+    "name": "pysqlite",
+    "url": "https://docs.python.org/3/library/sqlite3.html"
+   },
+   {
+    "name": "howtocorrupt",
+    "url": "https://www.sqlite.org/howtocorrupt.html"
+   },
+   {
+    "name": "sqlite_src",
+    "url": "https://github.com/sqlite/sqlite/tree/version-3.46.1/src"
+   },
+   {
+    "name": "cpython_src",
+    "url": "https://github.com/python/cpython/tree/v3.12.16/Modules/_sqlite"
+   }
+  ],
+  "files": [
+   {
+    "name": "howtocorrupt.html",
+    "bytes": 46737,
+    "sha256": "e00709e3f37e95332d8e6df243510665e9cab1d7938d4fd85cbf5f47648a50bf"
+   },
+   {
+    "name": "howtocorrupt.txt",
+    "bytes": 36091,
+    "sha256": "dbd88e7b4410e4c23232765f5b1c51187b70ecea516966c6a06676d7022ac388"
+   },
+   {
+    "name": "pragma.html",
+    "bytes": 141439,
+    "sha256": "9d107d4aa2397ae860a30f5d7a62007ac520103e6aaab511f9b48dbd9a399ece"
+   },
+   {
+    "name": "pragma.txt",
+    "bytes": 94625,
+    "sha256": "f8a7f9d2c1311084884c7dea11564460d721fcf335ff6b7bf267578f2c448569"
+   },
+   {
+    "name": "pysqlite.html",
+    "bytes": 315130,
+    "sha256": "5a7651a96920955d4d8a9f7620740f10c98d525b89c57fd2591089c63cc14dfc"
+   },
+   {
+    "name": "pysqlite.txt",
+    "bytes": 76919,
+    "sha256": "b8cf862b5b54cf9573a1cb27d703b446c1c2301ebf1bb213a1d5b6fdc7a0ccb6"
+   },
+   {
+    "name": "rescode.html",
+    "bytes": 73321,
+    "sha256": "173f00db6a4c328966336e079210143fc91db651fa860e91cc899de2a15335fd"
+   },
+   {
+    "name": "rescode.txt",
+    "bytes": 44318,
+    "sha256": "0155ec09a28a1db5bc54c5631c46e397a6e9fa43c7de0f318bf2fd841136063c"
+   },
+   {
+    "name": "src/cpython_sqlite_connection.c",
+    "bytes": 78209,
+    "sha256": "3f231359af5c4c7c48579015892ee66e22a4136e407be5a830254f3a70c84037"
+   },
+   {
+    "name": "src/cpython_sqlite_util.c",
+    "bytes": 4965,
+    "sha256": "49ab3d1ee334dc10feb4225a6f180a5484e860f4c88ed34bbfa551ffb3aa0381"
+   },
+   {
+    "name": "src/sqlite_h.in",
+    "bytes": 526581,
+    "sha256": "f06c5401b1aa27c8aba0d1869c589316923c9fb9c425dced6e5dc0d4c648c1fb"
+   },
+   {
+    "name": "src/sqlite_main.c",
+    "bytes": 167222,
+    "sha256": "737c8f425acc046b1ca76fbbf6474cb4b5a68c3def652a982d4a1fef0ccb431e"
+   },
+   {
+    "name": "src/sqlite_os_unix.c",
+    "bytes": 283843,
+    "sha256": "83e4f995c0cfc1362b46320d979b38349ac5b1c6a7c0b12cbc2c4577c6c13ef9"
+   },
+   {
+    "name": "src/sqlite_pager.c",
+    "bytes": 301478,
+    "sha256": "fe9f99091954927153daa559435e8ce5ca4b34f681c315c7cddbadf9ad135772"
+   },
+   {
+    "name": "src/sqlite_util.c",
+    "bytes": 51716,
+    "sha256": "93318efdd7140bbb7cba31f341b29eff558d9efd7f4543e001d043e73ca733eb"
+   },
+   {
+    "name": "src/sqlite_vdbe.c",
+    "bytes": 311739,
+    "sha256": "8a007b99a21888ba0e41c063b259d2e6165c75a3e113a5a485ba861a568809fc"
+   },
+   {
+    "name": "src/sqlite_wal.c",
+    "bytes": 174376,
+    "sha256": "d4a104b5f3cb807e026a9dbcdb77519358b06b66f76cb6b6ef70e3793379dd62"
+   },
+   {
+    "name": "uri.html",
+    "bytes": 15837,
+    "sha256": "9f8f3de7a68782938f7af2567821ce0eee9c529369ee1da2d224d23c594699d2"
+   },
+   {
+    "name": "uri.txt",
+    "bytes": 11218,
+    "sha256": "6e8d0a7e820ca9023866b22a59b775aa0775050c4f6b3ab580400ea2ab18550f"
+   },
+   {
+    "name": "wal.html",
+    "bytes": 43006,
+    "sha256": "b413239fcbc674c5738d53e9c81da7777e15a55720e2a8aeee68e92f57a09ba7"
+   },
+   {
+    "name": "wal.txt",
+    "bytes": 34199,
+    "sha256": "54789ccb5b4299bc4448cd2cef57f700d5e1e30bce6ba4cfc87a4095304bbba0"
+   }
+  ]
+ }
+}

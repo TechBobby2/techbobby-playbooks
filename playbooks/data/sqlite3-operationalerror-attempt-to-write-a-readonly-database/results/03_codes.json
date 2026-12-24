@@ -1,0 +1,249 @@
+{
+ "meta": {
+  "conditions": 26,
+  "observed_codes": 6,
+  "family_total": 7,
+  "family_observed": 4
+ },
+ "observed": {
+  "SQLITE_READONLY": {
+   "name": "SQLITE_READONLY",
+   "code": 8,
+   "message": "attempt to write a readonly database",
+   "steps": [
+    "file_0444:write",
+    "file_0400:write",
+    "file_0444_wal:write",
+    "dir_0555_wal_shm_0444:write",
+    "file_0444_dir_0555:write",
+    "uri_mode_ro:write",
+    "pragma_query_only:write",
+    "symlink_0444:write",
+    "hot_journal_0444:write",
+    "fix_same_connection:write",
+    "zero_byte_0444:write"
+   ],
+   "conditions": [
+    "file_0444",
+    "file_0400",
+    "file_0444_wal",
+    "dir_0555_wal_shm_0444",
+    "file_0444_dir_0555",
+    "uri_mode_ro",
+    "pragma_query_only",
+    "symlink_0444",
+    "hot_journal_0444",
+    "fix_same_connection",
+    "zero_byte_0444"
+   ]
+  },
+  "SQLITE_CANTOPEN": {
+   "name": "SQLITE_CANTOPEN",
+   "code": 14,
+   "message": "unable to open database file",
+   "steps": [
+    "file_0000:connect",
+    "uri_mode_ro_missing:connect",
+    "path_is_dir:connect",
+    "wal_copy_no_shm:read",
+    "wal_copy_no_shm:write"
+   ],
+   "conditions": [
+    "file_0000",
+    "uri_mode_ro_missing",
+    "path_is_dir",
+    "wal_copy_no_shm"
+   ]
+  },
+  "SQLITE_READONLY_DIRECTORY": {
+   "name": "SQLITE_READONLY_DIRECTORY",
+   "code": 1544,
+   "message": "attempt to write a readonly database",
+   "steps": [
+    "dir_0555_delete:write",
+    "dir_0555_wal:read",
+    "dir_0555_wal:write",
+    "dev_null:write"
+   ],
+   "conditions": [
+    "dir_0555_delete",
+    "dir_0555_wal",
+    "dev_null"
+   ]
+  },
+  "SQLITE_READONLY_DBMOVED": {
+   "name": "SQLITE_READONLY_DBMOVED",
+   "code": 1032,
+   "message": "attempt to write a readonly database",
+   "steps": [
+    "dbmoved_unlink:write"
+   ],
+   "conditions": [
+    "dbmoved_unlink"
+   ]
+  },
+  "SQLITE_READONLY_ROLLBACK": {
+   "name": "SQLITE_READONLY_ROLLBACK",
+   "code": 776,
+   "message": "attempt to write a readonly database",
+   "steps": [
+    "hot_journal_synced_0444:read",
+    "hot_journal_synced_0444:write"
+   ],
+   "conditions": [
+    "hot_journal_synced_0444"
+   ]
+  },
+  "SQLITE_NOTADB": {
+   "name": "SQLITE_NOTADB",
+   "code": 26,
+   "message": "file is not a database",
+   "steps": [
+    "not_a_database:read",
+    "not_a_database:write"
+   ],
+   "conditions": [
+    "not_a_database"
+   ]
+  }
+ },
+ "family": [
+  {
+   "code": 8,
+   "name": "SQLITE_READONLY",
+   "observed": true,
+   "conditions": [
+    "file_0444",
+    "file_0400",
+    "file_0444_wal",
+    "dir_0555_wal_shm_0444",
+    "file_0444_dir_0555",
+    "uri_mode_ro",
+    "pragma_query_only",
+    "symlink_0444",
+    "hot_journal_0444",
+    "fix_same_connection",
+    "zero_byte_0444"
+   ],
+   "steps": [
+    "file_0444:write",
+    "file_0400:write",
+    "file_0444_wal:write",
+    "dir_0555_wal_shm_0444:write",
+    "file_0444_dir_0555:write",
+    "uri_mode_ro:write",
+    "pragma_query_only:write",
+    "symlink_0444:write",
+    "hot_journal_0444:write",
+    "fix_same_connection:write",
+    "zero_byte_0444:write"
+   ],
+   "meaning": "the connection has no write permission: a read-only file, a read-only sidecar, mode=ro, PRAGMA query_only, or a read-only open"
+  },
+  {
+   "code": 264,
+   "name": "SQLITE_READONLY_RECOVERY",
+   "observed": false,
+   "conditions": [],
+   "steps": [],
+   "meaning": "a WAL file needs recovery but only read access is available"
+  },
+  {
+   "code": 520,
+   "name": "SQLITE_READONLY_CANTLOCK",
+   "observed": false,
+   "conditions": [],
+   "steps": [],
+   "meaning": "the -shm file is read-only, so a WAL read lock cannot be taken"
+  },
+  {
+   "code": 776,
+   "name": "SQLITE_READONLY_ROLLBACK",
+   "observed": true,
+   "conditions": [
+    "hot_journal_synced_0444"
+   ],
+   "steps": [
+    "hot_journal_synced_0444:read",
+    "hot_journal_synced_0444:write"
+   ],
+   "meaning": "a hot journal needs rolling back and the database is read-only"
+  },
+  {
+   "code": 1032,
+   "name": "SQLITE_READONLY_DBMOVED",
+   "observed": true,
+   "conditions": [
+    "dbmoved_unlink"
+   ],
+   "steps": [
+    "dbmoved_unlink:write"
+   ],
+   "meaning": "the database file was moved or unlinked after the connection opened"
+  },
+  {
+   "code": 1288,
+   "name": "SQLITE_READONLY_CANTINIT",
+   "observed": false,
+   "conditions": [],
+   "steps": [],
+   "meaning": "the -shm shared memory cannot be initialised for writing"
+  },
+  {
+   "code": 1544,
+   "name": "SQLITE_READONLY_DIRECTORY",
+   "observed": true,
+   "conditions": [
+    "dir_0555_delete",
+    "dir_0555_wal",
+    "dev_null"
+   ],
+   "steps": [
+    "dir_0555_delete:write",
+    "dir_0555_wal:read",
+    "dir_0555_wal:write",
+    "dev_null:write"
+   ],
+   "meaning": "the directory is not writable, so the journal or -shm file cannot be created"
+  }
+ ],
+ "other": [
+  {
+   "code": 5,
+   "name": "SQLITE_BUSY",
+   "observed": false,
+   "conditions": [],
+   "steps": []
+  },
+  {
+   "code": 14,
+   "name": "SQLITE_CANTOPEN",
+   "observed": true,
+   "conditions": [
+    "file_0000",
+    "uri_mode_ro_missing",
+    "path_is_dir",
+    "wal_copy_no_shm"
+   ],
+   "steps": [
+    "file_0000:connect",
+    "uri_mode_ro_missing:connect",
+    "path_is_dir:connect",
+    "wal_copy_no_shm:read",
+    "wal_copy_no_shm:write"
+   ]
+  },
+  {
+   "code": 26,
+   "name": "SQLITE_NOTADB",
+   "observed": true,
+   "conditions": [
+    "not_a_database"
+   ],
+   "steps": [
+    "not_a_database:read",
+    "not_a_database:write"
+   ]
+  }
+ ]
+}

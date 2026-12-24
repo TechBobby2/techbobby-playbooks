@@ -1,0 +1,219 @@
+{
+ "meta": {
+  "cells": 7,
+  "runs_each": 5,
+  "runs_total": 35,
+  "committed_rows": 2,
+  "rows_in_wal": 2,
+  "total_rows": 4
+ },
+ "cells": {
+  "normal": {
+   "rows": 4,
+   "identical_runs": 5,
+   "runs": [
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    }
+   ]
+  },
+  "mode_ro": {
+   "rows": 4,
+   "identical_runs": 5,
+   "runs": [
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    },
+    {
+     "rows": 4
+    }
+   ]
+  },
+  "immutable": {
+   "rows": 2,
+   "identical_runs": 5,
+   "runs": [
+    {
+     "rows": 2
+    },
+    {
+     "rows": 2
+    },
+    {
+     "rows": 2
+    },
+    {
+     "rows": 2
+    },
+    {
+     "rows": 2
+    }
+   ]
+  },
+  "checkpointed_immutable": {
+   "rows": 4,
+   "wal_left": false,
+   "identical_runs": 5,
+   "runs": [
+    {
+     "rows": 4,
+     "wal_left": false
+    },
+    {
+     "rows": 4,
+     "wal_left": false
+    },
+    {
+     "rows": 4,
+     "wal_left": false
+    },
+    {
+     "rows": 4,
+     "wal_left": false
+    },
+    {
+     "rows": 4,
+     "wal_left": false
+    }
+   ]
+  },
+  "normal_write": {
+   "ok": true,
+   "value": 1,
+   "identical_runs": 5,
+   "runs": [
+    {
+     "ok": true,
+     "value": 1
+    },
+    {
+     "ok": true,
+     "value": 1
+    },
+    {
+     "ok": true,
+     "value": 1
+    },
+    {
+     "ok": true,
+     "value": 1
+    },
+    {
+     "ok": true,
+     "value": 1
+    }
+   ]
+  },
+  "immutable_write": {
+   "ok": false,
+   "error_type": "OperationalError",
+   "error_message": "attempt to write a readonly database",
+   "sqlite_errorcode": 8,
+   "sqlite_errorname": "SQLITE_READONLY",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    }
+   ]
+  },
+  "mode_ro_write": {
+   "ok": false,
+   "error_type": "OperationalError",
+   "error_message": "attempt to write a readonly database",
+   "sqlite_errorcode": 8,
+   "sqlite_errorname": "SQLITE_READONLY",
+   "identical_runs": 5,
+   "runs": [
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    },
+    {
+     "ok": false,
+     "error_type": "OperationalError",
+     "error_message": "attempt to write a readonly database",
+     "sqlite_errorcode": 8,
+     "sqlite_errorname": "SQLITE_READONLY"
+    }
+   ]
+  }
+ }
+}

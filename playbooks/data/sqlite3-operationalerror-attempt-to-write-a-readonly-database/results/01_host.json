@@ -1,0 +1,27 @@
+{
+ "python": "3.12.16",
+ "implementation": "CPython",
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "libc": "2.41",
+ "cpus": 4,
+ "platform": "linux",
+ "executable": "/usr/local/bin/python3",
+ "prefix": "/usr/local",
+ "sqlite_library": "3.46.1",
+ "sqlite3_module": "stdlib",
+ "euid": 1000,
+ "umask": "0o22",
+ "versions": {
+  "sqlite3_source": "CPython 3.12.16 Modules/_sqlite"
+ },
+ "default_encoding": "utf-8",
+ "filesystem_encoding": "utf-8",
+ "preferred_encoding": "UTF-8",
+ "locale": [
+  "C",
+  "UTF-8"
+ ],
+ "utf8_mode": 0,
+ "page_size": 4096
+}

@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError and 431 header-limit playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError, 431 header-limit and SQLite readonly database playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
@@ -22,5 +22,6 @@ playbooks/*/*/results/*.json
 !playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/results/*.json
 !playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/results/*.json
 !playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/results/*.json
+!playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/results/*.json
 nginx-src/
 docs/

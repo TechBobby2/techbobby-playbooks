@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "conditions": 26
+ },
+ "summary": {
+  "connect": 3,
+  "read": 4,
+  "write": 14,
+  "none": 5
+ },
+ "cells": {
+  "writable": {
+   "first_failure": "none",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": true,
+   "write_code": null
+  },
+  "file_0444": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "file_0400": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "file_0000": {
+   "first_failure": "connect",
+   "read_ok": null,
+   "read_rows": null,
+   "write_ok": null,
+   "write_code": null
+  },
+  "file_0444_wal": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "dir_0555_delete": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY_DIRECTORY"
+  },
+  "dir_0555_wal": {
+   "first_failure": "read",
+   "read_ok": false,
+   "read_rows": null,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY_DIRECTORY"
+  },
+  "dir_0555_wal_shm": {
+   "first_failure": "none",
+   "read_ok": true,
+   "read_rows": 4,
+   "write_ok": true,
+   "write_code": null
+  },
+  "dir_0555_wal_shm_0444": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 4,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "file_0444_dir_0555": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "uri_mode_ro": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "pragma_query_only": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "symlink_0444": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "dbmoved_unlink": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY_DBMOVED"
+  },
+  "hot_journal_0444": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 5,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "hot_journal_synced_0444": {
+   "first_failure": "read",
+   "read_ok": false,
+   "read_rows": null,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY_ROLLBACK"
+  },
+  "chmod_after_connect": {
+   "first_failure": "none",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": true,
+   "write_code": null
+  },
+  "fix_same_connection": {
+   "first_failure": "write",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "fix_new_connection": {
+   "first_failure": "none",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": true,
+   "write_code": null
+  },
+  "zero_byte_0444": {
+   "first_failure": "write",
+   "read_ok": null,
+   "read_rows": null,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY"
+  },
+  "uri_mode_ro_missing": {
+   "first_failure": "connect",
+   "read_ok": null,
+   "read_rows": null,
+   "write_ok": null,
+   "write_code": null
+  },
+  "path_is_dir": {
+   "first_failure": "connect",
+   "read_ok": null,
+   "read_rows": null,
+   "write_ok": null,
+   "write_code": null
+  },
+  "wal_copy_no_shm": {
+   "first_failure": "read",
+   "read_ok": false,
+   "read_rows": null,
+   "write_ok": false,
+   "write_code": "SQLITE_CANTOPEN"
+  },
+  "dev_null": {
+   "first_failure": "write",
+   "read_ok": null,
+   "read_rows": null,
+   "write_ok": false,
+   "write_code": "SQLITE_READONLY_DIRECTORY"
+  },
+  "not_a_database": {
+   "first_failure": "read",
+   "read_ok": false,
+   "read_rows": null,
+   "write_ok": false,
+   "write_code": "SQLITE_NOTADB"
+  },
+  "wal_rename_away": {
+   "first_failure": "none",
+   "read_ok": true,
+   "read_rows": 3,
+   "write_ok": true,
+   "write_code": null
+  }
+ },
+ "read_survives": [
+  "file_0444",
+  "file_0400",
+  "file_0444_wal",
+  "dir_0555_delete",
+  "dir_0555_wal_shm_0444",
+  "file_0444_dir_0555",
+  "uri_mode_ro",
+  "pragma_query_only",
+  "symlink_0444",
+  "dbmoved_unlink",
+  "hot_journal_0444",
+  "fix_same_connection"
+ ],
+ "read_survives_count": 12
+}

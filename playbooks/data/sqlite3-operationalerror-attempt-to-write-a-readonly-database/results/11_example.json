@@ -1,0 +1,10 @@
+{
+ "command": "python3 sqlguard.py /tmp/tb-app/app.db",
+ "writable": "path: /tmp/tb-app/app.db\nheader: delete  file mode: 644  dir: /tmp/tb-app (755)\ncheck database: ok - file mode 644, uid 1000\ncheck directory: ok - /tmp/tb-app (mode 755, uid 1000) is writable\nwritable: yes",
+ "writable_exit": 0,
+ "readonly": "path: /tmp/tb-app/app.db\nheader: delete  file mode: 444  dir: /tmp/tb-app (755)\ncheck database: FAIL - file mode 444, uid 1000\ncheck directory: ok - /tmp/tb-app (mode 755, uid 1000) is writable\nwritable: no (database)",
+ "readonly_exit": 1,
+ "explain": "SQLITE_READONLY_DIRECTORY (1544) on /tmp/tb-app/app.db: attempt to write a readonly database - the directory /tmp/tb-app (mode 555) is not writable by uid 1000, so the journal or -shm file cannot be created. Fix: if the directory has another owner, chown it to the service user or adjust group permissions; otherwise chmod u+w the directory (or move the database to a writable one); then reconnect",
+ "explain_dir": "/tmp/tb-app",
+ "verify": "explain mentions the directory is not writable: True"
+}
