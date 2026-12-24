@@ -75,6 +75,14 @@ represented there are:
   installed source lines from CPython 3.12.16 stdlib `json/decoder.py` and `json/__init__.py`
   (PSF-2.0), httpx 0.28.1 (BSD-3-Clause), requests 2.34.2 (Apache-2.0), FastAPI 0.162.7
   (MIT), Starlette 1.10.0 (BSD-3-Clause) and Flask 3.1.3 (BSD-3-Clause).
+- SQLite readonly database sources
+  (`playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/sources/`):
+  the SQLite documentation pages for result codes, WAL, URI filenames, PRAGMA and how to
+  corrupt a database (SQLite is in the public domain); CPython 3.12.16 sqlite3 documentation
+  (PSF-2.0); and verbatim copies of SQLite 3.46.1 source lines (`sqlite_main.c`,
+  `sqlite_os_unix.c`, `sqlite_util.c`, `sqlite_vdbe.c`, `sqlite_wal.c`, `sqlite_pager.c`,
+  `sqlite.h.in`, public domain) and CPython 3.12.16 `Modules/_sqlite/util.c` and
+  `connection.c` (PSF-2.0).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.

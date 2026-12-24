@@ -1,14 +1,15 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 18/18 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 19/19 playbooks)
 
-Eighteen reproductions of operational errors. Each playbook has a probe that records its
+Nineteen reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
-  CLOSE_WAIT, ModuleNotFoundError, 431 header-limit and JSONDecodeError playbooks; loopback
+  CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError and SQLite readonly
+  database playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -25,7 +26,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all eighteen playbooks.
+runs all nineteen playbooks.
 
 ## What a measurement looks like
 
@@ -70,6 +71,7 @@ the READMEs keep the recorded precision.
 | `ModuleNotFoundError: No module named 'app'` from a script path while `python -m app.main` works from the root | [ModuleNotFoundError script root](playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/) | A script launch prepends the script's folder at sys.path[0], not the project root; run `python -m app.main` from the root, put the root on `PYTHONPATH`, or insert it at the top of the script. `-P` and `PYTHONSAFEPATH` drop entry 0; `-I` ignores `PYTHONPATH` too. |
 | `431 Request Header Fields Too Large`, `414 URI Too Long`, or `400` from uvicorn or aiohttp on a large header | [431 header limits](playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/) | gunicorn stops a field line at 8,188 bytes and 100 fields (414/431), aiohttp answers 400 at 8,203 line / 8,198 field / 128 headers, http.server allows 65,534 and 99 fields, and uvicorn httptools stops the line at 65,548 while a plain pip install picks h11 (16,384-byte buffer). gunicorn's `--limit-request-field_size 0` does nothing. |
 | `JSONDecodeError: Expecting value: line 1 column 1 (char 0)`, `Unexpected UTF-8 BOM (decode using utf-8-sig)`, or a 422 `json_invalid` / 500 on a bad JSON body | [JSONDecodeError Expecting value](playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/) | The message names where parsing stopped, not why: empty bodies, HTML pages, plain text and gzip bytes all say char 0. `json.loads(bytes)` strips a UTF-8 BOM that `json.loads(str)` refuses, and httpx parses `content` while requests parses `text`, so they disagree on the BOM, latin-1 and UTF-16 responses. FastAPI answers 422 `json_invalid` for a model and 500 for a raw `request.json()`; Flask answers 400 HTML. `pos` counts characters, not bytes: add the codec and the BOM for the raw offset. |
+| `SQLITE_READONLY` (8), `SQLITE_READONLY_DIRECTORY` (1544), `SQLITE_READONLY_DBMOVED` (1032), `SQLITE_READONLY_ROLLBACK` (776), or `sqlite3.OperationalError: attempt to write a readonly database` | [SQLite readonly database](playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/) | One sentence hides four read-only codes and a directory code. Read `exc.sqlite_errorcode`: 8 is a file mode, `mode=ro` or `query_only`; 1544 a 0555 folder (WAL fails the `SELECT`); 1032 an unlinked file; 776 a synced hot journal. Fix, then open a new connection; `busy_timeout` never waits on it. `sqlguard.py` names the owner, the mount flag and the fix in one line. |
 
 ## Recorded with
 
@@ -82,7 +84,8 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database |
+| SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError |
 | urllib3 | 2.8.0 | HTTP truncation, Content-Encoding |
@@ -140,7 +143,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [ModuleNotFoundError script root](playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/) | 29 | 4 | 33 |
 | [431 header limits](playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/) | 36 | 3 | 39 |
 | [JSONDecodeError Expecting value](playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/) | 37 | 5 | 42 |
-| **Total** | **884** | **109** | **993** |
+| [SQLite readonly database](playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/) | 52 | 12 | 64 |
+| **Total** | **936** | **121** | **1057** |
 
 What the live tests start:
 
@@ -172,18 +176,23 @@ What the live tests start:
   and re-search one boundary each.
 - JSONDecodeError: 5 tests start a loopback HTTP server and call httpx 0.28.1 and requests
   2.34.2 against five recorded responses (HTML 502, BOM, latin-1, UTF-16, empty 200).
+- SQLite readonly database: 12 tests chmod real files and spawn child processes to re-run the
+  recorded boundaries: 0444 file 8, 0555 directory 1544, WAL directory without `-shm` 1544,
+  unlinked file 1032, a fix needs a new connection, `immutable=1`, a synced hot journal 776
+  (writer killed after the magic), busy snapshot 517, read-only WAL sidecars and the write probe.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 18 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 19 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
-ModuleNotFoundError script root, 431 header limits and JSONDecodeError Expecting value) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 18 run
+ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value and SQLite
+readonly database) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 19 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 18 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 19 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -218,11 +227,13 @@ httpx 0.28.1 and pytest 8.3.4; its 39 checks are 36 replay tests and 3 live cell
 loopback gunicorn, aiohttp and http.server. The JSONDecodeError playbook pins httpx 0.28.1, requests 2.34.2, fastapi 0.162.7, starlette
 1.10.0, pydantic 2.14.3, flask 3.1.3, uvicorn 0.54.0, gunicorn 27.0.1 and pytest 8.3.4; its 42
 checks are 37 replay tests and 5 live cells that call httpx and requests against a loopback HTTP
-server.
+server. The SQLite readonly database playbook needs only pytest: its 64 checks are 52 replay
+tests and 12 live cells that chmod real files in a temporary directory and spawn child processes
+to rebuild a synced hot journal (the writer is killed after the magic reaches disk).
 
 ## Layout
 
-    run_all.sh          run all 18 playbooks
+    run_all.sh          run all 19 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
