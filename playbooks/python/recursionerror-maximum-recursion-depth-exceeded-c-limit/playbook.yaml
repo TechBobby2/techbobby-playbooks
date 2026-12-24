@@ -1,0 +1,13 @@
+slug: recursionerror-maximum-recursion-depth-exceeded-c-limit
+category: python
+article_url: https://techbobby.com/recursionerror-maximum-recursion-depth-exceeded-c-limit/
+date: 2026-12-24
+python: "3.12"
+tests_count: 80
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  euid: 1000

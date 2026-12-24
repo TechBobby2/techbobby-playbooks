@@ -1,0 +1,183 @@
+{
+ "meta": {
+  "cells": 11,
+  "edge_cells": 6,
+  "runs_each": 5,
+  "runs_total": 85
+ },
+ "cells": {
+  "default": {
+   "requested_limit": 0,
+   "limit": 1000,
+   "deepest": 998,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_10": {
+   "requested_limit": 10,
+   "limit": 10,
+   "deepest": 8,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_50": {
+   "requested_limit": 50,
+   "limit": 50,
+   "deepest": 48,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_200": {
+   "requested_limit": 200,
+   "limit": 200,
+   "deepest": 198,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_2000": {
+   "requested_limit": 2000,
+   "limit": 2000,
+   "deepest": 1998,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_5000": {
+   "requested_limit": 5000,
+   "limit": 5000,
+   "deepest": 4998,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_10000": {
+   "requested_limit": 10000,
+   "limit": 10000,
+   "deepest": 9998,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_100000": {
+   "requested_limit": 100000,
+   "limit": 100000,
+   "deepest": 99998,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "limit_1000000": {
+   "requested_limit": 1000000,
+   "limit": 1000000,
+   "deepest": 999998,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "thread_default": {
+   "limit": 1000,
+   "thread_limit": 1000,
+   "deepest": 995,
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "thread_at_main_900": {
+   "limit": 1000,
+   "thread_limit": 1000,
+   "deepest": 995,
+   "message": "maximum recursion depth exceeded",
+   "main_depth_at_thread": 900,
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "edges": {
+  "set_limit_0": {
+   "ok": false,
+   "type": "ValueError",
+   "message": "recursion limit must be greater or equal than 1",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "set_limit_neg1": {
+   "ok": false,
+   "type": "ValueError",
+   "message": "recursion limit must be greater or equal than 1",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "set_limit_1": {
+   "ok": false,
+   "type": "RecursionError",
+   "message": "cannot set the recursion limit to 1 at the recursion depth 1: the limit is too low",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "set_limit_huge": {
+   "ok": true,
+   "limit": 1000000000,
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "set_limit_at_3000": {
+   "ok": true,
+   "limit": 3000,
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "set_limit_below_depth": {
+   "ok": false,
+   "type": "RecursionError",
+   "message": "cannot set the recursion limit to 30 at the recursion depth 52: the limit is too low",
+   "returncode": 0,
+   "depth_at_call": 52,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "observed_limits": [
+  10,
+  50,
+  200,
+  1000,
+  2000,
+  5000,
+  10000,
+  100000,
+  1000000
+ ],
+ "deepest_by_limit": {
+  "default": 998,
+  "limit_10": 8,
+  "limit_50": 48,
+  "limit_200": 198,
+  "limit_2000": 1998,
+  "limit_5000": 4998,
+  "limit_10000": 9998,
+  "limit_100000": 99998,
+  "limit_1000000": 999998,
+  "thread_default": 995,
+  "thread_at_main_900": 995
+ }
+}

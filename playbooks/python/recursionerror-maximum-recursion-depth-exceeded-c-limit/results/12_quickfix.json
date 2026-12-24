@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import sys; print('python limit', sys.getrecursionlimit())\"",
+   "stdout": "python limit 1000",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "python limit 1000",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 2,
+   "command": "ulimit -s",
+   "stdout": "8192",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "8192",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 3,
+   "command": "python3 -c \"import threading; print('thread stack', threading.stack_size())\"",
+   "stdout": "thread stack 0",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "thread stack 0",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 4,
+   "command": "python3 -c \"import resource; print(resource.getrlimit(resource.RLIMIT_STACK)[0])\"",
+   "stdout": "8388608",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "8388608",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 5,
+   "command": "python3 recurguard.py",
+   "stdout": "python limit 1000, depth now 3, headroom 997\nstack 8192 KiB -> plain-repr depth estimate 43660 (C limit 10000)\ncause: python-frames - the Python call depth reached sys.getrecursionlimit(): cut the depth or raise the limit; raising it does not bound C recursion or grow the stack",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "python limit 1000, depth now 3, headroom 997",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ ]
+}

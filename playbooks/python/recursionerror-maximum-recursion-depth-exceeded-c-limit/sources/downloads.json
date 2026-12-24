@@ -1,0 +1,154 @@
+{
+ "pages": [
+  {
+   "name": "pysys",
+   "url": "https://docs.python.org/3.12/library/sys.html",
+   "html_sha256": "5c99b38ef2f20e276a60b4f25d2027ad7983fb29a23266ef04486d55bfb073db",
+   "text_sha256": "1c0a64e17e9815573f211fd13f91607417730d06bc1d881a7ac4a3d4e4f8df65",
+   "lines": 6649
+  },
+  {
+   "name": "pyexceptions",
+   "url": "https://docs.python.org/3.12/library/exceptions.html",
+   "html_sha256": "f8e77ba95dcc8a935b608460c61b9be18985ad7731e7ed41949672f814411a9a",
+   "text_sha256": "37450bdc04b27989e2e70b14f4fc1a6fdb830aef98aff51506797bbaf0c7db3f",
+   "lines": 3366
+  },
+  {
+   "name": "pythreading",
+   "url": "https://docs.python.org/3.12/library/threading.html",
+   "html_sha256": "f009c903fabc985f24b1c64e37522d0f713a50a672bebe332aace690023411cd",
+   "text_sha256": "c97f33bcaac4fd3d4001b006e234097e8182b457deae6df4802e235ded3fb7e1",
+   "lines": 3479
+  },
+  {
+   "name": "pyfaulthandler",
+   "url": "https://docs.python.org/3.12/library/faulthandler.html",
+   "html_sha256": "668b9ecd3e4211d3a9da17114b17d11c198d71ea41a5fde584deb0622646ed8e",
+   "text_sha256": "42afa666b88e4296781c7289d1845387e3f0131e8fdcb3c2ec8c07156b47364f",
+   "lines": 583
+  },
+  {
+   "name": "pyresource",
+   "url": "https://docs.python.org/3.12/library/resource.html",
+   "html_sha256": "78a6df3d30f600002dc32596edcf103ffc652d98aaf2d9347902b1d7f8dbd5fb",
+   "text_sha256": "c830a6074a3f0c0ccee2aef5b0d33774f994e281434443b063deb6a6540398d7",
+   "lines": 1217
+  },
+  {
+   "name": "whatsnew312",
+   "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
+   "html_sha256": "0ebfd84ed9c61509e24ee4be81474f4f5f056fd75ab1baeb39d9d824c44b2486",
+   "text_sha256": "1eb604b090d178262cb74f1e4d235d6fc4eabfa9b91d27d2531a342fdd9f2517",
+   "lines": 9851
+  },
+  {
+   "name": "whatsnew311",
+   "url": "https://docs.python.org/3.12/whatsnew/3.11.html",
+   "html_sha256": "d10d31ae9bb93f003dce35b0872ab1016fa929ea6de486acdad2c1ba708bc305",
+   "text_sha256": "7a44b9cee0db8a2c7bef030f624febbd9ab52e3d67b8025d1b17747ddc2fdedd",
+   "lines": 8243
+  },
+  {
+   "name": "pyjson",
+   "url": "https://docs.python.org/3.12/library/json.html",
+   "html_sha256": "9b817268337ac314642afb473756a25007cee340f5187df3576880b7ff3836c8",
+   "text_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "lines": 3064
+  },
+  {
+   "name": "pytraceback",
+   "url": "https://docs.python.org/3.12/library/traceback.html",
+   "html_sha256": "e4813a92b6eaf05ae90c2564dda9ae458ba771d8a12f7bf18061c650eab569a5",
+   "text_sha256": "02a1b22573cc0a5b8215781151d35f96c7a1a7b2cdc48caa20db4b3e6dc76021",
+   "lines": 3003
+  },
+  {
+   "name": "whatsnew314",
+   "url": "https://docs.python.org/3.14/whatsnew/3.14.html",
+   "html_sha256": "328d5b1fb9ed4ac451e673bf41775cbc126f8eb3a749faac40274b3d96ed391a",
+   "text_sha256": "f51ee831882c33304bef5c123f2b4edaf066c4a9e351e5e3b12950eac60ba99f",
+   "lines": 12639
+  }
+ ],
+ "source_files": [
+  {
+   "name": "src/Include_cpython_pystate.h",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Include/cpython/pystate.h",
+   "sha256": "11494795dd1d6945fbf8036af5ccf247463e94d405a760924a1c78f78ebfc4ec",
+   "lines": 456
+  },
+  {
+   "name": "src/Include_internal_pycore_ceval.h",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Include/internal/pycore_ceval.h",
+   "sha256": "1af22b50c9ececfc4c3a5f37ecb70cc1c0eefad5a2656e6e22fc088cae54e226",
+   "lines": 164
+  },
+  {
+   "name": "src/Python_ceval.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/ceval.c",
+   "sha256": "29640a033f373391a5b000253f74a7a1bc3182265412c0b40a76c4615acd1fda",
+   "lines": 2823
+  },
+  {
+   "name": "src/Python_pystate.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/pystate.c",
+   "sha256": "93d43365cdf47a8025689a2db6bb337f8adaf689865cb0179d29b980c279bbe0",
+   "lines": 3073
+  },
+  {
+   "name": "src/Python_sysmodule.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/sysmodule.c",
+   "sha256": "6ac1dffffac870e8a7fbe7578ad6a93ff5f6afb4f501ac3ffd1b5e00f17630ff",
+   "lines": 4041
+  },
+  {
+   "name": "src/Objects_object.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Objects/object.c",
+   "sha256": "59a16a78aa9a3da68a68b7efd99528c7b014e0ac0d4db8b55e0502e67bb604f9",
+   "lines": 2719
+  },
+  {
+   "name": "src/Modules__json.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/_json.c",
+   "sha256": "6a0eaa8a82a30d5e35b47bda64c0a9741924c0b925fa6a9445addb3a61a5b5b9",
+   "lines": 1820
+  },
+  {
+   "name": "src/Modules__pickle.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/_pickle.c",
+   "sha256": "c3ec3ad77fbb84d902bc7366f9b7cd76f17f9c106cb984ef3e99894cf0f9698b",
+   "lines": 8012
+  },
+  {
+   "name": "src/Modules_faulthandler.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/faulthandler.c",
+   "sha256": "1bab01c2c2e5a91420b2e46eb7adb2e9e936f86eb7cd46cdac2db1c2148a9def",
+   "lines": 1420
+  },
+  {
+   "name": "src/Python_traceback.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/traceback.c",
+   "sha256": "b217016f4fe72b9625fbf5a2126cbb5f3add8f409931e939116fa926be95eb2e",
+   "lines": 1461
+  },
+  {
+   "name": "src/Python_ceval_314.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Python/ceval.c",
+   "sha256": "d78971f92339384e42cebb967e38dd18928efd3dbefa0c66a9200527cf23f3ea",
+   "lines": 3573
+  },
+  {
+   "name": "src/InternalDocs_stack_protection.md",
+   "url": "https://raw.githubusercontent.com/python/cpython/3.14/InternalDocs/stack_protection.md",
+   "sha256": "a3d1b60e8dddb24c883da8e31dcb919bb3ad4ad12b8e028a8973fb1b66bb03ef",
+   "lines": 68
+  },
+  {
+   "name": "src/Include_cpython_pystate_313.h",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.13.7/Include/cpython/pystate.h",
+   "sha256": "c5b670bb89e382727f7e3f824e599992615e2cf58579566796291294be478aa8",
+   "lines": 277
+  }
+ ]
+}

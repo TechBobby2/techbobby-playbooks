@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "uncaught_cells": 4,
+  "caught_cells": 2,
+  "runs_each": 5
+ },
+ "uncaught": {
+  "uncaught_100": {
+   "returncode": 1,
+   "stderr_lines": 7,
+   "repeated_line": "[Previous line repeated 96 more times]",
+   "last_line": "RecursionError: maximum recursion depth exceeded",
+   "first_line": "Traceback (most recent call last):",
+   "has_previous_frames": true,
+   "limit": 100,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "uncaught_1000": {
+   "returncode": 1,
+   "stderr_lines": 7,
+   "repeated_line": "[Previous line repeated 996 more times]",
+   "last_line": "RecursionError: maximum recursion depth exceeded",
+   "first_line": "Traceback (most recent call last):",
+   "has_previous_frames": true,
+   "limit": 1000,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "uncaught_5000": {
+   "returncode": 1,
+   "stderr_lines": 6,
+   "repeated_line": "[Previous line repeated 997 more times]",
+   "last_line": "RecursionError: maximum recursion depth exceeded",
+   "first_line": "Traceback (most recent call last):",
+   "has_previous_frames": true,
+   "limit": 5000,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "uncaught_100000": {
+   "returncode": 1,
+   "stderr_lines": 6,
+   "repeated_line": "[Previous line repeated 997 more times]",
+   "last_line": "RecursionError: maximum recursion depth exceeded",
+   "first_line": "Traceback (most recent call last):",
+   "has_previous_frames": true,
+   "limit": 100000,
+   "runs": 5,
+   "identical_runs": 5
+  }
+ },
+ "caught": {
+  "caught_1000": {
+   "frames": 1000,
+   "formatted_lines": 7,
+   "repeated_line": "[Previous line repeated 996 more times]",
+   "last_line": "RecursionError: maximum recursion depth exceeded",
+   "returncode": 0,
+   "limit": 1000,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "caught_5000": {
+   "frames": 5000,
+   "formatted_lines": 7,
+   "repeated_line": "[Previous line repeated 4996 more times]",
+   "last_line": "RecursionError: maximum recursion depth exceeded",
+   "returncode": 0,
+   "limit": 5000,
+   "runs": 5,
+   "identical_runs": 5
+  }
+ }
+}

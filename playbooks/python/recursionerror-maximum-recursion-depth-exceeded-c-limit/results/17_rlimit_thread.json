@@ -1,0 +1,52 @@
+{
+ "meta": {
+  "stack_kb": 512,
+  "runs_each": 5,
+  "thread_stack_setting": 0
+ },
+ "boundary": {
+  "max_ok_depth": 2701,
+  "first_crash_depth": 2702,
+  "ok_outcome": "ok",
+  "crash_outcome": "signal",
+  "crash_signal": 11,
+  "crash_shell_code": 139,
+  "ok_identical_runs": 5,
+  "crash_identical_runs": 5,
+  "runs_each": 5
+ },
+ "singles": {
+  "ulimit_512_default_thread_9997": {
+   "depth": 9997,
+   "stack_kb": 512,
+   "record": {
+    "returncode": -11,
+    "signal": 11,
+    "shell_code": 139,
+    "outcome": "signal",
+    "length": null,
+    "thread_stack_setting": null,
+    "stderr_last": "",
+    "stderr_first": "",
+    "identical_runs": 5,
+    "runs": 5
+   }
+  },
+  "no_ulimit_default_thread_9997": {
+   "depth": 9997,
+   "stack_kb": null,
+   "record": {
+    "returncode": 0,
+    "signal": 0,
+    "shell_code": 0,
+    "outcome": "recursion-error",
+    "length": null,
+    "thread_stack_setting": 0,
+    "stderr_last": "RecursionError: maximum recursion depth exceeded while getting the repr of an object",
+    "stderr_first": "Exception in thread Thread-1 (worker):",
+    "identical_runs": 5,
+    "runs": 5
+   }
+  }
+ }
+}

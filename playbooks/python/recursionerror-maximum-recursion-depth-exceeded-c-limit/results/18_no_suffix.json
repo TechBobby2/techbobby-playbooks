@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "cells": 6,
+  "runs_each": 5,
+  "runs_total": 30
+ },
+ "derived": {
+  "lt_c_depth_at_both_limits": true,
+  "getattr_c_depth_at_both_limits": true,
+  "lt_failure_depth": 3333,
+  "getattr_failure_depth": 4999
+ },
+ "cells": {
+  "lt_default_1000": {
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "failure_depth": 1000,
+   "limit": 1000,
+   "cause": "python-frames",
+   "returncode": 0,
+   "signal": 0,
+   "label": "self-comparing __lt__, default limit 1,000",
+   "kind": "lt",
+   "limit_set": 1000,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "lt_limit_20000": {
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "failure_depth": 3333,
+   "limit": 20000,
+   "cause": "c-call-no-suffix",
+   "returncode": 0,
+   "signal": 0,
+   "label": "self-comparing __lt__, limit 20,000",
+   "kind": "lt",
+   "limit_set": 20000,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "lt_limit_1000000": {
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "failure_depth": 3333,
+   "limit": 1000000,
+   "cause": "c-call-no-suffix",
+   "returncode": 0,
+   "signal": 0,
+   "label": "self-comparing __lt__, limit 1,000,000",
+   "kind": "lt",
+   "limit_set": 1000000,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "getattr_default_1000": {
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "failure_depth": 1000,
+   "limit": 1000,
+   "cause": "python-frames",
+   "returncode": 0,
+   "signal": 0,
+   "label": "__getattr__ loop, default limit 1,000",
+   "kind": "getattr",
+   "limit_set": 1000,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "getattr_limit_20000": {
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "failure_depth": 4999,
+   "limit": 20000,
+   "cause": "c-call-no-suffix",
+   "returncode": 0,
+   "signal": 0,
+   "label": "__getattr__ loop, limit 20,000",
+   "kind": "getattr",
+   "limit_set": 20000,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "getattr_limit_1000000": {
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "failure_depth": 4999,
+   "limit": 1000000,
+   "cause": "c-call-no-suffix",
+   "returncode": 0,
+   "signal": 0,
+   "label": "__getattr__ loop, limit 1,000,000",
+   "kind": "getattr",
+   "limit_set": 1000000,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "plain": "python limit 1000, depth now 3, headroom 997\nstack 8192 KiB -> plain-repr depth estimate 43660 (C limit 10000)\ncause: python-frames - the Python call depth reached sys.getrecursionlimit(): cut the depth or raise the limit; raising it does not bound C recursion or grow the stack",
+ "plain_exit": 0,
+ "json_line": "{\"cause\": \"python-frames\", \"message\": \"maximum recursion depth exceeded\", \"python_limit\": 1000, \"failure_depth\": null, \"python_depth\": 3, \"stack_bytes\": 8388608, \"repr_list_depth_estimate\": 43660, \"c_limit\": 10000, \"reaches_c_limit_estimate\": true, \"advice\": \"the Python call depth reached sys.getrecursionlimit(): cut the depth or raise the limit; raising it does not bound C recursion or grow the stack\", \"headroom\": 997}",
+ "json_exit": 0,
+ "json_report": {
+  "cause": "python-frames",
+  "message": "maximum recursion depth exceeded",
+  "python_limit": 1000,
+  "failure_depth": null,
+  "python_depth": 3,
+  "stack_bytes": 8388608,
+  "repr_list_depth_estimate": 43660,
+  "c_limit": 10000,
+  "reaches_c_limit_estimate": true,
+  "advice": "the Python call depth reached sys.getrecursionlimit(): cut the depth or raise the limit; raising it does not bound C recursion or grow the stack",
+  "headroom": 997
+ },
+ "explain_python": "RecursionError [python-frames] python 1000/1000 stack 8192 KiB plain-repr 43660: the Python call depth reached sys.getrecursionlimit(): cut the depth or raise the limit; raising it does not bound C recursion or grow the stack",
+ "explain_repr": "RecursionError [repr-call] python 1/1000 stack 8192 KiB plain-repr 43660: a repr() chain reached the fixed C limit: make __repr__ iterative or cap the depth before formatting",
+ "explain_json": "RecursionError [json-decode-array] python 4/1000 stack 8192 KiB plain-repr 43660: json.loads() nesting reached the C limit: cap the nesting before parsing or decode iteratively",
+ "explain_no_suffix": "RecursionError [c-call-no-suffix] python 3333/1000000 stack 8192 KiB plain-repr 43660: a C caller that passes no suffix reached the fixed C limit (failure depth well below the Python limit): cap the input depth or make the traversal iterative; the Python limit cannot move it",
+ "explain_too_low": "RecursionError [limit-too-low] python 1/1000 stack 8192 KiB plain-repr 43660: the new limit is at or below the current depth: call setrecursionlimit from shallow code, not inside the recursion",
+ "explain_details": {
+  "python": {
+   "cause": "python-frames",
+   "failure_depth": 1000
+  },
+  "repr": {
+   "cause": "repr-call",
+   "failure_depth": 1
+  },
+  "json": {
+   "cause": "json-decode-array",
+   "failure_depth": 4
+  },
+  "no_suffix": {
+   "cause": "c-call-no-suffix",
+   "failure_depth": 3333
+  },
+  "too_low": {
+   "cause": "limit-too-low",
+   "failure_depth": 1
+  }
+ },
+ "classify_not_recursion": "not-recursion",
+ "limit_effect_512k": {
+  "requested_python_limit": 100000,
+  "bounds_python_frames": true,
+  "bounds_c_recursion": false,
+  "repr_list_depth_estimate": 2700,
+  "c_limit": 10000,
+  "fix_c_recursion_by": "input depth cap, iterative traversal, or a larger thread stack"
+ },
+ "limit_effect_2m": {
+  "requested_python_limit": 100000,
+  "bounds_python_frames": true,
+  "bounds_c_recursion": false,
+  "repr_list_depth_estimate": 10892,
+  "c_limit": 10000,
+  "fix_c_recursion_by": "input depth cap, iterative traversal, or a larger thread stack"
+ },
+ "low_headroom_exit": 1,
+ "low_headroom_stdout": "python limit 50, depth now 3, headroom 47\nstack 8192 KiB -> plain-repr depth estimate 43660 (C limit 10000)\ncause: python-frames - the Python call depth reached sys.getrecursionlimit(): cut the depth or raise the limit; raising it does not bound C recursion or grow the stack",
+ "low_headroom_json": {
+  "cause": "python-frames",
+  "message": "maximum recursion depth exceeded",
+  "python_limit": 50,
+  "failure_depth": null,
+  "python_depth": 3,
+  "stack_bytes": 8388608,
+  "repr_list_depth_estimate": 43660,
+  "c_limit": 10000,
+  "reaches_c_limit_estimate": true,
+  "advice": "the Python call depth reached sys.getrecursionlimit(): cut the depth or raise the limit; raising it does not bound C recursion or grow the stack",
+  "headroom": 47
+ }
+}

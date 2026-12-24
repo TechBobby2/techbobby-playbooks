@@ -1,0 +1,256 @@
+{
+ "meta": {
+  "cells": 7,
+  "runs_each": 5,
+  "stacks": [
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024
+  ],
+  "thread_cells": 6,
+  "main_cells": 1
+ },
+ "cells": {
+  "32768": {
+   "stack_bytes": 32768,
+   "stack_kib": 32,
+   "max_ok_depth": 141,
+   "first_crash_depth": 142,
+   "ok_outcome": "ok",
+   "crash_outcome": "signal",
+   "crash_signal": 11,
+   "crash_shell_code": 139,
+   "ok_identical_runs": 5,
+   "crash_identical_runs": 5,
+   "runs_each": 5
+  },
+  "65536": {
+   "stack_bytes": 65536,
+   "stack_kib": 64,
+   "max_ok_depth": 311,
+   "first_crash_depth": 312,
+   "ok_outcome": "ok",
+   "crash_outcome": "signal",
+   "crash_signal": 11,
+   "crash_shell_code": 139,
+   "ok_identical_runs": 5,
+   "crash_identical_runs": 5,
+   "runs_each": 5
+  },
+  "131072": {
+   "stack_bytes": 131072,
+   "stack_kib": 128,
+   "max_ok_depth": 653,
+   "first_crash_depth": 654,
+   "ok_outcome": "ok",
+   "crash_outcome": "signal",
+   "crash_signal": 11,
+   "crash_shell_code": 139,
+   "ok_identical_runs": 5,
+   "crash_identical_runs": 5,
+   "runs_each": 5
+  },
+  "262144": {
+   "stack_bytes": 262144,
+   "stack_kib": 256,
+   "max_ok_depth": 1335,
+   "first_crash_depth": 1336,
+   "ok_outcome": "ok",
+   "crash_outcome": "signal",
+   "crash_signal": 11,
+   "crash_shell_code": 139,
+   "ok_identical_runs": 5,
+   "crash_identical_runs": 5,
+   "runs_each": 5
+  },
+  "524288": {
+   "stack_bytes": 524288,
+   "stack_kib": 512,
+   "max_ok_depth": 2701,
+   "first_crash_depth": 2702,
+   "ok_outcome": "ok",
+   "crash_outcome": "signal",
+   "crash_signal": 11,
+   "crash_shell_code": 139,
+   "ok_identical_runs": 5,
+   "crash_identical_runs": 5,
+   "runs_each": 5
+  },
+  "1048576": {
+   "stack_bytes": 1048576,
+   "stack_kib": 1024,
+   "max_ok_depth": 5431,
+   "first_crash_depth": 5432,
+   "ok_outcome": "ok",
+   "crash_outcome": "signal",
+   "crash_signal": 11,
+   "crash_shell_code": 139,
+   "ok_identical_runs": 5,
+   "crash_identical_runs": 5,
+   "runs_each": 5
+  },
+  "main_ulimit_512": {
+   "stack_bytes": 524288,
+   "stack_kib": 512,
+   "max_ok_depth": 2702,
+   "first_crash_depth": 2703,
+   "ok_outcome": "signal",
+   "crash_outcome": "signal",
+   "crash_signal": 11,
+   "crash_shell_code": 139,
+   "ok_identical_runs": 4,
+   "crash_identical_runs": 4,
+   "runs_each": 5
+  }
+ },
+ "singles": {
+  "thread_1048576_at_9997": {
+   "record": {
+    "returncode": -11,
+    "signal": 11,
+    "shell_code": 139,
+    "stdout": "",
+    "stderr_first": "",
+    "outcome": "signal",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 9997,
+   "stack_bytes": 1048576
+  },
+  "thread_2097152_at_9996": {
+   "record": {
+    "returncode": 0,
+    "signal": 0,
+    "shell_code": 0,
+    "stdout": "19994\nparent",
+    "stderr_first": "",
+    "outcome": "ok",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 9996,
+   "stack_bytes": 2097152
+  },
+  "thread_2097152_at_9997": {
+   "record": {
+    "returncode": 0,
+    "signal": 0,
+    "shell_code": 0,
+    "stdout": "parent",
+    "stderr_first": "Exception in thread Thread-1 (worker):",
+    "outcome": "recursion-error",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 9997,
+   "stack_bytes": 2097152
+  },
+  "main_default_9996": {
+   "record": {
+    "returncode": 0,
+    "signal": 0,
+    "shell_code": 0,
+    "stdout": "19994",
+    "stderr_first": "",
+    "outcome": "ok",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 9996
+  },
+  "main_default_9997": {
+   "record": {
+    "returncode": 0,
+    "signal": 0,
+    "shell_code": 0,
+    "stdout": "{\"type\": \"RecursionError\", \"message\": \"maximum recursion depth exceeded while getting the repr of an object\"}",
+    "stderr_first": "",
+    "outcome": "recursion-error",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 9997
+  },
+  "main_ulimit_512_at_5000": {
+   "record": {
+    "returncode": -11,
+    "signal": 11,
+    "shell_code": 139,
+    "stdout": "",
+    "stderr_first": "",
+    "outcome": "signal",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 5000,
+   "stack_kb": 512
+  },
+  "main_ulimit_512_faulthandler": {
+   "record": {
+    "returncode": -11,
+    "signal": 11,
+    "shell_code": 139,
+    "stdout": "",
+    "stderr_first": "Fatal Python error: Segmentation fault",
+    "outcome": "signal",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 5000,
+   "stack_kb": 512
+  },
+  "thread_65536_faulthandler": {
+   "record": {
+    "returncode": -11,
+    "signal": 11,
+    "shell_code": 139,
+    "stdout": "",
+    "stderr_first": "",
+    "outcome": "signal",
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "depth": 1000,
+   "stack_bytes": 65536
+  }
+ },
+ "pure_python": {
+  "thread_32768_limit_1000": {
+   "stack_bytes": 32768,
+   "limit_set": 1000,
+   "deepest": 995,
+   "message": "maximum recursion depth exceeded",
+   "signal": 0,
+   "returncode": 0,
+   "identical_runs": 5
+  },
+  "thread_32768_limit_50000": {
+   "stack_bytes": 32768,
+   "limit_set": 50000,
+   "deepest": 49995,
+   "message": "maximum recursion depth exceeded",
+   "signal": 0,
+   "returncode": 0,
+   "identical_runs": 5
+  },
+  "thread_65536_limit_100000": {
+   "stack_bytes": 65536,
+   "limit_set": 100000,
+   "deepest": 99995,
+   "message": "maximum recursion depth exceeded",
+   "signal": 0,
+   "returncode": 0,
+   "identical_runs": 5
+  }
+ },
+ "derived": {
+  "bytes_per_level": 192.0,
+  "reserve_levels": 30,
+  "safe_stack_for_9997_bytes": 1925184,
+  "safe_stack_for_9997_kib": 1880
+ }
+}

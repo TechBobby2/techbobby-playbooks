@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "cells": 4,
+  "runs_each": 5,
+  "ss_disable_flag": 2,
+  "main_alt_stack_bytes": 16880,
+  "installed_alt_stack_bytes": 65536,
+  "size_lines": [
+   1345,
+   1358
+  ]
+ },
+ "cells": {
+  "main_without_handler": {
+   "returncode": 0,
+   "signal": 0,
+   "shell_code": 0,
+   "query": {
+    "ss_sp_zero": true,
+    "ss_flags": 2,
+    "ss_size": 0
+   },
+   "install": null,
+   "stderr_first": "",
+   "stderr_len": 0,
+   "stderr_has_current_thread": false,
+   "stdout_last": "parent",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "main_with_handler": {
+   "returncode": 0,
+   "signal": 0,
+   "shell_code": 0,
+   "query": {
+    "ss_sp_zero": false,
+    "ss_flags": 0,
+    "ss_size": 16880
+   },
+   "install": null,
+   "stderr_first": "",
+   "stderr_len": 0,
+   "stderr_has_current_thread": false,
+   "stdout_last": "parent",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "worker_with_handler": {
+   "returncode": -11,
+   "signal": 11,
+   "shell_code": 139,
+   "query": {
+    "ss_sp_zero": true,
+    "ss_flags": 2,
+    "ss_size": 0
+   },
+   "install": null,
+   "stderr_first": "",
+   "stderr_len": 0,
+   "stderr_has_current_thread": false,
+   "stdout_last": "{\"ss_sp_zero\": true, \"ss_flags\": 2, \"ss_size\": 0}",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "worker_with_handler_and_altstack": {
+   "returncode": -11,
+   "signal": 11,
+   "shell_code": 139,
+   "query": {
+    "ss_sp_zero": false,
+    "ss_flags": 0,
+    "ss_size": 65536
+   },
+   "install": {
+    "install_rc": 0
+   },
+   "stderr_first": "Fatal Python error: Segmentation fault",
+   "stderr_len": 597,
+   "stderr_has_current_thread": true,
+   "stdout_last": "{\"ss_sp_zero\": false, \"ss_flags\": 0, \"ss_size\": 65536}",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ }
+}

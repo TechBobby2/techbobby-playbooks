@@ -1,0 +1,376 @@
+{
+ "meta": {
+  "calls": 5,
+  "stacks_kib": [
+   64,
+   128,
+   256,
+   512
+  ],
+  "cells": 20,
+  "runs_each": 5,
+  "runs_boundary": 200
+ },
+ "calls": {
+  "repr_list": {
+   "label": "repr() of a nested list",
+   "short": "repr()",
+   "levels": "one repr() level per nested list",
+   "stacks": {
+    "65536": {
+     "stack_bytes": 65536,
+     "stack_kib": 64,
+     "max_ok_depth": 311,
+     "first_crash_depth": 312,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "131072": {
+     "stack_bytes": 131072,
+     "stack_kib": 128,
+     "max_ok_depth": 653,
+     "first_crash_depth": 654,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "262144": {
+     "stack_bytes": 262144,
+     "stack_kib": 256,
+     "max_ok_depth": 1335,
+     "first_crash_depth": 1336,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "524288": {
+     "stack_bytes": 524288,
+     "stack_kib": 512,
+     "max_ok_depth": 2701,
+     "first_crash_depth": 2702,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    }
+   },
+   "bytes_per_level": 192,
+   "slope_ls": 191.967,
+   "reserve_levels": 30,
+   "reserve_ls": 30.22,
+   "fit_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fit_max_deviation": 0,
+   "bytes_per_level_pairs_min": 191.6,
+   "bytes_per_level_pairs_max": 192.2
+  },
+  "json_loads_array": {
+   "label": "json.loads() of nested arrays",
+   "short": "json.loads()",
+   "levels": "one JSON array per nesting level",
+   "stacks": {
+    "65536": {
+     "stack_bytes": 65536,
+     "stack_kib": 64,
+     "max_ok_depth": 417,
+     "first_crash_depth": 418,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "131072": {
+     "stack_bytes": 131072,
+     "stack_kib": 128,
+     "max_ok_depth": 873,
+     "first_crash_depth": 874,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "262144": {
+     "stack_bytes": 262144,
+     "stack_kib": 256,
+     "max_ok_depth": 1783,
+     "first_crash_depth": 1784,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "524288": {
+     "stack_bytes": 524288,
+     "stack_kib": 512,
+     "max_ok_depth": 3603,
+     "first_crash_depth": 3604,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    }
+   },
+   "bytes_per_level": 144,
+   "slope_ls": 144.005,
+   "reserve_levels": 38,
+   "reserve_ls": 37.61,
+   "fit_errors": [
+    0,
+    -1,
+    -1,
+    0
+   ],
+   "fit_max_deviation": 1,
+   "bytes_per_level_pairs_min": 143.7,
+   "bytes_per_level_pairs_max": 144.0
+  },
+  "json_dumps_list": {
+   "label": "json.dumps() of a nested list",
+   "short": "json.dumps()",
+   "levels": "one nested list per level",
+   "stacks": {
+    "65536": {
+     "stack_bytes": 65536,
+     "stack_kib": 64,
+     "max_ok_depth": 417,
+     "first_crash_depth": 418,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "131072": {
+     "stack_bytes": 131072,
+     "stack_kib": 128,
+     "max_ok_depth": 872,
+     "first_crash_depth": 873,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "262144": {
+     "stack_bytes": 262144,
+     "stack_kib": 256,
+     "max_ok_depth": 1782,
+     "first_crash_depth": 1783,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "524288": {
+     "stack_bytes": 524288,
+     "stack_kib": 512,
+     "max_ok_depth": 3603,
+     "first_crash_depth": 3604,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    }
+   },
+   "bytes_per_level": 144,
+   "slope_ls": 143.988,
+   "reserve_levels": 38,
+   "reserve_ls": 38.3,
+   "fit_errors": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "fit_max_deviation": 0,
+   "bytes_per_level_pairs_min": 144.0,
+   "bytes_per_level_pairs_max": 144.0
+  },
+  "pickle_dumps_list": {
+   "label": "pickle.dumps() of a nested list",
+   "short": "pickle.dumps()",
+   "levels": "one nested list per level, two C entries",
+   "stacks": {
+    "65536": {
+     "stack_bytes": 65536,
+     "stack_kib": 64,
+     "max_ok_depth": 287,
+     "first_crash_depth": 288,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "131072": {
+     "stack_bytes": 131072,
+     "stack_kib": 128,
+     "max_ok_depth": 602,
+     "first_crash_depth": 603,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "262144": {
+     "stack_bytes": 262144,
+     "stack_kib": 256,
+     "max_ok_depth": 1232,
+     "first_crash_depth": 1233,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "524288": {
+     "stack_bytes": 524288,
+     "stack_kib": 512,
+     "max_ok_depth": 2492,
+     "first_crash_depth": 2493,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    }
+   },
+   "bytes_per_level": 208,
+   "slope_ls": 208.051,
+   "reserve_levels": 28,
+   "reserve_ls": 28.0,
+   "fit_errors": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "fit_max_deviation": 1,
+   "bytes_per_level_pairs_min": 208.1,
+   "bytes_per_level_pairs_max": 208.1
+  },
+  "custom_repr_node": {
+   "label": "a custom __repr__ that reprs its child",
+   "short": "custom __repr__",
+   "levels": "one Node.__repr__ level per node",
+   "stacks": {
+    "65536": {
+     "stack_bytes": 65536,
+     "stack_kib": 64,
+     "max_ok_depth": 91,
+     "first_crash_depth": 92,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "131072": {
+     "stack_bytes": 131072,
+     "stack_kib": 128,
+     "max_ok_depth": 191,
+     "first_crash_depth": 192,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "262144": {
+     "stack_bytes": 262144,
+     "stack_kib": 256,
+     "max_ok_depth": 390,
+     "first_crash_depth": 391,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    },
+    "524288": {
+     "stack_bytes": 524288,
+     "stack_kib": 512,
+     "max_ok_depth": 790,
+     "first_crash_depth": 791,
+     "ok_outcome": "ok",
+     "crash_outcome": "signal",
+     "crash_signal": 11,
+     "crash_shell_code": 139,
+     "ok_identical_runs": 5,
+     "crash_identical_runs": 5,
+     "runs_each": 5
+    }
+   },
+   "bytes_per_level": 656,
+   "slope_ls": 656.387,
+   "reserve_levels": 9,
+   "reserve_ls": 8.91,
+   "fit_errors": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "fit_max_deviation": 1,
+   "bytes_per_level_pairs_min": 655.4,
+   "bytes_per_level_pairs_max": 658.7
+  }
+ }
+}

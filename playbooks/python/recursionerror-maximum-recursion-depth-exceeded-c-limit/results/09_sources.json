@@ -1,0 +1,960 @@
+{
+ "verified_at": "2026-12-24T22:55:43",
+ "total": 38,
+ "verified": 38,
+ "missing": [],
+ "docs_total": 14,
+ "source_total": 24,
+ "quotes": [
+  {
+   "key": "doc_getrecursionlimit",
+   "page": "Python 3.12 sys — sys.getrecursionlimit()",
+   "file": "pysys.txt",
+   "line_start": 2934,
+   "line_end": 2939,
+   "quote": "Return the current value of the recursion limit, the maximum depth of the Python interpreter stack. This limit prevents infinite recursion from causing an overflow of the C stack and crashing Python. It can be set by setrecursionlimit().",
+   "must": "This limit prevents infinite recursion from causing an overflow of the C stack and crashing Python",
+   "lines": [
+    "Return the current value of the recursion limit, the maximum depth of the Python",
+    "interpreter stack. This limit prevents infinite recursion from causing an",
+    "overflow of the C stack and crashing Python. It can be set by",
+    "",
+    "setrecursionlimit()",
+    "."
+   ],
+   "sha256": "33c1f6f0d13ee47ed0cbd3923db2b468f4c24b155d5175e15725cb110c567313",
+   "file_sha256": "1c0a64e17e9815573f211fd13f91607417730d06bc1d881a7ac4a3d4e4f8df65",
+   "verified": true
+  },
+  {
+   "key": "doc_setrecursionlimit",
+   "page": "Python 3.12 sys — sys.setrecursionlimit()",
+   "file": "pysys.txt",
+   "line_start": 5196,
+   "line_end": 5199,
+   "quote": "The highest possible limit is platform-dependent. A user may need to set the limit higher when they have a program that requires deep recursion and a platform that supports a higher limit. This should be done with care, because a too-high limit can lead to a crash.",
+   "must": "a too-high limit can lead to a crash",
+   "lines": [
+    "The highest possible limit is platform-dependent. A user may need to set the",
+    "limit higher when they have a program that requires deep recursion and a platform",
+    "that supports a higher limit. This should be done with care, because a too-high",
+    "limit can lead to a crash."
+   ],
+   "sha256": "f1e6b9fd11d7928b62d9d58a889a7cf5533397c012c10c00f5818dcdb5bd204f",
+   "file_sha256": "1c0a64e17e9815573f211fd13f91607417730d06bc1d881a7ac4a3d4e4f8df65",
+   "verified": true
+  },
+  {
+   "key": "doc_setrecursionlimit_low",
+   "page": "Python 3.12 sys — sys.setrecursionlimit()",
+   "file": "pysys.txt",
+   "line_start": 5202,
+   "line_end": 5205,
+   "quote": "If the new limit is too low at the current recursion depth, a RecursionError exception is raised.",
+   "must": "If the new limit is too low at the current recursion depth, a RecursionError exception is raised",
+   "lines": [
+    "If the new limit is too low at the current recursion depth, a",
+    "",
+    "RecursionError",
+    "exception is raised."
+   ],
+   "sha256": "36c26f7fae1fe4a73fc6c2608651d31f06c8dfc924581a322d623516fc57c7dd",
+   "file_sha256": "1c0a64e17e9815573f211fd13f91607417730d06bc1d881a7ac4a3d4e4f8df65",
+   "verified": true
+  },
+  {
+   "key": "doc_recursionerror",
+   "page": "Python 3.12 built-in exceptions — RecursionError",
+   "file": "pyexceptions.txt",
+   "line_start": 1176,
+   "line_end": 1182,
+   "quote": "This exception is derived from RuntimeError. It is raised when the interpreter detects that the maximum recursion depth (see sys.getrecursionlimit()) is exceeded.",
+   "must": "It is raised when the interpreter detects that the maximum recursion depth",
+   "lines": [
+    "This exception is derived from",
+    "RuntimeError",
+    ". It is raised when the",
+    "interpreter detects that the maximum recursion depth (see",
+    "",
+    "sys.getrecursionlimit()",
+    ") is exceeded."
+   ],
+   "sha256": "08c8ca42b9d45943986d54be2881be82ac474940f8840696a4554f935d047acf",
+   "file_sha256": "37450bdc04b27989e2e70b14f4fc1a6fdb830aef98aff51506797bbaf0c7db3f",
+   "verified": true
+  },
+  {
+   "key": "doc_stack_size",
+   "page": "Python 3.12 threading — threading.stack_size()",
+   "file": "pythreading.txt",
+   "line_start": 599,
+   "line_end": 604,
+   "quote": "Return the thread stack size used when creating new threads. The optional size argument specifies the stack size to be used for subsequently created threads, and must be 0 (use platform or configured default) or a positive integer value of at least 32,768 (32 KiB). If",
+   "must": "a positive integer value of at least 32,768 (32 KiB)",
+   "lines": [
+    "Return the thread stack size used when creating new threads. The optional",
+    "",
+    "size",
+    "argument specifies the stack size to be used for subsequently created",
+    "threads, and must be 0 (use platform or configured default) or a positive",
+    "integer value of at least 32,768 (32 KiB). If"
+   ],
+   "sha256": "a2ebb19b7ce8a6e4f433ceff418a9128bd0ce6175fb683c04574bdf52add1865",
+   "file_sha256": "c97f33bcaac4fd3d4001b006e234097e8182b457deae6df4802e235ded3fb7e1",
+   "verified": true
+  },
+  {
+   "key": "doc_stack_minimum",
+   "page": "Python 3.12 threading — threading.stack_size()",
+   "file": "pythreading.txt",
+   "line_start": 613,
+   "line_end": 616,
+   "quote": "is raised and the stack size is unmodified. 32 KiB is currently the minimum supported stack size value to guarantee sufficient stack space for the interpreter itself. Note that some platforms may have particular restrictions on values for the stack size, such as requiring a",
+   "must": "32 KiB is currently the minimum supported stack size value to guarantee sufficient stack space for the interpreter itself",
+   "lines": [
+    "is raised and the stack size is unmodified. 32 KiB",
+    "is currently the minimum supported stack size value to guarantee sufficient",
+    "stack space for the interpreter itself. Note that some platforms may have",
+    "particular restrictions on values for the stack size, such as requiring a"
+   ],
+   "sha256": "57d19035310a28bef953e0978feb1fafb93756e154d32f60f3b6474235f9ac96",
+   "file_sha256": "c97f33bcaac4fd3d4001b006e234097e8182b457deae6df4802e235ded3fb7e1",
+   "verified": true
+  },
+  {
+   "key": "doc_rlimit_stack",
+   "page": "Python 3.12 resource — RLIMIT_STACK",
+   "file": "pyresource.txt",
+   "line_start": 390,
+   "line_end": 391,
+   "quote": "The maximum size (in bytes) of the call stack for the current process. This only affects the stack of the main thread in a multi-threaded process.",
+   "must": "This only affects the stack of the main thread in a multi-threaded process",
+   "lines": [
+    "The maximum size (in bytes) of the call stack for the current process. This only",
+    "affects the stack of the main thread in a multi-threaded process."
+   ],
+   "sha256": "57cb34077394c5b88c3ca36a9676aa55f31caae5be9a13d6dc5d4f796d0e0364",
+   "file_sha256": "c830a6074a3f0c0ccee2aef5b0d33774f994e281434443b063deb6a6540398d7",
+   "verified": true
+  },
+  {
+   "key": "doc_whatsnew312_limit",
+   "page": "Python 3.12 What's New — sys.setrecursionlimit()",
+   "file": "whatsnew312.txt",
+   "line_start": 3032,
+   "line_end": 3034,
+   "quote": "The recursion limit now applies only to Python code. Builtin functions do not use the recursion limit, but are protected by a different mechanism that prevents recursion from causing a virtual machine crash.",
+   "must": "The recursion limit now applies only to Python code",
+   "lines": [
+    "The recursion limit now applies only to Python code. Builtin functions do",
+    "not use the recursion limit, but are protected by a different mechanism",
+    "that prevents recursion from causing a virtual machine crash."
+   ],
+   "sha256": "f6fde07d6ea39bcb180788bb6ba7c93887e4166ea09b7129c095d3efaf118d9d",
+   "file_sha256": "1eb604b090d178262cb74f1e4d235d6fc4eabfa9b91d27d2531a342fdd9f2517",
+   "verified": true
+  },
+  {
+   "key": "doc_whatsnew311_frames",
+   "page": "Python 3.11 What's New — Faster CPython",
+   "file": "whatsnew311.txt",
+   "line_start": 4028,
+   "line_end": 4039,
+   "quote": "In 3.11, when CPython detects Python code calling another Python function, it sets up a new frame, and “jumps” to the new code inside the new frame. This avoids calling the C interpreting function altogether. Most Python function calls now consume no C stack space, speeding them up. In simple recursive functions like fibonacci or factorial, we observed a 1.7x speedup. This also means recursive functions can recurse significantly deeper (if the user increases the recursion limit with sys.setrecursionlimit()).",
+   "must": "Most Python function calls now consume no C stack space",
+   "lines": [
+    "In 3.11, when CPython detects Python code calling another Python function,",
+    "it sets up a new frame, and “jumps” to the new code inside the new frame. This",
+    "avoids calling the C interpreting function altogether.",
+    "",
+    "",
+    "Most Python function calls now consume no C stack space, speeding them up.",
+    "In simple recursive functions like fibonacci or",
+    "factorial, we observed a 1.7x speedup. This also means recursive functions",
+    "can recurse significantly deeper",
+    "(if the user increases the recursion limit with",
+    "sys.setrecursionlimit()",
+    ")."
+   ],
+   "sha256": "13598d6e25fcc66741e7293b8e8391bd1e3a8523f19e0272463d8086cbd09ae1",
+   "file_sha256": "7a44b9cee0db8a2c7bef030f624febbd9ab52e3d67b8025d1b17747ddc2fdedd",
+   "verified": true
+  },
+  {
+   "key": "doc_faulthandler_c",
+   "page": "Python 3.12 faulthandler — fault handler",
+   "file": "pyfaulthandler.txt",
+   "line_start": 88,
+   "line_end": 89,
+   "quote": "The module is implemented in C, so tracebacks can be dumped on a crash or when Python is deadlocked.",
+   "must": "The module is implemented in C, so tracebacks can be dumped on a crash",
+   "lines": [
+    "The module is implemented in C, so tracebacks can be dumped on a crash or when",
+    "Python is deadlocked."
+   ],
+   "sha256": "f74cf5b644de74a7bd934a151419c5ab38b35473da362aa262494e633bd091e1",
+   "file_sha256": "42afa666b88e4296781c7289d1845387e3f0131e8fdcb3c2ec8c07156b47364f",
+   "verified": true
+  },
+  {
+   "key": "doc_faulthandler_segv",
+   "page": "Python 3.12 faulthandler — Example",
+   "file": "pyfaulthandler.txt",
+   "line_start": 570,
+   "line_end": 574,
+   "quote": "Fatal Python error: Segmentation fault Current thread 0x00007fb899f39700 (most recent call first):",
+   "must": "Fatal Python error: Segmentation fault",
+   "lines": [
+    "Fatal Python error: Segmentation fault",
+    "",
+    "",
+    "",
+    "Current thread 0x00007fb899f39700 (most recent call first):"
+   ],
+   "sha256": "7c45415b3bd3eeaa93d9de7e2e0a9694d9fa9802ed4e312955523d4eb9955e4e",
+   "file_sha256": "42afa666b88e4296781c7289d1845387e3f0131e8fdcb3c2ec8c07156b47364f",
+   "verified": true
+  },
+  {
+   "key": "doc_json_check_circular",
+   "page": "Python 3.12 json — json.dumps()",
+   "file": "pyjson.txt",
+   "line_start": 2029,
+   "line_end": 2036,
+   "quote": "If check_circular is true (the default), then lists, dicts, and custom encoded objects will be checked for circular references during encoding to prevent an infinite recursion (which would cause a RecursionError). Otherwise, no such check takes place.",
+   "must": "to prevent an infinite recursion (which would cause a RecursionError)",
+   "lines": [
+    "If",
+    "check_circular",
+    "is true (the default), then lists, dicts, and custom",
+    "encoded objects will be checked for circular references during encoding to",
+    "prevent an infinite recursion (which would cause a",
+    "RecursionError",
+    ").",
+    "Otherwise, no such check takes place."
+   ],
+   "sha256": "be320c64e9d11e9d81340348c322087be9e7112f7902d19e3e4979501fb8a666",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "doc_json_circular_false",
+   "page": "Python 3.12 json — json.dumps()",
+   "file": "pyjson.txt",
+   "line_start": 906,
+   "line_end": 916,
+   "quote": "check_circular ( bool) – If False, the circular reference check for container types is skipped and a circular reference will result in a RecursionError (or worse). Default True",
+   "must": "a circular reference will result in a RecursionError (or worse)",
+   "lines": [
+    "check_circular",
+    "(",
+    "bool",
+    ") – If",
+    "False",
+    ", the circular reference check for container types is skipped",
+    "and a circular reference will result in a",
+    "RecursionError",
+    "(or worse).",
+    "Default",
+    "True"
+   ],
+   "sha256": "ae6cb317165e869ee815c3000bf9f916db1d1103fdc9c0bb89fb3f87b2180b9b",
+   "file_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+   "verified": true
+  },
+  {
+   "key": "doc_whatsnew314_capi",
+   "page": "Python 3.14 What's New — Removed C APIs",
+   "file": "whatsnew314.txt",
+   "line_start": 10663,
+   "line_end": 10669,
+   "quote": "Remove the undocumented APIs Py_C_RECURSION_LIMIT and PyThreadState.c_recursion_remaining. These were added in 3.13 and have been removed without deprecation.",
+   "must": "Remove the undocumented APIs",
+   "lines": [
+    "Remove the undocumented APIs",
+    "Py_C_RECURSION_LIMIT",
+    "",
+    "and",
+    "PyThreadState.c_recursion_remaining",
+    ".",
+    "These were added in 3.13 and have been removed without deprecation."
+   ],
+   "sha256": "e7b6391cecef1e1f2f184010062a6019061c5550e70b4e99f2b3de0564ef5325",
+   "file_sha256": "f51ee831882c33304bef5c123f2b4edaf066c4a9e351e5e3b12950eac60ba99f",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_pystate_fields",
+   "page": "CPython 3.12.16, Include/cpython/pystate.h, PyThreadState recursion fields",
+   "file": "src/Include_cpython_pystate.h",
+   "line_start": 147,
+   "line_end": 151,
+   "quote": "int py_recursion_remaining; int py_recursion_limit; int c_recursion_remaining; int recursion_headroom; /* Allow 50 more calls to handle any errors. */",
+   "must": "int c_recursion_remaining;",
+   "lines": [
+    "    int py_recursion_remaining;",
+    "    int py_recursion_limit;",
+    "",
+    "    int c_recursion_remaining;",
+    "    int recursion_headroom; /* Allow 50 more calls to handle any errors. */"
+   ],
+   "sha256": "c859cd775f4493cec52822216700634b07bbdbb9a30aceeb699d398df5a270a7",
+   "file_sha256": "11494795dd1d6945fbf8036af5ccf247463e94d405a760924a1c78f78ebfc4ec",
+   "verified": true
+  },
+  {
+   "key": "src_limit_debug",
+   "page": "CPython 3.12.16, Include/cpython/pystate.h, C_RECURSION_LIMIT (Py_DEBUG)",
+   "file": "src/Include_cpython_pystate.h",
+   "line_start": 254,
+   "line_end": 259,
+   "quote": "#ifdef Py_DEBUG # if defined(__wasi__) # define C_RECURSION_LIMIT 150 # else # define C_RECURSION_LIMIT 500 # endif",
+   "must": "#    define C_RECURSION_LIMIT 500",
+   "lines": [
+    "#ifdef Py_DEBUG",
+    "#  if defined(__wasi__)",
+    "#    define C_RECURSION_LIMIT 150",
+    "#  else",
+    "#    define C_RECURSION_LIMIT 500",
+    "#  endif"
+   ],
+   "sha256": "a1cf102fc05178f143685bdddefde4733fea8ea84bb818529e5553cd3e987311",
+   "file_sha256": "11494795dd1d6945fbf8036af5ccf247463e94d405a760924a1c78f78ebfc4ec",
+   "verified": true
+  },
+  {
+   "key": "src_limit_x86",
+   "page": "CPython 3.12.16, Include/cpython/pystate.h, C_RECURSION_LIMIT (release)",
+   "file": "src/Include_cpython_pystate.h",
+   "line_start": 265,
+   "line_end": 272,
+   "quote": "# elif defined(_WIN32) # define C_RECURSION_LIMIT 3000 # elif defined(_Py_ADDRESS_SANITIZER) # define C_RECURSION_LIMIT 4000 # else // This value is duplicated in Lib/test/support/__init__.py # define C_RECURSION_LIMIT 10000 # endif",
+   "must": "#    define C_RECURSION_LIMIT 10000",
+   "lines": [
+    "#  elif defined(_WIN32)",
+    "#    define C_RECURSION_LIMIT 3000",
+    "#  elif defined(_Py_ADDRESS_SANITIZER)",
+    "#    define C_RECURSION_LIMIT 4000",
+    "#  else",
+    "     // This value is duplicated in Lib/test/support/__init__.py",
+    "#    define C_RECURSION_LIMIT 10000",
+    "#  endif"
+   ],
+   "sha256": "d8fc2dafc29da952460cc7525437f688d81efb7be41c4443b87f5eac57a1ef1a",
+   "file_sha256": "11494795dd1d6945fbf8036af5ccf247463e94d405a760924a1c78f78ebfc4ec",
+   "verified": true
+  },
+  {
+   "key": "src_tstate_init",
+   "page": "CPython 3.12.16, Python/pystate.c, init_threadstate()",
+   "file": "src/Python_pystate.c",
+   "line_start": 1351,
+   "line_end": 1353,
+   "quote": "tstate->py_recursion_limit = interp->ceval.recursion_limit, tstate->py_recursion_remaining = interp->ceval.recursion_limit, tstate->c_recursion_remaining = C_RECURSION_LIMIT;",
+   "must": "tstate->c_recursion_remaining = C_RECURSION_LIMIT;",
+   "lines": [
+    "    tstate->py_recursion_limit = interp->ceval.recursion_limit,",
+    "    tstate->py_recursion_remaining = interp->ceval.recursion_limit,",
+    "    tstate->c_recursion_remaining = C_RECURSION_LIMIT;"
+   ],
+   "sha256": "68e22925614d7267aacf20f4d42d1fe54f50e4370bb824a9876d661c836a1c3e",
+   "file_sha256": "93d43365cdf47a8025689a2db6bb337f8adaf689865cb0179d29b980c279bbe0",
+   "verified": true
+  },
+  {
+   "key": "src_make_rec_check",
+   "page": "CPython 3.12.16, Include/internal/pycore_ceval.h, _Py_MakeRecCheck()",
+   "file": "src/Include_internal_pycore_ceval.h",
+   "line_start": 121,
+   "line_end": 123,
+   "quote": "static inline int _Py_MakeRecCheck(PyThreadState *tstate) { return tstate->c_recursion_remaining-- <= 0; }",
+   "must": "return tstate->c_recursion_remaining-- <= 0;",
+   "lines": [
+    "static inline int _Py_MakeRecCheck(PyThreadState *tstate) {",
+    "    return tstate->c_recursion_remaining-- <= 0;",
+    "}"
+   ],
+   "sha256": "f7417b168b66c13368ba1d11a36d93503ceed7776b01f3283495aaa717aed060",
+   "file_sha256": "1af22b50c9ececfc4c3a5f37ecb70cc1c0eefad5a2656e6e22fc088cae54e226",
+   "verified": true
+  },
+  {
+   "key": "src_enter_recursive",
+   "page": "CPython 3.12.16, Include/internal/pycore_ceval.h, _Py_EnterRecursiveCallTstate()",
+   "file": "src/Include_internal_pycore_ceval.h",
+   "line_start": 133,
+   "line_end": 141,
+   "quote": "static inline int _Py_EnterRecursiveCallTstate(PyThreadState *tstate, const char *where) { return (_Py_MakeRecCheck(tstate) && _Py_CheckRecursiveCall(tstate, where)); } static inline int _Py_EnterRecursiveCall(const char *where) { PyThreadState *tstate = _PyThreadState_GET(); return _Py_EnterRecursiveCallTstate(tstate, where); }",
+   "must": "return (_Py_MakeRecCheck(tstate) && _Py_CheckRecursiveCall(tstate, where));",
+   "lines": [
+    "static inline int _Py_EnterRecursiveCallTstate(PyThreadState *tstate,",
+    "                                               const char *where) {",
+    "    return (_Py_MakeRecCheck(tstate) && _Py_CheckRecursiveCall(tstate, where));",
+    "}",
+    "",
+    "static inline int _Py_EnterRecursiveCall(const char *where) {",
+    "    PyThreadState *tstate = _PyThreadState_GET();",
+    "    return _Py_EnterRecursiveCallTstate(tstate, where);",
+    "}"
+   ],
+   "sha256": "ceedb543695af7247cccd898ebefc86eda96bd6b12f3e8bff786ef37c4a58e80",
+   "file_sha256": "1af22b50c9ececfc4c3a5f37ecb70cc1c0eefad5a2656e6e22fc088cae54e226",
+   "verified": true
+  },
+  {
+   "key": "src_check_c",
+   "page": "CPython 3.12.16, Python/ceval.c, _Py_CheckRecursiveCall()",
+   "file": "src/Python_ceval.c",
+   "line_start": 273,
+   "line_end": 282,
+   "quote": "else { if (tstate->c_recursion_remaining <= 0) { tstate->recursion_headroom++; _PyErr_Format(tstate, PyExc_RecursionError, \"maximum recursion depth exceeded%s\", where); tstate->recursion_headroom--; ++tstate->c_recursion_remaining; return -1; }",
+   "must": "\"maximum recursion depth exceeded%s\",",
+   "lines": [
+    "    else {",
+    "        if (tstate->c_recursion_remaining <= 0) {",
+    "            tstate->recursion_headroom++;",
+    "            _PyErr_Format(tstate, PyExc_RecursionError,",
+    "                        \"maximum recursion depth exceeded%s\",",
+    "                        where);",
+    "            tstate->recursion_headroom--;",
+    "            ++tstate->c_recursion_remaining;",
+    "            return -1;",
+    "        }"
+   ],
+   "sha256": "6a5e35b7aeacd6a32282931f999461421de225eebe6fe1492fe5bc394976a3d1",
+   "file_sha256": "29640a033f373391a5b000253f74a7a1bc3182265412c0b40a76c4615acd1fda",
+   "verified": true
+  },
+  {
+   "key": "src_check_py",
+   "page": "CPython 3.12.16, Python/ceval.c, _Py_CheckRecursiveCallPy()",
+   "file": "src/Python_ceval.c",
+   "line_start": 616,
+   "line_end": 621,
+   "quote": "if (tstate->py_recursion_remaining <= 0) { tstate->recursion_headroom++; _PyErr_Format(tstate, PyExc_RecursionError, \"maximum recursion depth exceeded\"); tstate->recursion_headroom--; return -1;",
+   "must": "\"maximum recursion depth exceeded\");",
+   "lines": [
+    "        if (tstate->py_recursion_remaining <= 0) {",
+    "            tstate->recursion_headroom++;",
+    "            _PyErr_Format(tstate, PyExc_RecursionError,",
+    "                        \"maximum recursion depth exceeded\");",
+    "            tstate->recursion_headroom--;",
+    "            return -1;"
+   ],
+   "sha256": "f7e185c4bfd20891d344faf35cfddccbc9e54d724fa124b38b5f8c6663e26b32",
+   "file_sha256": "29640a033f373391a5b000253f74a7a1bc3182265412c0b40a76c4615acd1fda",
+   "verified": true
+  },
+  {
+   "key": "src_enter_py",
+   "page": "CPython 3.12.16, Python/ceval.c, _Py_EnterRecursivePy()",
+   "file": "src/Python_ceval.c",
+   "line_start": 627,
+   "line_end": 630,
+   "quote": "static inline int _Py_EnterRecursivePy(PyThreadState *tstate) { return (tstate->py_recursion_remaining-- <= 0) && _Py_CheckRecursiveCallPy(tstate); }",
+   "must": "return (tstate->py_recursion_remaining-- <= 0) &&",
+   "lines": [
+    "static inline int _Py_EnterRecursivePy(PyThreadState *tstate) {",
+    "    return (tstate->py_recursion_remaining-- <= 0) &&",
+    "        _Py_CheckRecursiveCallPy(tstate);",
+    "}"
+   ],
+   "sha256": "e8ce4a4065aaad8549749a3de06db335851a4f6241cbde607e3337c8495d7bcf",
+   "file_sha256": "29640a033f373391a5b000253f74a7a1bc3182265412c0b40a76c4615acd1fda",
+   "verified": true
+  },
+  {
+   "key": "src_set_limit_all",
+   "page": "CPython 3.12.16, Python/ceval.c, Py_SetRecursionLimit()",
+   "file": "src/Python_ceval.c",
+   "line_start": 244,
+   "line_end": 252,
+   "quote": "Py_SetRecursionLimit(int new_limit) { PyInterpreterState *interp = _PyInterpreterState_GET(); interp->ceval.recursion_limit = new_limit; for (PyThreadState *p = interp->threads.head; p != NULL; p = p->next) { int depth = p->py_recursion_limit - p->py_recursion_remaining; p->py_recursion_limit = new_limit; p->py_recursion_remaining = new_limit - depth; }",
+   "must": "p->py_recursion_remaining = new_limit - depth;",
+   "lines": [
+    "Py_SetRecursionLimit(int new_limit)",
+    "{",
+    "    PyInterpreterState *interp = _PyInterpreterState_GET();",
+    "    interp->ceval.recursion_limit = new_limit;",
+    "    for (PyThreadState *p = interp->threads.head; p != NULL; p = p->next) {",
+    "        int depth = p->py_recursion_limit - p->py_recursion_remaining;",
+    "        p->py_recursion_limit = new_limit;",
+    "        p->py_recursion_remaining = new_limit - depth;",
+    "    }"
+   ],
+   "sha256": "9591c6517dd26c85060194fd38bafb8f48f58d9d8aae32c40f77c7e5eebcc4f8",
+   "file_sha256": "29640a033f373391a5b000253f74a7a1bc3182265412c0b40a76c4615acd1fda",
+   "verified": true
+  },
+  {
+   "key": "src_set_limit_low",
+   "page": "CPython 3.12.16, Python/sysmodule.c, sys_setrecursionlimit_impl()",
+   "file": "src/Python_sysmodule.c",
+   "line_start": 1338,
+   "line_end": 1344,
+   "quote": "int depth = tstate->py_recursion_limit - tstate->py_recursion_remaining; if (depth >= new_limit) { _PyErr_Format(tstate, PyExc_RecursionError, \"cannot set the recursion limit to %i at \" \"the recursion depth %i: the limit is too low\", new_limit, depth); return NULL;",
+   "must": "the limit is too low",
+   "lines": [
+    "    int depth = tstate->py_recursion_limit - tstate->py_recursion_remaining;",
+    "    if (depth >= new_limit) {",
+    "        _PyErr_Format(tstate, PyExc_RecursionError,",
+    "                      \"cannot set the recursion limit to %i at \"",
+    "                      \"the recursion depth %i: the limit is too low\",",
+    "                      new_limit, depth);",
+    "        return NULL;"
+   ],
+   "sha256": "b780645ad3924263fe56b493923172dd893210bb09823608a4e958542749e906",
+   "file_sha256": "6ac1dffffac870e8a7fbe7578ad6a93ff5f6afb4f501ac3ffd1b5e00f17630ff",
+   "verified": true
+  },
+  {
+   "key": "src_doc_setlimit",
+   "page": "CPython 3.12.16, Python/sysmodule.c, Argument Clinic input for sys.setrecursionlimit",
+   "file": "src/Python_sysmodule.c",
+   "line_start": 1317,
+   "line_end": 1318,
+   "quote": "Set the maximum depth of the Python interpreter stack to n.",
+   "must": "Set the maximum depth of the Python interpreter stack to n.",
+   "lines": [
+    "Set the maximum depth of the Python interpreter stack to n.",
+    ""
+   ],
+   "sha256": "d63127fa0a503c48335b07e809ee629662138b69004807247969cc97e960015e",
+   "file_sha256": "6ac1dffffac870e8a7fbe7578ad6a93ff5f6afb4f501ac3ffd1b5e00f17630ff",
+   "verified": true
+  },
+  {
+   "key": "src_getlimit_doc",
+   "page": "CPython 3.12.16, Python/sysmodule.c, Argument Clinic input for sys.getrecursionlimit",
+   "file": "src/Python_sysmodule.c",
+   "line_start": 1565,
+   "line_end": 1569,
+   "quote": "Return the current value of the recursion limit. The recursion limit is the maximum depth of the Python interpreter stack. This limit prevents infinite recursion from causing an overflow of the C stack and crashing Python.",
+   "must": "This limit prevents infinite recursion from causing an overflow of the C stack and crashing Python",
+   "lines": [
+    "Return the current value of the recursion limit.",
+    "",
+    "The recursion limit is the maximum depth of the Python interpreter",
+    "stack.  This limit prevents infinite recursion from causing an overflow",
+    "of the C stack and crashing Python."
+   ],
+   "sha256": "fa3b4ef97e6b22ba1e10f43a7fc1b81780a91ffee3c75bd72fa4515c8e627482",
+   "file_sha256": "6ac1dffffac870e8a7fbe7578ad6a93ff5f6afb4f501ac3ffd1b5e00f17630ff",
+   "verified": true
+  },
+  {
+   "key": "src_repr_guard",
+   "page": "CPython 3.12.16, Objects/object.c, PyObject_Repr()",
+   "file": "src/Objects_object.c",
+   "line_start": 566,
+   "line_end": 571,
+   "quote": "/* It is possible for a type to have a tp_repr representation that loops infinitely. */ if (_Py_EnterRecursiveCallTstate(tstate, \" while getting the repr of an object\")) { return NULL; }",
+   "must": "\" while getting the repr of an object\"",
+   "lines": [
+    "    /* It is possible for a type to have a tp_repr representation that loops",
+    "       infinitely. */",
+    "    if (_Py_EnterRecursiveCallTstate(tstate,",
+    "                                     \" while getting the repr of an object\")) {",
+    "        return NULL;",
+    "    }"
+   ],
+   "sha256": "312320bbfb9d97e56343e7f83415b3734872f592139fcc781df97be63fa86be5",
+   "file_sha256": "59a16a78aa9a3da68a68b7efd99528c7b014e0ac0d4db8b55e0502e67bb604f9",
+   "verified": true
+  },
+  {
+   "key": "src_json_guard",
+   "page": "CPython 3.12.16, Modules/_json.c, _parse_object_unicode() family",
+   "file": "src/Modules__json.c",
+   "line_start": 1041,
+   "line_end": 1055,
+   "quote": "case '{': /* object */ if (_Py_EnterRecursiveCall(\" while decoding a JSON object \" \"from a unicode string\")) return NULL; res = _parse_object_unicode(s, pystr, idx + 1, next_idx_ptr); _Py_LeaveRecursiveCall(); return res; case '[': /* array */ if (_Py_EnterRecursiveCall(\" while decoding a JSON array \" \"from a unicode string\")) return NULL; res = _parse_array_unicode(s, pystr, idx + 1, next_idx_ptr); _Py_LeaveRecursiveCall();",
+   "must": "\" while decoding a JSON array \"",
+   "lines": [
+    "        case '{':",
+    "            /* object */",
+    "            if (_Py_EnterRecursiveCall(\" while decoding a JSON object \"",
+    "                                       \"from a unicode string\"))",
+    "                return NULL;",
+    "            res = _parse_object_unicode(s, pystr, idx + 1, next_idx_ptr);",
+    "            _Py_LeaveRecursiveCall();",
+    "            return res;",
+    "        case '[':",
+    "            /* array */",
+    "            if (_Py_EnterRecursiveCall(\" while decoding a JSON array \"",
+    "                                       \"from a unicode string\"))",
+    "                return NULL;",
+    "            res = _parse_array_unicode(s, pystr, idx + 1, next_idx_ptr);",
+    "            _Py_LeaveRecursiveCall();"
+   ],
+   "sha256": "c1a8c49967ca3d81b6eb74adf78ccdb7e855d3669b45329fa387ee3e456afa06",
+   "file_sha256": "6a0eaa8a82a30d5e35b47bda64c0a9741924c0b925fa6a9445addb3a61a5b5b9",
+   "verified": true
+  },
+  {
+   "key": "src_pickle_guard",
+   "page": "CPython 3.12.16, Modules/_pickle.c, save()",
+   "file": "src/Modules__pickle.c",
+   "line_start": 4389,
+   "line_end": 4393,
+   "quote": "/* We're only calling _Py_EnterRecursiveCall here so that atomic types above are pickled faster. */ if (_Py_EnterRecursiveCall(\" while pickling an object\")) { return -1; }",
+   "must": "\" while pickling an object\"",
+   "lines": [
+    "    /* We're only calling _Py_EnterRecursiveCall here so that atomic",
+    "       types above are pickled faster. */",
+    "    if (_Py_EnterRecursiveCall(\" while pickling an object\")) {",
+    "        return -1;",
+    "    }"
+   ],
+   "sha256": "c2adf8e30fa850dbccc2e2e22e6d5a91c9c3b215c7907507d7606faba9263b93",
+   "file_sha256": "c3ec3ad77fbb84d902bc7366f9b7cd76f17f9c106cb984ef3e99894cf0f9698b",
+   "verified": true
+  },
+  {
+   "key": "src_faulthandler",
+   "page": "CPython 3.12.16, Modules/faulthandler.c, faulthandler_fatal_error()",
+   "file": "src/Modules_faulthandler.c",
+   "line_start": 312,
+   "line_end": 316,
+   "quote": "if (found) { PUTS(fd, \"Fatal Python error: \"); PUTS(fd, handler->name); PUTS(fd, \"\\n\\n\"); }",
+   "must": "PUTS(fd, \"Fatal Python error: \");",
+   "lines": [
+    "    if (found) {",
+    "        PUTS(fd, \"Fatal Python error: \");",
+    "        PUTS(fd, handler->name);",
+    "        PUTS(fd, \"\\n\\n\");",
+    "    }"
+   ],
+   "sha256": "8c56c812a04baa81e545050cd3caa34f3e638a3d9fca5e9bc64597fe8df51097",
+   "file_sha256": "1bab01c2c2e5a91420b2e46eb7adb2e9e936f86eb7cd46cdac2db1c2148a9def",
+   "verified": true
+  },
+  {
+   "key": "src_faulthandler_altstack",
+   "page": "CPython 3.12.16, Modules/faulthandler.c, faulthandler_allocate_stack()",
+   "file": "src/Modules_faulthandler.c",
+   "line_start": 410,
+   "line_end": 435,
+   "quote": "#ifdef FAULTHANDLER_USE_ALT_STACK static int faulthandler_allocate_stack(void) { if (stack.ss_sp != NULL) { return 0; } /* Allocate an alternate stack for faulthandler() signal handler to be able to execute a signal handler on a stack overflow error */ stack.ss_sp = PyMem_Malloc(stack.ss_size); if (stack.ss_sp == NULL) { PyErr_NoMemory(); return -1; } int err = sigaltstack(&stack, &old_stack); if (err) { PyErr_SetFromErrno(PyExc_OSError); /* Release the stack to retry sigaltstack() next time */ PyMem_Free(stack.ss_sp); stack.ss_sp = NULL; return -1; } return 0; } #endif",
+   "must": "sigaltstack(&stack, &old_stack);",
+   "lines": [
+    "#ifdef FAULTHANDLER_USE_ALT_STACK",
+    "static int",
+    "faulthandler_allocate_stack(void)",
+    "{",
+    "    if (stack.ss_sp != NULL) {",
+    "        return 0;",
+    "    }",
+    "    /* Allocate an alternate stack for faulthandler() signal handler",
+    "       to be able to execute a signal handler on a stack overflow error */",
+    "    stack.ss_sp = PyMem_Malloc(stack.ss_size);",
+    "    if (stack.ss_sp == NULL) {",
+    "        PyErr_NoMemory();",
+    "        return -1;",
+    "    }",
+    "",
+    "    int err = sigaltstack(&stack, &old_stack);",
+    "    if (err) {",
+    "        PyErr_SetFromErrno(PyExc_OSError);",
+    "        /* Release the stack to retry sigaltstack() next time */",
+    "        PyMem_Free(stack.ss_sp);",
+    "        stack.ss_sp = NULL;",
+    "        return -1;",
+    "    }",
+    "    return 0;",
+    "}",
+    "#endif"
+   ],
+   "sha256": "e906516f12dee128554b9c60ef1fb66145184131c08de2b085d72ea788f6eec0",
+   "file_sha256": "1bab01c2c2e5a91420b2e46eb7adb2e9e936f86eb7cd46cdac2db1c2148a9def",
+   "verified": true
+  },
+  {
+   "key": "src_tb_cutoff",
+   "page": "CPython 3.12.16, Python/traceback.c, tb_print_line_repeated()",
+   "file": "src/Python_traceback.c",
+   "line_start": 974,
+   "line_end": 984,
+   "quote": "static const int TB_RECURSIVE_CUTOFF = 3; // Also hardcoded in traceback.py. static int tb_print_line_repeated(PyObject *f, long cnt) { cnt -= TB_RECURSIVE_CUTOFF; PyObject *line = PyUnicode_FromFormat( (cnt > 1) ? \" [Previous line repeated %ld more times]\\n\": \" [Previous line repeated %ld more time]\\n\", cnt);",
+   "must": "TB_RECURSIVE_CUTOFF = 3",
+   "lines": [
+    "static const int TB_RECURSIVE_CUTOFF = 3; // Also hardcoded in traceback.py.",
+    "",
+    "static int",
+    "tb_print_line_repeated(PyObject *f, long cnt)",
+    "{",
+    "    cnt -= TB_RECURSIVE_CUTOFF;",
+    "    PyObject *line = PyUnicode_FromFormat(",
+    "        (cnt > 1)",
+    "          ? \"  [Previous line repeated %ld more times]\\n\"",
+    "          : \"  [Previous line repeated %ld more time]\\n\",",
+    "        cnt);"
+   ],
+   "sha256": "57efd2116245054ba7bb3cb20a9a74825182457be3e3f197d141cee5d6974a4b",
+   "file_sha256": "b217016f4fe72b9625fbf5a2126cbb5f3add8f409931e939116fa926be95eb2e",
+   "verified": true
+  },
+  {
+   "key": "src_tb_limit",
+   "page": "CPython 3.12.16, Python/traceback.c, _PyTraceBack_Print_Indented()",
+   "file": "src/Python_traceback.c",
+   "line_start": 1057,
+   "line_end": 1064,
+   "quote": "#define PyTraceBack_LIMIT 1000 int _PyTraceBack_Print_Indented(PyObject *v, int indent, const char *margin, const char *header_margin, const char *header, PyObject *f) { PyObject *limitv; long limit = PyTraceBack_LIMIT;",
+   "must": "#define PyTraceBack_LIMIT 1000",
+   "lines": [
+    "#define PyTraceBack_LIMIT 1000",
+    "",
+    "int",
+    "_PyTraceBack_Print_Indented(PyObject *v, int indent, const char *margin,",
+    "                            const char *header_margin, const char *header, PyObject *f)",
+    "{",
+    "    PyObject *limitv;",
+    "    long limit = PyTraceBack_LIMIT;"
+   ],
+   "sha256": "96802b954c7229e2d8d2b8f8b11411e9b7f3a374e6f7a5b62c62490956db224b",
+   "file_sha256": "b217016f4fe72b9625fbf5a2126cbb5f3add8f409931e939116fa926be95eb2e",
+   "verified": true
+  },
+  {
+   "key": "src313_limit",
+   "page": "CPython 3.13.7, Include/cpython/pystate.h, Py_C_RECURSION_LIMIT (release)",
+   "file": "src/Include_cpython_pystate_313.h",
+   "line_start": 224,
+   "line_end": 227,
+   "quote": "#else // This value is duplicated in Lib/test/support/__init__.py # define Py_C_RECURSION_LIMIT 10000 #endif",
+   "must": "define Py_C_RECURSION_LIMIT 10000",
+   "lines": [
+    "#else",
+    "   // This value is duplicated in Lib/test/support/__init__.py",
+    "#  define Py_C_RECURSION_LIMIT 10000",
+    "#endif"
+   ],
+   "sha256": "c7a19cd8f7427bc00e2f03be4bbe1b378b13b72228f8a22d20a31ac06904550e",
+   "file_sha256": "c5b670bb89e382727f7e3f824e599992615e2cf58579566796291294be478aa8",
+   "verified": true
+  },
+  {
+   "key": "src314_ceval_stack",
+   "page": "CPython 3.14.0, Python/ceval.c, _Py_CheckRecursiveCall()",
+   "file": "src/Python_ceval_314.c",
+   "line_start": 486,
+   "line_end": 505,
+   "quote": "if (here_addr < _tstate->c_stack_hard_limit) { /* Overflowing while handling an overflow. Give up. */ int kbytes_used = (int)(_tstate->c_stack_top - here_addr)/1024; char buffer[80]; snprintf(buffer, 80, \"Unrecoverable stack overflow (used %d kB)%s\", kbytes_used, where); Py_FatalError(buffer); } if (tstate->recursion_headroom) { return 0; } else { int kbytes_used = (int)(_tstate->c_stack_top - here_addr)/1024; tstate->recursion_headroom++; _PyErr_Format(tstate, PyExc_RecursionError, \"Stack overflow (used %d kB)%s\", kbytes_used, where); tstate->recursion_headroom--; return -1; }",
+   "must": "Stack overflow (used %d kB)%s",
+   "lines": [
+    "    if (here_addr < _tstate->c_stack_hard_limit) {",
+    "        /* Overflowing while handling an overflow. Give up. */",
+    "        int kbytes_used = (int)(_tstate->c_stack_top - here_addr)/1024;",
+    "        char buffer[80];",
+    "        snprintf(buffer, 80, \"Unrecoverable stack overflow (used %d kB)%s\", kbytes_used, where);",
+    "        Py_FatalError(buffer);",
+    "    }",
+    "    if (tstate->recursion_headroom) {",
+    "        return 0;",
+    "    }",
+    "    else {",
+    "        int kbytes_used = (int)(_tstate->c_stack_top - here_addr)/1024;",
+    "        tstate->recursion_headroom++;",
+    "        _PyErr_Format(tstate, PyExc_RecursionError,",
+    "                    \"Stack overflow (used %d kB)%s\",",
+    "                    kbytes_used,",
+    "                    where);",
+    "        tstate->recursion_headroom--;",
+    "        return -1;",
+    "    }"
+   ],
+   "sha256": "ffd6211f07579349f543ce987366fe6b2ef74aca2355c6548d4271ccdf9e8061",
+   "file_sha256": "d78971f92339384e42cebb967e38dd18928efd3dbefa0c66a9200527cf23f3ea",
+   "verified": true
+  },
+  {
+   "key": "src314_stack_doc",
+   "page": "CPython 3.14, InternalDocs/stack_protection.md",
+   "file": "src/InternalDocs_stack_protection.md",
+   "line_start": 3,
+   "line_end": 5,
+   "quote": "CPython protects against stack overflow in the form of runaway, or just very deep, recursion by raising a `RecursionError` instead of just crashing. Protection against pure Python stack recursion has existed since very early, but in 3.12 we added protection against stack overflow in C code. This was initially implemented using a counter and later improved in 3.14 to use the actual stack depth.",
+   "must": "later improved in 3.14 to use the actual stack depth",
+   "lines": [
+    "CPython protects against stack overflow in the form of runaway, or just very deep, recursion by raising a `RecursionError` instead of just crashing.",
+    "Protection against pure Python stack recursion has existed since very early, but in 3.12 we added protection against stack overflow",
+    "in C code. This was initially implemented using a counter and later improved in 3.14 to use the actual stack depth."
+   ],
+   "sha256": "63bdfdc13257f49a4a581073a0674c0b8534125fe96ac9f6d94d816ff162a9be",
+   "file_sha256": "a3d1b60e8dddb24c883da8e31dcb919bb3ad4ad12b8e028a8973fb1b66bb03ef",
+   "verified": true
+  },
+  {
+   "key": "src314_stack_message",
+   "page": "CPython 3.14, InternalDocs/stack_protection.md",
+   "file": "src/InternalDocs_stack_protection.md",
+   "line_start": 58,
+   "line_end": 58,
+   "quote": "If you see a traceback ending in: `RecursionError: Stack overflow (used... kB)` then the stack protection is working as intended. If you don't expect to see the error, then check the amount of stack used. If it seems low then CPython may not be configured properly.",
+   "must": "Stack overflow (used ... kB)",
+   "lines": [
+    "If you see a traceback ending in: `RecursionError: Stack overflow (used ... kB)` then the stack protection is working as intended. If you don't expect to see the error, then check the amount of stack used. If it seems low then CPython may not be configured properly."
+   ],
+   "sha256": "a354482394d525dc34fe73db233bcd68d5c3ac34ef604a065fd0ea5a56fbbbd2",
+   "file_sha256": "a3d1b60e8dddb24c883da8e31dcb919bb3ad4ad12b8e028a8973fb1b66bb03ef",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "pages": [
+   {
+    "name": "pysys",
+    "url": "https://docs.python.org/3.12/library/sys.html",
+    "html_sha256": "5c99b38ef2f20e276a60b4f25d2027ad7983fb29a23266ef04486d55bfb073db",
+    "text_sha256": "1c0a64e17e9815573f211fd13f91607417730d06bc1d881a7ac4a3d4e4f8df65",
+    "lines": 6649
+   },
+   {
+    "name": "pyexceptions",
+    "url": "https://docs.python.org/3.12/library/exceptions.html",
+    "html_sha256": "f8e77ba95dcc8a935b608460c61b9be18985ad7731e7ed41949672f814411a9a",
+    "text_sha256": "37450bdc04b27989e2e70b14f4fc1a6fdb830aef98aff51506797bbaf0c7db3f",
+    "lines": 3366
+   },
+   {
+    "name": "pythreading",
+    "url": "https://docs.python.org/3.12/library/threading.html",
+    "html_sha256": "f009c903fabc985f24b1c64e37522d0f713a50a672bebe332aace690023411cd",
+    "text_sha256": "c97f33bcaac4fd3d4001b006e234097e8182b457deae6df4802e235ded3fb7e1",
+    "lines": 3479
+   },
+   {
+    "name": "pyfaulthandler",
+    "url": "https://docs.python.org/3.12/library/faulthandler.html",
+    "html_sha256": "668b9ecd3e4211d3a9da17114b17d11c198d71ea41a5fde584deb0622646ed8e",
+    "text_sha256": "42afa666b88e4296781c7289d1845387e3f0131e8fdcb3c2ec8c07156b47364f",
+    "lines": 583
+   },
+   {
+    "name": "pyresource",
+    "url": "https://docs.python.org/3.12/library/resource.html",
+    "html_sha256": "78a6df3d30f600002dc32596edcf103ffc652d98aaf2d9347902b1d7f8dbd5fb",
+    "text_sha256": "c830a6074a3f0c0ccee2aef5b0d33774f994e281434443b063deb6a6540398d7",
+    "lines": 1217
+   },
+   {
+    "name": "whatsnew312",
+    "url": "https://docs.python.org/3.12/whatsnew/3.12.html",
+    "html_sha256": "0ebfd84ed9c61509e24ee4be81474f4f5f056fd75ab1baeb39d9d824c44b2486",
+    "text_sha256": "1eb604b090d178262cb74f1e4d235d6fc4eabfa9b91d27d2531a342fdd9f2517",
+    "lines": 9851
+   },
+   {
+    "name": "whatsnew311",
+    "url": "https://docs.python.org/3.12/whatsnew/3.11.html",
+    "html_sha256": "d10d31ae9bb93f003dce35b0872ab1016fa929ea6de486acdad2c1ba708bc305",
+    "text_sha256": "7a44b9cee0db8a2c7bef030f624febbd9ab52e3d67b8025d1b17747ddc2fdedd",
+    "lines": 8243
+   },
+   {
+    "name": "pyjson",
+    "url": "https://docs.python.org/3.12/library/json.html",
+    "html_sha256": "9b817268337ac314642afb473756a25007cee340f5187df3576880b7ff3836c8",
+    "text_sha256": "e283e5d4a243dac654ef425078c10aa4fd1477c2abca041cbf0363559adb29ff",
+    "lines": 3064
+   },
+   {
+    "name": "pytraceback",
+    "url": "https://docs.python.org/3.12/library/traceback.html",
+    "html_sha256": "e4813a92b6eaf05ae90c2564dda9ae458ba771d8a12f7bf18061c650eab569a5",
+    "text_sha256": "02a1b22573cc0a5b8215781151d35f96c7a1a7b2cdc48caa20db4b3e6dc76021",
+    "lines": 3003
+   },
+   {
+    "name": "whatsnew314",
+    "url": "https://docs.python.org/3.14/whatsnew/3.14.html",
+    "html_sha256": "328d5b1fb9ed4ac451e673bf41775cbc126f8eb3a749faac40274b3d96ed391a",
+    "text_sha256": "f51ee831882c33304bef5c123f2b4edaf066c4a9e351e5e3b12950eac60ba99f",
+    "lines": 12639
+   }
+  ],
+  "source_files": [
+   {
+    "name": "src/Include_cpython_pystate.h",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Include/cpython/pystate.h",
+    "sha256": "11494795dd1d6945fbf8036af5ccf247463e94d405a760924a1c78f78ebfc4ec",
+    "lines": 456
+   },
+   {
+    "name": "src/Include_internal_pycore_ceval.h",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Include/internal/pycore_ceval.h",
+    "sha256": "1af22b50c9ececfc4c3a5f37ecb70cc1c0eefad5a2656e6e22fc088cae54e226",
+    "lines": 164
+   },
+   {
+    "name": "src/Python_ceval.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/ceval.c",
+    "sha256": "29640a033f373391a5b000253f74a7a1bc3182265412c0b40a76c4615acd1fda",
+    "lines": 2823
+   },
+   {
+    "name": "src/Python_pystate.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/pystate.c",
+    "sha256": "93d43365cdf47a8025689a2db6bb337f8adaf689865cb0179d29b980c279bbe0",
+    "lines": 3073
+   },
+   {
+    "name": "src/Python_sysmodule.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/sysmodule.c",
+    "sha256": "6ac1dffffac870e8a7fbe7578ad6a93ff5f6afb4f501ac3ffd1b5e00f17630ff",
+    "lines": 4041
+   },
+   {
+    "name": "src/Objects_object.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Objects/object.c",
+    "sha256": "59a16a78aa9a3da68a68b7efd99528c7b014e0ac0d4db8b55e0502e67bb604f9",
+    "lines": 2719
+   },
+   {
+    "name": "src/Modules__json.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/_json.c",
+    "sha256": "6a0eaa8a82a30d5e35b47bda64c0a9741924c0b925fa6a9445addb3a61a5b5b9",
+    "lines": 1820
+   },
+   {
+    "name": "src/Modules__pickle.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/_pickle.c",
+    "sha256": "c3ec3ad77fbb84d902bc7366f9b7cd76f17f9c106cb984ef3e99894cf0f9698b",
+    "lines": 8012
+   },
+   {
+    "name": "src/Modules_faulthandler.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/faulthandler.c",
+    "sha256": "1bab01c2c2e5a91420b2e46eb7adb2e9e936f86eb7cd46cdac2db1c2148a9def",
+    "lines": 1420
+   },
+   {
+    "name": "src/Python_traceback.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/traceback.c",
+    "sha256": "b217016f4fe72b9625fbf5a2126cbb5f3add8f409931e939116fa926be95eb2e",
+    "lines": 1461
+   },
+   {
+    "name": "src/Python_ceval_314.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Python/ceval.c",
+    "sha256": "d78971f92339384e42cebb967e38dd18928efd3dbefa0c66a9200527cf23f3ea",
+    "lines": 3573
+   },
+   {
+    "name": "src/InternalDocs_stack_protection.md",
+    "url": "https://raw.githubusercontent.com/python/cpython/3.14/InternalDocs/stack_protection.md",
+    "sha256": "a3d1b60e8dddb24c883da8e31dcb919bb3ad4ad12b8e028a8973fb1b66bb03ef",
+    "lines": 68
+   },
+   {
+    "name": "src/Include_cpython_pystate_313.h",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.13.7/Include/cpython/pystate.h",
+    "sha256": "c5b670bb89e382727f7e3f824e599992615e2cf58579566796291294be478aa8",
+    "lines": 277
+   }
+  ]
+ }
+}

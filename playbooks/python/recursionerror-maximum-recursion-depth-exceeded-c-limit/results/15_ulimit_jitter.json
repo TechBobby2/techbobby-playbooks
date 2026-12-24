@@ -1,0 +1,727 @@
+{
+ "meta": {
+  "stack_kb": 512,
+  "band_depths": 27,
+  "band_runs_per_depth": 20,
+  "band_runs": 540,
+  "gap_runs_per_env": 60,
+  "gap_runs": 80,
+  "random_offset_bytes": 8192,
+  "random_offset_levels": 42.7,
+  "padded_var_bytes": 4096
+ },
+ "band": {
+  "depths": 27,
+  "runs_per_depth": 20,
+  "runs": 540,
+  "all_ok_max": 2666,
+  "always_crash_min": 2708,
+  "any_ok_max": 2706,
+  "any_crash_min": 2668,
+  "mixed_levels": 20,
+  "curve": [
+   {
+    "depth": 2660,
+    "ok": 20,
+    "runs": 20
+   },
+   {
+    "depth": 2662,
+    "ok": 20,
+    "runs": 20
+   },
+   {
+    "depth": 2664,
+    "ok": 20,
+    "runs": 20
+   },
+   {
+    "depth": 2666,
+    "ok": 20,
+    "runs": 20
+   },
+   {
+    "depth": 2668,
+    "ok": 18,
+    "runs": 20
+   },
+   {
+    "depth": 2670,
+    "ok": 15,
+    "runs": 20
+   },
+   {
+    "depth": 2672,
+    "ok": 18,
+    "runs": 20
+   },
+   {
+    "depth": 2674,
+    "ok": 18,
+    "runs": 20
+   },
+   {
+    "depth": 2676,
+    "ok": 13,
+    "runs": 20
+   },
+   {
+    "depth": 2678,
+    "ok": 13,
+    "runs": 20
+   },
+   {
+    "depth": 2680,
+    "ok": 14,
+    "runs": 20
+   },
+   {
+    "depth": 2682,
+    "ok": 10,
+    "runs": 20
+   },
+   {
+    "depth": 2684,
+    "ok": 14,
+    "runs": 20
+   },
+   {
+    "depth": 2686,
+    "ok": 8,
+    "runs": 20
+   },
+   {
+    "depth": 2688,
+    "ok": 10,
+    "runs": 20
+   },
+   {
+    "depth": 2690,
+    "ok": 7,
+    "runs": 20
+   },
+   {
+    "depth": 2692,
+    "ok": 5,
+    "runs": 20
+   },
+   {
+    "depth": 2694,
+    "ok": 8,
+    "runs": 20
+   },
+   {
+    "depth": 2696,
+    "ok": 6,
+    "runs": 20
+   },
+   {
+    "depth": 2698,
+    "ok": 4,
+    "runs": 20
+   },
+   {
+    "depth": 2700,
+    "ok": 4,
+    "runs": 20
+   },
+   {
+    "depth": 2702,
+    "ok": 3,
+    "runs": 20
+   },
+   {
+    "depth": 2704,
+    "ok": 2,
+    "runs": 20
+   },
+   {
+    "depth": 2706,
+    "ok": 2,
+    "runs": 20
+   },
+   {
+    "depth": 2708,
+    "ok": 0,
+    "runs": 20
+   },
+   {
+    "depth": 2710,
+    "ok": 0,
+    "runs": 20
+   },
+   {
+    "depth": 2712,
+    "ok": 0,
+    "runs": 20
+   }
+  ]
+ },
+ "gap_distribution": {
+  "base": {
+   "runs": 60,
+   "measured": 60,
+   "environ_bytes": 1038,
+   "gap_min": 2352,
+   "gap_max": 10400,
+   "gap_range": 8048
+  },
+  "padded": {
+   "runs": 60,
+   "measured": 60,
+   "environ_bytes": 5139,
+   "gap_min": 6528,
+   "gap_max": 14592,
+   "gap_range": 8064
+  },
+  "small": {
+   "runs": 60,
+   "measured": 60,
+   "environ_bytes": 79,
+   "gap_min": 1440,
+   "gap_max": 9328,
+   "gap_range": 7888
+  }
+ },
+ "gap_budget": {
+  "runs": 80,
+  "runs_per_depth": 20,
+  "depths": [
+   2670,
+   2680,
+   2690,
+   2700
+  ],
+  "ok_runs": 45,
+  "crash_runs": 35,
+  "ok_budget_max": 522192,
+  "crash_budget_min": 522224,
+  "gap_ok_max": 9552,
+  "gap_crash_min": 4320,
+  "gap_overall_min": 2320,
+  "gap_overall_max": 10256,
+  "rows": [
+   {
+    "depth": 2670,
+    "gap": 9552,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 10256,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2670,
+    "gap": 3536,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 2528,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 5728,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 9488,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 3488,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 2640,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 9584,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2670,
+    "gap": 10160,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2670,
+    "gap": 7664,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 9520,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 4992,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 8528,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 5872,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 5472,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 6704,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 4864,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 9264,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2670,
+    "gap": 6720,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 6592,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 6144,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 7872,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2680,
+    "gap": 5936,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 5728,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 6672,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 7712,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2680,
+    "gap": 4640,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 5392,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 7936,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2680,
+    "gap": 6144,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 3408,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 6736,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 6576,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 7264,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 7088,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 7104,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 4032,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2680,
+    "gap": 9952,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2680,
+    "gap": 10128,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 3840,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 6304,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 5952,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 5008,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 9856,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 3952,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 2400,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 8864,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 2384,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 9104,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 3824,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 3488,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 2592,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 4928,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 8560,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 9376,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 2368,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2690,
+    "gap": 9904,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 10016,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2690,
+    "gap": 2320,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2700,
+    "gap": 9632,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 8304,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 5616,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 9728,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 7424,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 4320,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 8640,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 10176,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 9312,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 9120,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 6960,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 7888,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 7648,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 4896,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 9280,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 9552,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 3360,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   },
+   {
+    "depth": 2700,
+    "gap": 7168,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 6096,
+    "environ_bytes": 1038,
+    "outcome": "signal"
+   },
+   {
+    "depth": 2700,
+    "gap": 2576,
+    "environ_bytes": 1038,
+    "outcome": "ok"
+   }
+  ]
+ },
+ "environ_shift": {
+  "delta_bytes": 4101,
+  "shift_bytes_mean": 4184.0,
+  "predicted_levels": 21.4,
+  "shift_levels": 21.8
+ },
+ "kernel_reference": {
+  "process.c": {
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/x86/kernel/process.c",
+   "line_start": 1001,
+   "line_end": 1006,
+   "lines": [
+    "unsigned long arch_align_stack(unsigned long sp)",
+    "{",
+    "\tif (!(current->personality & ADDR_NO_RANDOMIZE) && randomize_va_space)",
+    "\t\tsp -= get_random_u32_below(8192);",
+    "\treturn sp & ~0xf;",
+    "}"
+   ],
+   "sha256": "d2b8971f18fbf9e601d9712b6f9d0aca05aea1aa430ac5162aefb155621a3d7c"
+  },
+  "binfmt_elf.c": {
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/binfmt_elf.c",
+   "line_start": 184,
+   "line_end": 184,
+   "lines": [
+    "\tp = arch_align_stack(p);"
+   ],
+   "sha256": "b2607af6ac1522fd28a34902ba8c8bd101a1ce59a2beb4c4aad3ee97753d5bad"
+  },
+  "exec.c": {
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/exec.c",
+   "line_start": 753,
+   "line_end": 754,
+   "lines": [
+    "\tstack_top = arch_align_stack(stack_top);",
+    "\tstack_top = PAGE_ALIGN(stack_top);"
+   ],
+   "sha256": "98f1bd0885d273637457bd6709d393b8deefd2b009ac273f9fc3d26d8509ccb5"
+  }
+ }
+}

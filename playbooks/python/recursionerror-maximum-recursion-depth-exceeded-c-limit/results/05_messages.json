@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "cells": 17,
+  "runs_each": 5,
+  "runs_total": 85
+ },
+ "cells": {
+  "python_call": {
+   "label": "recursion in a function, default limit",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 1000,
+   "limit": 1000
+  },
+  "repr_list_9997": {
+   "label": "repr() of a list nested 9997 deep",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded while getting the repr of an object",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 1,
+   "limit": 1000
+  },
+  "str_class_high_limit": {
+   "label": "str() on a class whose __str__ calls str(self), limit 1,000,000",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded while getting the str of an object",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 3333,
+   "limit": 1000000
+  },
+  "json_decode_array": {
+   "label": "json.loads() of 9998 nested arrays",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 4,
+   "limit": 1000
+  },
+  "json_decode_object": {
+   "label": "json.loads() of 9998 nested objects",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 4,
+   "limit": 1000
+  },
+  "json_encode_list": {
+   "label": "json.dumps() of a list nested 9997 deep",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded while encoding a JSON object",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 4,
+   "limit": 1000
+  },
+  "pickle_dumps_list": {
+   "label": "pickle.dumps() of a list nested 4999 deep",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded while pickling an object",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 1,
+   "limit": 1000
+  },
+  "deepcopy_list": {
+   "label": "copy.deepcopy() of a list nested 499 deep, default limit",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 1000,
+   "limit": 1000
+  },
+  "setlimit_too_low": {
+   "label": "sys.setrecursionlimit(1) at module depth 1",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "cannot set the recursion limit to 1 at the recursion depth 1: the limit is too low",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 1,
+   "limit": 1000
+  },
+  "compare_default": {
+   "label": "a class whose __lt__ compares self with the other object, default limit 1,000",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 1000,
+   "limit": 1000
+  },
+  "compare_high": {
+   "label": "a class whose __lt__ compares self with the other object, limit 1,000,000",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 3333,
+   "limit": 1000000
+  },
+  "getattr_high": {
+   "label": "a class whose __getattr__ calls getattr(self, name), limit 1,000,000",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 4999,
+   "limit": 1000000
+  },
+  "compare_list_high": {
+   "label": "a == b for two lists nested 9998 deep",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded in comparison",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 1,
+   "limit": 1000
+  },
+  "isinstance_meta_high": {
+   "label": "isinstance() on a metaclass whose __instancecheck__ calls isinstance(), limit 1,000,000",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded in __instancecheck__",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 3333,
+   "limit": 1000000
+  },
+  "call_object_high": {
+   "label": "a __call__ that calls self inside list(map(...)), limit 1,000,000",
+   "ok": false,
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded while calling a Python object",
+   "returncode": 0,
+   "identical_runs": 5,
+   "runs": 5,
+   "failure_depth": 3334,
+   "limit": 1000000
+  },
+  "del_ignored": {
+   "parent_finished": true,
+   "returncode": 0,
+   "exception_ignored": true,
+   "has_recursion_message": true,
+   "repeated_line": "[Previous line repeated 196 more times]",
+   "stderr_last": "RecursionError: maximum recursion depth exceeded",
+   "label": "__del__ recursing, limit 200",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "thread_uncaught": {
+   "parent_finished": true,
+   "returncode": 0,
+   "stderr_first": "Exception in thread probe:",
+   "has_recursion_message": true,
+   "repeated_line": "[Previous line repeated 993 more times]",
+   "label": "uncaught RecursionError inside a thread",
+   "type": "RecursionError",
+   "message": "maximum recursion depth exceeded",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ }
+}
