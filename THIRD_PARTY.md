@@ -83,6 +83,16 @@ represented there are:
   `sqlite_os_unix.c`, `sqlite_util.c`, `sqlite_vdbe.c`, `sqlite_wal.c`, `sqlite_pager.c`,
   `sqlite.h.in`, public domain) and CPython 3.12.16 `Modules/_sqlite/util.c` and
   `connection.c` (PSF-2.0).
+- RecursionError C limit sources
+  (`playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/sources/`):
+  the Python 3.12 documentation pages for sys, exceptions, threading, faulthandler, resource,
+  json and traceback and the 3.11, 3.12 and 3.14 What's New pages (PSF-2.0); verbatim copies of
+  CPython 3.12.16, 3.13 and 3.14 source lines (`Include/cpython/pystate.h`,
+  `Include/internal/pycore_ceval.h`, `Python/ceval.c`, `Python/pystate.c`, `Python/sysmodule.c`,
+  `Objects/object.c`, `Modules/_json.c`, `Modules/_pickle.c`, `Modules/faulthandler.c`,
+  `Python/traceback.c`, `Python/ceval.c` (3.14), `InternalDocs/stack_protection.md`,
+  `Lib/threading.py`; PSF-2.0) and Linux 6.12 kernel source extracts (`arch/x86/kernel/process.c`,
+  `fs/binfmt_elf.c`, `kernel/fork.c`; GPL-2.0).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
