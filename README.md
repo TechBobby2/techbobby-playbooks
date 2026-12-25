@@ -1,15 +1,15 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 20/20 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 21/21 playbooks)
 
-Twenty reproductions of operational errors. Each playbook has a probe that records its
+Twenty-one reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
   CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError, SQLite readonly
-  database and recursion limit playbooks; loopback
+  database, recursion limit and executor shutdown playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -26,7 +26,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twenty playbooks.
+runs all twenty-one playbooks.
 
 ## What a measurement looks like
 
@@ -73,6 +73,7 @@ the READMEs keep the recorded precision.
 | `JSONDecodeError: Expecting value: line 1 column 1 (char 0)`, `Unexpected UTF-8 BOM (decode using utf-8-sig)`, or a 422 `json_invalid` / 500 on a bad JSON body | [JSONDecodeError Expecting value](playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/) | The message names where parsing stopped, not why: empty bodies, HTML pages, plain text and gzip bytes all say char 0. `json.loads(bytes)` strips a UTF-8 BOM that `json.loads(str)` refuses, and httpx parses `content` while requests parses `text`, so they disagree on the BOM, latin-1 and UTF-16 responses. FastAPI answers 422 `json_invalid` for a model and 500 for a raw `request.json()`; Flask answers 400 HTML. `pos` counts characters, not bytes: add the codec and the BOM for the raw offset. |
 | `SQLITE_READONLY` (8), `SQLITE_READONLY_DIRECTORY` (1544), `SQLITE_READONLY_DBMOVED` (1032), `SQLITE_READONLY_ROLLBACK` (776), or `sqlite3.OperationalError: attempt to write a readonly database` | [SQLite readonly database](playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/) | One sentence hides four read-only codes and a directory code. Read `exc.sqlite_errorcode`: 8 is a file mode, `mode=ro` or `query_only`; 1544 a 0555 folder (WAL fails the `SELECT`); 1032 an unlinked file; 776 a synced hot journal. Fix, then open a new connection; `busy_timeout` never waits on it. `sqlguard.py` names the owner, the mount flag and the fix in one line. |
 | `RecursionError: maximum recursion depth exceeded`, `... while getting the repr of an object`, `... while decoding a JSON array from a unicode string`, `... while pickling an object`, or a suffix-less stop far below the Python limit | [RecursionError C limit](playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/) | CPython 3.12-3.13 has two counters: `sys.setrecursionlimit()` (default 1,000) and a fixed C limit of 10,000. Read the suffix for the C caller and `failure_depth(exc)` when there is none; below about 1,880 KiB of stack plain `repr()` dies by SIGSEGV before any RecursionError. `recurguard.py` names the limit and estimates the depth. |
+| `RuntimeError: cannot schedule new futures after interpreter shutdown`, `... after shutdown`, `Executor shutdown has been called`, `Event loop is closed`, `can't register atexit after shutdown` | [executor shutdown](playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/) | The pool's own `_shutdown` flag gives the short message and the module global gives the long one; asyncio keeps its own flag. Call `shutdown(wait=True)` before main returns, own the work with a non-daemon thread and `join()` it; `SubmitGate` turns a late `submit()` into a counted `None` (droppable work only). |
 
 ## Recorded with
 
@@ -85,7 +86,7 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError |
@@ -146,7 +147,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [JSONDecodeError Expecting value](playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/) | 37 | 5 | 42 |
 | [SQLite readonly database](playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/) | 52 | 12 | 64 |
 | [RecursionError C limit](playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/) | 59 | 21 | 80 |
-| **Total** | **995** | **142** | **1137** |
+| [executor shutdown](playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/) | 39 | 9 | 48 |
+| **Total** | **1034** | **151** | **1185** |
 
 What the live tests start:
 
@@ -186,19 +188,22 @@ What the live tests start:
   thread stack size to re-run the recorded boundaries (Python limits, C limits, the 64 KiB
   SIGSEGV, `ulimit -s 512`, suffix-less `__lt__` and `__getattr__`, `sorted(key=...)`), and
   check the CLI outputs.
+- Executor shutdown: 9 tests spawn child interpreters to re-run the six shutdown paths
+  (explicit shutdown, atexit, asyncio, ProcessPoolExecutor, daemon and non-daemon threads) and
+  the two quick-fix snippets.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 20 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 21 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
 ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value, SQLite
-readonly database and RecursionError C limit) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 20 run
+readonly database, RecursionError C limit and executor shutdown) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 21 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 20 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 21 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -241,7 +246,7 @@ cells that spawn child processes to re-run the boundary of each limit or stack s
 
 ## Layout
 
-    run_all.sh          run all 20 playbooks
+    run_all.sh          run all 21 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
