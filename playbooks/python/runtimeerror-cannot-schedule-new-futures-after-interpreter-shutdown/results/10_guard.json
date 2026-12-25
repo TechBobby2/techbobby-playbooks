@@ -1,0 +1,145 @@
+{
+ "plain": "executor state: class=ThreadPoolExecutor shutdown=False alive_threads=0 queued=0\nsample: RuntimeError [after-interpreter-shutdown] cannot schedule new futures after interpreter shutdown | owner=the interpreter is exiting and concurrent.futures.thread._shutdown is already True | first=submit before the main thread returns; do not start worker-pool work from a daemon thread or an atexit hook\ngate: SubmitGate.submit() returns None after close instead of raising",
+ "plain_exit": 0,
+ "json_line": "{\"executor\": {\"class\": \"ThreadPoolExecutor\", \"shutdown\": false, \"alive_threads\": 0, \"queued\": 0}, \"sample\": \"RuntimeError [after-interpreter-shutdown] cannot schedule new futures after interpreter shutdown | owner=the interpreter is exiting and concurrent.futures.thread._shutdown is already True | first=submit before the main thread returns; do not start worker-pool work from a daemon thread or an atexit hook\"}",
+ "json_exit": 0,
+ "json_report": {
+  "executor": {
+   "class": "ThreadPoolExecutor",
+   "shutdown": false,
+   "alive_threads": 0,
+   "queued": 0
+  },
+  "sample": "RuntimeError [after-interpreter-shutdown] cannot schedule new futures after interpreter shutdown | owner=the interpreter is exiting and concurrent.futures.thread._shutdown is already True | first=submit before the main thread returns; do not start worker-pool work from a daemon thread or an atexit hook"
+ },
+ "message_output": "kind: after-interpreter-shutdown\nowner: the interpreter is exiting and concurrent.futures.thread._shutdown is already True\nfirst: submit before the main thread returns; do not start worker-pool work from a daemon thread or an atexit hook",
+ "message_exit": 0,
+ "explains": {
+  "after_shutdown": "RuntimeError [after-shutdown] cannot schedule new futures after shutdown | owner=executor.shutdown() set this executor's _shutdown flag (or a worker saw the global flag during exit) | first=close the submit side before calling shutdown(), or wrap the pool in SubmitGate",
+  "after_interpreter": "RuntimeError [after-interpreter-shutdown] cannot schedule new futures after interpreter shutdown | owner=the interpreter is exiting and concurrent.futures.thread._shutdown is already True | first=submit before the main thread returns; do not start worker-pool work from a daemon thread or an atexit hook",
+  "asyncio_shutdown": "RuntimeError [asyncio-executor-shutdown] Executor shutdown has been called | owner=loop.shutdown_default_executor() has been called on this event loop | first=finish run_in_executor() and asyncio.to_thread() work before that call; let asyncio.run() own shutdown",
+  "loop_closed": "RuntimeError [loop-closed] Event loop is closed | owner=run_in_executor() was called on a closed event loop | first=submit from coroutines on the running loop, not from a saved loop or thread",
+  "broken_pool": "RuntimeError [brokenprocesspool] BrokenProcessPool: A child process terminated abruptly | owner=a worker process terminated abruptly and the pool is broken | first=inspect the child exit, rebuild the pool; shutdown flags are not the cause",
+  "atexit_import": "RuntimeError [atexit-registration-closed] can't register atexit after shutdown | owner=concurrent.futures.thread was imported for the first time after shutdown began | first=import ThreadPoolExecutor at process start, never inside an atexit hook",
+  "kinds": {
+   "after_shutdown": "after-shutdown",
+   "after_interpreter": "after-interpreter-shutdown",
+   "asyncio_shutdown": "asyncio-executor-shutdown",
+   "loop_closed": "loop-closed",
+   "broken_pool": "brokenprocesspool",
+   "atexit_import": "atexit-registration-closed"
+  },
+  "not_executor": "not-executor-error"
+ },
+ "demo": {
+  "gate_results": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "late_submit_is_none": true,
+  "stats": {
+   "submitted": 4,
+   "rejected": 1,
+   "closed": true,
+   "last_reason": "",
+   "class": "ThreadPoolExecutor",
+   "shutdown": true,
+   "alive_threads": 0,
+   "queued": 1
+  },
+  "state": {
+   "class": "ThreadPoolExecutor",
+   "shutdown": true,
+   "alive_threads": 0,
+   "queued": 1
+  },
+  "safe_submitted": false,
+  "safe_reason": "after-shutdown",
+  "quickfix_late_is_none": true,
+  "guarded_result": 5,
+  "guarded_stats": {
+   "submitted": 1,
+   "rejected": 0,
+   "closed": false,
+   "last_reason": "",
+   "class": "ThreadPoolExecutor",
+   "shutdown": false,
+   "alive_threads": 1,
+   "queued": 0
+  },
+  "joined": {
+   "threads": 1,
+   "alive": 0,
+   "timed_out": false,
+   "elapsed_ms": 50.26
+  },
+  "join_process_error": "join_executor() joins worker threads; pass a ThreadPoolExecutor, not ProcessPoolExecutor"
+ },
+ "close_race": {
+  "runs": 5,
+  "all_in_task_submit_none": true,
+  "in_task_submit_elapsed_median_ms": 0.022,
+  "in_task_submit_elapsed_max_ms": 0.022,
+  "close_elapsed_median_ms": 150.03,
+  "close_elapsed_min_ms": 149.99,
+  "close_elapsed_max_ms": 150.08,
+  "late_submit_count_median": 140,
+  "late_submit_median_us": 2.9,
+  "late_submit_max_us": 32.48,
+  "all_late_submit_none": true,
+  "rounds": [
+   {
+    "deadlock": false,
+    "in_task_submit_is_none": true,
+    "in_task_submit_elapsed_ms": 0.022,
+    "close_elapsed_ms": 149.99,
+    "late_submit_count": 139,
+    "late_submit_median_us": 2.79,
+    "late_submit_max_us": 32.48,
+    "late_submit_all_none": true
+   },
+   {
+    "deadlock": false,
+    "in_task_submit_is_none": true,
+    "in_task_submit_elapsed_ms": 0.01,
+    "close_elapsed_ms": 150.02,
+    "late_submit_count": 140,
+    "late_submit_median_us": 3.135,
+    "late_submit_max_us": 20.22,
+    "late_submit_all_none": true
+   },
+   {
+    "deadlock": false,
+    "in_task_submit_is_none": true,
+    "in_task_submit_elapsed_ms": 0.021,
+    "close_elapsed_ms": 150.08,
+    "late_submit_count": 141,
+    "late_submit_median_us": 2.79,
+    "late_submit_max_us": 7.01,
+    "late_submit_all_none": true
+   },
+   {
+    "deadlock": false,
+    "in_task_submit_is_none": true,
+    "in_task_submit_elapsed_ms": 0.022,
+    "close_elapsed_ms": 150.08,
+    "late_submit_count": 140,
+    "late_submit_median_us": 3.13,
+    "late_submit_max_us": 7.3,
+    "late_submit_all_none": true
+   },
+   {
+    "deadlock": false,
+    "in_task_submit_is_none": true,
+    "in_task_submit_elapsed_ms": 0.022,
+    "close_elapsed_ms": 150.03,
+    "late_submit_count": 141,
+    "late_submit_median_us": 2.9,
+    "late_submit_max_us": 7.93,
+    "late_submit_all_none": true
+   }
+  ]
+ }
+}

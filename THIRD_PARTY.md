@@ -93,6 +93,13 @@ represented there are:
   `Python/traceback.c`, `Python/ceval.c` (3.14), `InternalDocs/stack_protection.md`,
   `Lib/threading.py`; PSF-2.0) and Linux 6.12 kernel source extracts (`arch/x86/kernel/process.c`,
   `fs/binfmt_elf.c`, `kernel/fork.c`; GPL-2.0).
+- Executor shutdown sources
+  (`playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/sources/`):
+  the Python 3.12 documentation pages for concurrent.futures, asyncio-eventloop, asyncio-task,
+  asyncio-runner, threading, atexit and sys (PSF-2.0); and verbatim copies of CPython 3.12.16
+  source lines (`Lib/concurrent/futures/thread.py`, `process.py`, `_base.py`,
+  `Lib/asyncio/base_events.py`, `runners.py`, `threads.py`, `Lib/threading.py`,
+  `Modules/atexitmodule.c`, `Python/sysmodule.c`, `Python/pylifecycle.c`; PSF-2.0).
 
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.

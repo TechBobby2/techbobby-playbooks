@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError, 431 header-limit, SQLite readonly database and RecursionError C limit playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError, 431 header-limit, SQLite readonly database, RecursionError C limit and executor shutdown playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
@@ -24,5 +24,6 @@ playbooks/*/*/results/*.json
 !playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/results/*.json
 !playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/results/*.json
 !playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/results/*.json
+!playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/results/*.json
 nginx-src/
 docs/

@@ -1,0 +1,129 @@
+{
+ "meta": {
+  "cells": 6,
+  "runs_each": 5,
+  "runs_total": 30
+ },
+ "cells": {
+  "wait_true": {
+   "result": 1,
+   "done_after": true,
+   "cancelled": false,
+   "elapsed_samples_ms": [
+    50.3,
+    50.3,
+    50.3,
+    50.3,
+    50.2
+   ],
+   "elapsed_median_ms": 50.3,
+   "elapsed_min_ms": 50.2,
+   "elapsed_max_ms": 50.3,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "wait_false": {
+   "future_done_now": false,
+   "result_late": 1,
+   "done_late": true,
+   "elapsed_samples_ms": [
+    0.01,
+    0.01,
+    0.02,
+    0.02,
+    0.01
+   ],
+   "elapsed_median_ms": 0.01,
+   "elapsed_min_ms": 0.01,
+   "elapsed_max_ms": 0.02,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "wait_false_queued_all_run": {
+   "results": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "cancelled": 0,
+   "ok_count": 4,
+   "cancelled_count": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "cancel_futures_wait_false": {
+   "results": [
+    [
+     "ok",
+     0
+    ],
+    [
+     "CancelledError",
+     ""
+    ],
+    [
+     "CancelledError",
+     ""
+    ],
+    [
+     "CancelledError",
+     ""
+    ]
+   ],
+   "cancelled": 3,
+   "ok_count": 1,
+   "cancelled_count": 3,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "cancel_futures_wait_true": {
+   "results": [
+    [
+     "ok",
+     0
+    ],
+    [
+     "CancelledError",
+     ""
+    ],
+    [
+     "CancelledError",
+     ""
+    ],
+    [
+     "CancelledError",
+     ""
+    ]
+   ],
+   "cancelled": 3,
+   "elapsed_samples_ms": [
+    30.2,
+    30.3,
+    30.4,
+    30.3,
+    30.3
+   ],
+   "elapsed_median_ms": 30.3,
+   "elapsed_min_ms": 30.2,
+   "elapsed_max_ms": 30.4,
+   "runs": 5,
+   "identical_runs": 5,
+   "ok_count": 1,
+   "cancelled_count": 3
+  },
+  "control_queued_all_run": {
+   "results": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "cancelled": 0,
+   "ok_count": 4,
+   "cancelled_count": 0,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ }
+}

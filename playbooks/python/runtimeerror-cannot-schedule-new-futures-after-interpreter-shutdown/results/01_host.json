@@ -1,0 +1,39 @@
+{
+ "python": "3.12.16",
+ "implementation": "CPython",
+ "compiler": "GCC 14.2.0",
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "libc": "2.41",
+ "cpus": 4,
+ "platform": "linux",
+ "executable": "/usr/local/bin/python3",
+ "euid": 1000,
+ "page_size": 4096,
+ "loop_policy": "_UnixDefaultEventLoopPolicy",
+ "loop_class": "_UnixSelectorEventLoop",
+ "loop_module": "asyncio.unix_events",
+ "default_executor_max_workers": 8,
+ "stack_soft_bytes": 8388608,
+ "stack_hard_bytes": null,
+ "stack_soft_kib": 8192,
+ "utf8_mode": 0,
+ "default_encoding": "utf-8",
+ "locale": [
+  "C",
+  "UTF-8"
+ ],
+ "packages": {
+  "aiohttp": "3.14.5",
+  "httpx": "0.28.1",
+  "httpcore": "1.0.9",
+  "anyio": "4.16.0",
+  "uvicorn": "0.54.0",
+  "gunicorn": "27.0.1",
+  "fastapi": "0.162.7",
+  "starlette": "1.10.0",
+  "uvloop": "0.23.0",
+  "pytest": "8.3.4",
+  "pyflakes": "4.1.0"
+ }
+}

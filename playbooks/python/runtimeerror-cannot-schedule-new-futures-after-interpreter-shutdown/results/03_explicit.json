@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "cells": 10,
+  "runs_each": 5,
+  "runs_total": 50
+ },
+ "cells": {
+  "submit_after_shutdown": {
+   "self_shutdown": true,
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "map_after_shutdown": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "submit_after_wait_false": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "submit_after_context_exit": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "submit_after_double_shutdown": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "submit_after_cancel_futures": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "submit_from_other_thread": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "shutdown_twice_returns": {
+   "ok": true,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "submit_before_shutdown_control": {
+   "value": 7,
+   "ok": true,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "map_after_shutdown_iterate": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import concurrent.futures as cf; print(type(cf.ThreadPoolExecutor()).__name__)\"",
+   "stdout": "ThreadPoolExecutor",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "ThreadPoolExecutor",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 2,
+   "command": "python3 -c \"import concurrent.futures as cf; ex=cf.ThreadPoolExecutor(); ex.submit(lambda: 1).result(); ex.shutdown(); ex.submit(lambda: 2)\" 2>&1 | tail -1",
+   "stdout": "RuntimeError: cannot schedule new futures after shutdown",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "RuntimeError: cannot schedule new futures after shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 3,
+   "command": "python3 -c \"import atexit, concurrent.futures as cf; ex=cf.ThreadPoolExecutor(); atexit.register(lambda: ex.submit(lambda: 1))\" 2>&1 | tail -1",
+   "stdout": "RuntimeError: cannot schedule new futures after interpreter shutdown",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "RuntimeError: cannot schedule new futures after interpreter shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 4,
+   "command": "python3 -c \"import asyncio; loop=asyncio.new_event_loop(); loop.run_until_complete(loop.shutdown_default_executor()); loop.run_in_executor(None, lambda: 1)\" 2>&1 | tail -1",
+   "stdout": "RuntimeError: Executor shutdown has been called",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "RuntimeError: Executor shutdown has been called",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 5,
+   "command": "python3 executorshield.py",
+   "stdout": "executor state: class=ThreadPoolExecutor shutdown=False alive_threads=0 queued=0\nsample: RuntimeError [after-interpreter-shutdown] cannot schedule new futures after interpreter shutdown | owner=the interpreter is exiting and concurrent.futures.thread._shutdown is already True | first=submit before the main thread returns; do not start worker-pool work from a daemon thread or an atexit hook\ngate: SubmitGate.submit() returns None after close instead of raising",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "executor state: class=ThreadPoolExecutor shutdown=False alive_threads=0 queued=0",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ ]
+}

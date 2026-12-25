@@ -1,0 +1,13 @@
+slug: runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown
+category: python
+article_url: https://techbobby.com/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/
+date: 2026-12-25
+python: "3.12"
+tests_count: 48
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  euid: 1000

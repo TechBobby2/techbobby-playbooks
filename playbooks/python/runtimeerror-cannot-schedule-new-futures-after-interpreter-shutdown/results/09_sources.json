@@ -1,0 +1,975 @@
+{
+ "verified_at": "2026-12-25T13:23:18",
+ "total": 41,
+ "verified": 41,
+ "missing": [],
+ "docs_total": 15,
+ "source_total": 26,
+ "quotes": [
+  {
+   "key": "doc_map_after_shutdown",
+   "page": "Python 3.12 concurrent.futures — Executor.shutdown()",
+   "file": "pycf.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Calls to Executor.submit() and Executor.map() made after shutdown will raise RuntimeError.",
+   "must": "Calls to Executor.submit() and Executor.map() made after shutdown will raise RuntimeError.",
+   "lines": [
+    "Calls to Executor.submit() and Executor.map() made after shutdown will raise RuntimeError."
+   ],
+   "sha256": "c960043838ca7a3b935fc1c96e30d00f73700509f9a49aaa195d3868f34e97a8",
+   "file_sha256": "04d284644ab55df0e23c817c25d87d9768862b254bf3d3d6cb1a11c730487400",
+   "verified": true
+  },
+  {
+   "key": "doc_pending_futures_exit",
+   "page": "Python 3.12 concurrent.futures — Executor.shutdown()",
+   "file": "pycf.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Regardless of the value of wait, the entire Python program will not exit until all pending futures are done executing.",
+   "must": "Regardless of the value of wait, the entire Python program will not exit until all pending futures are done executing.",
+   "lines": [
+    "Regardless of the value of wait, the entire Python program will not exit until all pending futures are done executing."
+   ],
+   "sha256": "2de377347be4f8140736c2134bc447afbce3bcdb4098ba35901cb098f0c9839e",
+   "file_sha256": "04d284644ab55df0e23c817c25d87d9768862b254bf3d3d6cb1a11c730487400",
+   "verified": true
+  },
+  {
+   "key": "doc_cancel_futures",
+   "page": "Python 3.12 concurrent.futures — Executor.shutdown()",
+   "file": "pycf.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "If cancel_futures is True, this method will cancel all pending futures that the executor has not started running.",
+   "must": "If cancel_futures is True, this method will cancel all pending futures that the executor has not started running.",
+   "lines": [
+    "If cancel_futures is True, this method will cancel all pending futures that the executor has not started running."
+   ],
+   "sha256": "001eb8afe48c3fce234385bf5c7f38151cd290948e6d0f71445ec743f2e8469f",
+   "file_sha256": "04d284644ab55df0e23c817c25d87d9768862b254bf3d3d6cb1a11c730487400",
+   "verified": true
+  },
+  {
+   "key": "doc_threads_joined",
+   "page": "Python 3.12 concurrent.futures — ThreadPoolExecutor",
+   "file": "pycf.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "All threads enqueued to ThreadPoolExecutor will be joined before the interpreter can exit.",
+   "must": "All threads enqueued to ThreadPoolExecutor will be joined before the interpreter can exit.",
+   "lines": [
+    "All threads enqueued to ThreadPoolExecutor will be joined before the interpreter can exit."
+   ],
+   "sha256": "361f919afd871f3ec716051d6844cf24380830882aeb59985c25e721bd3dfeeb",
+   "file_sha256": "04d284644ab55df0e23c817c25d87d9768862b254bf3d3d6cb1a11c730487400",
+   "verified": true
+  },
+  {
+   "key": "doc_exit_handler_before_atexit",
+   "page": "Python 3.12 concurrent.futures — ThreadPoolExecutor",
+   "file": "pycf.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Note that the exit handler which does this is executed before any exit handlers added using atexit.",
+   "must": "Note that the exit handler which does this is executed before any exit handlers added using atexit.",
+   "lines": [
+    "Note that the exit handler which does this is executed before any exit handlers added using atexit."
+   ],
+   "sha256": "ea7daedc39022332044e1eb3dad5756755797ffd66373aee7fe271f5b06488f8",
+   "file_sha256": "04d284644ab55df0e23c817c25d87d9768862b254bf3d3d6cb1a11c730487400",
+   "verified": true
+  },
+  {
+   "key": "doc_shutdown_default_schedule",
+   "page": "Python 3.12 asyncio — loop.shutdown_default_executor()",
+   "file": "pyasyncio_loop.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Schedule the closure of the default executor and wait for it to join all of the threads in the ThreadPoolExecutor.",
+   "must": "Schedule the closure of the default executor and wait for it to join all of the threads in the ThreadPoolExecutor.",
+   "lines": [
+    "Schedule the closure of the default executor and wait for it to join all of the threads in the ThreadPoolExecutor."
+   ],
+   "sha256": "338d0b3403c5d3cde03c19e04793b7b55d30fa5b2ddfa69f0861e8111f15b639",
+   "file_sha256": "8c3e72c4f18a06752925356b962f4f94bbb9333ebd7c651e20702af6f409159f",
+   "verified": true
+  },
+  {
+   "key": "doc_shutdown_default_raises",
+   "page": "Python 3.12 asyncio — loop.shutdown_default_executor()",
+   "file": "pyasyncio_loop.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Once this method has been called, using the default executor with loop.run_in_executor() will raise a RuntimeError.",
+   "must": "Once this method has been called, using the default executor with loop.run_in_executor() will raise a RuntimeError.",
+   "lines": [
+    "Once this method has been called, using the default executor with loop.run_in_executor() will raise a RuntimeError."
+   ],
+   "sha256": "baf6b3ab1f8ad0bfb36330e32c2ea7b8e60668e34f41b76e7cbe117d39826cb8",
+   "file_sha256": "8c3e72c4f18a06752925356b962f4f94bbb9333ebd7c651e20702af6f409159f",
+   "verified": true
+  },
+  {
+   "key": "doc_shutdown_default_timeout",
+   "page": "Python 3.12 asyncio — loop.shutdown_default_executor()",
+   "file": "pyasyncio_loop.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "If the timeout is reached, a RuntimeWarning is emitted and the default executor is terminated without waiting for its threads to finish joining.",
+   "must": "If the timeout is reached, a RuntimeWarning is emitted and the default executor is terminated without waiting for its threads to finish joining.",
+   "lines": [
+    "If the timeout is reached, a RuntimeWarning is emitted and the default executor is terminated without waiting for its threads to finish joining."
+   ],
+   "sha256": "0697f131d9fc4e68d5c18487e564fb9803c81b0ed8524f30ae02b06f857b872b",
+   "file_sha256": "8c3e72c4f18a06752925356b962f4f94bbb9333ebd7c651e20702af6f409159f",
+   "verified": true
+  },
+  {
+   "key": "doc_shutdown_default_note",
+   "page": "Python 3.12 asyncio — loop.shutdown_default_executor()",
+   "file": "pyasyncio_loop.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Do not call this method when using asyncio.run(), as the latter handles default executor shutdown automatically.",
+   "must": "Do not call this method when using asyncio.run(), as the latter handles default executor shutdown automatically.",
+   "lines": [
+    "Do not call this method when using asyncio.run(), as the latter handles default executor shutdown automatically."
+   ],
+   "sha256": "e0cc71eac1fa44e49502b6da8675cf5653215a96d9b27553186c3eb1a1bb0736",
+   "file_sha256": "8c3e72c4f18a06752925356b962f4f94bbb9333ebd7c651e20702af6f409159f",
+   "verified": true
+  },
+  {
+   "key": "doc_to_thread",
+   "page": "Python 3.12 asyncio — Coroutines and Tasks (to_thread)",
+   "file": "pyasyncio_task.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "by using asyncio.to_thread(), we can run it in a separate thread without blocking the event loop.",
+   "must": "by using asyncio.to_thread(), we can run it in a separate thread without blocking the event loop.",
+   "lines": [
+    "by using asyncio.to_thread(), we can run it in a separate thread without blocking the event loop."
+   ],
+   "sha256": "a8c6231652c11730a4e9e8b4c81c11389899c6830aa68a223e787d9ad658fe00",
+   "file_sha256": "593bac3913f3da39d3f20a534bf4e6785a858a75d37b3ef515d8e8804316a1b1",
+   "verified": true
+  },
+  {
+   "key": "doc_daemon_threads",
+   "page": "Python 3.12 threading — Daemon Threads",
+   "file": "pythreading.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Daemon threads are abruptly stopped at shutdown. Their resources (such as open files, database transactions, etc.) may not be released properly.",
+   "must": "Daemon threads are abruptly stopped at shutdown. Their resources (such as open files, database transactions, etc.) may not be released properly.",
+   "lines": [
+    "Daemon threads are abruptly stopped at shutdown. Their resources (such as open files, database transactions, etc.) may not be released properly."
+   ],
+   "sha256": "ed976a36995efab41bf3b3d669c9642fd17d08228c7bb46685b96446d39decd6",
+   "file_sha256": "c97f33bcaac4fd3d4001b006e234097e8182b457deae6df4802e235ded3fb7e1",
+   "verified": true
+  },
+  {
+   "key": "doc_atexit_order",
+   "page": "Python 3.12 atexit — atexit.register()",
+   "file": "pyatexit.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "all functions registered are called in last in, first out order.",
+   "must": "all functions registered are called in last in, first out order.",
+   "lines": [
+    "all functions registered are called in last in, first out order."
+   ],
+   "sha256": "100e09be9f71de03aa5becf0bd256c9d08c1d3086eaeeded4160b51bb260e148",
+   "file_sha256": "263ad1a0e49cba2261f42b96945aa398961c338e98a27701e7dd105de9f0312e",
+   "verified": true
+  },
+  {
+   "key": "doc_atexit_exception",
+   "page": "Python 3.12 atexit — atexit.register()",
+   "file": "pyatexit.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "If an exception is raised during execution of the exit handlers, a traceback is printed (unless SystemExit is raised) and the exception information is saved.",
+   "must": "If an exception is raised during execution of the exit handlers, a traceback is printed (unless SystemExit is raised) and the exception information is saved.",
+   "lines": [
+    "If an exception is raised during execution of the exit handlers, a traceback is printed (unless SystemExit is raised) and the exception information is saved."
+   ],
+   "sha256": "c3cbca26be9eb268865a99c65e45b751780def28802cddcbc3aeb8a2b10620ce",
+   "file_sha256": "263ad1a0e49cba2261f42b96945aa398961c338e98a27701e7dd105de9f0312e",
+   "verified": true
+  },
+  {
+   "key": "doc_is_finalizing",
+   "page": "Python 3.12 sys — sys.is_finalizing()",
+   "file": "pysys.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Return True if the Python interpreter is shutting down, False otherwise.",
+   "must": "Return True if the Python interpreter is shutting down, False otherwise.",
+   "lines": [
+    "Return True if the Python interpreter is shutting down, False otherwise."
+   ],
+   "sha256": "f835ab0bf093239238c5bb28dcf667fc244ed45fafd673930bd20e9b027a8b4d",
+   "file_sha256": "1c0a64e17e9815573f211fd13f91607417730d06bc1d881a7ac4a3d4e4f8df65",
+   "verified": true
+  },
+  {
+   "key": "doc_runner_timeout",
+   "page": "Python 3.12 asyncio — asyncio.run()",
+   "file": "pyasyncio_runner.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "The executor is given a timeout duration of 5 minutes to shutdown.",
+   "must": "The executor is given a timeout duration of 5 minutes to shutdown.",
+   "lines": [
+    "The executor is given a timeout duration of 5 minutes to shutdown."
+   ],
+   "sha256": "12f1a59e476d34361ad87cfa18bc31237d494e85265031734a4bb4e6021fed21",
+   "file_sha256": "fce9cf4b57012a288dc25367c5e147858510d2e5cd26fbc6aed4a0fbf4398e62",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_thread_global_flag",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, global _shutdown",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 18,
+   "line_end": 21,
+   "quote": "_shutdown = False # Lock that ensures that new workers are not created while the interpreter is # shutting down. Must be held while mutating _threads_queues and _shutdown. _global_shutdown_lock = threading.Lock()",
+   "must": "_shutdown = False",
+   "lines": [
+    "_shutdown = False",
+    "# Lock that ensures that new workers are not created while the interpreter is",
+    "# shutting down. Must be held while mutating _threads_queues and _shutdown.",
+    "_global_shutdown_lock = threading.Lock()"
+   ],
+   "sha256": "c20af53af5d15ddf60e82f8c8e700f7ad4573e4e753f8336b1957f4378c22269",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_thread_python_exit",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, _python_exit()",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 23,
+   "line_end": 31,
+   "quote": "def _python_exit(): global _shutdown with _global_shutdown_lock: _shutdown = True items = list(_threads_queues.items()) for t, q in items: q.put(None) for t, q in items: t.join()",
+   "must": "_shutdown = True",
+   "lines": [
+    "def _python_exit():",
+    "    global _shutdown",
+    "    with _global_shutdown_lock:",
+    "        _shutdown = True",
+    "    items = list(_threads_queues.items())",
+    "    for t, q in items:",
+    "        q.put(None)",
+    "    for t, q in items:",
+    "        t.join()"
+   ],
+   "sha256": "1931963532ac49f85f5ea2e0c0d246567b752bdb49dee33f2f7daca7e7807991",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_thread_register_atexit",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, registration",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 33,
+   "line_end": 37,
+   "quote": "# Register for `_python_exit()` to be called just before joining all # non-daemon threads. This is used instead of `atexit.register()` for # compatibility with subinterpreters, which no longer support daemon threads. # See bpo-39812 for context. threading._register_atexit(_python_exit)",
+   "must": "threading._register_atexit(_python_exit)",
+   "lines": [
+    "# Register for `_python_exit()` to be called just before joining all",
+    "# non-daemon threads. This is used instead of `atexit.register()` for",
+    "# compatibility with subinterpreters, which no longer support daemon threads.",
+    "# See bpo-39812 for context.",
+    "threading._register_atexit(_python_exit)"
+   ],
+   "sha256": "d994fcac74cff4ba048720a8b15d0b7fa813cf7bc8602c2ebc0b193ab0e4783a",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_thread_worker_flag",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, _worker() exit path",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 98,
+   "line_end": 110,
+   "quote": "executor = executor_reference() # Exit if: # - The interpreter is shutting down OR # - The executor that owns the worker has been collected OR # - The executor that owns the worker has been shutdown. if _shutdown or executor is None or executor._shutdown: # Flag the executor as shutting down as early as possible if it # is not gc-ed yet. if executor is not None: executor._shutdown = True # Notice other workers work_queue.put(None) return",
+   "must": "if _shutdown or executor is None or executor._shutdown:",
+   "lines": [
+    "            executor = executor_reference()",
+    "            # Exit if:",
+    "            #   - The interpreter is shutting down OR",
+    "            #   - The executor that owns the worker has been collected OR",
+    "            #   - The executor that owns the worker has been shutdown.",
+    "            if _shutdown or executor is None or executor._shutdown:",
+    "                # Flag the executor as shutting down as early as possible if it",
+    "                # is not gc-ed yet.",
+    "                if executor is not None:",
+    "                    executor._shutdown = True",
+    "                # Notice other workers",
+    "                work_queue.put(None)",
+    "                return"
+   ],
+   "sha256": "3589ab960e256c79a68ed0907be102fb7929ec90b2ee14665feaf8e3f33d4ce3",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_thread_submit_checks",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, submit() checks",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 165,
+   "line_end": 174,
+   "quote": "def submit(self, fn, /, *args, **kwargs): with self._shutdown_lock, _global_shutdown_lock: if self._broken: raise BrokenThreadPool(self._broken) if self._shutdown: raise RuntimeError('cannot schedule new futures after shutdown') if _shutdown: raise RuntimeError('cannot schedule new futures after ' 'interpreter shutdown')",
+   "must": "raise RuntimeError('cannot schedule new futures after shutdown')",
+   "lines": [
+    "    def submit(self, fn, /, *args, **kwargs):",
+    "        with self._shutdown_lock, _global_shutdown_lock:",
+    "            if self._broken:",
+    "                raise BrokenThreadPool(self._broken)",
+    "",
+    "            if self._shutdown:",
+    "                raise RuntimeError('cannot schedule new futures after shutdown')",
+    "            if _shutdown:",
+    "                raise RuntimeError('cannot schedule new futures after '",
+    "                                   'interpreter shutdown')"
+   ],
+   "sha256": "cb2cb49df400057bec4d962e485d85f625b11c3795e3b767968428b7648c68f8",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_thread_shutdown_method",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, shutdown()",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 220,
+   "line_end": 236,
+   "quote": "def shutdown(self, wait=True, *, cancel_futures=False): with self._shutdown_lock: self._shutdown = True if cancel_futures: # Drain all work items from the queue, and then cancel their # associated futures. while True: try: work_item = self._work_queue.get_nowait() except queue.Empty: break if work_item is not None: work_item.future.cancel() # Send a wake-up to prevent threads calling # _work_queue.get(block=True) from permanently blocking. self._work_queue.put(None)",
+   "must": "self._shutdown = True",
+   "lines": [
+    "    def shutdown(self, wait=True, *, cancel_futures=False):",
+    "        with self._shutdown_lock:",
+    "            self._shutdown = True",
+    "            if cancel_futures:",
+    "                # Drain all work items from the queue, and then cancel their",
+    "                # associated futures.",
+    "                while True:",
+    "                    try:",
+    "                        work_item = self._work_queue.get_nowait()",
+    "                    except queue.Empty:",
+    "                        break",
+    "                    if work_item is not None:",
+    "                        work_item.future.cancel()",
+    "",
+    "            # Send a wake-up to prevent threads calling",
+    "            # _work_queue.get(block=True) from permanently blocking.",
+    "            self._work_queue.put(None)"
+   ],
+   "sha256": "fbf9d51d712671aa6542abb29bc386baf321fcc5d65fa20268c3712742a6a364",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_thread_shutdown_join",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, shutdown(wait=True)",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 237,
+   "line_end": 239,
+   "quote": "if wait: for t in self._threads: t.join()",
+   "must": "t.join()",
+   "lines": [
+    "        if wait:",
+    "            for t in self._threads:",
+    "                t.join()"
+   ],
+   "sha256": "0951d4f52c1b8df1e925128e2c342aa3dd41d4b1205f1b5def0d8600373b7f92",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_thread_initializer_fail",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/thread.py, _worker() initializer",
+   "file": "src/concurrent_futures_thread.py",
+   "line_start": 70,
+   "line_end": 79,
+   "quote": "def _worker(executor_reference, work_queue, initializer, initargs): if initializer is not None: try: initializer(*initargs) except BaseException: _base.LOGGER.critical('Exception in initializer:', exc_info=True) executor = executor_reference() if executor is not None: executor._initializer_failed() return",
+   "must": "executor._initializer_failed()",
+   "lines": [
+    "def _worker(executor_reference, work_queue, initializer, initargs):",
+    "    if initializer is not None:",
+    "        try:",
+    "            initializer(*initargs)",
+    "        except BaseException:",
+    "            _base.LOGGER.critical('Exception in initializer:', exc_info=True)",
+    "            executor = executor_reference()",
+    "            if executor is not None:",
+    "                executor._initializer_failed()",
+    "            return"
+   ],
+   "sha256": "7361d11a6af7ae53cd32ce6bdd6da12f201e960fb4b1f17a3499da34362aab27",
+   "file_sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+   "verified": true
+  },
+  {
+   "key": "src_process_python_exit",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/process.py, _python_exit()",
+   "file": "src/concurrent_futures_process.py",
+   "line_start": 98,
+   "line_end": 106,
+   "quote": "def _python_exit(): global _global_shutdown _global_shutdown = True items = list(_threads_wakeups.items()) for _, thread_wakeup in items: # call not protected by ProcessPoolExecutor._shutdown_lock thread_wakeup.wakeup() for t, _ in items: t.join()",
+   "must": "_global_shutdown = True",
+   "lines": [
+    "def _python_exit():",
+    "    global _global_shutdown",
+    "    _global_shutdown = True",
+    "    items = list(_threads_wakeups.items())",
+    "    for _, thread_wakeup in items:",
+    "        # call not protected by ProcessPoolExecutor._shutdown_lock",
+    "        thread_wakeup.wakeup()",
+    "    for t, _ in items:",
+    "        t.join()"
+   ],
+   "sha256": "e09260c3479da2baf5d938c100e1cfb51b0acb7ac7dfaca9bccfd148e4aa69ba",
+   "file_sha256": "66b4fe880563a604ac4a094b72c6535b56b3bb8b14f4b6025705d53d28816fba",
+   "verified": true
+  },
+  {
+   "key": "src_process_submit_checks",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/process.py, submit() checks",
+   "file": "src/concurrent_futures_process.py",
+   "line_start": 802,
+   "line_end": 810,
+   "quote": "def submit(self, fn, /, *args, **kwargs): with self._shutdown_lock: if self._broken: raise BrokenProcessPool(self._broken) if self._shutdown_thread: raise RuntimeError('cannot schedule new futures after shutdown') if _global_shutdown: raise RuntimeError('cannot schedule new futures after ' 'interpreter shutdown')",
+   "must": "cannot schedule new futures after '",
+   "lines": [
+    "    def submit(self, fn, /, *args, **kwargs):",
+    "        with self._shutdown_lock:",
+    "            if self._broken:",
+    "                raise BrokenProcessPool(self._broken)",
+    "            if self._shutdown_thread:",
+    "                raise RuntimeError('cannot schedule new futures after shutdown')",
+    "            if _global_shutdown:",
+    "                raise RuntimeError('cannot schedule new futures after '",
+    "                                   'interpreter shutdown')"
+   ],
+   "sha256": "d7eae6482065639ca56daf46b8338acb29c05ced0a914704778eb9d930314e96",
+   "file_sha256": "66b4fe880563a604ac4a094b72c6535b56b3bb8b14f4b6025705d53d28816fba",
+   "verified": true
+  },
+  {
+   "key": "src_process_add_call_item",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/process.py, add_call_item_to_queue()",
+   "file": "src/concurrent_futures_process.py",
+   "line_start": 391,
+   "line_end": 412,
+   "quote": "def add_call_item_to_queue(self): # Fills call_queue with _WorkItems from pending_work_items. # This function never blocks. while True: if self.call_queue.full(): return try: work_id = self.work_ids_queue.get(block=False) except queue.Empty: return else: work_item = self.pending_work_items[work_id] if work_item.future.set_running_or_notify_cancel(): self.call_queue.put(_CallItem(work_id, work_item.fn, work_item.args, work_item.kwargs), block=True) else: del self.pending_work_items[work_id] continue",
+   "must": "if work_item.future.set_running_or_notify_cancel():",
+   "lines": [
+    "    def add_call_item_to_queue(self):",
+    "        # Fills call_queue with _WorkItems from pending_work_items.",
+    "        # This function never blocks.",
+    "        while True:",
+    "            if self.call_queue.full():",
+    "                return",
+    "            try:",
+    "                work_id = self.work_ids_queue.get(block=False)",
+    "            except queue.Empty:",
+    "                return",
+    "            else:",
+    "                work_item = self.pending_work_items[work_id]",
+    "",
+    "                if work_item.future.set_running_or_notify_cancel():",
+    "                    self.call_queue.put(_CallItem(work_id,",
+    "                                                  work_item.fn,",
+    "                                                  work_item.args,",
+    "                                                  work_item.kwargs),",
+    "                                        block=True)",
+    "                else:",
+    "                    del self.pending_work_items[work_id]",
+    "                    continue"
+   ],
+   "sha256": "07142d3db4957d842802e25fb00aed89e5875d61b47f576aa31755db578edf65",
+   "file_sha256": "66b4fe880563a604ac4a094b72c6535b56b3bb8b14f4b6025705d53d28816fba",
+   "verified": true
+  },
+  {
+   "key": "src_process_cancel_pending",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/process.py, flag_executor_shutting_down()",
+   "file": "src/concurrent_futures_process.py",
+   "line_start": 528,
+   "line_end": 543,
+   "quote": "def flag_executor_shutting_down(self): # Flag the executor as shutting down and cancel remaining tasks if # requested as early as possible if it is not gc-ed yet. executor = self.executor_reference() if executor is not None: executor._shutdown_thread = True # Cancel pending work items if requested. if executor._cancel_pending_futures: # Cancel all pending futures and update pending_work_items # to only have futures that are currently running. new_pending_work_items = {} for work_id, work_item in self.pending_work_items.items(): if not work_item.future.cancel(): new_pending_work_items[work_id] = work_item self.pending_work_items = new_pending_work_items # Drain work_ids_queue since we no longer need to",
+   "must": "if not work_item.future.cancel():",
+   "lines": [
+    "    def flag_executor_shutting_down(self):",
+    "        # Flag the executor as shutting down and cancel remaining tasks if",
+    "        # requested as early as possible if it is not gc-ed yet.",
+    "        executor = self.executor_reference()",
+    "        if executor is not None:",
+    "            executor._shutdown_thread = True",
+    "            # Cancel pending work items if requested.",
+    "            if executor._cancel_pending_futures:",
+    "                # Cancel all pending futures and update pending_work_items",
+    "                # to only have futures that are currently running.",
+    "                new_pending_work_items = {}",
+    "                for work_id, work_item in self.pending_work_items.items():",
+    "                    if not work_item.future.cancel():",
+    "                        new_pending_work_items[work_id] = work_item",
+    "                self.pending_work_items = new_pending_work_items",
+    "                # Drain work_ids_queue since we no longer need to"
+   ],
+   "sha256": "606d874dd1501fe8732c2fdebd8961146b3f62303dd84bae3572280018540382",
+   "file_sha256": "66b4fe880563a604ac4a094b72c6535b56b3bb8b14f4b6025705d53d28816fba",
+   "verified": true
+  },
+  {
+   "key": "src_base_map_submits",
+   "page": "CPython 3.12.16, Lib/concurrent/futures/_base.py, Executor.map()",
+   "file": "src/concurrent_futures_base.py",
+   "line_start": 605,
+   "line_end": 611,
+   "quote": "if timeout is not None: end_time = timeout + time.monotonic() fs = [self.submit(fn, *args) for args in zip(*iterables)] # Yield must be hidden in closure so that the futures are submitted # before the first iterator value is required.",
+   "must": "fs = [self.submit(fn, *args) for args in zip(*iterables)]",
+   "lines": [
+    "        if timeout is not None:",
+    "            end_time = timeout + time.monotonic()",
+    "",
+    "        fs = [self.submit(fn, *args) for args in zip(*iterables)]",
+    "",
+    "        # Yield must be hidden in closure so that the futures are submitted",
+    "        # before the first iterator value is required."
+   ],
+   "sha256": "80a13c34b7a0a80f91e32e3ee484ee46381682429217ab773e4c02d91815a3cc",
+   "file_sha256": "8c6d5f09f7c535d40fa1c30ebfcb35e0601c2abf32286a82cf151af7ddf72473",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_default_executor_check",
+   "page": "CPython 3.12.16, Lib/asyncio/base_events.py, _check_closed() and _check_default_executor()",
+   "file": "src/asyncio_base_events.py",
+   "line_start": 543,
+   "line_end": 549,
+   "quote": "def _check_closed(self): if self._closed: raise RuntimeError('Event loop is closed') def _check_default_executor(self): if self._executor_shutdown_called: raise RuntimeError('Executor shutdown has been called')",
+   "must": "raise RuntimeError('Executor shutdown has been called')",
+   "lines": [
+    "    def _check_closed(self):",
+    "        if self._closed:",
+    "            raise RuntimeError('Event loop is closed')",
+    "",
+    "    def _check_default_executor(self):",
+    "        if self._executor_shutdown_called:",
+    "            raise RuntimeError('Executor shutdown has been called')"
+   ],
+   "sha256": "b6200b39a3c967063555a7b118c5949842953b1a08439bde1007ebd6edf20559",
+   "file_sha256": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_shutdown_default_executor",
+   "page": "CPython 3.12.16, Lib/asyncio/base_events.py, shutdown_default_executor()",
+   "file": "src/asyncio_base_events.py",
+   "line_start": 590,
+   "line_end": 610,
+   "quote": "async def shutdown_default_executor(self, timeout=None): \"\"\"Schedule the shutdown of the default executor. The timeout parameter specifies the amount of time the executor will be given to finish joining. The default value is None, which means that the executor will be given an unlimited amount of time. \"\"\" self._executor_shutdown_called = True if self._default_executor is None: return future = self.create_future() thread = threading.Thread(target=self._do_shutdown, args=(future,)) thread.start() try: async with timeouts.timeout(timeout): await future except TimeoutError: warnings.warn(\"The executor did not finishing joining \" f\"its threads within {timeout} seconds.\", RuntimeWarning, stacklevel=2) self._default_executor.shutdown(wait=False)",
+   "must": "self._executor_shutdown_called = True",
+   "lines": [
+    "    async def shutdown_default_executor(self, timeout=None):",
+    "        \"\"\"Schedule the shutdown of the default executor.",
+    "",
+    "        The timeout parameter specifies the amount of time the executor will",
+    "        be given to finish joining. The default value is None, which means",
+    "        that the executor will be given an unlimited amount of time.",
+    "        \"\"\"",
+    "        self._executor_shutdown_called = True",
+    "        if self._default_executor is None:",
+    "            return",
+    "        future = self.create_future()",
+    "        thread = threading.Thread(target=self._do_shutdown, args=(future,))",
+    "        thread.start()",
+    "        try:",
+    "            async with timeouts.timeout(timeout):",
+    "                await future",
+    "        except TimeoutError:",
+    "            warnings.warn(\"The executor did not finishing joining \"",
+    "                          f\"its threads within {timeout} seconds.\",",
+    "                          RuntimeWarning, stacklevel=2)",
+    "            self._default_executor.shutdown(wait=False)"
+   ],
+   "sha256": "ff896b31312f996aca2dd3be4a32e0f752af474f75fb5964349102ac7c1cc9ff",
+   "file_sha256": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_shutdown_timeout_warning",
+   "page": "CPython 3.12.16, Lib/asyncio/base_events.py, shutdown_default_executor() timeout",
+   "file": "src/asyncio_base_events.py",
+   "line_start": 604,
+   "line_end": 610,
+   "quote": "async with timeouts.timeout(timeout): await future except TimeoutError: warnings.warn(\"The executor did not finishing joining \" f\"its threads within {timeout} seconds.\", RuntimeWarning, stacklevel=2) self._default_executor.shutdown(wait=False)",
+   "must": "The executor did not finishing joining",
+   "lines": [
+    "            async with timeouts.timeout(timeout):",
+    "                await future",
+    "        except TimeoutError:",
+    "            warnings.warn(\"The executor did not finishing joining \"",
+    "                          f\"its threads within {timeout} seconds.\",",
+    "                          RuntimeWarning, stacklevel=2)",
+    "            self._default_executor.shutdown(wait=False)"
+   ],
+   "sha256": "43853621c8373fc26355be748a2f6863aa24c3a752257a2a930e12409d9ea205",
+   "file_sha256": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_run_in_executor",
+   "page": "CPython 3.12.16, Lib/asyncio/base_events.py, run_in_executor()",
+   "file": "src/asyncio_base_events.py",
+   "line_start": 853,
+   "line_end": 867,
+   "quote": "def run_in_executor(self, executor, func, *args): self._check_closed() if self._debug: self._check_callback(func, 'run_in_executor') if executor is None: executor = self._default_executor # Only check when the default executor is being used self._check_default_executor() if executor is None: executor = concurrent.futures.ThreadPoolExecutor( thread_name_prefix='asyncio') self._default_executor = executor return futures.wrap_future( executor.submit(func, *args), loop=self)",
+   "must": "self._check_default_executor()",
+   "lines": [
+    "    def run_in_executor(self, executor, func, *args):",
+    "        self._check_closed()",
+    "        if self._debug:",
+    "            self._check_callback(func, 'run_in_executor')",
+    "        if executor is None:",
+    "            executor = self._default_executor",
+    "            # Only check when the default executor is being used",
+    "            self._check_default_executor()",
+    "            if executor is None:",
+    "                executor = concurrent.futures.ThreadPoolExecutor(",
+    "                    thread_name_prefix='asyncio'",
+    "                )",
+    "                self._default_executor = executor",
+    "        return futures.wrap_future(",
+    "            executor.submit(func, *args), loop=self)"
+   ],
+   "sha256": "6b3fa6871fb53257a3e0fb284f989037356dd247377cc09e4a61ae625fac21d7",
+   "file_sha256": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_runner_close",
+   "page": "CPython 3.12.16, Lib/asyncio/runners.py, Runner.close()",
+   "file": "src/asyncio_runners.py",
+   "line_start": 64,
+   "line_end": 79,
+   "quote": "def close(self): \"\"\"Shutdown and close event loop.\"\"\" if self._state is not _State.INITIALIZED: return try: loop = self._loop _cancel_all_tasks(loop) loop.run_until_complete(loop.shutdown_asyncgens()) loop.run_until_complete( loop.shutdown_default_executor(constants.THREAD_JOIN_TIMEOUT)) finally: if self._set_event_loop: events.set_event_loop(None) loop.close() self._loop = None self._state = _State.CLOSED",
+   "must": "loop.shutdown_default_executor(constants.THREAD_JOIN_TIMEOUT)",
+   "lines": [
+    "    def close(self):",
+    "        \"\"\"Shutdown and close event loop.\"\"\"",
+    "        if self._state is not _State.INITIALIZED:",
+    "            return",
+    "        try:",
+    "            loop = self._loop",
+    "            _cancel_all_tasks(loop)",
+    "            loop.run_until_complete(loop.shutdown_asyncgens())",
+    "            loop.run_until_complete(",
+    "                loop.shutdown_default_executor(constants.THREAD_JOIN_TIMEOUT))",
+    "        finally:",
+    "            if self._set_event_loop:",
+    "                events.set_event_loop(None)",
+    "            loop.close()",
+    "            self._loop = None",
+    "            self._state = _State.CLOSED"
+   ],
+   "sha256": "15ca09f8aecbc92dcbcf91ef7845a90e232f15637e150878b18aca661a70aa98",
+   "file_sha256": "739e0ecbb335cfec821a39f9e225583b5911bb6e3894ef93782005f852c54263",
+   "verified": true
+  },
+  {
+   "key": "src_asyncio_to_thread",
+   "page": "CPython 3.12.16, Lib/asyncio/threads.py, to_thread()",
+   "file": "src/asyncio_threads.py",
+   "line_start": 22,
+   "line_end": 25,
+   "quote": "loop = events.get_running_loop() ctx = contextvars.copy_context() func_call = functools.partial(ctx.run, func, *args, **kwargs) return await loop.run_in_executor(None, func_call)",
+   "must": "return await loop.run_in_executor(None, func_call)",
+   "lines": [
+    "    loop = events.get_running_loop()",
+    "    ctx = contextvars.copy_context()",
+    "    func_call = functools.partial(ctx.run, func, *args, **kwargs)",
+    "    return await loop.run_in_executor(None, func_call)"
+   ],
+   "sha256": "10a4517b56a5a3e9135c03b223498f05143c701a08ae79f2d29154c7e797640d",
+   "file_sha256": "39d37295383641565f0c08bd992e2f661dc8051eb17e890b834fce96bde0910e",
+   "verified": true
+  },
+  {
+   "key": "src_threading_register_atexit",
+   "page": "CPython 3.12.16, Lib/threading.py, _register_atexit()",
+   "file": "src/threading.py",
+   "line_start": 1550,
+   "line_end": 1556,
+   "quote": "def _register_atexit(func, *arg, **kwargs): \"\"\"CPython internal: register *func* to be called before joining threads. The registered *func* is called with its arguments just before all non-daemon threads are joined in `_shutdown()`. It provides a similar purpose to `atexit.register()`, but its functions are called prior to threading shutdown instead of interpreter shutdown.",
+   "must": "just before all",
+   "lines": [
+    "def _register_atexit(func, *arg, **kwargs):",
+    "    \"\"\"CPython internal: register *func* to be called before joining threads.",
+    "",
+    "    The registered *func* is called with its arguments just before all",
+    "    non-daemon threads are joined in `_shutdown()`. It provides a similar",
+    "    purpose to `atexit.register()`, but its functions are called prior to",
+    "    threading shutdown instead of interpreter shutdown."
+   ],
+   "sha256": "55525ee9f3c3be56f40000dad1a1f37606ad869115a409399fda586efeea0f13",
+   "file_sha256": "846f450ae794e4aab823a163f8c71d27751148af33e91dd3de886686a4e8ebfb",
+   "verified": true
+  },
+  {
+   "key": "src_threading_shutdown_calls",
+   "page": "CPython 3.12.16, Lib/threading.py, _shutdown() hook order",
+   "file": "src/threading.py",
+   "line_start": 1588,
+   "line_end": 1594,
+   "quote": "global _SHUTTING_DOWN _SHUTTING_DOWN = True # Call registered threading atexit functions before threads are joined. # Order is reversed, similar to atexit. for atexit_call in reversed(_threading_atexits): atexit_call()",
+   "must": "for atexit_call in reversed(_threading_atexits):",
+   "lines": [
+    "    global _SHUTTING_DOWN",
+    "    _SHUTTING_DOWN = True",
+    "",
+    "    # Call registered threading atexit functions before threads are joined.",
+    "    # Order is reversed, similar to atexit.",
+    "    for atexit_call in reversed(_threading_atexits):",
+    "        atexit_call()"
+   ],
+   "sha256": "f96d29c37e468d7ab8b17e5c073ec77214799a548abf69ca62fb3d6a3d7da4be",
+   "file_sha256": "846f450ae794e4aab823a163f8c71d27751148af33e91dd3de886686a4e8ebfb",
+   "verified": true
+  },
+  {
+   "key": "src_threading_joins_nondaemon",
+   "page": "CPython 3.12.16, Lib/threading.py, _shutdown() joins non-daemon threads",
+   "file": "src/threading.py",
+   "line_start": 1613,
+   "line_end": 1625,
+   "quote": "# Join all non-deamon threads while True: with _shutdown_locks_lock: locks = list(_shutdown_locks) _shutdown_locks.clear() if not locks: break for lock in locks: # mimic Thread.join() lock.acquire() lock.release()",
+   "must": "# Join all non-deamon threads",
+   "lines": [
+    "    # Join all non-deamon threads",
+    "    while True:",
+    "        with _shutdown_locks_lock:",
+    "            locks = list(_shutdown_locks)",
+    "            _shutdown_locks.clear()",
+    "",
+    "        if not locks:",
+    "            break",
+    "",
+    "        for lock in locks:",
+    "            # mimic Thread.join()",
+    "            lock.acquire()",
+    "            lock.release()"
+   ],
+   "sha256": "a81c414edeb7b570d43de3e64b722b4c413ba67a64a69d0fa14e6b77d21d8b2e",
+   "file_sha256": "846f450ae794e4aab823a163f8c71d27751148af33e91dd3de886686a4e8ebfb",
+   "verified": true
+  },
+  {
+   "key": "src_atexit_reverse_loop",
+   "page": "CPython 3.12.16, Modules/atexitmodule.c, atexit_callfuncs()",
+   "file": "src/atexitmodule.c",
+   "line_start": 129,
+   "line_end": 140,
+   "quote": "for (int i = state->ncallbacks - 1; i >= 0; i--) { atexit_py_callback *cb = state->callbacks[i]; if (cb == NULL) { continue; } // bpo-46025: Increment the refcount of cb->func as the call itself may unregister it PyObject* the_func = Py_NewRef(cb->func); PyObject *res = PyObject_Call(cb->func, cb->args, cb->kwargs); if (res == NULL) { _PyErr_WriteUnraisableMsg(\"in atexit callback\", the_func); }",
+   "must": "for (int i = state->ncallbacks - 1; i >= 0; i--)",
+   "lines": [
+    "    for (int i = state->ncallbacks - 1; i >= 0; i--) {",
+    "        atexit_py_callback *cb = state->callbacks[i];",
+    "        if (cb == NULL) {",
+    "            continue;",
+    "        }",
+    "",
+    "        // bpo-46025: Increment the refcount of cb->func as the call itself may unregister it",
+    "        PyObject* the_func = Py_NewRef(cb->func);",
+    "        PyObject *res = PyObject_Call(cb->func, cb->args, cb->kwargs);",
+    "        if (res == NULL) {",
+    "            _PyErr_WriteUnraisableMsg(\"in atexit callback\", the_func);",
+    "        }"
+   ],
+   "sha256": "86fb3aa63e1e31b515c42cf451570ca62812091a55d32a87c196fad8f7ebd37c",
+   "file_sha256": "1011fc523d9e29b35d3fcbb143ed344b17dec6931a07fdc02b478e2a9f2d6eb8",
+   "verified": true
+  },
+  {
+   "key": "src_pylifecycle_finalizing_before_threads",
+   "page": "CPython 3.12.16, Python/pylifecycle.c, Py_FinalizeEx() ordering",
+   "file": "src/pylifecycle.c",
+   "line_start": 1826,
+   "line_end": 1830,
+   "quote": "// Block some operations. tstate->interp->finalizing = 1; // Wrap up existing \"threading\"-module-created, non-daemon threads. wait_for_thread_shutdown(tstate);",
+   "must": "wait_for_thread_shutdown(tstate);",
+   "lines": [
+    "    // Block some operations.",
+    "    tstate->interp->finalizing = 1;",
+    "",
+    "    // Wrap up existing \"threading\"-module-created, non-daemon threads.",
+    "    wait_for_thread_shutdown(tstate);"
+   ],
+   "sha256": "f6df96d7106d31bf617320ff3a913833f4ba0f78bc5365086be2c2966875eab7",
+   "file_sha256": "5e4702fe18b90dacea8f57c6b0643bc408ad0d63ddce55338937ba89afd08cfd",
+   "verified": true
+  },
+  {
+   "key": "src_pylifecycle_finalizing_flag_after",
+   "page": "CPython 3.12.16, Python/pylifecycle.c, finalizing flag set after thread shutdown",
+   "file": "src/pylifecycle.c",
+   "line_start": 1860,
+   "line_end": 1864,
+   "quote": "/* Remaining daemon threads will automatically exit when they attempt to take the GIL (ex: PyEval_RestoreThread()). */ _PyInterpreterState_SetFinalizing(tstate->interp, tstate); _PyRuntimeState_SetFinalizing(runtime, tstate); runtime->initialized = 0;",
+   "must": "_PyRuntimeState_SetFinalizing(runtime, tstate);",
+   "lines": [
+    "    /* Remaining daemon threads will automatically exit",
+    "       when they attempt to take the GIL (ex: PyEval_RestoreThread()). */",
+    "    _PyInterpreterState_SetFinalizing(tstate->interp, tstate);",
+    "    _PyRuntimeState_SetFinalizing(runtime, tstate);",
+    "    runtime->initialized = 0;"
+   ],
+   "sha256": "e3d0a4fb9c761dcfa9263710eecd9fd63ba7015b6b5a64c479b200c234587ca2",
+   "file_sha256": "5e4702fe18b90dacea8f57c6b0643bc408ad0d63ddce55338937ba89afd08cfd",
+   "verified": true
+  },
+  {
+   "key": "src_sys_is_finalizing",
+   "page": "CPython 3.12.16, Python/sysmodule.c, sys_is_finalizing_impl()",
+   "file": "src/sysmodule.c",
+   "line_start": 2189,
+   "line_end": 2194,
+   "quote": "static PyObject * sys_is_finalizing_impl(PyObject *module) /*[clinic end generated code: output=735b5ff7962ab281 input=f0df747a039948a5]*/ { return PyBool_FromLong(_Py_IsFinalizing()); }",
+   "must": "return PyBool_FromLong(_Py_IsFinalizing());",
+   "lines": [
+    "static PyObject *",
+    "sys_is_finalizing_impl(PyObject *module)",
+    "/*[clinic end generated code: output=735b5ff7962ab281 input=f0df747a039948a5]*/",
+    "{",
+    "    return PyBool_FromLong(_Py_IsFinalizing());",
+    "}"
+   ],
+   "sha256": "3e8908f6c09b1e294acde77ab14e9a5ce2ccb86619e5a9425e4ff900ef317f81",
+   "file_sha256": "6ac1dffffac870e8a7fbe7578ad6a93ff5f6afb4f501ac3ffd1b5e00f17630ff",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "pages": [
+   {
+    "name": "pycf",
+    "url": "https://docs.python.org/3.12/library/concurrent.futures.html",
+    "html_sha256": "f278849b065e242dca3b41eccfa7c48231f35c673947f6f8b903aeb786f17ead",
+    "text_sha256": "04d284644ab55df0e23c817c25d87d9768862b254bf3d3d6cb1a11c730487400",
+    "lines": 2327
+   },
+   {
+    "name": "pyasyncio_loop",
+    "url": "https://docs.python.org/3.12/library/asyncio-eventloop.html",
+    "html_sha256": "5a9f81bce1c27df464654f044406052c004d522c8210260a54ff07f013021ad7",
+    "text_sha256": "8c3e72c4f18a06752925356b962f4f94bbb9333ebd7c651e20702af6f409159f",
+    "lines": 6548
+   },
+   {
+    "name": "pyasyncio_task",
+    "url": "https://docs.python.org/3.12/library/asyncio-task.html",
+    "html_sha256": "5a2fe860f76c5a60fe673b06d4d7b101c8b1bfea2dd6f48bd99090ada0475943",
+    "text_sha256": "593bac3913f3da39d3f20a534bf4e6785a858a75d37b3ef515d8e8804316a1b1",
+    "lines": 5115
+   },
+   {
+    "name": "pyasyncio_runner",
+    "url": "https://docs.python.org/3.12/library/asyncio-runner.html",
+    "html_sha256": "a911cb423ae7c9a5af4c17645e364e8ab4bcde7abf2ca2cc8e7b81ebaf11ecef",
+    "text_sha256": "fce9cf4b57012a288dc25367c5e147858510d2e5cd26fbc6aed4a0fbf4398e62",
+    "lines": 519
+   },
+   {
+    "name": "pythreading",
+    "url": "https://docs.python.org/3.12/library/threading.html",
+    "html_sha256": "f009c903fabc985f24b1c64e37522d0f713a50a672bebe332aace690023411cd",
+    "text_sha256": "c97f33bcaac4fd3d4001b006e234097e8182b457deae6df4802e235ded3fb7e1",
+    "lines": 3479
+   },
+   {
+    "name": "pyatexit",
+    "url": "https://docs.python.org/3.12/library/atexit.html",
+    "html_sha256": "8e38a55084b6a6450678ffd1d6f8b1492282f3771a056f6faf6a512be622ad24",
+    "text_sha256": "263ad1a0e49cba2261f42b96945aa398961c338e98a27701e7dd105de9f0312e",
+    "lines": 448
+   },
+   {
+    "name": "pysys",
+    "url": "https://docs.python.org/3.12/library/sys.html",
+    "html_sha256": "5c99b38ef2f20e276a60b4f25d2027ad7983fb29a23266ef04486d55bfb073db",
+    "text_sha256": "1c0a64e17e9815573f211fd13f91607417730d06bc1d881a7ac4a3d4e4f8df65",
+    "lines": 6649
+   }
+  ],
+  "source_files": [
+   {
+    "name": "src/concurrent_futures_thread.py",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/concurrent/futures/thread.py",
+    "sha256": "fe940a20adc4d3e66a8ea42a4c7e6c16957b011e8ada50c4e7a7bddbcbbffa0d",
+    "lines": 240
+   },
+   {
+    "name": "src/concurrent_futures_process.py",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/concurrent/futures/process.py",
+    "sha256": "66b4fe880563a604ac4a094b72c6535b56b3bb8b14f4b6025705d53d28816fba",
+    "lines": 876
+   },
+   {
+    "name": "src/concurrent_futures_base.py",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/concurrent/futures/_base.py",
+    "sha256": "8c6d5f09f7c535d40fa1c30ebfcb35e0601c2abf32286a82cf151af7ddf72473",
+    "lines": 654
+   },
+   {
+    "name": "src/asyncio_base_events.py",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/base_events.py",
+    "sha256": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+    "lines": 2024
+   },
+   {
+    "name": "src/asyncio_runners.py",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/runners.py",
+    "sha256": "739e0ecbb335cfec821a39f9e225583b5911bb6e3894ef93782005f852c54263",
+    "lines": 216
+   },
+   {
+    "name": "src/asyncio_threads.py",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/threads.py",
+    "sha256": "39d37295383641565f0c08bd992e2f661dc8051eb17e890b834fce96bde0910e",
+    "lines": 25
+   },
+   {
+    "name": "src/threading.py",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/threading.py",
+    "sha256": "846f450ae794e4aab823a163f8c71d27751148af33e91dd3de886686a4e8ebfb",
+    "lines": 1708
+   },
+   {
+    "name": "src/atexitmodule.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/atexitmodule.c",
+    "sha256": "1011fc523d9e29b35d3fcbb143ed344b17dec6931a07fdc02b478e2a9f2d6eb8",
+    "lines": 335
+   },
+   {
+    "name": "src/sysmodule.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/sysmodule.c",
+    "sha256": "6ac1dffffac870e8a7fbe7578ad6a93ff5f6afb4f501ac3ffd1b5e00f17630ff",
+    "lines": 4041
+   },
+   {
+    "name": "src/pylifecycle.c",
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/pylifecycle.c",
+    "sha256": "5e4702fe18b90dacea8f57c6b0643bc408ad0d63ddce55338937ba89afd08cfd",
+    "lines": 3214
+   }
+  ]
+ }
+}

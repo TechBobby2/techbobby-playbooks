@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "cells": 7,
+  "sessions": 5,
+  "rounds_each": 9,
+  "runs_total": 315
+ },
+ "cells": {
+  "raw_submit_result": {
+   "median_us": 13.755,
+   "min_us": 12.726,
+   "max_us": 49.197,
+   "session_low_us": 13.282,
+   "session_high_us": 15.032,
+   "samples": 45
+  },
+  "gate_submit_result": {
+   "median_us": 14.039,
+   "min_us": 12.822,
+   "max_us": 29.104,
+   "session_low_us": 13.356,
+   "session_high_us": 15.046,
+   "samples": 45
+  },
+  "gate_rejected": {
+   "median_us": 0.258,
+   "min_us": 0.245,
+   "max_us": 0.304,
+   "session_low_us": 0.247,
+   "session_high_us": 0.272,
+   "samples": 45
+  },
+  "safe_submit_closed": {
+   "median_us": 1.506,
+   "min_us": 1.422,
+   "max_us": 1.646,
+   "session_low_us": 1.442,
+   "session_high_us": 1.529,
+   "samples": 45
+  },
+  "classify_message": {
+   "median_us": 0.3,
+   "min_us": 0.29,
+   "max_us": 0.351,
+   "session_low_us": 0.294,
+   "session_high_us": 0.316,
+   "samples": 45
+  },
+  "executor_state": {
+   "median_us": 0.897,
+   "min_us": 0.849,
+   "max_us": 0.964,
+   "session_low_us": 0.862,
+   "session_high_us": 0.919,
+   "samples": 45
+  },
+  "new_pool_roundtrip": {
+   "median_us": 71.079,
+   "min_us": 48.944,
+   "max_us": 168.888,
+   "session_low_us": 57.697,
+   "session_high_us": 117.438,
+   "samples": 45
+  }
+ }
+}

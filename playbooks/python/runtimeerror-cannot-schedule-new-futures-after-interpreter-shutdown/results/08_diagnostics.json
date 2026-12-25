@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "cells": 7,
+  "runs_each": 5,
+  "runs_total": 35
+ },
+ "cells": {
+  "atexit_uncaught": {
+   "ok": true,
+   "main": "done",
+   "returncode": 0,
+   "stderr_lines": 4,
+   "stderr_first": "Exception ignored in atexit callback: <function boom at 0xADDR>",
+   "stderr_last": "RuntimeError: boom in atexit",
+   "ignored_atexit": 1,
+   "thread_header": 0,
+   "initializer_header": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "daemon_uncaught": {
+   "ok": true,
+   "main": "done",
+   "returncode": 0,
+   "stderr_lines": 8,
+   "stderr_first": "Exception in thread Thread-1 (worker):",
+   "stderr_last": "RuntimeError: boom in daemon",
+   "ignored_atexit": 0,
+   "thread_header": 1,
+   "initializer_header": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "nondaemon_uncaught": {
+   "ok": true,
+   "main": "done",
+   "returncode": 0,
+   "stderr_lines": 8,
+   "stderr_first": "Exception in thread Thread-1 (worker):",
+   "stderr_last": "RuntimeError: boom in thread",
+   "ignored_atexit": 0,
+   "thread_header": 1,
+   "initializer_header": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "main_uncaught_submit": {
+   "ok": true,
+   "main": "before submit",
+   "returncode": 1,
+   "stderr_lines": 5,
+   "stderr_first": "Traceback (most recent call last):",
+   "stderr_last": "RuntimeError: cannot schedule new futures after shutdown",
+   "ignored_atexit": 0,
+   "thread_header": 0,
+   "initializer_header": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "worker_exception_retrieved": {
+   "ok": true,
+   "retrieved": "ValueError: worker boom",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "ignored_atexit": 0,
+   "thread_header": 0,
+   "initializer_header": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "initializer_failure": {
+   "ok": true,
+   "first": "BrokenThreadPool: A thread initializer failed, the thread pool is not usable anymore",
+   "second": "BrokenThreadPool: A thread initializer failed, the thread pool is not usable anymore",
+   "returncode": 0,
+   "stderr_lines": 6,
+   "stderr_first": "Exception in initializer:",
+   "stderr_last": "ValueError: init boom",
+   "ignored_atexit": 0,
+   "thread_header": 0,
+   "initializer_header": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "worker_thread_name": {
+   "ok": true,
+   "thread_name": "asyncio_0",
+   "daemon": "False",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "ignored_atexit": 0,
+   "thread_header": 0,
+   "initializer_header": 0,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "meta": {
+  "cells": 14,
+  "runs_each": 5,
+  "runs_total": 70
+ },
+ "cells": {
+  "explicit_thread_submit": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "explicit_thread_map": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "explicit_thread_wait_false": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "explicit_thread_after_with": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "explicit_thread_double_shutdown": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "explicit_process_submit": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after shutdown",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "interpreter_atexit_new_executor": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after interpreter shutdown",
+   "where": "atexit",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-interpreter-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "interpreter_atexit_lazy_import": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "can't register atexit after shutdown",
+   "where": "atexit",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "atexit-registration-closed",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "interpreter_daemon_submit": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after interpreter shutdown",
+   "where": "daemon",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-interpreter-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "interpreter_daemon_new_pool": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "cannot schedule new futures after interpreter shutdown",
+   "where": "daemon",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "after-interpreter-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "asyncio_run_in_executor": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "Executor shutdown has been called",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "asyncio-executor-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "asyncio_to_thread": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "Executor shutdown has been called",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "asyncio-executor-shutdown",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "loop_closed_run_in_executor": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "Event loop is closed",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "kind": "loop-closed",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "broken_initializer": {
+   "ok": false,
+   "type": "BrokenThreadPool",
+   "message": "A thread initializer failed, the thread pool is not usable anymore",
+   "where": "main",
+   "returncode": 0,
+   "stderr_lines": 6,
+   "stderr_first": "Exception in initializer:",
+   "kind": "brokenthreadpool",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5
+ },
+ "files": {
+  "before": {
+   "returncode": 0,
+   "stdout": "",
+   "stderr": "Exception in thread Thread-1 (worker):\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/threading.py\", line 1075, in _bootstrap_inner\n    self.run()\n  File \"/usr/local/lib/python3.12/threading.py\", line 1012, in run\n    self._target(*self._args, **self._kwargs)\n  File \"<sandbox>/snippet_before.py\", line 9, in worker\n    print(pool.submit(abs, -2).result())\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/thread.py\", line 173, in submit\n    raise RuntimeError('cannot schedule new futures after '\nRuntimeError: cannot schedule new futures after interpreter shutdown",
+   "stderr_lines": 12,
+   "stderr_first": "Exception in thread Thread-1 (worker):",
+   "stderr_last": "RuntimeError: cannot schedule new futures after interpreter shutdown",
+   "file": "snippet_before.py",
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "2",
+   "stderr": "",
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "file": "snippet_after.py",
+   "runs": 5,
+   "identical_runs": 5
+  }
+ }
+}

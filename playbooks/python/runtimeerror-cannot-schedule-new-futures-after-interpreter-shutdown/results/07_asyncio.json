@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "cells": 6,
+  "runs_each": 5,
+  "runs_total": 30
+ },
+ "cells": {
+  "shutdown_run_in_executor": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "Executor shutdown has been called",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "thread_finished_before_json": false,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "shutdown_to_thread": {
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "Executor shutdown has been called",
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "thread_finished_before_json": false,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "shutdown_twice": {
+   "ok": true,
+   "flag": true,
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "thread_finished_before_json": false,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "after_asyncio_run_loop_closed": {
+   "first": 1,
+   "ok": false,
+   "type": "RuntimeError",
+   "message": "Event loop is closed",
+   "loop_closed": true,
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "thread_finished_before_json": false,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "pending_to_thread_at_run_exit": {
+   "ok": true,
+   "cancelled": true,
+   "done": true,
+   "stderr_empty": true,
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "thread_finished_before_json": true,
+   "elapsed_samples_ms": [
+    50.7,
+    50.6,
+    50.6,
+    50.5,
+    50.5
+   ],
+   "elapsed_median_ms": 50.6,
+   "elapsed_min_ms": 50.5,
+   "elapsed_max_ms": 50.7,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "shutdown_timeout_warning": {
+   "ok": true,
+   "task_done": false,
+   "warning": "The executor did not finishing joining its threads within 0.03 seconds.",
+   "task_done_late": true,
+   "result": 42,
+   "returncode": 0,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "thread_finished_before_json": true,
+   "elapsed_samples_ms": [
+    30.3,
+    30.4,
+    30.4,
+    30.4,
+    30.5
+   ],
+   "elapsed_median_ms": 30.4,
+   "elapsed_min_ms": 30.3,
+   "elapsed_max_ms": 30.5,
+   "runs": 5,
+   "identical_runs": 5
+  }
+ }
+}
