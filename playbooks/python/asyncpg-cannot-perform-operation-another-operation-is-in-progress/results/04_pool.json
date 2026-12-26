@@ -1,0 +1,219 @@
+{
+ "meta": {
+  "cells": 11,
+  "runs_each": 5,
+  "sleep_s": 0.2,
+  "settle_s": 0.05
+ },
+ "cells": {
+  "proxy_gather2": {
+   "size": 2,
+   "ok_count": 1,
+   "error_count": 1,
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "error_sqlstate": "None",
+   "error_us": {
+    "median": 10.61,
+    "min": 9.16,
+    "max": 13.81,
+    "n": 5
+   },
+   "ok_ms": {
+    "median": 201.9,
+    "min": 201.9,
+    "max": 202.2,
+    "n": 5
+   },
+   "after": 1,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "proxy_gather5": {
+   "size": 5,
+   "ok_count": 1,
+   "error_count": 4,
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "error_sqlstate": "None",
+   "error_us": {
+    "median": 1.99,
+    "min": 1.36,
+    "max": 10.1,
+    "n": 20
+   },
+   "ok_ms": {
+    "median": 202.0,
+    "min": 201.8,
+    "max": 202.1,
+    "n": 5
+   },
+   "after": 1,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "release_while_busy": {
+   "release": {
+    "kind": "error",
+    "ms": 1.13,
+    "class": "InterfaceError",
+    "message": "cannot perform operation: another operation is in progress",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "task": {
+    "kind": "error",
+    "class": "ConnectionDoesNotExistError",
+    "message": "connection was closed in the middle of operation",
+    "sqlstate": "08003",
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": true
+   },
+   "after": 1,
+   "_summary_release_ms": {
+    "median": 1.13,
+    "min": 0.96,
+    "max": 1.23,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_non_number_fields": 5
+  },
+  "use_after_release": {
+   "second": {
+    "kind": "error",
+    "us": 9.29,
+    "class": "InterfaceError",
+    "message": "cannot call Connection.fetchval(): connection has been released back to the pool",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "double_release": "no-error",
+   "_summary_second_us": {
+    "median": 9.05,
+    "min": 6.16,
+    "max": 15.33,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_non_number_fields": 5
+  },
+  "exit_with_task": {
+   "task": {
+    "kind": "error",
+    "us": 24.51,
+    "class": "InterfaceError",
+    "message": "cannot call Connection.fetchval(): connection has been released back to the pool",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "after": 1,
+   "_summary_task_us": {
+    "median": 17.15,
+    "min": 12.66,
+    "max": 24.51,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_non_number_fields": 5
+  },
+  "wrong_pool_release": {
+   "release": {
+    "kind": "error",
+    "class": "InterfaceError",
+    "message": "Pool.release() received invalid connection: <PoolConnectionProxy <asyncpg.connection.Connection object at 0xADDR> 0xADDR> is not a member of this pool",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "pool_level_default": {
+   "max_size": 10,
+   "results": [
+    "a",
+    "b"
+   ],
+   "elapsed_ms": 151.48,
+   "_summary_elapsed_ms": {
+    "median": 151.48,
+    "min": 151.38,
+    "max": 151.5,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_non_number_fields": 5
+  },
+  "pool_level_max1": {
+   "max_size": 1,
+   "results": [
+    "a",
+    "b"
+   ],
+   "elapsed_ms": 302.6,
+   "_summary_elapsed_ms": {
+    "median": 302.7,
+    "min": 302.6,
+    "max": 302.8,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_non_number_fields": 5
+  },
+  "acquire_timeout": {
+   "second": {
+    "kind": "error",
+    "ms": 100.27,
+    "class": "TimeoutError",
+    "message": "",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "_summary_second_ms": {
+    "median": 100.29,
+    "min": 100.27,
+    "max": 100.32,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_non_number_fields": 5
+  },
+  "closed_raw": {
+   "second": {
+    "kind": "error",
+    "class": "InterfaceError",
+    "message": "connection is closed",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "closed_pool": {
+   "second": {
+    "kind": "error",
+    "class": "InterfaceError",
+    "message": "pool is closed",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "runs": 5,
+   "identical_runs": 5
+  }
+ }
+}

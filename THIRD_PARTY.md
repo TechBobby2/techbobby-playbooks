@@ -109,6 +109,13 @@ represented there are:
   3.14.5 (Apache-2.0), Starlette 1.10.0 (BSD-3-Clause), FastAPI 0.162.7 (MIT), Gunicorn
   27.0.1 (MIT) and curl 8.14.1 (curl license).
 
+- asyncpg connection sources
+  (`playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/sources/`):
+  the Python 3.12 asyncio-task documentation (PSF-2.0); the asyncpg 0.32 documentation pages
+  (Apache-2.0); the PostgreSQL 16 protocol-flow page (PostgreSQL License); and verbatim copies
+  of source lines from asyncpg 0.32.0 (Apache-2.0: `connection.py`, `pool.py`, `cursor.py`,
+  `transaction.py`, `connresource.py`, `protocol.pyx`, `exceptions/`).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 

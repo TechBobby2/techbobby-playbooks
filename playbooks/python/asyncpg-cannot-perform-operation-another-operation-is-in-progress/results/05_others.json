@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "cells": 4,
+  "runs_each": 5,
+  "close_settle_s": 0.05,
+  "init_hold_s": 0.05
+ },
+ "cells": {
+  "pool_closing": {
+   "second": {
+    "kind": "error",
+    "us": 200.68,
+    "class": "InterfaceError",
+    "message": "pool is closing",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "closing_while": true,
+   "closed_after": true,
+   "second_us": {
+    "median": 30.21,
+    "min": 28.66,
+    "max": 200.68,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "operation": "pool.acquire() while pool.close() waits for the held connection"
+  },
+  "underlying_closed": {
+   "resource": "PreparedStatement",
+   "connection_closed": true,
+   "second": {
+    "kind": "error",
+    "us": 12.76,
+    "class": "InterfaceError",
+    "message": "cannot call PreparedStatement.fetch(): the underlying connection is closed",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "second_us": {
+    "median": 10.34,
+    "min": 7.71,
+    "max": 12.76,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "operation": "PreparedStatement.fetch() after its Connection was closed"
+  },
+  "pool_initializing": {
+   "second": {
+    "kind": "error",
+    "us": 12.06,
+    "class": "InterfaceError",
+    "message": "pool is being initialized in another task",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "initializing_while": true,
+   "initialized_after": true,
+   "same_pool": true,
+   "second_us": {
+    "median": 11.99,
+    "min": 11.38,
+    "max": 13.48,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "operation": "a second await on a Pool whose first await is still initialising"
+  },
+  "cursor_outside_transaction": {
+   "factory": "CursorFactory",
+   "second": {
+    "kind": "error",
+    "us": 193.28,
+    "class": "NoActiveSQLTransactionError",
+    "message": "cursor cannot be created outside of a transaction",
+    "sqlstate": "25P01",
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": true
+   },
+   "inside_transaction": [
+    1
+   ],
+   "second_us": {
+    "median": 119.72,
+    "min": 106.46,
+    "max": 193.28,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "operation": "await conn.cursor('SELECT 1') outside async with conn.transaction()"
+  }
+ }
+}

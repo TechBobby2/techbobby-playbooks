@@ -1,0 +1,40 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "glibc": "2.41",
+ "cpus": 4,
+ "mem_total_kb": 4023792,
+ "driver": {
+  "asyncpg": "0.32.0"
+ },
+ "psql_client": "psql (PostgreSQL) 16.2",
+ "server_version": "16.2",
+ "server_version_num": 160002,
+ "server_build": "postgres (PostgreSQL) 16.2",
+ "server_package": {
+  "name": "pgserver",
+  "version": "0.1.4",
+  "bundled": true,
+  "bin_dir": "/workspace/.local/lib/python3.12/site-packages/pgserver/pginstall/bin"
+ },
+ "connect_timeout_default": 60,
+ "command_timeout_default": "None",
+ "pool_default_min_size": 10,
+ "pool_default_max_size": 10,
+ "pool_default_max_queries": 50000,
+ "pool_default_max_inactive": 300.0,
+ "interface_error_is_postgres_error": false,
+ "interface_error_has_sqlstate": false,
+ "interface_error_mro": [
+  "InterfaceError",
+  "InterfaceMessage",
+  "Exception",
+  "BaseException",
+  "object"
+ ],
+ "pool_runtime": {
+  "min_size": 10,
+  "max_size": 10
+ }
+}

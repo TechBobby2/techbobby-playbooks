@@ -1,0 +1,15 @@
+slug: asyncpg-cannot-perform-operation-another-operation-is-in-progress
+category: python
+article_url: https://techbobby.com/asyncpg-cannot-perform-operation-another-operation-is-in-progress/
+date: 2026-12-26
+python: "3.12"
+tests_count: 41
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  postgresql: 16.2
+  asyncpg: 0.32.0
+  pgserver: 0.1.4

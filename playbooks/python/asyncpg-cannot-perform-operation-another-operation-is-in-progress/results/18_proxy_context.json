@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "runs": 5,
+  "cells": 2
+ },
+ "cells": {
+  "v3": {
+   "exc_class": "DivisionByZeroError",
+   "exc_message": "division by zero",
+   "context_class": "TypeError",
+   "context_message": "cannot create weak reference to 'PoolConnectionProxy' object",
+   "context_is_weakref_typeerror": true,
+   "context_none_runs": 0,
+   "identical_runs": 5,
+   "after_all_one": true,
+   "pinned_after": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "locks_after": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runs": 5
+  },
+  "fixed": {
+   "exc_class": "DivisionByZeroError",
+   "exc_message": "division by zero",
+   "context_class": null,
+   "context_message": null,
+   "context_is_weakref_typeerror": false,
+   "context_none_runs": 5,
+   "identical_runs": 5,
+   "after_all_one": true,
+   "pinned_after": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "locks_after": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-26T15:18:21"
+}

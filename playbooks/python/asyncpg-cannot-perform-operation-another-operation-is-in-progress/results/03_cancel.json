@@ -1,0 +1,215 @@
+{
+ "meta": {
+  "cells": 9,
+  "runs_each": 5,
+  "sleep_s": 1.0,
+  "cancel_after_s": 0.05,
+  "timeout_s": 0.1,
+  "busy_s": 0.05
+ },
+ "cells": {
+  "cancel_await_next": {
+   "cancelled": "CancelledError",
+   "cancel_ms": 0.38,
+   "next": 1,
+   "next_ms": 1.65,
+   "next_kind": "ok",
+   "cancel_ms_summary": {
+    "median": 0.29,
+    "min": 0.19,
+    "max": 0.38,
+    "n": 5
+   },
+   "next_ms_summary": {
+    "median": 0.96,
+    "min": 0.91,
+    "max": 1.65,
+    "n": 5
+   },
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  },
+  "cancel_no_await_immediate": {
+   "immediate": {
+    "kind": "error",
+    "us": 25.65,
+    "class": "InterfaceError",
+    "message": "cannot perform operation: another operation is in progress",
+    "sqlstate": null,
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": false
+   },
+   "after_yield_1ms": {
+    "kind": "ok",
+    "value": 1,
+    "ms": 0.4
+   },
+   "cancelled": "CancelledError",
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  },
+  "cancel_no_await_poll": {
+   "window_ms": 1.48,
+   "attempts": 2,
+   "errors": 1,
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "cancelled": "CancelledError",
+   "window_ms_summary": {
+    "median": 1.62,
+    "min": 1.48,
+    "max": 1.94,
+    "n": 5
+   },
+   "attempts_summary": {
+    "median": 2,
+    "min": 2,
+    "max": 2,
+    "n": 5
+   },
+   "errors_summary": {
+    "median": 1,
+    "min": 1,
+    "max": 1,
+    "n": 5
+   },
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  },
+  "cancel_busy_retry": {
+   "busy_ms": 50.0,
+   "attempts": 46885,
+   "errors": 46885,
+   "after_yield_1ms": {
+    "kind": "ok",
+    "value": 1,
+    "ms": 0.56
+   },
+   "cancelled": "CancelledError",
+   "busy_ms_summary": {
+    "median": 50.0,
+    "min": 50.0,
+    "max": 50.0,
+    "n": 5
+   },
+   "attempts_summary": {
+    "median": 47837,
+    "min": 46885,
+    "max": 48045,
+    "n": 5
+   },
+   "errors_summary": {
+    "median": 47837,
+    "min": 46885,
+    "max": 48045,
+    "n": 5
+   },
+   "runs": 5,
+   "runs_identical_non_number_fields": 4
+  },
+  "wait_for_next": {
+   "raised": "TimeoutError",
+   "message": "",
+   "first_ms": 100.6,
+   "next": 1,
+   "next_ms": 1.9,
+   "next_kind": "ok",
+   "first_ms_summary": {
+    "median": 100.61,
+    "min": 100.47,
+    "max": 100.68,
+    "n": 5
+   },
+   "next_ms_summary": {
+    "median": 1.63,
+    "min": 1.35,
+    "max": 2.12,
+    "n": 5
+   },
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  },
+  "timeout_param_next": {
+   "raised": "TimeoutError",
+   "message": "",
+   "first_ms": 100.76,
+   "next": 1,
+   "next_ms": 1.56,
+   "next_kind": "ok",
+   "first_ms_summary": {
+    "median": 100.82,
+    "min": 100.76,
+    "max": 100.9,
+    "n": 5
+   },
+   "next_ms_summary": {
+    "median": 1.38,
+    "min": 1.03,
+    "max": 1.56,
+    "n": 5
+   },
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  },
+  "asyncio_timeout_next": {
+   "raised": "TimeoutError",
+   "message": "",
+   "first_ms": 100.58,
+   "next": 1,
+   "next_ms": 1.68,
+   "next_kind": "ok",
+   "first_ms_summary": {
+    "median": 100.53,
+    "min": 100.45,
+    "max": 100.58,
+    "n": 5
+   },
+   "next_ms_summary": {
+    "median": 1.28,
+    "min": 1.05,
+    "max": 1.68,
+    "n": 5
+   },
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  },
+  "timeout_in_tx": {
+   "raised": "TimeoutError",
+   "first_ms": 100.67,
+   "inside_tx": {
+    "kind": "error",
+    "class": "InFailedSQLTransactionError",
+    "message": "current transaction is aborted, commands ignored until end of transaction block",
+    "sqlstate": "25P02",
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": true
+   },
+   "after": 1,
+   "first_ms_summary": {
+    "median": 100.68,
+    "min": 100.66,
+    "max": 100.72,
+    "n": 5
+   },
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  },
+  "cancel_in_tx": {
+   "cancelled": "CancelledError",
+   "inside_tx": {
+    "kind": "error",
+    "class": "InFailedSQLTransactionError",
+    "message": "current transaction is aborted, commands ignored until end of transaction block",
+    "sqlstate": "25P02",
+    "detail": null,
+    "hint": null,
+    "has_sqlstate_attr": true
+   },
+   "after": 1,
+   "runs": 5,
+   "runs_identical_non_number_fields": 5
+  }
+ }
+}

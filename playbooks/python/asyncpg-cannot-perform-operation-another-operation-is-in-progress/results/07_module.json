@@ -1,0 +1,181 @@
+{
+ "classifications": {
+  "another-operation": {
+   "text": "cannot perform operation: another operation is in progress",
+   "kind": "another-operation",
+   "matches": true
+  },
+  "released": {
+   "text": "cannot call Connection.fetchval(): connection has been released back to the pool",
+   "kind": "released",
+   "matches": true
+  },
+  "invalid-release": {
+   "text": "Pool.release() received invalid connection: <PoolConnectionProxy <asyncpg.connection.Connection object at 0xADDR> 0xADDR> is not a member of this pool",
+   "kind": "invalid-release",
+   "matches": true
+  },
+  "closed": {
+   "text": "connection is closed",
+   "kind": "closed",
+   "matches": true
+  },
+  "pool-closed": {
+   "text": "pool is closed",
+   "kind": "pool-closed",
+   "matches": true
+  },
+  "aborted-transaction": {
+   "text": "current transaction is aborted, commands ignored until end of transaction block",
+   "kind": "aborted-transaction",
+   "matches": true
+  },
+  "connection-lost": {
+   "text": "connection was closed in the middle of operation",
+   "kind": "connection-lost",
+   "matches": true
+  },
+  "underlying-closed": {
+   "text": "cannot call PreparedStatement.fetch(): the underlying connection is closed",
+   "kind": "underlying-closed",
+   "matches": true
+  },
+  "pool-closing": {
+   "text": "pool is closing",
+   "kind": "pool-closing",
+   "matches": true
+  },
+  "pool-initializing": {
+   "text": "pool is being initialized in another task",
+   "kind": "pool-initializing",
+   "matches": true
+  },
+  "cursor-state": {
+   "text": "cursor cannot be created outside of a transaction",
+   "kind": "cursor-state",
+   "matches": true
+  }
+ },
+ "rule_checks": {
+  "another-operation": "another-operation",
+  "released": "released",
+  "underlying-closed": "underlying-closed",
+  "invalid-release": "invalid-release",
+  "pool-closing": "pool-closing",
+  "pool-closed": "pool-closed",
+  "pool-initializing": "pool-initializing",
+  "connection-lost": "connection-lost",
+  "aborted-transaction": "aborted-transaction",
+  "closed": "closed",
+  "cursor-state": "cursor-state"
+ },
+ "unknown_kind": "other",
+ "measured_explains": {
+  "another-operation": {
+   "kind": "another-operation",
+   "where": "client",
+   "retry_same_connection": true,
+   "sqlstate": null,
+   "message": "cannot perform operation: another operation is in progress",
+   "action": "One Connection runs one statement at a time. Await the call already in flight, or give each task its own connection from a pool (pool.fetchval / async with pool.acquire()). If it came from pool.release() or the end of an acquire block, the pool terminated the connection: call explain with the context argument set to release and acquire a new connection.",
+   "context": null
+  },
+  "aborted-transaction": {
+   "kind": "aborted-transaction",
+   "where": "server",
+   "retry_same_connection": false,
+   "sqlstate": "25P02",
+   "message": "current transaction is aborted, commands ignored until end of transaction block",
+   "action": "The transaction is aborted (SQLSTATE 25P02). ROLLBACK the transaction block; a SAVEPOINT + ROLLBACK TO SAVEPOINT recovers a single statement.",
+   "context": null
+  },
+  "timeout": {
+   "kind": "timeout",
+   "where": "client",
+   "retry_same_connection": true,
+   "sqlstate": null,
+   "message": "",
+   "action": "A timeout cancelled the wait: asyncio.wait_for, asyncio.timeout or the timeout= argument. The connection is usable once the awaiting task has resumed.",
+   "context": null
+  },
+  "cancelled": {
+   "kind": "cancelled",
+   "where": "client",
+   "retry_same_connection": true,
+   "sqlstate": null,
+   "message": "",
+   "action": "The task was cancelled. Await the cancelled task (expect asyncio.CancelledError) before reusing the connection.",
+   "context": null
+  }
+ },
+ "release_explain": {
+  "plain": {
+   "kind": "another-operation",
+   "where": "client",
+   "retry_same_connection": true,
+   "sqlstate": null,
+   "message": "cannot perform operation: another operation is in progress",
+   "action": "One Connection runs one statement at a time. Await the call already in flight, or give each task its own connection from a pool (pool.fetchval / async with pool.acquire()). If it came from pool.release() or the end of an acquire block, the pool terminated the connection: call explain with the context argument set to release and acquire a new connection.",
+   "context": null
+  },
+  "release": {
+   "kind": "another-operation",
+   "where": "client",
+   "retry_same_connection": false,
+   "sqlstate": null,
+   "message": "cannot perform operation: another operation is in progress",
+   "action": "The reset query that pool.release() or an acquire-block exit runs met the guard, and the pool terminated the connection (the in-flight query gets 08003). Discard the proxy and acquire a new connection from the pool.",
+   "context": "release"
+  }
+ },
+ "demo": {
+  "gather": 5,
+  "sleep_ms": 50,
+  "plain_ok": 1,
+  "plain_interface": 4,
+  "plain_message": "cannot perform operation: another operation is in progress",
+  "guarded_ok": 5,
+  "guarded_error": 0,
+  "guarded_ms": 253.4,
+  "values": [
+   "task-0",
+   "task-1",
+   "task-2",
+   "task-3",
+   "task-4"
+  ]
+ },
+ "constants": {
+  "rules": 11,
+  "kinds": 15
+ },
+ "cli": {
+  "plain": {
+   "args": [],
+   "stdout": "another-operation: cannot perform operation: another operation is in progress\nreleased: cannot call Connection.fetchval(): connection has been released back to the pool\ninvalid-release: Pool.release() received invalid connection: <PoolConnectionProxy ...> is not a member of this pool\nclosed: connection is closed",
+   "stderr": "",
+   "returncode": 0
+  },
+  "text": {
+   "args": [
+    "--text",
+    "cannot perform operation: another operation is in progress"
+   ],
+   "stdout": "another-operation: cannot perform operation: another operation is in progress\nwhere=client retry_same_connection=True\nOne Connection runs one statement at a time. Await the call already in flight, or give each task its own connection from a pool (pool.fetchval / async with pool.acquire()). If it came from pool.release() or the end of an acquire block, the pool terminated the connection: call explain with the context argument set to release and acquire a new connection.",
+   "stderr": "",
+   "returncode": 0
+  },
+  "json": {
+   "args": [
+    "--json",
+    "--text",
+    "connection is closed"
+   ],
+   "stdout": "{\"kind\": \"closed\", \"where\": \"client\", \"retry_same_connection\": false, \"message\": \"connection is closed\", \"action\": \"This Connection was closed with close() or terminate().\"}",
+   "stderr": "",
+   "returncode": 0
+  },
+  "plain_exit": 0
+ },
+ "classify_us": null
+}

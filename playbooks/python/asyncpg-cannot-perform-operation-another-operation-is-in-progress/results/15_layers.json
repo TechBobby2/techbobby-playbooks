@@ -1,0 +1,701 @@
+{
+ "meta": {
+  "form_cells": 11,
+  "extra_cells": 6,
+  "release_cells": 1,
+  "cells": 18,
+  "runs_each": 5,
+  "sleep_s": 0.2,
+  "settle_s": 0.05,
+  "atomic_forms": 7,
+  "protocol_forms": 4,
+  "atomic_keys": [
+   "executemany_then_fetchval",
+   "fetch_then_fetchval",
+   "fetchrow_then_fetchval",
+   "fetchval_then_executemany",
+   "fetchval_then_fetch",
+   "fetchval_then_fetchrow",
+   "fetchval_then_fetchval"
+  ],
+  "protocol_keys": [
+   "cursor_first",
+   "execute_then_fetchval",
+   "fetchval_then_execute",
+   "transaction_begin"
+  ]
+ },
+ "forms": {
+  "fetchval_then_fetchval": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 99
+    },
+    {
+     "file": "connection.py",
+     "name": "fetchval",
+     "line": 741
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 34.52,
+    "min": 31.82,
+    "max": 41.03,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "execute_then_fetchval": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "Protocol._check_state",
+   "via": "protocol.pyx:737",
+   "frames": [
+    {
+     "file": "connection.py",
+     "name": "_do_execute",
+     "line": 2046
+    },
+    {
+     "file": "connection.py",
+     "name": "_get_statement",
+     "line": 466
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "prepare",
+     "line": 147
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "_check_state",
+     "line": 737
+    }
+   ],
+   "second_us": {
+    "median": 86.47,
+    "min": 83.88,
+    "max": 100.08,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "fetch_then_fetchval": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 99
+    },
+    {
+     "file": "connection.py",
+     "name": "fetchval",
+     "line": 741
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 32.48,
+    "min": 31.23,
+    "max": 32.81,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "fetchrow_then_fetchval": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 99
+    },
+    {
+     "file": "connection.py",
+     "name": "fetchval",
+     "line": 741
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 31.8,
+    "min": 29.55,
+    "max": 33.83,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "executemany_then_fetchval": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 99
+    },
+    {
+     "file": "connection.py",
+     "name": "fetchval",
+     "line": 741
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 32.87,
+    "min": 29.87,
+    "max": 38.88,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "fetchval_then_execute": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "Protocol._check_state",
+   "via": "protocol.pyx:737",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 105
+    },
+    {
+     "file": "connection.py",
+     "name": "execute",
+     "line": 377
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "query",
+     "line": 330
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "_check_state",
+     "line": 737
+    }
+   ],
+   "second_us": {
+    "median": 58.02,
+    "min": 55.57,
+    "max": 62.62,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "fetchval_then_fetch": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 101
+    },
+    {
+     "file": "connection.py",
+     "name": "fetch",
+     "line": 717
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 32.2,
+    "min": 30.41,
+    "max": 32.73,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "fetchval_then_fetchrow": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 103
+    },
+    {
+     "file": "connection.py",
+     "name": "fetchrow",
+     "line": 775
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 33.43,
+    "min": 31.98,
+    "max": 34.74,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "fetchval_then_executemany": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 109
+    },
+    {
+     "file": "connection.py",
+     "name": "executemany",
+     "line": 424
+    },
+    {
+     "file": "connection.py",
+     "name": "_executemany",
+     "line": 2028
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 42.83,
+    "min": 37.77,
+    "max": 44.26,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "cursor_first": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "Protocol._check_state",
+   "via": "protocol.pyx:737",
+   "frames": [
+    {
+     "file": "connection.py",
+     "name": "_do_execute",
+     "line": 2046
+    },
+    {
+     "file": "connection.py",
+     "name": "_get_statement",
+     "line": 466
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "prepare",
+     "line": 147
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "_check_state",
+     "line": 737
+    }
+   ],
+   "second_us": {
+    "median": 83.81,
+    "min": 72.82,
+    "max": 89.66,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "transaction_begin": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "Protocol._check_state",
+   "via": "protocol.pyx:737",
+   "frames": [
+    {
+     "file": "transaction.py",
+     "name": "start",
+     "line": 146
+    },
+    {
+     "file": "connection.py",
+     "name": "execute",
+     "line": 377
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "query",
+     "line": 330
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "_check_state",
+     "line": 737
+    }
+   ],
+   "second_us": {
+    "median": 84.06,
+    "min": 82.94,
+    "max": 102.0,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  }
+ },
+ "extra": {
+  "execute_noargs_then_execute_noargs": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "Protocol._check_state",
+   "via": "protocol.pyx:737",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 105
+    },
+    {
+     "file": "connection.py",
+     "name": "execute",
+     "line": 377
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "query",
+     "line": 330
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "_check_state",
+     "line": 737
+    }
+   ],
+   "second_us": {
+    "median": 57.63,
+    "min": 51.88,
+    "max": 59.31,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "execute_noargs_then_execute_args": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "Protocol._check_state",
+   "via": "protocol.pyx:737",
+   "frames": [
+    {
+     "file": "connection.py",
+     "name": "_do_execute",
+     "line": 2046
+    },
+    {
+     "file": "connection.py",
+     "name": "_get_statement",
+     "line": 466
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "prepare",
+     "line": 147
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "_check_state",
+     "line": 737
+    }
+   ],
+   "second_us": {
+    "median": 87.68,
+    "min": 85.46,
+    "max": 91.01,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "execute_args_then_execute_noargs": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "Protocol._check_state",
+   "via": "protocol.pyx:737",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 105
+    },
+    {
+     "file": "connection.py",
+     "name": "execute",
+     "line": 377
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "query",
+     "line": 330
+    },
+    {
+     "file": "protocol.pyx",
+     "name": "_check_state",
+     "line": 737
+    }
+   ],
+   "second_us": {
+    "median": 54.84,
+    "min": 54.0,
+    "max": 57.14,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "execute_args_then_execute_args": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 107
+    },
+    {
+     "file": "connection.py",
+     "name": "execute",
+     "line": 380
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 34.22,
+    "min": 30.1,
+    "max": 40.58,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "execute_args_then_fetchval": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 99
+    },
+    {
+     "file": "connection.py",
+     "name": "fetchval",
+     "line": 741
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 33.39,
+    "min": 30.93,
+    "max": 35.53,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "fetchval_then_execute_args": {
+   "second_kind": "error",
+   "error_class": "InterfaceError",
+   "error_message": "cannot perform operation: another operation is in progress",
+   "layer": "_Atomic.__enter__",
+   "via": "connection.py:2704",
+   "frames": [
+    {
+     "file": "15_layers.py",
+     "name": "second_call",
+     "line": 107
+    },
+    {
+     "file": "connection.py",
+     "name": "execute",
+     "line": 380
+    },
+    {
+     "file": "connection.py",
+     "name": "_execute",
+     "line": 1903
+    },
+    {
+     "file": "connection.py",
+     "name": "__enter__",
+     "line": 2704
+    }
+   ],
+   "second_us": {
+    "median": 34.68,
+    "min": 25.6,
+    "max": 51.79,
+    "n": 5
+   },
+   "runs": 5,
+   "identical_runs": 5
+  }
+ },
+ "release": {
+  "layer": "Protocol._check_state",
+  "via": "protocol.pyx:737",
+  "frames": [
+   {
+    "file": "connection.py",
+    "name": "reset",
+    "line": 1594
+   },
+   {
+    "file": "connection.py",
+    "name": "execute",
+    "line": 377
+   },
+   {
+    "file": "protocol.pyx",
+    "name": "query",
+    "line": 330
+   },
+   {
+    "file": "protocol.pyx",
+    "name": "_check_state",
+    "line": 737
+   }
+  ],
+  "error_class": "InterfaceError",
+  "error_message": "cannot perform operation: another operation is in progress",
+  "task_class": "ConnectionDoesNotExistError",
+  "task_sqlstate": "08003",
+  "after": 1,
+  "release_us": {
+   "median": 1343.64,
+   "min": 1238.58,
+   "max": 1419.91,
+   "n": 5
+  },
+  "runs": 5,
+  "identical_runs": 5
+ },
+ "fetched_at": "2026-12-26T13:33:04"
+}

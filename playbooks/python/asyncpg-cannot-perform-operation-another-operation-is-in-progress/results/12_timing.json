@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "cells": 6,
+  "sessions": 5,
+  "rounds_each": 9,
+  "runs_total": 270,
+  "busy_sleep_s": 0.01,
+  "busy_settle_s": 0.002
+ },
+ "cells": {
+  "select1_us": {
+   "median_us": 24.685,
+   "min_us": 22.555,
+   "max_us": 45.025000000000006,
+   "session_low_us": 24.134999999999998,
+   "session_high_us": 26.965,
+   "calls_per_round": 30,
+   "rounds": 45,
+   "calls_per_s": 40510
+  },
+  "busy_error_us": {
+   "median_us": 13.03,
+   "min_us": 9.01,
+   "max_us": 22.97,
+   "session_low_us": 12.21,
+   "session_high_us": 15.91,
+   "calls_per_round": 5,
+   "rounds": 45,
+   "calls_per_s": 76746
+  },
+  "pool_select1_us": {
+   "median_us": 74.43,
+   "min_us": 69.065,
+   "max_us": 102.03,
+   "session_low_us": 70.805,
+   "session_high_us": 97.805,
+   "calls_per_round": 30,
+   "rounds": 45,
+   "calls_per_s": 13435
+  },
+  "lock_us": {
+   "median_us": 1.79,
+   "min_us": 1.73,
+   "max_us": 1.85,
+   "session_low_us": 1.77,
+   "session_high_us": 1.8,
+   "calls_per_round": 2000,
+   "rounds": 45,
+   "calls_per_s": 558659
+  },
+  "classify_us": {
+   "median_us": 0.39,
+   "min_us": 0.38,
+   "max_us": 0.4,
+   "session_low_us": 0.39,
+   "session_high_us": 0.4,
+   "calls_per_round": 5000,
+   "rounds": 45,
+   "calls_per_s": 2564103
+  },
+  "explain_us": {
+   "median_us": 1.33,
+   "min_us": 1.29,
+   "max_us": 1.38,
+   "session_low_us": 1.31,
+   "session_high_us": 1.34,
+   "calls_per_round": 5000,
+   "rounds": 45,
+   "calls_per_s": 751880
+  }
+ },
+ "fetched_at": "2026-12-26T11:27:36"
+}

@@ -1,0 +1,246 @@
+{
+ "meta": {
+  "cells": 22,
+  "sessions": 5,
+  "runs_each": 5,
+  "runs_total": 25,
+  "gather_sizes": [
+   2,
+   3,
+   5,
+   10,
+   20
+  ],
+  "sleep_s": 0.2,
+  "settle_s": 0.05,
+  "cancel_after_s": 0.05,
+  "form_cells": 11,
+  "form_fastest": "form_fetch_then_fetchval_us",
+  "form_fastest_us": 31.78,
+  "form_slowest": "form_execute_then_fetchval_us",
+  "form_slowest_us": 83.4
+ },
+ "cells": {
+  "gather2_error_us": {
+   "median": 11.17,
+   "min": 9.75,
+   "max": 16.92,
+   "session_low": 10.59,
+   "session_high": 11.56,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "gather3_error_us": {
+   "median": 6.74,
+   "min": 6.06,
+   "max": 14.34,
+   "session_low": 6.51,
+   "session_high": 7.39,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "gather5_error_us": {
+   "median": 2.16,
+   "min": 1.91,
+   "max": 2.33,
+   "session_low": 2.12,
+   "session_high": 2.19,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "gather10_error_us": {
+   "median": 1.52,
+   "min": 1.43,
+   "max": 1.59,
+   "session_low": 1.48,
+   "session_high": 1.53,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "gather20_error_us": {
+   "median": 1.49,
+   "min": 1.39,
+   "max": 1.67,
+   "session_low": 1.46,
+   "session_high": 1.55,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "gather5_next_us": {
+   "median": 401.7,
+   "min": 308.9,
+   "max": 636.9,
+   "session_low": 346.7,
+   "session_high": 413.1,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_fetchval_then_fetchval_us": {
+   "median": 32.96,
+   "min": 25.17,
+   "max": 34.85,
+   "session_low": 31.88,
+   "session_high": 33.17,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_execute_then_fetchval_us": {
+   "median": 83.4,
+   "min": 77.57,
+   "max": 88.22,
+   "session_low": 81.65,
+   "session_high": 84.74,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_fetch_then_fetchval_us": {
+   "median": 31.78,
+   "min": 23.46,
+   "max": 35.56,
+   "session_low": 29.98,
+   "session_high": 33.29,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_fetchrow_then_fetchval_us": {
+   "median": 32.69,
+   "min": 27.0,
+   "max": 77.89,
+   "session_low": 31.96,
+   "session_high": 34.21,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_executemany_then_fetchval_us": {
+   "median": 32.93,
+   "min": 29.08,
+   "max": 36.31,
+   "session_low": 31.32,
+   "session_high": 33.66,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_fetchval_then_execute_us": {
+   "median": 56.17,
+   "min": 37.46,
+   "max": 66.5,
+   "session_low": 54.8,
+   "session_high": 59.73,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_fetchval_then_fetch_us": {
+   "median": 33.14,
+   "min": 26.27,
+   "max": 35.15,
+   "session_low": 31.04,
+   "session_high": 33.46,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_fetchval_then_fetchrow_us": {
+   "median": 34.26,
+   "min": 29.07,
+   "max": 38.07,
+   "session_low": 33.74,
+   "session_high": 35.31,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_fetchval_then_executemany_us": {
+   "median": 41.56,
+   "min": 22.35,
+   "max": 45.37,
+   "session_low": 33.95,
+   "session_high": 43.64,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_cursor_first_us": {
+   "median": 81.01,
+   "min": 72.36,
+   "max": 92.37,
+   "session_low": 77.21,
+   "session_high": 86.33,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "form_transaction_begin_us": {
+   "median": 75.84,
+   "min": 56.28,
+   "max": 454.09,
+   "session_low": 62.59,
+   "session_high": 86.74,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "cancel_immediate_us": {
+   "median": 32.99,
+   "min": 27.99,
+   "max": 47.85,
+   "session_low": 31.18,
+   "session_high": 35.8,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "proxy_gather2_us": {
+   "median": 11.57,
+   "min": 9.64,
+   "max": 20.14,
+   "session_low": 10.76,
+   "session_high": 12.04,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "proxy_gather5_us": {
+   "median": 2.15,
+   "min": 1.96,
+   "max": 2.44,
+   "session_low": 2.06,
+   "session_high": 2.28,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "use_after_release_us": {
+   "median": 4.23,
+   "min": 3.02,
+   "max": 9.9,
+   "session_low": 3.36,
+   "session_high": 6.18,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  },
+  "exit_with_task_us": {
+   "median": 20.88,
+   "min": 14.42,
+   "max": 77.63,
+   "session_low": 17.35,
+   "session_high": 21.34,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "us"
+  }
+ },
+ "fetched_at": "2026-12-26T12:50:39"
+}

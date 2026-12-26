@@ -1,0 +1,123 @@
+{
+ "fetched_at": "2026-12-26T11:20:16",
+ "docs": [
+  {
+   "name": "asyncpg_usage",
+   "url": "https://magicstack.github.io/asyncpg/current/usage.html",
+   "status": 200,
+   "bytes": 55148,
+   "file": "asyncpg_usage.html",
+   "sha256": "8f33e906bb088fd4e73209f7fbac1a7531696ad2e8ca5e1d0a8aec0352f29b26",
+   "text_file": "asyncpg_usage.txt",
+   "text_sha256": "6c047037fb02873ff157508a171cf67e5fda55d6cefa968f330c687669c97c49",
+   "fetched_at": "2026-12-26T11:20:16"
+  },
+  {
+   "name": "asyncpg_api",
+   "url": "https://magicstack.github.io/asyncpg/current/api/index.html",
+   "status": 200,
+   "bytes": 327147,
+   "file": "asyncpg_api.html",
+   "sha256": "52fd8308b9ec8f9075734dc6443253086c278f6caf8d1a9abb379977aa15358e",
+   "text_file": "asyncpg_api.txt",
+   "text_sha256": "09ea0bc33b726f3667feea66b1056961691be708a10bd0254e84ccd5d3b0ef36",
+   "fetched_at": "2026-12-26T11:20:16"
+  },
+  {
+   "name": "pg16_protocol_flow",
+   "url": "https://www.postgresql.org/docs/16/protocol-flow.html",
+   "status": 200,
+   "bytes": 77147,
+   "file": "pg16_protocol_flow.html",
+   "sha256": "5218c92ddab11cd513a666b5f42a19aa0d01fdaadb081835e9e528fbb57ca64b",
+   "text_file": "pg16_protocol_flow.txt",
+   "text_sha256": "553d8d1bcd0c2d08325798105cdc39e313a5e5468706375f2a7adfc58c721bf3",
+   "fetched_at": "2026-12-26T11:20:17"
+  },
+  {
+   "name": "asyncio_task",
+   "url": "https://docs.python.org/3/library/asyncio-task.html",
+   "status": 200,
+   "bytes": 196593,
+   "file": "asyncio_task.html",
+   "sha256": "0f88d05c261339087a913a378750bcc8958468bd194fcfe846c03c2fbab7a31e",
+   "text_file": "asyncio_task.txt",
+   "text_sha256": "8a7f93ec6bcc6c464a219957fe986a29bf8c8f595a889f86546481f2d2d2b210",
+   "fetched_at": "2026-12-26T11:20:17"
+  }
+ ],
+ "sources": [
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "connection.py",
+   "file": "src/asyncpg_connection.py",
+   "sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "bytes": 101848
+  },
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "pool.py",
+   "file": "src/asyncpg_pool.py",
+   "sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "bytes": 47962
+  },
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "connresource.py",
+   "file": "src/asyncpg_connresource.py",
+   "sha256": "b4102274da4485b0efacc38a41bc27dd936021502db15c404714e7c23e5f93e4",
+   "bytes": 1384
+  },
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "cursor.py",
+   "file": "src/asyncpg_cursor.py",
+   "sha256": "4fa53baec965b082a38b7962af5209bff6c44a09159a2b29984bf1b512d04e4d",
+   "bytes": 9170
+  },
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "transaction.py",
+   "file": "src/asyncpg_transaction.py",
+   "sha256": "b8026893a4a1c7bf8a76de65e0d5fe189b4bc552523d74ce254af219d6c8546f",
+   "bytes": 8497
+  },
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "exceptions/_base.py",
+   "file": "src/asyncpg_exceptions__base.py",
+   "sha256": "bbadb1bfaf67e001ced71af7e458dd819858bea75e6ff9a440aca9fa2a7f0324",
+   "bytes": 9260
+  },
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "exceptions/__init__.py",
+   "file": "src/asyncpg_exceptions___init__.py",
+   "sha256": "1575180c5430f60c44de6573f7d166b25758c62bcb50cb532215f3bb9b59ecf9",
+   "bytes": 29157
+  },
+  {
+   "kind": "installed-source",
+   "package": "asyncpg",
+   "version": "0.32.0",
+   "relative": "protocol/protocol.pyx",
+   "file": "src/asyncpg_protocol.pyx",
+   "sha256": "149098b1351d8d468b71843a33828a9118a37a8e10bba09bce09c40d39b78b5f",
+   "bytes": 36192
+  }
+ ]
+}

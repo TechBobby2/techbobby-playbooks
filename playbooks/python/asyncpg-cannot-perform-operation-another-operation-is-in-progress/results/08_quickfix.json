@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import asyncpg; print(asyncpg.__version__)\"",
+   "stdout": "0.32.0",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "0.32.0",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 2,
+   "command": "python3 snippet_before.py | tail -1",
+   "stdout": "InterfaceError: cannot perform operation: another operation is in progress",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "InterfaceError: cannot perform operation: another operation is in progress",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 3,
+   "command": "python3 snippet_after.py | tail -1",
+   "stdout": "str: second",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "str: second",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 4,
+   "command": "python3 connbusy.py --text \"cannot perform operation: another operation is in progress\" | head -1",
+   "stdout": "another-operation: cannot perform operation: another operation is in progress",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "another-operation: cannot perform operation: another operation is in progress",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 5,
+   "command": "python3 connbusy.py --json --text \"connection is closed\"",
+   "stdout": "{\"kind\": \"closed\", \"where\": \"client\", \"retry_same_connection\": false, \"message\": \"connection is closed\", \"action\": \"This Connection was closed with close() or terminate().\"}",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "{\"kind\": \"closed\", \"where\": \"client\", \"retry_same_connection\": false, \"message\": \"connection is closed\", \"action\": \"This Connection was closed with close() or terminate().\"}",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ ]
+}

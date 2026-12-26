@@ -1,0 +1,903 @@
+{
+ "verified_at": "2026-12-26T13:31:42",
+ "total": 38,
+ "verified": 38,
+ "missing": [],
+ "docs_total": 8,
+ "source_total": 30,
+ "quotes": [
+  {
+   "key": "doc_asyncpg_pool",
+   "page": "asyncpg 0.32 usage — Connection Pools",
+   "file": "asyncpg_usage.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "For server-type type applications, that handle frequent requests and need the database connection for a short period time while handling a request, the use of a connection pool is recommended.",
+   "must": "For server-type type applications, that handle frequent requests and need the database connection for a short period time while handling a request, the use of a connection pool is recommended.",
+   "lines": [
+    "For server-type type applications, that handle frequent requests and need the database connection for a short period time while handling a request, the use of a connection pool is recommended."
+   ],
+   "sha256": "37c767de28ac5c00943666fdea318ea97c9fd7877c2d3b50f8b8e743748eea53",
+   "file_sha256": "6c047037fb02873ff157508a171cf67e5fda55d6cefa968f330c687669c97c49",
+   "verified": true
+  },
+  {
+   "key": "doc_asyncpg_borrow",
+   "page": "asyncpg 0.32 usage — Connection Pools",
+   "file": "asyncpg_usage.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "The resulting Pool object can then be used to borrow connections from the pool.",
+   "must": "The resulting Pool object can then be used to borrow connections from the pool.",
+   "lines": [
+    "The resulting Pool object can then be used to borrow connections from the pool."
+   ],
+   "sha256": "b979d2549dbac4960dbc2b1f86cad68b3802de4ff90b211da031d4e0f66cf370",
+   "file_sha256": "6c047037fb02873ff157508a171cf67e5fda55d6cefa968f330c687669c97c49",
+   "verified": true
+  },
+  {
+   "key": "doc_asyncpg_create",
+   "page": "asyncpg 0.32 usage — Connection Pools",
+   "file": "asyncpg_usage.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "To create a connection pool, use the asyncpg.create_pool() function.",
+   "must": "To create a connection pool, use the asyncpg.create_pool() function.",
+   "lines": [
+    "To create a connection pool, use the asyncpg.create_pool() function."
+   ],
+   "sha256": "80c1add340279c000780ce21bdaf75616756ae1aaadada6d1c08609de42f57f5",
+   "file_sha256": "6c047037fb02873ff157508a171cf67e5fda55d6cefa968f330c687669c97c49",
+   "verified": true
+  },
+  {
+   "key": "doc_pg_cancel_new_connection",
+   "page": "PostgreSQL 16 — 55.2.8 Canceling Requests in Progress",
+   "file": "pg16_protocol_flow.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "The cancel request is not sent directly on the open connection to the backend for reasons of implementation efficiency",
+   "must": "The cancel request is not sent directly on the open connection to the backend for reasons of implementation efficiency",
+   "lines": [
+    "The cancel request is not sent directly on the open connection to the backend for reasons of implementation efficiency"
+   ],
+   "sha256": "6926d374fbe86428e52d4ff535a9ab244bd4c8f367691f69f7fc9e244f3ecbe4",
+   "file_sha256": "553d8d1bcd0c2d08325798105cdc39e313a5e5468706375f2a7adfc58c721bf3",
+   "verified": true
+  },
+  {
+   "key": "doc_pg_cancel_wait",
+   "page": "PostgreSQL 16 — 55.2.8 Canceling Requests in Progress",
+   "file": "pg16_protocol_flow.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "the frontend has no direct way to tell whether a cancel request has succeeded. It must continue to wait for the backend to respond to the query.",
+   "must": "the frontend has no direct way to tell whether a cancel request has succeeded. It must continue to wait for the backend to respond to the query.",
+   "lines": [
+    "the frontend has no direct way to tell whether a cancel request has succeeded. It must continue to wait for the backend to respond to the query."
+   ],
+   "sha256": "34188eca596e7cffd4ae151e26df67e0109d0240da8f5beed237a563656c8509",
+   "file_sha256": "553d8d1bcd0c2d08325798105cdc39e313a5e5468706375f2a7adfc58c721bf3",
+   "verified": true
+  },
+  {
+   "key": "doc_pg_pipeline",
+   "page": "PostgreSQL 16 — 55.2.4 Pipelining",
+   "file": "pg16_protocol_flow.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Use of the extended query protocol allows pipelining, which means sending a series of queries without waiting for earlier ones to complete.",
+   "must": "Use of the extended query protocol allows pipelining , which means sending a series of queries without waiting for earlier ones to complete.",
+   "lines": [
+    "Use of the extended query protocol allows pipelining, which means sending a series of queries without waiting for earlier ones to complete."
+   ],
+   "sha256": "9824dafbbb12060ab610fc20b0886c1732528ff9f43514138b6d74eb0a983b00",
+   "file_sha256": "553d8d1bcd0c2d08325798105cdc39e313a5e5468706375f2a7adfc58c721bf3",
+   "verified": true
+  },
+  {
+   "key": "doc_asyncio_cancel",
+   "page": "Python 3.12 asyncio — Task cancellation",
+   "file": "asyncio_task.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "A task is cancelled by calling Task.cancel(). The call does not stop the task, it only requests the cancellation.",
+   "must": "A task is cancelled by calling Task.cancel() . The call does not stop the task, it only requests the cancellation.",
+   "lines": [
+    "A task is cancelled by calling Task.cancel(). The call does not stop the task, it only requests the cancellation."
+   ],
+   "sha256": "27e6ae496486139656226811599341def5b6d0a573340198e91ed6f319e3edb6",
+   "file_sha256": "8a7f93ec6bcc6c464a219957fe986a29bf8c8f595a889f86546481f2d2d2b210",
+   "verified": true
+  },
+  {
+   "key": "doc_asyncio_wait",
+   "page": "Python 3.12 asyncio — Waiting for a cancelled task",
+   "file": "asyncio_task.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "After cancelling a task, it is often necessary to wait until it has finished cleaning up. Awaiting on the task raises asyncio.CancelledError, which has to be caught.",
+   "must": "After cancelling a task, it is often necessary to wait until it has finished cleaning up. Awaiting on the task raises asyncio.CancelledError , which has to be caught.",
+   "lines": [
+    "After cancelling a task, it is often necessary to wait until it has finished cleaning up. Awaiting on the task raises asyncio.CancelledError, which has to be caught."
+   ],
+   "sha256": "63ba8b299ee82ef52c590ab79544f8028ab46f8b8962d238489bc2390fd8c892",
+   "file_sha256": "8a7f93ec6bcc6c464a219957fe986a29bf8c8f595a889f86546481f2d2d2b210",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_atomic",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, _Atomic",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 2696,
+   "line_end": 2709,
+   "quote": "class _Atomic: __slots__ = ('_acquired',) def __init__(self): self._acquired = 0 def __enter__(self): if self._acquired: raise exceptions.InterfaceError( 'cannot perform operation: another operation is in progress') self._acquired = 1 def __exit__(self, t, e, tb): self._acquired = 0",
+   "must": "cannot perform operation: another operation is in progress",
+   "lines": [
+    "class _Atomic:",
+    "    __slots__ = ('_acquired',)",
+    "",
+    "    def __init__(self):",
+    "        self._acquired = 0",
+    "",
+    "    def __enter__(self):",
+    "        if self._acquired:",
+    "            raise exceptions.InterfaceError(",
+    "                'cannot perform operation: another operation is in progress')",
+    "        self._acquired = 1",
+    "",
+    "    def __exit__(self, t, e, tb):",
+    "        self._acquired = 0"
+   ],
+   "sha256": "ae33a8b8137eac4fa99a39ff80e96cbe8bc5c682b034ac4b9cca62410e403dd8",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_section_init",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, Connection.__init__",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 116,
+   "line_end": 118,
+   "quote": "# Used for `con.fetchval()`, `con.fetch()`, `con.fetchrow()`, # `con.execute()`, and `con.executemany()`. self._stmt_exclusive_section = _Atomic()",
+   "must": "self._stmt_exclusive_section = _Atomic()",
+   "lines": [
+    "        # Used for `con.fetchval()`, `con.fetch()`, `con.fetchrow()`,",
+    "        # `con.execute()`, and `con.executemany()`.",
+    "        self._stmt_exclusive_section = _Atomic()"
+   ],
+   "sha256": "1e9397b4c12b842b5488b6b60bbf5977fa745a3197fe0aa5520069634034d4ea",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_execute_guard",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, Connection._execute()",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 1903,
+   "line_end": 1913,
+   "quote": "with self._stmt_exclusive_section: result, _ = await self.__execute( query, args, limit, timeout, return_status=return_status, record_class=record_class, ignore_custom_codec=ignore_custom_codec,) return result",
+   "must": "with self._stmt_exclusive_section:",
+   "lines": [
+    "        with self._stmt_exclusive_section:",
+    "            result, _ = await self.__execute(",
+    "                query,",
+    "                args,",
+    "                limit,",
+    "                timeout,",
+    "                return_status=return_status,",
+    "                record_class=record_class,",
+    "                ignore_custom_codec=ignore_custom_codec,",
+    "            )",
+    "        return result"
+   ],
+   "sha256": "0bec4cb2ad28ecfa0d41339b220adbf5b86b58feb892b787fcbe88f148802d81",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_executemany_guard",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, Connection._executemany()",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 2028,
+   "line_end": 2034,
+   "quote": "with self._stmt_exclusive_section: with self._time_and_log(query, args, timeout): result, _ = await self._do_execute( query, executor, timeout, record_class=record_class) return result",
+   "must": "with self._stmt_exclusive_section:",
+   "lines": [
+    "        with self._stmt_exclusive_section:",
+    "            with self._time_and_log(query, args, timeout):",
+    "                result, _ = await self._do_execute(",
+    "                    query, executor, timeout, record_class=record_class",
+    "                )",
+    "        return result",
+    ""
+   ],
+   "sha256": "13c027324aca975ce0adf99bf8fd33a74c05557797733a64ed6395dae52eb4bb",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_check_open",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, Connection._check_open()",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 1629,
+   "line_end": 1631,
+   "quote": "def _check_open(self): if self.is_closed(): raise exceptions.InterfaceError('connection is closed')",
+   "must": "raise exceptions.InterfaceError('connection is closed')",
+   "lines": [
+    "    def _check_open(self):",
+    "        if self.is_closed():",
+    "            raise exceptions.InterfaceError('connection is closed')"
+   ],
+   "sha256": "03b39a1957884437bd5c180d420d41fd97b3da98bc23b088765716a1688fdb99",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_reset_query",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, Connection.get_reset_query()",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 1777,
+   "line_end": 1790,
+   "quote": "_reset_query = [] if caps.advisory_locks: _reset_query.append('SELECT pg_advisory_unlock_all();') if caps.sql_close_all: _reset_query.append('CLOSE ALL;') if caps.notifications and caps.plpgsql: _reset_query.append('UNLISTEN *;') if caps.sql_reset: _reset_query.append('RESET ALL;') _reset_query = '\\n'.join(_reset_query) self._reset_query = _reset_query return _reset_query",
+   "must": "SELECT pg_advisory_unlock_all();",
+   "lines": [
+    "        _reset_query = []",
+    "        if caps.advisory_locks:",
+    "            _reset_query.append('SELECT pg_advisory_unlock_all();')",
+    "        if caps.sql_close_all:",
+    "            _reset_query.append('CLOSE ALL;')",
+    "        if caps.notifications and caps.plpgsql:",
+    "            _reset_query.append('UNLISTEN *;')",
+    "        if caps.sql_reset:",
+    "            _reset_query.append('RESET ALL;')",
+    "",
+    "        _reset_query = '\\n'.join(_reset_query)",
+    "        self._reset_query = _reset_query",
+    "",
+    "        return _reset_query"
+   ],
+   "sha256": "4c62fe1c54e71a780c6b4bbdef87f87af32ff66dbca808eb5b7e77a4bb89486a",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_proxy_released",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, PoolConnectionProxy wrapper",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 80,
+   "line_end": 86,
+   "quote": "# This method will be owned by PoolConnectionProxy class. if self._con is None: raise exceptions.InterfaceError( 'cannot call Connection.{}(): ' 'connection has been released back to the pool'.format( meth_name))",
+   "must": "connection has been released back to the pool",
+   "lines": [
+    "            # This method will be owned by PoolConnectionProxy class.",
+    "            if self._con is None:",
+    "                raise exceptions.InterfaceError(",
+    "                    'cannot call Connection.{}(): '",
+    "                    'connection has been released back to the pool'.format(",
+    "                        meth_name))",
+    ""
+   ],
+   "sha256": "0e54bb5d6f79f3e9f4c066d874280d7f96ab9760353d254ec4902817f4b82dae",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_invalid_release",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, Pool.release()",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 1032,
+   "line_end": 1037,
+   "quote": "if (type(connection) is not PoolConnectionProxy or connection._holder._pool is not self): raise exceptions.InterfaceError( 'Pool.release() received invalid connection: ' '{connection!r} is not a member of this pool'.format( connection=connection))",
+   "must": "Pool.release() received invalid connection: ",
+   "lines": [
+    "        if (type(connection) is not PoolConnectionProxy or",
+    "                connection._holder._pool is not self):",
+    "            raise exceptions.InterfaceError(",
+    "                'Pool.release() received invalid connection: '",
+    "                '{connection!r} is not a member of this pool'.format(",
+    "                    connection=connection))"
+   ],
+   "sha256": "09d21943eff737907885b41a9bb3985187d0926f56b63ee282ec0ef7022f0a0b",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_pool_defaults",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, create_pool signature",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 1201,
+   "line_end": 1207,
+   "quote": "def create_pool(dsn=None, *, init_size=None, min_size=10, max_size=10, max_queries=50000, max_inactive_connection_lifetime=300.0, connect=None,",
+   "must": "min_size=10,",
+   "lines": [
+    "def create_pool(dsn=None, *,",
+    "                init_size=None,",
+    "                min_size=10,",
+    "                max_size=10,",
+    "                max_queries=50000,",
+    "                max_inactive_connection_lifetime=300.0,",
+    "                connect=None,"
+   ],
+   "sha256": "c3445f0d0a668b40f4b1d4b25e5b1a14f11e48c6afb0a1d3181746e12f1fb9c7",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_pool_docstring",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, Pool docstring",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 1346,
+   "line_end": 1352,
+   "quote": "An:exc:`~asyncpg.exceptions.InterfaceError` will be raised on any attempted operation on a released connection... versionchanged:: 0.13.0 An:exc:`~asyncpg.exceptions.InterfaceError` will be raised on any attempted operation on a prepared statement or a cursor created on a connection that has been released to the pool.",
+   "must": "An :exc:`~asyncpg.exceptions.InterfaceError` will be raised on any",
+   "lines": [
+    "       An :exc:`~asyncpg.exceptions.InterfaceError` will be raised on any",
+    "       attempted operation on a released connection.",
+    "",
+    "    .. versionchanged:: 0.13.0",
+    "       An :exc:`~asyncpg.exceptions.InterfaceError` will be raised on any",
+    "       attempted operation on a prepared statement or a cursor created",
+    "       on a connection that has been released to the pool."
+   ],
+   "sha256": "a19977740679ee69ba1f21a4e9bd70bf236867e355c88b305c47c6e08ba8aee9",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_pool_closed",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, Pool._check_init()",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 492,
+   "line_end": 493,
+   "quote": "if self._closed: raise exceptions.InterfaceError('pool is closed')",
+   "must": "raise exceptions.InterfaceError('pool is closed')",
+   "lines": [
+    "        if self._closed:",
+    "            raise exceptions.InterfaceError('pool is closed')"
+   ],
+   "sha256": "67e2c5a831eb190820824fa0ee42afb286b1324b253c5db316df57cfddfcb857",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_pool_closing",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, Pool._acquire()",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 1009,
+   "line_end": 1011,
+   "quote": "if self._closing: raise exceptions.InterfaceError('pool is closing') self._check_init()",
+   "must": "raise exceptions.InterfaceError('pool is closing')",
+   "lines": [
+    "        if self._closing:",
+    "            raise exceptions.InterfaceError('pool is closing')",
+    "        self._check_init()"
+   ],
+   "sha256": "ac3f2abe6b73865397ebed8c1a8d8501410af07b2fe2b42a185dcf75f3eac329",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_pool_initializing",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, Pool._async__init__()",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 489,
+   "line_end": 491,
+   "quote": "if self._initializing: raise exceptions.InterfaceError( 'pool is being initialized in another task')",
+   "must": "'pool is being initialized in another task'",
+   "lines": [
+    "        if self._initializing:",
+    "            raise exceptions.InterfaceError(",
+    "                'pool is being initialized in another task')"
+   ],
+   "sha256": "2626aecf332d0bf038f930ec8e345952cf350e22888e12efe097c6758c8198a7",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_connresource_closed",
+   "page": "asyncpg 0.32.0, asyncpg/connresource.py, ConnectionResource",
+   "file": "src/asyncpg_connresource.py",
+   "line_start": 40,
+   "line_end": 44,
+   "quote": "if self._connection.is_closed(): raise exceptions.InterfaceError( 'cannot call {}.{}(): ' 'the underlying connection is closed'.format( self.__class__.__name__, meth_name))",
+   "must": "the underlying connection is closed",
+   "lines": [
+    "        if self._connection.is_closed():",
+    "            raise exceptions.InterfaceError(",
+    "                'cannot call {}.{}(): '",
+    "                'the underlying connection is closed'.format(",
+    "                    self.__class__.__name__, meth_name))"
+   ],
+   "sha256": "167ec06cb7ff65a6530c1e7c1eeb269f4d8f286d1995cccab396da1b0cbfa7f4",
+   "file_sha256": "b4102274da4485b0efacc38a41bc27dd936021502db15c404714e7c23e5f93e4",
+   "verified": true
+  },
+  {
+   "key": "src_interface_error_class",
+   "page": "asyncpg 0.32.0, asyncpg/exceptions/_base.py, InterfaceError",
+   "file": "src/asyncpg_exceptions__base.py",
+   "line_start": 208,
+   "line_end": 213,
+   "quote": "class InterfaceError(InterfaceMessage, Exception): \"\"\"An error caused by improper use of asyncpg API.\"\"\" def __init__(self, msg, *, detail=None, hint=None): InterfaceMessage.__init__(self, detail=detail, hint=hint) Exception.__init__(self, msg)",
+   "must": "An error caused by improper use of asyncpg API.",
+   "lines": [
+    "class InterfaceError(InterfaceMessage, Exception):",
+    "    \"\"\"An error caused by improper use of asyncpg API.\"\"\"",
+    "",
+    "    def __init__(self, msg, *, detail=None, hint=None):",
+    "        InterfaceMessage.__init__(self, detail=detail, hint=hint)",
+    "        Exception.__init__(self, msg)"
+   ],
+   "sha256": "42890995dadd94869875e20d9fc037d24805787d1d0d9d877b35e04a0289354d",
+   "file_sha256": "bbadb1bfaf67e001ced71af7e458dd819858bea75e6ff9a440aca9fa2a7f0324",
+   "verified": true
+  },
+  {
+   "key": "src_postgres_error_class",
+   "page": "asyncpg 0.32.0, asyncpg/exceptions/_base.py, PostgresError",
+   "file": "src/asyncpg_exceptions__base.py",
+   "line_start": 165,
+   "line_end": 166,
+   "quote": "class PostgresError(PostgresMessage, Exception): \"\"\"Base class for all Postgres errors.\"\"\"",
+   "must": "Base class for all Postgres errors.",
+   "lines": [
+    "class PostgresError(PostgresMessage, Exception):",
+    "    \"\"\"Base class for all Postgres errors.\"\"\""
+   ],
+   "sha256": "119788d1f3614437a1e45461b484da1decdfd50d8436a820b03348bb87654a5c",
+   "file_sha256": "bbadb1bfaf67e001ced71af7e458dd819858bea75e6ff9a440aca9fa2a7f0324",
+   "verified": true
+  },
+  {
+   "key": "src_in_failed_tx",
+   "page": "asyncpg 0.32.0, asyncpg/exceptions/__init__.py, InFailedSQLTransactionError",
+   "file": "src/asyncpg_exceptions___init__.py",
+   "line_start": 484,
+   "line_end": 485,
+   "quote": "class InFailedSQLTransactionError(InvalidTransactionStateError): sqlstate = '25P02'",
+   "must": "sqlstate = '25P02'",
+   "lines": [
+    "class InFailedSQLTransactionError(InvalidTransactionStateError):",
+    "    sqlstate = '25P02'"
+   ],
+   "sha256": "4aa65f495b77b3c426bdc1071fb3498cd67e4f097c0eb721b1b248acf15678bc",
+   "file_sha256": "1575180c5430f60c44de6573f7d166b25758c62bcb50cb532215f3bb9b59ecf9",
+   "verified": true
+  },
+  {
+   "key": "src_conn_does_not_exist",
+   "page": "asyncpg 0.32.0, asyncpg/exceptions/__init__.py, ConnectionDoesNotExistError",
+   "file": "src/asyncpg_exceptions___init__.py",
+   "line_start": 56,
+   "line_end": 57,
+   "quote": "class ConnectionDoesNotExistError(PostgresConnectionError): sqlstate = '08003'",
+   "must": "sqlstate = '08003'",
+   "lines": [
+    "class ConnectionDoesNotExistError(PostgresConnectionError):",
+    "    sqlstate = '08003'"
+   ],
+   "sha256": "48c76a93cc0584d38a19b57caab9214bbbd176f76b0a9c64d2f6e5c83afa3086",
+   "file_sha256": "1575180c5430f60c44de6573f7d166b25758c62bcb50cb532215f3bb9b59ecf9",
+   "verified": true
+  },
+  {
+   "key": "src_cursor_transaction",
+   "page": "asyncpg 0.32.0, asyncpg/cursor.py, BaseCursor._check_ready()",
+   "file": "src/asyncpg_cursor.py",
+   "line_start": 114,
+   "line_end": 117,
+   "quote": "if not self._connection.is_in_transaction(): raise exceptions.NoActiveSQLTransactionError( 'cursor cannot be created outside of a transaction')",
+   "must": "cursor cannot be created outside of a transaction",
+   "lines": [
+    "        if not self._connection.is_in_transaction():",
+    "            raise exceptions.NoActiveSQLTransactionError(",
+    "                'cursor cannot be created outside of a transaction')",
+    ""
+   ],
+   "sha256": "7ea6774ebcbab0c187bd7279433d6998cf289a9e8fc5861f31e1ab68a3606833",
+   "file_sha256": "4fa53baec965b082a38b7962af5209bff6c44a09159a2b29984bf1b512d04e4d",
+   "verified": true
+  },
+  {
+   "key": "src_check_state",
+   "page": "asyncpg 0.32.0, asyncpg/protocol/protocol.pyx, BaseProtocol._check_state()",
+   "file": "src/asyncpg_protocol.pyx",
+   "line_start": 729,
+   "line_end": 738,
+   "quote": "cdef _check_state(self): if self.cancel_waiter is not None: raise apg_exc.InterfaceError( 'cannot perform operation: another operation is cancelling') if self.closing: raise apg_exc.InterfaceError( 'cannot perform operation: connection is closed') if self.waiter is not None or self.timeout_handle is not None: raise apg_exc.InterfaceError( 'cannot perform operation: another operation is in progress')",
+   "must": "cannot perform operation: another operation is in progress",
+   "lines": [
+    "    cdef _check_state(self):",
+    "        if self.cancel_waiter is not None:",
+    "            raise apg_exc.InterfaceError(",
+    "                'cannot perform operation: another operation is cancelling')",
+    "        if self.closing:",
+    "            raise apg_exc.InterfaceError(",
+    "                'cannot perform operation: connection is closed')",
+    "        if self.waiter is not None or self.timeout_handle is not None:",
+    "            raise apg_exc.InterfaceError(",
+    "                'cannot perform operation: another operation is in progress')"
+   ],
+   "sha256": "a3de70011b50c363ada256bd0747adceba7c2b24930cd302c3f80638382d368d",
+   "file_sha256": "149098b1351d8d468b71843a33828a9118a37a8e10bba09bce09c40d39b78b5f",
+   "verified": true
+  },
+  {
+   "key": "src_protocol_query",
+   "page": "asyncpg 0.32.0, asyncpg/protocol/protocol.pyx, BaseProtocol.query()",
+   "file": "src/asyncpg_protocol.pyx",
+   "line_start": 326,
+   "line_end": 341,
+   "quote": "async def query(self, query, timeout): timeout = self._get_timeout(timeout) timeout = await self._wait_for_cancellation(timeout) self._check_state() waiter = self._new_waiter(timeout) try: self._simple_query(query) # network op self.last_query = query self.queries_count += 1 except Exception as ex: waiter.set_exception(ex) self._coreproto_error() finally: return await waiter",
+   "must": "timeout = await self._wait_for_cancellation(timeout)",
+   "lines": [
+    "    async def query(self, query, timeout):",
+    "        timeout = self._get_timeout(timeout)",
+    "        timeout = await self._wait_for_cancellation(timeout)",
+    "",
+    "        self._check_state()",
+    "",
+    "        waiter = self._new_waiter(timeout)",
+    "        try:",
+    "            self._simple_query(query)  # network op",
+    "            self.last_query = query",
+    "            self.queries_count += 1",
+    "        except Exception as ex:",
+    "            waiter.set_exception(ex)",
+    "            self._coreproto_error()",
+    "        finally:",
+    "            return await waiter"
+   ],
+   "sha256": "cc513d23b1fd2e7b894644d1b24004876c793dc47c57aaf59d8fe17d5e342571",
+   "file_sha256": "149098b1351d8d468b71843a33828a9118a37a8e10bba09bce09c40d39b78b5f",
+   "verified": true
+  },
+  {
+   "key": "src_protocol_prepare",
+   "page": "asyncpg 0.32.0, asyncpg/protocol/protocol.pyx, BaseProtocol.prepare()",
+   "file": "src/asyncpg_protocol.pyx",
+   "line_start": 139,
+   "line_end": 149,
+   "quote": "async def prepare(self, stmt_name, query, timeout, *, PreparedStatementState state=None, ignore_custom_codec=False, record_class): timeout = self._get_timeout_impl(timeout) timeout = await self._wait_for_cancellation(timeout) self._check_state() waiter = self._new_waiter(timeout)",
+   "must": "self._check_state()",
+   "lines": [
+    "    async def prepare(self, stmt_name, query, timeout,",
+    "                      *,",
+    "                      PreparedStatementState state=None,",
+    "                      ignore_custom_codec=False,",
+    "                      record_class):",
+    "        timeout = self._get_timeout_impl(timeout)",
+    "        timeout = await self._wait_for_cancellation(timeout)",
+    "",
+    "        self._check_state()",
+    "",
+    "        waiter = self._new_waiter(timeout)"
+   ],
+   "sha256": "86320fd03e567f83178e8d98c88fe94a024b337526d5bae4c0a3ff874f24cf01",
+   "file_sha256": "149098b1351d8d468b71843a33828a9118a37a8e10bba09bce09c40d39b78b5f",
+   "verified": true
+  },
+  {
+   "key": "src_protocol_wait_cancel",
+   "page": "asyncpg 0.32.0, asyncpg/protocol/protocol.pyx, BaseProtocol._wait_for_cancellation()",
+   "file": "src/asyncpg_protocol.pyx",
+   "line_start": 740,
+   "line_end": 757,
+   "quote": "def _is_cancelling(self): return ( self.cancel_waiter is not None or self.cancel_sent_waiter is not None) async def _wait_for_cancellation(self, timeout=None): if not self._is_cancelling(): return timeout started = self.loop.time() try: async with compat.timeout(timeout): if self.cancel_sent_waiter is not None: await asyncio.shield(self.cancel_sent_waiter) self.cancel_sent_waiter = None if self.cancel_waiter is not None: await asyncio.shield(self.cancel_waiter)",
+   "must": "await asyncio.shield(self.cancel_waiter)",
+   "lines": [
+    "    def _is_cancelling(self):",
+    "        return (",
+    "            self.cancel_waiter is not None or",
+    "            self.cancel_sent_waiter is not None",
+    "        )",
+    "",
+    "    async def _wait_for_cancellation(self, timeout=None):",
+    "        if not self._is_cancelling():",
+    "            return timeout",
+    "",
+    "        started = self.loop.time()",
+    "        try:",
+    "            async with compat.timeout(timeout):",
+    "                if self.cancel_sent_waiter is not None:",
+    "                    await asyncio.shield(self.cancel_sent_waiter)",
+    "                    self.cancel_sent_waiter = None",
+    "                if self.cancel_waiter is not None:",
+    "                    await asyncio.shield(self.cancel_waiter)"
+   ],
+   "sha256": "c6c71af60252dc0ce433d7811aeeae18717e5289f0415eba6d5a3275cf9b274a",
+   "file_sha256": "149098b1351d8d468b71843a33828a9118a37a8e10bba09bce09c40d39b78b5f",
+   "verified": true
+  },
+  {
+   "key": "src_protocol_on_waiter",
+   "page": "asyncpg 0.32.0, asyncpg/protocol/protocol.pyx, BaseProtocol._on_waiter_completed()",
+   "file": "src/asyncpg_protocol.pyx",
+   "line_start": 652,
+   "line_end": 659,
+   "quote": "def _on_waiter_completed(self, fut): if self.timeout_handle: self.timeout_handle.cancel() self.timeout_handle = None if fut is not self.waiter or self.cancel_waiter is not None: return if fut.cancelled(): self._request_cancel()",
+   "must": "if fut.cancelled():",
+   "lines": [
+    "    def _on_waiter_completed(self, fut):",
+    "        if self.timeout_handle:",
+    "            self.timeout_handle.cancel()",
+    "            self.timeout_handle = None",
+    "        if fut is not self.waiter or self.cancel_waiter is not None:",
+    "            return",
+    "        if fut.cancelled():",
+    "            self._request_cancel()"
+   ],
+   "sha256": "132847dff9b1ddc041f30184a00740e10be50f03d09d63cd37c4148957dcc0dc",
+   "file_sha256": "149098b1351d8d468b71843a33828a9118a37a8e10bba09bce09c40d39b78b5f",
+   "verified": true
+  },
+  {
+   "key": "src_execute_noargs",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, Connection.execute() without arguments",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 370,
+   "line_end": 378,
+   "quote": "self._check_open() if not args: if self._query_loggers: with self._time_and_log(query, args, timeout): result = await self._protocol.query(query, timeout) else: result = await self._protocol.query(query, timeout) return result",
+   "must": "result = await self._protocol.query(query, timeout)",
+   "lines": [
+    "        self._check_open()",
+    "",
+    "        if not args:",
+    "            if self._query_loggers:",
+    "                with self._time_and_log(query, args, timeout):",
+    "                    result = await self._protocol.query(query, timeout)",
+    "            else:",
+    "                result = await self._protocol.query(query, timeout)",
+    "            return result"
+   ],
+   "sha256": "46bf8d136b6ec4315a6133b84b2e3640437cd04843d6463a2526931e0081b397",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_conn_reset",
+   "page": "asyncpg 0.32.0, asyncpg/connection.py, Connection.reset()",
+   "file": "src/asyncpg_connection.py",
+   "line_start": 1590,
+   "line_end": 1594,
+   "quote": "async with compat.timeout(timeout): await self._reset() reset_query = self.get_reset_query() if reset_query: await self.execute(reset_query)",
+   "must": "await self.execute(reset_query)",
+   "lines": [
+    "        async with compat.timeout(timeout):",
+    "            await self._reset()",
+    "            reset_query = self.get_reset_query()",
+    "            if reset_query:",
+    "                await self.execute(reset_query)"
+   ],
+   "sha256": "fee51f508ffa145acbe05c72b65a392a7ed62e84b8e0765111a0ce151f9f83d4",
+   "file_sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+   "verified": true
+  },
+  {
+   "key": "src_pool_release_reset",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, PoolConnectionHolder.release()",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 269,
+   "line_end": 285,
+   "quote": "if self._pool._reset is not None: async with compat.timeout(budget): await self._con._reset() await self._pool._reset(self._con) else: await self._con.reset(timeout=budget) except (Exception, asyncio.CancelledError) as ex: # If the `reset` call failed, terminate the connection. # A new one will be created when `acquire` is called # again. try: # An exception in `reset` is most likely caused by # an IO error, so terminate the connection. if self._con is not None: self._con.terminate() finally: raise ex",
+   "must": "await self._con.reset(timeout=budget)",
+   "lines": [
+    "            if self._pool._reset is not None:",
+    "                async with compat.timeout(budget):",
+    "                    await self._con._reset()",
+    "                    await self._pool._reset(self._con)",
+    "            else:",
+    "                await self._con.reset(timeout=budget)",
+    "        except (Exception, asyncio.CancelledError) as ex:",
+    "            # If the `reset` call failed, terminate the connection.",
+    "            # A new one will be created when `acquire` is called",
+    "            # again.",
+    "            try:",
+    "                # An exception in `reset` is most likely caused by",
+    "                # an IO error, so terminate the connection.",
+    "                if self._con is not None:",
+    "                    self._con.terminate()",
+    "            finally:",
+    "                raise ex"
+   ],
+   "sha256": "90799e638b94d644782055615124a3871498b3b2c1da6c6b5937a87fddd9def4",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  },
+  {
+   "key": "src_transaction_begin",
+   "page": "asyncpg 0.32.0, asyncpg/transaction.py, Transaction.start()",
+   "file": "src/asyncpg_transaction.py",
+   "line_start": 145,
+   "line_end": 151,
+   "quote": "try: await self._connection.execute(query) except BaseException: self._state = TransactionState.FAILED raise else: self._state = TransactionState.STARTED",
+   "must": "await self._connection.execute(query)",
+   "lines": [
+    "        try:",
+    "            await self._connection.execute(query)",
+    "        except BaseException:",
+    "            self._state = TransactionState.FAILED",
+    "            raise",
+    "        else:",
+    "            self._state = TransactionState.STARTED"
+   ],
+   "sha256": "afdbeb2b09bea6b7a8bda04108ab480bce80fa4b016d1b81bed205d045766a50",
+   "file_sha256": "b8026893a4a1c7bf8a76de65e0d5fe189b4bc552523d74ce254af219d6c8546f",
+   "verified": true
+  },
+  {
+   "key": "src_cursor_bind_exec",
+   "page": "asyncpg 0.32.0, asyncpg/cursor.py, BaseCursor._bind_exec()",
+   "file": "src/asyncpg_cursor.py",
+   "line_start": 118,
+   "line_end": 131,
+   "quote": "async def _bind_exec(self, n, timeout): self._check_ready() if self._portal_name: raise exceptions.InterfaceError( 'cursor already has an open portal') con = self._connection protocol = con._protocol self._portal_name = con._get_unique_id('portal') buffer, _, self._exhausted = await protocol.bind_execute( self._state, self._args, self._portal_name, n, True, timeout) return buffer",
+   "must": "await protocol.bind_execute(",
+   "lines": [
+    "    async def _bind_exec(self, n, timeout):",
+    "        self._check_ready()",
+    "",
+    "        if self._portal_name:",
+    "            raise exceptions.InterfaceError(",
+    "                'cursor already has an open portal')",
+    "",
+    "        con = self._connection",
+    "        protocol = con._protocol",
+    "",
+    "        self._portal_name = con._get_unique_id('portal')",
+    "        buffer, _, self._exhausted = await protocol.bind_execute(",
+    "            self._state, self._args, self._portal_name, n, True, timeout)",
+    "        return buffer"
+   ],
+   "sha256": "fb6358de55d6733a8fbb137b43af6e2040665dfbb45d5ef3289ea5f107ab0ef7",
+   "file_sha256": "4fa53baec965b082a38b7962af5209bff6c44a09159a2b29984bf1b512d04e4d",
+   "verified": true
+  },
+  {
+   "key": "src_proxy_slots",
+   "page": "asyncpg 0.32.0, asyncpg/pool.py, PoolConnectionProxy __slots__",
+   "file": "src/asyncpg_pool.py",
+   "line_start": 96,
+   "line_end": 100,
+   "quote": "class PoolConnectionProxy(connection._ConnectionProxy, metaclass=PoolConnectionProxyMeta, wrap=True): __slots__ = ('_con', '_holder')",
+   "must": "__slots__ = ('_con', '_holder')",
+   "lines": [
+    "class PoolConnectionProxy(connection._ConnectionProxy,",
+    "                          metaclass=PoolConnectionProxyMeta,",
+    "                          wrap=True):",
+    "",
+    "    __slots__ = ('_con', '_holder')"
+   ],
+   "sha256": "8a15dadd0e1415df5c06ed525aeb09c5ea64296a0e91403c3e81e6c0c07313d2",
+   "file_sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "fetched_at": "2026-12-26T11:20:16",
+  "docs": [
+   {
+    "name": "asyncpg_usage",
+    "url": "https://magicstack.github.io/asyncpg/current/usage.html",
+    "status": 200,
+    "bytes": 55148,
+    "file": "asyncpg_usage.html",
+    "sha256": "8f33e906bb088fd4e73209f7fbac1a7531696ad2e8ca5e1d0a8aec0352f29b26",
+    "text_file": "asyncpg_usage.txt",
+    "text_sha256": "6c047037fb02873ff157508a171cf67e5fda55d6cefa968f330c687669c97c49",
+    "fetched_at": "2026-12-26T11:20:16"
+   },
+   {
+    "name": "asyncpg_api",
+    "url": "https://magicstack.github.io/asyncpg/current/api/index.html",
+    "status": 200,
+    "bytes": 327147,
+    "file": "asyncpg_api.html",
+    "sha256": "52fd8308b9ec8f9075734dc6443253086c278f6caf8d1a9abb379977aa15358e",
+    "text_file": "asyncpg_api.txt",
+    "text_sha256": "09ea0bc33b726f3667feea66b1056961691be708a10bd0254e84ccd5d3b0ef36",
+    "fetched_at": "2026-12-26T11:20:16"
+   },
+   {
+    "name": "pg16_protocol_flow",
+    "url": "https://www.postgresql.org/docs/16/protocol-flow.html",
+    "status": 200,
+    "bytes": 77147,
+    "file": "pg16_protocol_flow.html",
+    "sha256": "5218c92ddab11cd513a666b5f42a19aa0d01fdaadb081835e9e528fbb57ca64b",
+    "text_file": "pg16_protocol_flow.txt",
+    "text_sha256": "553d8d1bcd0c2d08325798105cdc39e313a5e5468706375f2a7adfc58c721bf3",
+    "fetched_at": "2026-12-26T11:20:17"
+   },
+   {
+    "name": "asyncio_task",
+    "url": "https://docs.python.org/3/library/asyncio-task.html",
+    "status": 200,
+    "bytes": 196593,
+    "file": "asyncio_task.html",
+    "sha256": "0f88d05c261339087a913a378750bcc8958468bd194fcfe846c03c2fbab7a31e",
+    "text_file": "asyncio_task.txt",
+    "text_sha256": "8a7f93ec6bcc6c464a219957fe986a29bf8c8f595a889f86546481f2d2d2b210",
+    "fetched_at": "2026-12-26T11:20:17"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "connection.py",
+    "file": "src/asyncpg_connection.py",
+    "sha256": "155747e55e0fdfc69ee749f231f77825ac25eb71b57f086a5704ac9c0508b0d6",
+    "bytes": 101848
+   },
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "pool.py",
+    "file": "src/asyncpg_pool.py",
+    "sha256": "3300f545aedb85eed22fc1360efca47e91284767cf1fb209a739e1544117ed4d",
+    "bytes": 47962
+   },
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "connresource.py",
+    "file": "src/asyncpg_connresource.py",
+    "sha256": "b4102274da4485b0efacc38a41bc27dd936021502db15c404714e7c23e5f93e4",
+    "bytes": 1384
+   },
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "cursor.py",
+    "file": "src/asyncpg_cursor.py",
+    "sha256": "4fa53baec965b082a38b7962af5209bff6c44a09159a2b29984bf1b512d04e4d",
+    "bytes": 9170
+   },
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "transaction.py",
+    "file": "src/asyncpg_transaction.py",
+    "sha256": "b8026893a4a1c7bf8a76de65e0d5fe189b4bc552523d74ce254af219d6c8546f",
+    "bytes": 8497
+   },
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "exceptions/_base.py",
+    "file": "src/asyncpg_exceptions__base.py",
+    "sha256": "bbadb1bfaf67e001ced71af7e458dd819858bea75e6ff9a440aca9fa2a7f0324",
+    "bytes": 9260
+   },
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "exceptions/__init__.py",
+    "file": "src/asyncpg_exceptions___init__.py",
+    "sha256": "1575180c5430f60c44de6573f7d166b25758c62bcb50cb532215f3bb9b59ecf9",
+    "bytes": 29157
+   },
+   {
+    "kind": "installed-source",
+    "package": "asyncpg",
+    "version": "0.32.0",
+    "relative": "protocol/protocol.pyx",
+    "file": "src/asyncpg_protocol.pyx",
+    "sha256": "149098b1351d8d468b71843a33828a9118a37a8e10bba09bce09c40d39b78b5f",
+    "bytes": 36192
+   }
+  ]
+ }
+}
