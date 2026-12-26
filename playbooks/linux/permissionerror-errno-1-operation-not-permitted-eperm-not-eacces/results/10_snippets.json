@@ -1,0 +1,51 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5,
+  "diff_lines": [
+   7
+  ],
+  "total_lines": 10,
+  "identical_files": true
+ },
+ "files": {
+  "before": {
+   "runs": 5,
+   "returncode": 0,
+   "stdout": "chown: PermissionError: [Errno 1] Operation not permitted: '/tmp/eperm94-quickfix'\nowner: 1000",
+   "stdout_lines": [
+    "chown: PermissionError: [Errno 1] Operation not permitted: '/tmp/eperm94-quickfix'",
+    "owner: 1000"
+   ],
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "identical_runs": 5
+  },
+  "after": {
+   "runs": 5,
+   "returncode": 0,
+   "stdout": "owner: 1000",
+   "stdout_lines": [
+    "owner: 1000"
+   ],
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "identical_runs": 5
+  }
+ },
+ "diff": [
+  "--- before",
+  "+++ after",
+  "@@ -4,7 +4,7 @@",
+  " path = pathlib.Path(\"/tmp/eperm94-quickfix\")",
+  " path.write_text(\"data\")",
+  " try:",
+  "-    os.chown(path, 0, 0)",
+  "+    if os.geteuid() == 0: os.chown(path, 0, 0)",
+  " except PermissionError as exc:",
+  "     print(f\"chown: {type(exc).__name__}: {exc}\")",
+  " print(f\"owner: {path.stat().st_uid}\")"
+ ]
+}

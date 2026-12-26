@@ -1,0 +1,993 @@
+Seccomp security profiles for Docker | Docker Docs
+Skip to content
+AI & agents
+Application development
+Accounts & admin
+Learn
+Search or ask ⌘ K
+AI & agents
+Application development
+Accounts & admin
+Learn
+Search or ask Docker
+Search documentation
+Ask Docker
+Ctrl ↵
+Load more results
+!m.isStreaming)
+let question
+for (const message of this.messages) {
+if (message.role === 'user') question = message.content
+else message.question = question
+}
+this.$watch('$store.gordon.isOpen', async (isOpen) => {
+if (!isOpen || !this.isBrowserAssistant) return
+this.isBrowserAssistant = await this.$store.gordon.backend() === 'browser'
+if (this.isBrowserAssistant) {
+this.startAssistant().catch((err) => console.error('Gordon:', err))
+}
+})
+// Watch for query from store and populate input
+this.$watch('$store.gordon.query', (query) => {
+if (query) {
+if (this.messages.length > 0) {
+this.startNewChat({ focus: false })
+}
+this.currentQuestion = query
+const shouldAutoSubmit = this.$store.gordon.autoSubmit
+this.$nextTick(() => {
+if (shouldAutoSubmit) {
+this.askQuestion()
+} else {
+this.$refs.input?.focus()
+this.$refs.input?.select()
+}
+})
+// Clear the store query and autoSubmit flag after using them
+this.$store.gordon.query = ''
+this.$store.gordon.autoSubmit = false
+}
+})
+},
+getTurnCount() {
+return this.messages.filter(m => m.role === 'user').length
+},
+getRemainingTurns() {
+return this.maxTurnsPerThread - this.getTurnCount()
+},
+isThreadLimitReached() {
+return this.getTurnCount() >= this.maxTurnsPerThread
+},
+shouldShowCountdown() {
+const remaining = this.getRemainingTurns()
+return remaining > 0 && remaining {
+if (this.$refs.input) {
+this.$refs.input.style.height = 'auto'
+}
+})
+this.announcement = 'Preparing an answer.'
+this.isLoading = true
+this.error = null
+// Add placeholder for assistant response
+const responseIndex = this.messages.length
+this.messages.push({
+role: 'assistant',
+question,
+content: '',
+isStreaming: true,
+questionAnswerId: null,
+feedback: null,
+copied: false
+})
+const answer = this.messages[responseIndex]
+let announcement
+this.$nextTick(() => {
+if (this.messages[responseIndex] !== answer) return
+this.$refs.messagesContainer?.scrollTo({
+top: this.$refs.messagesContainer.scrollHeight,
+behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+})
+})
+try {
+await this.streamAnswer(responseIndex, answer)
+if (this.messages[responseIndex] !== answer) return
+const answerText = this.$markdownText(answer.content)
+announcement = 'Ask Docker: ' + (answerText || 'No answer received.')
+} catch (err) {
+if (err.name === 'AbortError') {
+// Stopped by the reader, or cleared: keep whatever arrived.
+if (answer.isStreaming) {
+answer.isStreaming = false
+answer.stopped = true
+}
+announcement = 'You stopped this answer.'
+return
+}
+if (this.messages[responseIndex] === answer) {
+if (err.message === 'RATE_LIMIT_EXCEEDED') {
+this.error = 'You\'ve exceeded your question quota for the day. Please come back tomorrow.'
+} else if (err.code === 'rate_limited') {
+this.error = err.message || 'You\'ve reached the question limit. Try again later.'
+} else {
+this.error = 'Failed to get response. Please try again.'
+}
+}
+console.error('Gordon API error:', err)
+} finally {
+this.assistantStatus = ''
+if (this.messages[responseIndex] === answer) {
+this.isLoading = false
+this.announcement = this.error || announcement
+if (this.error) this.messages.splice(responseIndex, 1)
+this.$nextTick(() => {
+if (!this.isLoading && this.$store.gordon.isOpen && document.activeElement === document.body) this.$refs.input?.focus()
+})
+}
+}
+},
+getSessionId() {
+let sessionId = this.$gordonStorage.getItem('gordon-session-id')
+if (!sessionId) {
+sessionId = `docs-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+this.$gordonStorage.setItem('gordon-session-id', sessionId)
+}
+return sessionId
+},
+// Each answer records its backend, so its vote goes to the backend that wrote it.
+async streamAnswer(responseIndex, answer) {
+this.isBrowserAssistant = await this.$store.gordon.backend() === 'browser'
+if (this.messages[responseIndex] !== answer) return
+if (!this.isBrowserAssistant) {
+answer.backend = 'legacy'
+await this.streamGordonResponse(responseIndex, answer)
+return
+}
+answer.backend = 'browser'
+try {
+await this.streamAssistantResponse(responseIndex, answer)
+} catch (err) {
+// The assistant couldn't run, or its route was closed (403): ask the docs AI service
+// instead, for the rest of this page view. A partial answer isn't asked again.
+const fallBack = err.code === 'unavailable' || err.status === 403
+if (!fallBack || answer.content || this.messages[responseIndex] !== answer) throw err
+console.error('Gordon: using the legacy chat:', err)
+this.$store.gordon.useLegacyBackend(err)
+this.isBrowserAssistant = false
+this.assistantStatus = ''
+answer.backend = 'legacy'
+await this.streamGordonResponse(responseIndex, answer)
+}
+},
+async streamGordonResponse(responseIndex, answer) {
+const fallback = this.$store.gordon.fallbackReason()
+// Build API request from messages, excluding the streaming placeholder
+// The placeholder is at responseIndex, so we take everything before it
+const conversationMessages = this.messages.slice(0, responseIndex).map((msg, i) => {
+const message = {
+role: msg.role,
+content: msg.content
+}
+// Add copilot_references to the last message (most recent user question)
+if (i === responseIndex - 1) {
+message.copilot_references = [
+{
+data: {
+origin: 'docs-website',
+email: 'docs@docker.com',
+uuid: this.getSessionId(),
+action: 'AskGordon',
+...(window.GORDON_CARDS_ENABLED && { ui: 'openui-v1' }),
+...(fallback && { fallback }),
+...(this.includePageContext && {
+page_url: this.pageContextUrl,
+page_title: "Seccomp security profiles for Docker"
+})
+}
+}
+]
+}
+return message
+})
+const isNewConversation = !this.threadId
+const payload = {
+messages: conversationMessages,
+...(this.threadId && { thread_uuid: this.threadId })
+}
+const response = await fetch(window.GORDON_BASE_URL + '/public/ask', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+})
+if (!response.ok) {
+if (response.status === 429) {
+throw new Error('RATE_LIMIT_EXCEEDED')
+}
+throw new Error(`HTTP ${response.status}: ${response.statusText}`)
+}
+const reader = response.body.getReader()
+const decoder = new TextDecoder()
+let buffer = ''
+while (true) {
+const { done, value } = await reader.read()
+if (this.messages[responseIndex] !== answer) {
+await reader.cancel()
+return
+}
+buffer += done ? decoder.decode() : decoder.decode(value, { stream: true })
+const lines = buffer.split('\n')
+buffer = done ? '' : lines.pop()
+for (const line of lines) {
+if (!line.trim() || !line.startsWith('data: ')) continue
+const data = line.slice(6).trim()
+if (data === '[DONE]') continue
+try {
+const parsed = JSON.parse(data)
+// Capture thread_id for new conversations
+if (parsed.thread_id) {
+if (isNewConversation) {
+this.threadId = parsed.thread_id // $persist auto-saves to sessionStorage
+} else if (parsed.thread_id !== this.threadId) {
+console.warn('Backend returned unexpected thread_id:', parsed.thread_id)
+}
+continue
+}
+// Capture question_answer_id for feedback
+if (parsed.question_answer_id) {
+answer.questionAnswerId = parsed.question_answer_id
+continue
+}
+if (parsed.choices && parsed.choices[0]?.delta?.content) {
+const content = parsed.choices[0].delta.content
+answer.content += content
+this.$nextTick(() => {
+if (this.messages[responseIndex] !== answer) return
+const container = this.$refs.messagesContainer
+if (container) {
+const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight {})
+return assistant
+},
+async streamAssistantResponse(responseIndex, answer) {
+this.abortController = new AbortController()
+try {
+const assistant = await this.startAssistant()
+const result = await assistant.send(
+{
+messages: this.messages.slice(0, responseIndex).map((msg) => ({
+role: msg.role,
+content: msg.content
+})),
+// An empty URL tells the assistant there's no current page to read.
+pageUrl: this.pageContextUrl,
+pageTitle: this.includePageContext ? "Seccomp security profiles for Docker" : '',
+...(this.assistantThreadId && { threadId: this.assistantThreadId })
+},
+{
+signal: this.abortController.signal,
+onText: (text) => {
+this.assistantStatus = ''
+answer.content += text
+this.followAnswer(responseIndex, answer)
+},
+onThinking: () => {
+this.showAssistantStatus(responseIndex, answer, 'Thinking…')
+},
+onToolCall: (name) => {
+this.showAssistantStatus(responseIndex, answer,
+name === 'get_current_page' ? 'Reading this page…'
+: name === 'knowledge_base' ? 'Searching the docs…'
+: 'Thinking…')
+}
+}
+)
+// The chat may have been cleared while the answer finished.
+if (this.messages[responseIndex] === answer) {
+if (!this.assistantThreadId && result.threadId) {
+this.assistantThreadId = result.threadId
+}
+answer.answerId = result.answerId
+}
+} finally {
+this.abortController = null
+}
+answer.isStreaming = false
+},
+// Shown next to the loading dots until text arrives, and announced to screen readers.
+showAssistantStatus(responseIndex, answer, status) {
+if (this.messages[responseIndex] !== answer || answer.content) return
+if (status !== this.assistantStatus) this.announcement = status
+this.assistantStatus = status
+},
+stopAnswer() {
+this.abortController?.abort()
+},
+followAnswer(responseIndex, answer) {
+this.$nextTick(() => {
+if (this.messages[responseIndex] !== answer) return
+const container = this.$refs.messagesContainer
+if (container) {
+const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight !m.isStreaming || m.content)
+.map(m => (m.isStreaming ? { ...m, isStreaming: false, stopped: true } : m))
+if (savedMessages.length > 0) {
+this.previousThread = {
+messages: savedMessages,
+threadId: this.threadId,
+assistantThreadId: this.assistantThreadId
+}
+}
+this.messages = [] // $persist auto-saves empty array
+this.threadId = null // $persist auto-removes from sessionStorage
+this.assistantThreadId = null
+this.isLoading = false
+this.assistantStatus = ''
+this.error = null
+this.announcement = 'Started a new chat.'
+if (focus) this.focusComposer()
+},
+// The control that had focus may be removed or disabled by the next DOM update, and focus on
+// the body would stop Escape from reaching the drawer. Focus now, before that update, and again
+// after it, when the composer may be enabled. $refs resolves from the element that called this,
+// which the update may remove, so read the refs first.
+focusComposer() {
+const { input, closeButton } = this.$refs
+const focus = () => (input && !input.disabled ? input : closeButton)?.focus()
+focus()
+this.$nextTick(focus)
+},
+resumePreviousThread() {
+if (!this.previousThread) return
+this.abortController?.abort()
+const prev = this.previousThread
+const currentMessages = this.messages
+.filter(m => !m.isStreaming || m.content)
+.map(m => (m.isStreaming ? { ...m, isStreaming: false, stopped: true } : m))
+this.previousThread = currentMessages.length > 0
+? {
+messages: currentMessages,
+threadId: this.threadId,
+assistantThreadId: this.assistantThreadId
+}
+: null
+this.messages = prev.messages
+this.threadId = prev.threadId ?? null
+this.assistantThreadId = prev.assistantThreadId ?? null
+this.isLoading = false
+this.assistantStatus = ''
+this.error = null
+this.announcement = 'Switched to previous chat.'
+this.focusComposer()
+},
+formatMessageContent(message) {
+return this.$markdown(message.content, { streaming: message.isStreaming === true, tableLabel: message.question })
+},
+askFollowUp(event) {
+const chip = event.target.closest('[data-gordon-follow-up]')
+if (!chip || this.isLoading || this.isThreadLimitReached()) {
+return
+}
+this.currentQuestion = chip.dataset.gordonFollowUp
+this.$refs.input?.focus()
+this.askQuestion()
+},
+async getCopyText(content) {
+if (!content.includes('```openui-lang')) {
+return content
+}
+try {
+const cards = await this.$gordonCards()
+return cards.gordonAnswerToMarkdown(content)
+} catch (err) {
+console.error('Gordon cards:', err)
+return content
+}
+},
+async submitFeedback(messageIndex, feedbackType) {
+const message = this.messages[messageIndex]
+if (message.feedback === feedbackType) {
+return
+}
+// Clear any previous error
+message.feedbackError = null
+if (message.backend === 'browser') {
+await this.rateAnswer(message, feedbackType)
+return
+}
+if (!message.questionAnswerId) {
+message.feedbackError = 'Unable to submit feedback'
+console.error('No question_answer_id available for feedback')
+return
+}
+try {
+const response = await fetch(window.GORDON_BASE_URL + '/feedback', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+id: message.questionAnswerId,
+feedback: feedbackType
+})
+})
+if (response.ok) {
+message.feedback = feedbackType // $persist auto-saves
+} else {
+message.feedbackError = 'Unable to submit feedback'
+console.error('Failed to submit feedback:', response.status, response.statusText)
+}
+} catch (err) {
+message.feedbackError = 'Unable to submit feedback'
+console.error('Error submitting feedback:', err)
+}
+},
+async rateAnswer(message, feedbackType) {
+try {
+const assistant = await this.$gordonAssistant()
+await assistant.rate({ answerId: message.answerId, feedback: feedbackType })
+message.feedback = feedbackType // $persist auto-saves
+} catch (err) {
+message.feedbackError = 'Unable to submit feedback'
+console.error('Error submitting feedback:', err)
+}
+},
+async copyAnswer(messageIndex) {
+const message = this.messages[messageIndex]
+if (!message.content) return
+message.copyError = ''
+try {
+await navigator.clipboard.writeText(await this.getCopyText(message.content))
+message.copied = true
+this.$nextTick(() => {
+setTimeout(() => {
+message.copied = false
+}, 2000)
+})
+} catch (err) {
+message.copyError = 'Could not copy. Select and copy the answer text instead.'
+console.error('Failed to copy:', err)
+}
+}
+}" x-cloak @keydown.escape.stop=$store.gordon.close()>
+Ask Docker
+New chat
+Started a new chat.
+Switch to previous chat ( m.role === 'user').length"> )
+×
+What can I help you with?
+Get help with Docker and find answers in the documentation.
+Try asking
+Get started with Docker
+Docker Hardened Images
+MCP Toolkit
+Create an org
+0" class="relative flex flex-col gap-4">
+You stopped this answer.
+Was this helpful?
+Helpful
+Not quite
+Copy
+remaining in this thread.
+You've reached the maximum of
+questions per thread. For
+better answer quality, start a new thread.
+Start a new thread
+Share feedback
+Do not paste passwords, tokens, or private configuration.
+Answers are generated based on the documentation.
+Docs / Application development / Docker Engine / Security / Seccomp security profiles for Docker
+Seccomp security profiles for Docker
+Enabling seccomp in Docker
+Copy Markdown
+View
+Markdown
+On this page:
+Docker Engine
+Overview
+Install
+Ubuntu
+Debian
+RHEL
+AlmaLinux
+Oracle Linux
+Rocky Linux
+Fedora
+Raspberry Pi OS (32-bit / armhf)
+CentOS
+Binaries
+Post-installation steps
+Storage
+Volumes
+Bind mounts
+tmpfs mounts
+Image mounts
+Storage drivers
+Select a storage driver
+BTRFS storage driver
+Device Mapper storage driver (deprecated)
+OverlayFS storage driver
+VFS storage driver
+windowsfilter storage driver
+ZFS storage driver
+containerd image store
+Networking
+Docker with iptables
+Docker with nftables
+Packet filtering and firewalls
+Port publishing and mapping
+Network drivers
+Bridge network driver
+Host network driver
+IPvlan network driver
+Macvlan network driver
+None network driver
+Overlay network driver
+CA certificates
+Legacy container links
+Containers
+Start containers automatically
+Run multiple processes in a container
+Resource constraints
+GPU access
+Runtime metrics
+Running containers
+CLI
+Completion
+Proxy configuration
+Filter commands
+Format command and log output
+OpenTelemetry for the Docker CLI
+Daemon
+Start the daemon
+Use IPv6 networking
+Daemon proxy configuration
+Embedded containerd Experimental
+Live restore
+Jobs Experimental
+Alternative container runtimes
+Collect Docker metrics with Prometheus
+Configure remote access for Docker daemon
+Read the daemon logs
+Troubleshooting the Docker daemon
+Manage resources
+Docker contexts
+Docker object labels
+Prune unused Docker objects
+Logs and metrics
+Configure logging drivers
+Customize log driver output
+Logging drivers
+Amazon CloudWatch Logs logging driver
+ETW logging driver
+Fluentd logging driver
+Google Cloud Logging driver
+Graylog Extended Format logging driver
+Journald logging driver
+JSON File logging driver
+Local file logging driver
+Splunk logging driver
+Syslog logging driver
+Use a logging driver plugin
+Use docker logs with remote logging drivers
+Security
+Rootless mode
+UID/GID mapping
+Tips
+Troubleshooting
+Antivirus software and Docker
+AppArmor security profiles for Docker
+Content trust in Docker
+Automation with content trust
+Delegations for content trust
+Deploy Notary Server with Compose
+Manage keys for content trust
+Play in a content trust sandbox
+Docker security non-events
+Isolate containers with a user namespace
+Protect the Docker daemon socket
+Seccomp security profiles for Docker
+Verify repository client with certificates
+Swarm mode
+Administer and maintain a swarm of Docker Engines
+Deploy a stack to a swarm
+Deploy services to a swarm
+Getting started with Swarm mode
+Create a swarm
+Add nodes to the swarm
+Deploy a service to the swarm
+Inspect a service on the swarm
+Scale the service in the swarm
+Delete the service running on the swarm
+Apply rolling updates to a service
+Drain a node on the swarm
+How swarm works
+How nodes work
+How services work
+Manage swarm security with public key infrastructure (PKI)
+Swarm task states
+Join nodes to a swarm
+Lock your swarm to protect its encryption key
+Manage nodes in a swarm
+Manage sensitive data with Docker secrets
+Manage swarm service networks
+Raft consensus in swarm mode
+Run Docker Engine in swarm mode
+Store configuration data using Docker Configs
+Swarm mode key concepts
+Use Swarm mode routing mesh
+Deprecated features
+Docker Engine plugins
+Access authorization plugin
+Docker log driver plugins
+Docker network driver plugins
+Docker Plugin API
+Docker volume plugins
+Plugin Config Version 1 of Plugin V2
+Use Docker Engine plugins
+Release notes
+Engine v29
+Engine v28
+Engine v27
+Engine v26.1
+Engine v26.0
+Engine v25.0
+Engine v24.0
+Engine v23.0
+Engine v20.10
+Engine v19.03
+Engine v18.09
+Engine v18.06
+Engine v18.05
+Engine v18.04
+Engine v18.03
+Engine v18.02
+Engine v18.01
+Engine v17.12
+Engine v17.11
+Engine v17.10
+Engine v17.09
+Engine v17.07
+Engine v17.06
+Engine v17.05
+Engine v17.04
+Engine v17.03
+Prior releases
+Related reference
+docker
+dockerd
+Docker Engine API
+Registry API
+Secure computing mode (
+seccomp
+) is a Linux kernel feature. You can use it to
+restrict the actions available within the container. The
+seccomp()
+system
+call operates on the seccomp state of the calling process. You can use this
+feature to restrict your application's access.
+This feature is available only if Docker has been built with
+seccomp
+and the
+kernel is configured with
+CONFIG_SECCOMP
+enabled. To check if your kernel
+supports
+seccomp
+:
+$ grep CONFIG_SECCOMP = /boot/config- $( uname -r )
+CONFIG_SECCOMP=y
+Pass a profile for a container
+The default
+seccomp
+profile
+provides a sane default for running containers with seccomp and disables around
+44 system calls out of 300+. It is moderately protective while providing wide
+application compatibility.
+In effect, the profile is an allowlist that denies access to system calls by
+default and then allows specific system calls. The profile works by defining a
+defaultAction
+of
+SCMP_ACT_ERRNO
+and overriding that action only for specific
+system calls. The effect of
+SCMP_ACT_ERRNO
+is to cause a
+Permission Denied
+error. Next, the profile defines a specific list of system calls which are fully
+allowed, because their
+action
+is overridden to be
+SCMP_ACT_ALLOW
+. Finally,
+some specific rules are for individual system calls such as
+personality
+, and others,
+to allow variants of those system calls with specific arguments.
+seccomp
+is instrumental for running Docker containers with least privilege. It
+is not recommended to change the default
+seccomp
+profile.
+When you run a container, it uses the default profile unless you override it
+with the
+--security-opt
+option. For example, the following explicitly
+specifies a policy:
+$ docker run --rm \
+-it \
+--security-opt seccomp=/path/to/seccomp/profile.json \
+hello-world
+The Docker CLI resolves a relative profile path from the working directory
+where you invoke
+docker
+. The CLI reads the profile and sends its contents to
+the daemon, so the profile must be available on the client host when the client
+and daemon run on separate hosts.
+Significant syscalls blocked by the default profile
+Docker's default seccomp profile is an allowlist which specifies the calls that
+are allowed. The table below lists the significant (but not all) syscalls that
+are effectively blocked because they are not on the allowlist. The table includes
+the reason each syscall is blocked rather than white-listed.
+Syscall
+Description
+acct
+Accounting syscall which could let containers disable their own resource limits or process accounting. Also gated by
+CAP_SYS_PACCT
+.
+add_key
+Prevent containers from using the kernel keyring, which is not namespaced.
+bpf
+Deny loading potentially persistent BPF programs into kernel, already gated by
+CAP_SYS_ADMIN
+.
+clock_adjtime
+Time/date is not namespaced. Also gated by
+CAP_SYS_TIME
+.
+clock_settime
+Time/date is not namespaced. Also gated by
+CAP_SYS_TIME
+.
+clone
+Deny cloning new namespaces. Also gated by
+CAP_SYS_ADMIN
+for CLONE_* flags, except
+CLONE_NEWUSER
+.
+create_module
+Deny manipulation and functions on kernel modules. Obsolete. Also gated by
+CAP_SYS_MODULE
+.
+delete_module
+Deny manipulation and functions on kernel modules. Also gated by
+CAP_SYS_MODULE
+.
+finit_module
+Deny manipulation and functions on kernel modules. Also gated by
+CAP_SYS_MODULE
+.
+get_kernel_syms
+Deny retrieval of exported kernel and module symbols. Obsolete.
+get_mempolicy
+Syscall that modifies kernel memory and NUMA settings. Already gated by
+CAP_SYS_NICE
+.
+init_module
+Deny manipulation and functions on kernel modules. Also gated by
+CAP_SYS_MODULE
+.
+ioperm
+Prevent containers from modifying kernel I/O privilege levels. Already gated by
+CAP_SYS_RAWIO
+.
+iopl
+Prevent containers from modifying kernel I/O privilege levels. Already gated by
+CAP_SYS_RAWIO
+.
+io_uring_enter
+Blocked due to security vulnerabilities that can be exploited to break out of containers. See moby/moby#46762 .
+io_uring_register
+Blocked due to security vulnerabilities that can be exploited to break out of containers. See moby/moby#46762 .
+io_uring_setup
+Blocked due to security vulnerabilities that can be exploited to break out of containers. See moby/moby#46762 .
+kcmp
+Restrict process inspection capabilities, already blocked by dropping
+CAP_SYS_PTRACE
+.
+kexec_file_load
+Sister syscall of
+kexec_load
+that does the same thing, slightly different arguments. Also gated by
+CAP_SYS_BOOT
+.
+kexec_load
+Deny loading a new kernel for later execution. Also gated by
+CAP_SYS_BOOT
+.
+keyctl
+Prevent containers from using the kernel keyring, which is not namespaced.
+lookup_dcookie
+Tracing/profiling syscall, which could leak a lot of information on the host. Also gated by
+CAP_SYS_ADMIN
+.
+mbind
+Syscall that modifies kernel memory and NUMA settings. Already gated by
+CAP_SYS_NICE
+.
+mount
+Deny mounting, already gated by
+CAP_SYS_ADMIN
+.
+move_pages
+Syscall that modifies kernel memory and NUMA settings.
+nfsservctl
+Deny interaction with the kernel NFS daemon. Obsolete since Linux 3.1.
+open_by_handle_at
+Cause of an old container breakout. Also gated by
+CAP_DAC_READ_SEARCH
+.
+perf_event_open
+Tracing/profiling syscall, which could leak a lot of information on the host.
+personality
+Prevent container from enabling BSD emulation. Not inherently dangerous, but poorly tested, potential for a lot of kernel vulnerabilities.
+pivot_root
+Deny
+pivot_root
+, should be privileged operation.
+process_vm_readv
+Restrict process inspection capabilities, already blocked by dropping
+CAP_SYS_PTRACE
+.
+process_vm_writev
+Restrict process inspection capabilities, already blocked by dropping
+CAP_SYS_PTRACE
+.
+ptrace
+Tracing/profiling syscall. Blocked in Linux kernel versions before 4.8 to avoid seccomp bypass. Tracing/profiling arbitrary processes is already blocked by dropping
+CAP_SYS_PTRACE
+, because it could leak a lot of information on the host.
+query_module
+Deny manipulation and functions on kernel modules. Obsolete.
+quotactl
+Quota syscall which could let containers disable their own resource limits or process accounting. Also gated by
+CAP_SYS_ADMIN
+.
+reboot
+Don't let containers reboot the host. Also gated by
+CAP_SYS_BOOT
+.
+request_key
+Prevent containers from using the kernel keyring, which is not namespaced.
+set_mempolicy
+Syscall that modifies kernel memory and NUMA settings. Already gated by
+CAP_SYS_NICE
+.
+setns
+Deny associating a thread with a namespace. Also gated by
+CAP_SYS_ADMIN
+.
+settimeofday
+Time/date is not namespaced. Also gated by
+CAP_SYS_TIME
+.
+stime
+Time/date is not namespaced. Also gated by
+CAP_SYS_TIME
+.
+socket
+Blocked for
+AF_ALG
+to prevent in-container privilege escalation via the kernel cryptographic API ( CVE-2026-31431 ). Also blocked for
+AF_VSOCK
+. Seccomp argument filtering doesn't cover
+socketcall(2)
+. The default AppArmor profile and SELinux policy module deny both address families through
+socket(2)
+and
+socketcall(2)
+. See moby/moby#52494 and moby/moby#53551 .
+swapon
+Deny start/stop swapping to file/device. Also gated by
+CAP_SYS_ADMIN
+.
+swapoff
+Deny start/stop swapping to file/device. Also gated by
+CAP_SYS_ADMIN
+.
+sysfs
+Obsolete syscall.
+_sysctl
+Obsolete, replaced by /proc/sys.
+umount
+Should be a privileged operation. Also gated by
+CAP_SYS_ADMIN
+.
+umount2
+Should be a privileged operation. Also gated by
+CAP_SYS_ADMIN
+.
+unshare
+Deny cloning new namespaces for processes. Also gated by
+CAP_SYS_ADMIN
+, with the exception of
+unshare --user
+.
+uselib
+Older syscall related to shared libraries, unused for a long time.
+userfaultfd
+Userspace page fault handling, largely needed for process migration.
+ustat
+Obsolete syscall.
+vm86
+In kernel x86 real mode virtual machine. Also gated by
+CAP_SYS_ADMIN
+.
+vm86old
+In kernel x86 real mode virtual machine. Also gated by
+CAP_SYS_ADMIN
+.
+Important
+The SELinux rule that blocks
+AF_VSOCK
+requires SELinux userspace 3.6 or
+later, the
+container-selinux
+policy, and SELinux enabled for the Docker
+daemon. RHEL 8 ships an older SELinux userspace, so its standard packages
+can't apply this rule. On affected hosts, use AppArmor or a custom seccomp
+profile that denies
+socketcall
+. Denying
+socketcall
+can break networking
+for 32-bit programs that use it.
+Run without the default seccomp profile
+You can pass
+unconfined
+to run a container without the default seccomp
+profile.
+$ docker run --rm -it --security-opt seccomp = unconfined debian:latest \
+unshare --map-root-user --user sh -c whoami
+Edit this page
+Request changes
+Table of contents
+Pass a profile for a container
+Significant syscalls blocked by the default profile
+Run without the default seccomp profile
+{
+if (!open && this.returnFocus) {
+const target = this.returnFocus;
+this.returnFocus = null;
+this.$nextTick(() => {
+if (!this.$store.gordon.isOpen && !document.querySelector('dialog[open]')) target.focus({ preventScroll: true });
+});
+}
+});
+}
+}" :class="{ 'ask-dock--hidden': $store.gordon.isOpen }" data-pagefind-ignore x-cloak>
+Ask a question about Docker
+Ask Docker
+Get started
+Install Docker
+Learn
+Products
+Sandboxes
+AI Governance
+Hardened Images
+Hub
+Desktop
+Offload
+Reference
+CLI reference
+Compose file
+Engine API
+Dockerfile
+All reference
+Company
+Docker.com
+Pricing
+About us
+Support
+llms.txt
+llms-full.txt
+Cookies Settings
+Terms of Use
+Status
+Legal
+Copyright © 2013-2026 Docker Inc. All rights reserved.
+Automated traffic detection

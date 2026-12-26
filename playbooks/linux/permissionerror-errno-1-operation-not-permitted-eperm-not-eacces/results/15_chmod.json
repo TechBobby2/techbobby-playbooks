@@ -1,0 +1,242 @@
+{
+ "uid": 1000,
+ "runs": 5,
+ "roots": [
+  {
+   "dir": "/tmp",
+   "exists": true,
+   "world_writable": true,
+   "writable_by_this_uid": true,
+   "other_uid_files": 0,
+   "files": 0
+  },
+  {
+   "dir": "/dev/shm",
+   "exists": true,
+   "world_writable": true,
+   "writable_by_this_uid": true,
+   "other_uid_files": 0,
+   "files": 0
+  },
+  {
+   "dir": "/var/tmp",
+   "exists": false
+  },
+  {
+   "dir": "/run",
+   "exists": false
+  },
+  {
+   "dir": "/etc",
+   "exists": true,
+   "world_writable": false,
+   "writable_by_this_uid": false,
+   "other_uid_files": 4,
+   "files": 4
+  },
+  {
+   "dir": "/opt",
+   "exists": true,
+   "world_writable": false,
+   "writable_by_this_uid": false,
+   "other_uid_files": 1,
+   "files": 1
+  }
+ ],
+ "candidates": [
+  {
+   "path": "/etc/resolv.conf",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o644",
+   "size": 67,
+   "mount": "/etc/resolv.conf",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on"
+  },
+  {
+   "path": "/etc/pickle/forward-proxy-ca.pem",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o444",
+   "size": 587,
+   "mount": "/",
+   "fstype": "tmpfs",
+   "options": "rw,nosuid,nodev,relatime,size=1024k,mode=755"
+  },
+  {
+   "path": "/etc/ssl/openssl.cnf",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o644",
+   "size": 12411,
+   "mount": "/etc/ssl",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on"
+  },
+  {
+   "path": "/etc/ssl/certs/ca-certificates.crt",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o644",
+   "size": 222073,
+   "mount": "/etc/ssl",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on"
+  },
+  {
+   "path": "/opt/pickle-cli/pickle",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o755",
+   "size": 2428,
+   "mount": "/opt/pickle-cli",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on"
+  }
+ ],
+ "attempts": [
+  {
+   "path": "/etc/resolv.conf",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o644",
+   "size": 67,
+   "mount": "/etc/resolv.conf",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on",
+   "result": {
+    "class": "OSError",
+    "errno": 30,
+    "errno_name": "EROFS",
+    "message": "[Errno 30] Read-only file system: '/etc/resolv.conf'",
+    "has_errno": true
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "mode_before": "0o644",
+   "mode_after": "0o644",
+   "mode_unchanged": true
+  },
+  {
+   "path": "/etc/pickle/forward-proxy-ca.pem",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o444",
+   "size": 587,
+   "mount": "/",
+   "fstype": "tmpfs",
+   "options": "rw,nosuid,nodev,relatime,size=1024k,mode=755",
+   "result": {
+    "class": "PermissionError",
+    "errno": 1,
+    "errno_name": "EPERM",
+    "message": "[Errno 1] Operation not permitted: '/etc/pickle/forward-proxy-ca.pem'",
+    "has_errno": true
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "mode_before": "0o444",
+   "mode_after": "0o444",
+   "mode_unchanged": true
+  },
+  {
+   "path": "/etc/ssl/openssl.cnf",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o644",
+   "size": 12411,
+   "mount": "/etc/ssl",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on",
+   "result": {
+    "class": "OSError",
+    "errno": 30,
+    "errno_name": "EROFS",
+    "message": "[Errno 30] Read-only file system: '/etc/ssl/openssl.cnf'",
+    "has_errno": true
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "mode_before": "0o644",
+   "mode_after": "0o644",
+   "mode_unchanged": true
+  },
+  {
+   "path": "/etc/ssl/certs/ca-certificates.crt",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o644",
+   "size": 222073,
+   "mount": "/etc/ssl",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on",
+   "result": {
+    "class": "OSError",
+    "errno": 30,
+    "errno_name": "EROFS",
+    "message": "[Errno 30] Read-only file system: '/etc/ssl/certs/ca-certificates.crt'",
+    "has_errno": true
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "mode_before": "0o644",
+   "mode_after": "0o644",
+   "mode_unchanged": true
+  },
+  {
+   "path": "/opt/pickle-cli/pickle",
+   "uid": 0,
+   "gid": 0,
+   "mode": "0o755",
+   "size": 2428,
+   "mount": "/opt/pickle-cli",
+   "fstype": "overlay",
+   "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on",
+   "result": {
+    "class": "OSError",
+    "errno": 30,
+    "errno_name": "EROFS",
+    "message": "[Errno 30] Read-only file system: '/opt/pickle-cli/pickle'",
+    "has_errno": true
+   },
+   "runs": 5,
+   "identical_runs": 5,
+   "mode_before": "0o755",
+   "mode_after": "0o755",
+   "mode_unchanged": true
+  }
+ ],
+ "measured": "yes",
+ "reason": null,
+ "chosen": {
+  "path": "/etc/pickle/forward-proxy-ca.pem",
+  "uid": 0,
+  "gid": 0,
+  "mode": "0o444",
+  "size": 587,
+  "mount": "/",
+  "fstype": "tmpfs",
+  "options": "rw,nosuid,nodev,relatime,size=1024k,mode=755",
+  "errno": 1,
+  "errno_name": "EPERM",
+  "class": "PermissionError",
+  "message": "[Errno 1] Operation not permitted: '/etc/pickle/forward-proxy-ca.pem'",
+  "identical_runs": 5,
+  "runs": 5,
+  "mode_unchanged": true
+ },
+ "resolv_conf": {
+  "path": "/etc/resolv.conf",
+  "uid": 0,
+  "mode": "0o644",
+  "size": 67,
+  "mount": "/etc/resolv.conf",
+  "fstype": "overlay",
+  "options": "ro,nosuid,nodev,relatime,lowerdir=/run/code:/run/base,upperdir=/run/overlay/upper,workdir=/run/overlay/work,uuid=on",
+  "ok": false,
+  "errno": 30,
+  "errno_name": "EROFS",
+  "message": "[Errno 30] Read-only file system: '/etc/resolv.conf'"
+ }
+}

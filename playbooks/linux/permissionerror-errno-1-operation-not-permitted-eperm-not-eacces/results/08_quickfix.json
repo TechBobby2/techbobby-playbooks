@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import os; print(os.getuid())\"",
+   "output_first_line": "1000",
+   "stdout": "1000",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 2,
+   "command": "python3 snippet_before.py | head -1",
+   "output_first_line": "chown: PermissionError: [Errno 1] Operation not permitted: '/tmp/eperm94-quickfix'",
+   "stdout": "chown: PermissionError: [Errno 1] Operation not permitted: '/tmp/eperm94-quickfix'",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 3,
+   "command": "python3 snippet_after.py | head -1",
+   "output_first_line": "owner: 1000",
+   "stdout": "owner: 1000",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 4,
+   "command": "python3 eperm.py --text \"[Errno 1] Operation not permitted\" --cap CAP_NET_RAW --status /proc/self/status | head -1",
+   "output_first_line": "EPERM (1): gate capability - add CAP_NET_RAW to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place",
+   "stdout": "EPERM (1): gate capability - add CAP_NET_RAW to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 5,
+   "command": "python3 eperm.py --json --text \"[Errno 13] Permission denied\"",
+   "output_first_line": "{\"action\": \"EACCES: the mode bits of the file deny the access; fix the owner, group or mode\", \"errno\": 13, \"gate\": \"mode-bits\", \"message\": \"[Errno 13] Permission denied\", \"name\": \"EACCES\", \"required_capability\": null}",
+   "stdout": "{\"action\": \"EACCES: the mode bits of the file deny the access; fix the owner, group or mode\", \"errno\": 13, \"gate\": \"mode-bits\", \"message\": \"[Errno 13] Permission denied\", \"name\": \"EACCES\", \"required_capability\": null}",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  }
+ ]
+}

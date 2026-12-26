@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "cells": 10,
+  "sessions": 5,
+  "runs_each": 5,
+  "runs_total": 250
+ },
+ "cells": {
+  "raw_icmp_eperm_us": {
+   "label": "socket(AF_INET, SOCK_RAW, IPPROTO_ICMP)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 2.23,
+   "min": 2.06,
+   "max": 5.11,
+   "session_low": 2.14,
+   "session_high": 2.65,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "sched_fifo_eperm_us": {
+   "label": "sched_setscheduler(0, SCHED_FIFO, 1)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 1.06,
+   "min": 1.02,
+   "max": 1.92,
+   "session_low": 1.05,
+   "session_high": 1.12,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "chown_eperm_us": {
+   "label": "chown(file, 0, -1)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 1.33,
+   "min": 1.28,
+   "max": 1.86,
+   "session_low": 1.3,
+   "session_high": 1.38,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "xattr_trusted_eperm_us": {
+   "label": "setxattr(file, trusted.t94, 1)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 1.34,
+   "min": 1.3,
+   "max": 1.69,
+   "session_low": 1.33,
+   "session_high": 1.38,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "immutable_eperm_us": {
+   "label": "ioctl(FS_IOC_SETFLAGS, IMMUTABLE)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 3.63,
+   "min": 3.45,
+   "max": 5.55,
+   "session_low": 3.5,
+   "session_high": 3.68,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "prlimit_raise_eperm_us": {
+   "label": "prlimit64(0, RLIMIT_NOFILE, hard+10)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 2.72,
+   "min": 2.69,
+   "max": 5.31,
+   "session_low": 2.69,
+   "session_high": 3.27,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "kill_pid1_eperm_us": {
+   "label": "kill(1, 0)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 1.02,
+   "min": 0.99,
+   "max": 1.37,
+   "session_low": 1.01,
+   "session_high": 1.09,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "setpriority_pid1_eperm_us": {
+   "label": "setpriority(PRIO_PROCESS, 1, 0)",
+   "expected": "EPERM",
+   "outcome": "EPERM",
+   "median": 1.01,
+   "min": 0.98,
+   "max": 1.36,
+   "session_low": 1.0,
+   "session_high": 1.05,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "bind80_eacces_us": {
+   "label": "bind(127.0.0.1:80)",
+   "expected": "EACCES",
+   "outcome": "EACCES",
+   "median": 3.87,
+   "min": 3.61,
+   "max": 6.02,
+   "session_low": 3.7,
+   "session_high": 4.17,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "icmp_dgram_eacces_us": {
+   "label": "socket(AF_INET, SOCK_DGRAM, IPPROTO_ICMP)",
+   "expected": "EACCES",
+   "outcome": "EACCES",
+   "median": 2.32,
+   "min": 2.17,
+   "max": 2.91,
+   "session_low": 2.24,
+   "session_high": 2.47,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "roots": [
+  {
+   "dir": "/etc",
+   "exists": true,
+   "files": 4,
+   "other_uid_files": 4,
+   "other_uid_0600": 0,
+   "other_uid_modes": {
+    "0o644": 3,
+    "0o444": 1
+   }
+  },
+  {
+   "dir": "/opt",
+   "exists": true,
+   "files": 1,
+   "other_uid_files": 1,
+   "other_uid_0600": 0,
+   "other_uid_modes": {
+    "0o755": 1
+   }
+  },
+  {
+   "dir": "/tmp",
+   "exists": true,
+   "files": 0,
+   "other_uid_files": 0,
+   "other_uid_0600": 0,
+   "other_uid_modes": {}
+  },
+  {
+   "dir": "/dev/shm",
+   "exists": true,
+   "files": 0,
+   "other_uid_files": 0,
+   "other_uid_0600": 0,
+   "other_uid_modes": {}
+  }
+ ],
+ "other_uid_files": 5,
+ "other_uid_0600": 0,
+ "modes": {
+  "0o444": 1,
+  "0o644": 3,
+  "0o755": 1
+ },
+ "open_mode_0000": {
+  "path": "/tmp/eperm94-mode-0000",
+  "mode": "0o0",
+  "uid": 1000,
+  "runs": 5,
+  "ok_runs": 0,
+  "identical_runs": 5,
+  "ok": false,
+  "errno": 13,
+  "errno_name": "EACCES",
+  "class": "PermissionError",
+  "message": "[Errno 13] Permission denied: '/tmp/eperm94-mode-0000'",
+  "signature": "13:[Errno 13] Permission denied: '/tmp/eperm94-mode-0000'"
+ },
+ "open_mode_0644": {
+  "path": "/tmp/eperm94-mode-0644",
+  "mode": "0o644",
+  "uid": 1000,
+  "runs": 5,
+  "ok_runs": 5,
+  "identical_runs": 5,
+  "ok": true,
+  "errno": null,
+  "errno_name": null,
+  "class": null,
+  "message": null,
+  "signature": "ok"
+ },
+ "measured": "yes"
+}

@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "strace": null,
+  "ptrace_note": "ptrace(PTRACE_TRACEME) answered EPERM in 02_cells.json, so a tracer cannot attach in this sandbox either"
+ },
+ "rlimit": {
+  "soft": 1024,
+  "hard": 4096
+ },
+ "cases": {
+  "setrlimit_raise": {
+   "ok": false,
+   "class": "ValueError",
+   "message": "not allowed to raise maximum limit",
+   "errno": null,
+   "errno_name": null,
+   "has_errno": false,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "prlimit_raise": {
+   "ok": false,
+   "class": "PermissionError",
+   "message": "[Errno 1] Operation not permitted",
+   "errno": 1,
+   "errno_name": "EPERM",
+   "has_errno": true,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "setrlimit_soft_above_max": {
+   "ok": false,
+   "class": "ValueError",
+   "message": "current limit exceeds maximum limit",
+   "errno": null,
+   "errno_name": null,
+   "has_errno": false,
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "setrlimit_lower": {
+   "ok": true,
+   "runs": 5,
+   "identical_runs": 5
+  }
+ },
+ "libc": {
+  "setrlimit_raise": {
+   "rc": -1,
+   "errno": 1,
+   "errno_name": "EPERM",
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "setrlimit_soft_above_max": {
+   "rc": -1,
+   "errno": 22,
+   "errno_name": "EINVAL",
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "prlimit64_raise": {
+   "rc": -1,
+   "errno": 1,
+   "errno_name": "EPERM",
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "setrlimit_lower": {
+   "rc": 0,
+   "errno": 0,
+   "errno_name": null,
+   "runs": 5,
+   "identical_runs": 5
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "available": true,
+ "source": "/proc/config.gz",
+ "sha256": "bbf6262e93279099b06faabbf3e236393843c380d4a45d64f34989a6b6353724",
+ "uncompressed_bytes": 101621,
+ "lines": 3927,
+ "options": {
+  "CONFIG_KEYS": "yes",
+  "CONFIG_IO_URING": "yes",
+  "CONFIG_BPF_SYSCALL": "yes",
+  "CONFIG_BPF_UNPRIV_DEFAULT_OFF": "yes",
+  "CONFIG_SECCOMP": "yes",
+  "CONFIG_SECCOMP_FILTER": "yes",
+  "CONFIG_PRINTK": "yes",
+  "CONFIG_USER_NS": "yes",
+  "CONFIG_USERFAULTFD": "yes",
+  "CONFIG_PERF_EVENTS": "yes"
+ },
+ "candidates": {
+  "add_key": {
+   "option": "CONFIG_KEYS",
+   "state": "yes",
+   "compiled_in": true,
+   "symbol_present": true,
+   "handler": "__x64_sys_add_key",
+   "build_exclusion_ruled_out": true
+  },
+  "keyctl": {
+   "option": "CONFIG_KEYS",
+   "state": "yes",
+   "compiled_in": true,
+   "symbol_present": true,
+   "handler": "__x64_sys_keyctl",
+   "build_exclusion_ruled_out": true
+  },
+  "request_key": {
+   "option": "CONFIG_KEYS",
+   "state": "yes",
+   "compiled_in": true,
+   "symbol_present": true,
+   "handler": "__x64_sys_request_key",
+   "build_exclusion_ruled_out": true
+  },
+  "io_uring_setup": {
+   "option": "CONFIG_IO_URING",
+   "state": "yes",
+   "compiled_in": true,
+   "symbol_present": true,
+   "handler": "__x64_sys_io_uring_setup",
+   "build_exclusion_ruled_out": true
+  },
+  "clone3": {
+   "option": null,
+   "state": "unconditional",
+   "compiled_in": true,
+   "symbol_present": true,
+   "handler": "__x64_sys_clone3",
+   "build_exclusion_ruled_out": true
+  }
+ },
+ "all_compiled_in": true
+}

@@ -1,0 +1,190 @@
+{
+ "constants": {
+  "capabilities": 41,
+  "gates": 9,
+  "samples": 4
+ },
+ "decode": {
+  "cap_bnd_count": 41,
+  "cap_eff_count": 0,
+  "cap_net_raw_in_eff": false,
+  "cap_net_raw_in_bnd": true,
+  "cap_bpf_bit": 39,
+  "cap_checkpoint_bit": 40
+ },
+ "parse_status": {
+  "uid": 1000,
+  "cap_eff": "0000000000000000",
+  "cap_bnd": "000001ffffffffff",
+  "cap_eff_count": 0,
+  "cap_bnd_count": 41,
+  "seccomp": "2",
+  "seccomp_filters": "1",
+  "no_new_privs": "1"
+ },
+ "explains": {
+  "raw_socket": {
+   "errno": 1,
+   "name": "EPERM",
+   "message": "[Errno 1] Operation not permitted",
+   "gate": "capability",
+   "required_capability": "CAP_NET_RAW",
+   "action": "add CAP_NET_RAW to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place",
+   "no_new_privs": "1",
+   "capability_in_bounding": true,
+   "capability_in_effective": false,
+   "file_capabilities_blocked": true
+  },
+  "xattr_trusted": {
+   "errno": 1,
+   "name": "EPERM",
+   "message": "[Errno 1] Operation not permitted",
+   "gate": "capability",
+   "required_capability": "CAP_SYS_ADMIN",
+   "action": "add CAP_SYS_ADMIN to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place",
+   "no_new_privs": "1",
+   "capability_in_bounding": true,
+   "capability_in_effective": false,
+   "file_capabilities_blocked": true
+  },
+  "kill_pid1": {
+   "errno": 1,
+   "name": "EPERM",
+   "message": "[Errno 1] Operation not permitted",
+   "gate": "uid-or-capability",
+   "required_capability": null,
+   "action": "compare the target's Uid with os.getuid(), or hold CAP_KILL / CAP_SYS_NICE"
+  },
+  "open_mode_0000": {
+   "errno": 13,
+   "name": "EACCES",
+   "message": "[Errno 13] Permission denied",
+   "gate": "mode-bits",
+   "required_capability": null,
+   "action": "EACCES: the mode bits of the file deny the access; fix the owner, group or mode"
+  },
+  "bind_port_80": {
+   "errno": 13,
+   "name": "EACCES",
+   "message": "[Errno 13] Permission denied",
+   "gate": "privileged-port",
+   "required_capability": "CAP_NET_BIND_SERVICE",
+   "action": "add CAP_NET_BIND_SERVICE to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place",
+   "no_new_privs": "1",
+   "capability_in_bounding": true,
+   "capability_in_effective": false,
+   "file_capabilities_blocked": true
+  },
+  "setpriority_neg5": {
+   "errno": 13,
+   "name": "EACCES",
+   "message": "[Errno 13] Permission denied",
+   "gate": "nice-value",
+   "required_capability": "CAP_SYS_NICE",
+   "action": "add CAP_SYS_NICE to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place",
+   "no_new_privs": "1",
+   "capability_in_bounding": true,
+   "capability_in_effective": false,
+   "file_capabilities_blocked": true
+  },
+  "icmp_dgram": {
+   "errno": 13,
+   "name": "EACCES",
+   "message": "[Errno 13] Permission denied",
+   "gate": "ping-group",
+   "required_capability": null,
+   "action": "EACCES from ping_init_sock(): add the caller's gid to net.ipv4.ping_group_range"
+  },
+  "io_uring_setup": {
+   "errno": 38,
+   "name": "ENOSYS",
+   "message": "[Errno 38] Function not implemented",
+   "gate": "filter-enosys",
+   "required_capability": null,
+   "action": "ENOSYS: likely a seccomp filter (the call was never executed); a kernel built without the option answers the same, so check /proc/config.gz first"
+  },
+  "chmod_readonly": {
+   "errno": 30,
+   "name": "EROFS",
+   "message": "[Errno 30] Read-only file system: '/etc/resolv.conf'",
+   "gate": "other",
+   "required_capability": null,
+   "action": "not an EPERM or EACCES refusal"
+  },
+  "raw_socket_granted": {
+   "errno": 1,
+   "name": "EPERM",
+   "message": "[Errno 1] Operation not permitted",
+   "gate": "capability",
+   "required_capability": "CAP_NET_RAW",
+   "action": "CAP_NET_RAW is already in CapEff, so the capability bit did not refuse the call: suspect a seccomp filter, an LSM, or another gate (ownership, sysctl)",
+   "no_new_privs": "1",
+   "capability_in_bounding": true,
+   "capability_in_effective": true,
+   "capability_already_effective": true
+  }
+ },
+ "granted_status": {
+  "capability": "CAP_NET_RAW",
+  "cap_eff": "0000000000002000",
+  "has_bit": true
+ },
+ "cli": {
+  "plain": {
+   "args": [],
+   "stdout": "EPERM (1): gate seccomp-or-capability\nEACCES (13): gate mode-bits\nENOSYS (38): gate filter-enosys\nEROFS (30): gate other",
+   "stderr": "",
+   "returncode": 0
+  },
+  "text": {
+   "args": [
+    "--text",
+    "[Errno 1] Operation not permitted",
+    "--cap",
+    "CAP_NET_RAW",
+    "--status",
+    "/proc/self/status"
+   ],
+   "stdout": "EPERM (1): gate capability - add CAP_NET_RAW to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place",
+   "stderr": "",
+   "returncode": 0
+  },
+  "json": {
+   "args": [
+    "--json",
+    "--text",
+    "[Errno 13] Permission denied"
+   ],
+   "stdout": "{\"action\": \"EACCES: the mode bits of the file deny the access; fix the owner, group or mode\", \"errno\": 13, \"gate\": \"mode-bits\", \"message\": \"[Errno 13] Permission denied\", \"name\": \"EACCES\", \"required_capability\": null}",
+   "stderr": "",
+   "returncode": 0
+  },
+  "uid": {
+   "args": [
+    "--json",
+    "--text",
+    "[Errno 1] Operation not permitted",
+    "--context",
+    "uid"
+   ],
+   "stdout": "{\"action\": \"compare the target's Uid with os.getuid(), or hold CAP_KILL / CAP_SYS_NICE\", \"errno\": 1, \"gate\": \"uid-or-capability\", \"message\": \"[Errno 1] Operation not permitted\", \"name\": \"EPERM\", \"required_capability\": null}",
+   "stderr": "",
+   "returncode": 0
+  },
+  "port": {
+   "args": [
+    "--json",
+    "--text",
+    "[Errno 13] Permission denied",
+    "--cap",
+    "CAP_NET_BIND_SERVICE",
+    "--status",
+    "/proc/self/status"
+   ],
+   "stdout": "{\"action\": \"add CAP_NET_BIND_SERVICE to this process (in CapBnd, not in CapEff); NoNewPrivs is 1, so execve() ignores setuid bits and file capabilities: start the process with the capability in place\", \"capability_in_bounding\": true, \"capability_in_effective\": false, \"errno\": 13, \"file_capabilities_blocked\": true, \"gate\": \"privileged-port\", \"message\": \"[Errno 13] Permission denied\", \"name\": \"EACCES\", \"no_new_privs\": \"1\", \"required_capability\": \"CAP_NET_BIND_SERVICE\"}",
+   "stderr": "",
+   "returncode": 0
+  }
+ },
+ "bad_text_error": "not an [Errno N] message: 'Operation not permitted'"
+}

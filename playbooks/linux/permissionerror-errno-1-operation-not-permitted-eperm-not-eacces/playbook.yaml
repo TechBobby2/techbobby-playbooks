@@ -1,0 +1,12 @@
+slug: permissionerror-errno-1-operation-not-permitted-eperm-not-eacces
+category: linux
+article_url: https://techbobby.com/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/
+date: 2026-12-26
+python: "3.12"
+tests_count: 25
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
