@@ -1,0 +1,115 @@
+{
+ "meta": {
+  "cells": 10,
+  "runs_each": 5,
+  "runs_total": 50,
+  "default_client_max_size": 1048576,
+  "small_limit": 1024,
+  "modes": [
+   "read",
+   "iter_chunked",
+   "readany",
+   "content_read"
+  ],
+  "iter_chunked_size": 65536
+ },
+ "cells": {
+  "read_cl_1m_plus1": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 43,
+   "received": null,
+   "body": "Maximum request body size 1048576 exceeded.",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "read_chunked_1m_plus1": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 43,
+   "received": null,
+   "body": "Maximum request body size 1048576 exceeded.",
+   "bytes_sent_before_response": 1048577,
+   "total": 1048577,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "iter_chunked_cl_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 101,
+   "received": 1048576,
+   "body": "{\"received\": 1048576, \"mode\": \"iter_chunked\", \"content_length\": \"1048576\", \"transfer_encoding\": null}",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "iter_chunked_cl_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 101,
+   "received": 1048577,
+   "body": "{\"received\": 1048577, \"mode\": \"iter_chunked\", \"content_length\": \"1048577\", \"transfer_encoding\": null}",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "iter_chunked_cl_2m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 101,
+   "received": 2097152,
+   "body": "{\"received\": 2097152, \"mode\": \"iter_chunked\", \"content_length\": \"2097152\", \"transfer_encoding\": null}",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "iter_chunked_chunked_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 101,
+   "received": 1048577,
+   "body": "{\"received\": 1048577, \"mode\": \"iter_chunked\", \"content_length\": null, \"transfer_encoding\": \"chunked\"}",
+   "bytes_sent_before_response": 1048577,
+   "total": 1048577,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "readany_cl_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 96,
+   "received": 1048577,
+   "body": "{\"received\": 1048577, \"mode\": \"readany\", \"content_length\": \"1048577\", \"transfer_encoding\": null}",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "readany_chunked_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 96,
+   "received": 1048577,
+   "body": "{\"received\": 1048577, \"mode\": \"readany\", \"content_length\": null, \"transfer_encoding\": \"chunked\"}",
+   "bytes_sent_before_response": 1048577,
+   "total": 1048577,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "content_read_cl_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 101,
+   "received": 1048577,
+   "body": "{\"received\": 1048577, \"mode\": \"content_read\", \"content_length\": \"1048577\", \"transfer_encoding\": null}",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "iter_chunked_cl_1025_limit_1024": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 95,
+   "received": 1025,
+   "body": "{\"received\": 1025, \"mode\": \"iter_chunked\", \"content_length\": \"1025\", \"transfer_encoding\": null}",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-25T22:18:24"
+}

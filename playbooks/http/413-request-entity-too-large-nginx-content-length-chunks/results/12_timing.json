@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "cells": 8,
+  "sessions": 5,
+  "rounds_each": 9,
+  "runs_total": 360
+ },
+ "cells": {
+  "nginx_413_header_only": {
+   "median_us": 80.26,
+   "min_us": 76.87,
+   "max_us": 97.21,
+   "session_low_us": 79.29,
+   "session_high_us": 81.45,
+   "calls_per_round": 25,
+   "rounds": 45,
+   "calls_per_s": 12460
+  },
+  "nginx_413_expect": {
+   "median_us": 82.23,
+   "min_us": 77.52,
+   "max_us": 129.49,
+   "session_low_us": 80.03,
+   "session_high_us": 89.32,
+   "calls_per_round": 25,
+   "rounds": 45,
+   "calls_per_s": 12161
+  },
+  "nginx_1m_roundtrip": {
+   "median_us": 2568.182,
+   "min_us": 2319.321,
+   "max_us": 7709.435,
+   "session_low_us": 2433.042,
+   "session_high_us": 2802.072,
+   "calls_per_round": 5,
+   "rounds": 45,
+   "calls_per_s": 389
+  },
+  "aiohttp_413_1025": {
+   "median_us": 310.33,
+   "min_us": 276.57,
+   "max_us": 411.131,
+   "session_low_us": 302.38,
+   "session_high_us": 347.21,
+   "calls_per_round": 25,
+   "rounds": 45,
+   "calls_per_s": 3222
+  },
+  "classify_413": {
+   "median_us": 0.89,
+   "min_us": 0.84,
+   "max_us": 0.92,
+   "session_low_us": 0.87,
+   "session_high_us": 0.9,
+   "calls_per_round": 5000,
+   "rounds": 45,
+   "calls_per_s": 1123596
+  },
+  "classify_aiohttp": {
+   "median_us": 0.56,
+   "min_us": 0.54,
+   "max_us": 0.59,
+   "session_low_us": 0.55,
+   "session_high_us": 0.58,
+   "calls_per_round": 5000,
+   "rounds": 45,
+   "calls_per_s": 1785714
+  },
+  "explain_413": {
+   "median_us": 1.51,
+   "min_us": 1.46,
+   "max_us": 1.59,
+   "session_low_us": 1.49,
+   "session_high_us": 1.53,
+   "calls_per_round": 5000,
+   "rounds": 45,
+   "calls_per_s": 662252
+  },
+  "layer_plan_free": {
+   "median_us": 2.2,
+   "min_us": 2.14,
+   "max_us": 2.3055000000000003,
+   "session_low_us": 2.17,
+   "session_high_us": 2.23,
+   "calls_per_round": 5000,
+   "rounds": 45,
+   "calls_per_s": 454545
+  }
+ },
+ "fetched_at": "2026-12-25T21:33:23"
+}

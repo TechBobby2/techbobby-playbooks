@@ -1,0 +1,103 @@
+{
+ "meta": {
+  "cells": 8,
+  "runs_each": 5,
+  "variable_upload_cells": [
+   "curl_no_expect_2m",
+   "curl_no_expect_fail_2m"
+  ]
+ },
+ "cells": {
+  "curl_default_2m": {
+   "http_code": 413,
+   "size_upload": 0,
+   "exitcode": 0,
+   "returncode": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "curl_no_expect_2m": {
+   "http_code": 413,
+   "size_upload": 65376,
+   "exitcode": 0,
+   "returncode": 0,
+   "stderr": "",
+   "size_upload_min": 65376,
+   "size_upload_max": 261984,
+   "size_upload_median": 130912,
+   "size_upload_samples": [
+    65376,
+    130912,
+    130912,
+    196448,
+    261984
+   ],
+   "outcomes_identical": true,
+   "runs": 5
+  },
+  "curl_fail_2m": {
+   "http_code": 413,
+   "size_upload": 0,
+   "exitcode": 22,
+   "returncode": 22,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "curl_no_expect_fail_2m": {
+   "http_code": 413,
+   "size_upload": 261984,
+   "exitcode": 22,
+   "returncode": 22,
+   "stderr": "",
+   "size_upload_min": 65376,
+   "size_upload_max": 327520,
+   "size_upload_median": 261984,
+   "size_upload_samples": [
+    65376,
+    65376,
+    261984,
+    261984,
+    327520
+   ],
+   "outcomes_identical": true,
+   "runs": 5
+  },
+  "curl_1m_ok": {
+   "http_code": 200,
+   "size_upload": 1048576,
+   "exitcode": 0,
+   "returncode": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "httpclient_2m": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 183,
+   "exception": "",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "httpclient_16m": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 183,
+   "exception": "",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "aiohttp_client_2m": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 183,
+   "body_title": "413 Request Entity Too Large",
+   "exception": "",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-25T21:28:21"
+}

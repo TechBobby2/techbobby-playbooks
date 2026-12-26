@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "cells": 3,
+  "runs_each": 5,
+  "runs_total": 15,
+  "default_client_max_size": 1048576,
+  "multipart_boundary": "----tb92boundary",
+  "text_overhead_bytes": 92,
+  "chunk_size": 65536,
+  "handler": "request.multipart() -> part.read_chunk(65536) loop"
+ },
+ "cells": {
+  "part_chunk_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 89,
+   "body": "{\"received\": 1048576, \"parts\": 1, \"mode\": \"multipart_chunk\", \"content_length\": \"1048668\"}",
+   "received": 1048576,
+   "parts": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "part_chunk_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 89,
+   "body": "{\"received\": 1048577, \"parts\": 1, \"mode\": \"multipart_chunk\", \"content_length\": \"1048669\"}",
+   "received": 1048577,
+   "parts": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "part_chunk_2m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 89,
+   "body": "{\"received\": 2097152, \"parts\": 1, \"mode\": \"multipart_chunk\", \"content_length\": \"2097244\"}",
+   "received": 2097152,
+   "parts": 1,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-26T05:23:39"
+}

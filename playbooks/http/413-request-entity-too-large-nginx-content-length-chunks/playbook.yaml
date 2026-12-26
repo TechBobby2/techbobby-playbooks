@@ -1,0 +1,20 @@
+slug: 413-request-entity-too-large-nginx-content-length-chunks
+category: http
+article_url: https://techbobby.com/413-request-entity-too-large-nginx-content-length-chunks/
+date: 2026-12-25
+python: "3.12"
+tests_count: 26
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  euid: 1000
+  nginx: 1.26.3
+  aiohttp: 3.14.5
+  starlette: 1.10.0
+  fastapi: 0.162.7
+  uvicorn: 0.54.0
+  gunicorn: 27.0.1
+  curl: 8.14.1

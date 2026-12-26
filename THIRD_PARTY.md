@@ -101,6 +101,14 @@ represented there are:
   `Lib/asyncio/base_events.py`, `runners.py`, `threads.py`, `Lib/threading.py`,
   `Modules/atexitmodule.c`, `Python/sysmodule.c`, `Python/pylifecycle.c`; PSF-2.0).
 
+- 413 Request Entity Too Large sources
+  (`playbooks/http/413-request-entity-too-large-nginx-content-length-chunks/sources/`):
+  the RFC 9110 text (IETF Trust); the nginx `ngx_http_core_module` page (BSD-2-Clause); the
+  aiohttp web reference (Apache-2.0); the Cloudflare support Error 413 page (Cloudflare's
+  site terms); and verbatim copies of source lines from nginx 1.26.3 (BSD-2-Clause), aiohttp
+  3.14.5 (Apache-2.0), Starlette 1.10.0 (BSD-3-Clause), FastAPI 0.162.7 (MIT), Gunicorn
+  27.0.1 (MIT) and curl 8.14.1 (curl license).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 

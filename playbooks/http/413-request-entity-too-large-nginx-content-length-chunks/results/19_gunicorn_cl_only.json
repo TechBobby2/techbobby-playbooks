@@ -1,0 +1,30 @@
+{
+ "meta": {
+  "cells": 2,
+  "runs_each": 5,
+  "runs_total": 10,
+  "five_mb": 5242880,
+  "app": "wsgi_cl_app:app (reads CONTENT_LENGTH bytes only)"
+ },
+ "cells": {
+  "cl_only_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 107,
+   "bytes_sent_before_response": 65536,
+   "total": 5242880,
+   "client_error": "",
+   "received": 0,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "cl_only_content_length_5m": {
+   "status": 200,
+   "received": 5242880,
+   "read_mode": "content_length_only",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-26T05:24:23"
+}

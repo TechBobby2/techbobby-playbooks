@@ -1,0 +1,959 @@
+{
+ "verified_at": "2026-12-26T05:24:45",
+ "total": 37,
+ "verified": 37,
+ "missing": [],
+ "docs_total": 10,
+ "source_total": 27,
+ "quotes": [
+  {
+   "key": "doc_nginx_limit",
+   "page": "nginx 1.26 ngx_http_core_module — client_max_body_size",
+   "file": "nginx_core.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Sets the maximum allowed size of the client request body. If the size in a request exceeds the configured value, the 413 (Request Entity Too Large) error is returned to the client.",
+   "must": "Sets the maximum allowed size of the client request body. If the size in a request exceeds the configured value, the 413 (Request Entity Too Large) error is returned to the client.",
+   "lines": [
+    "Sets the maximum allowed size of the client request body. If the size in a request exceeds the configured value, the 413 (Request Entity Too Large) error is returned to the client."
+   ],
+   "sha256": "a169fd043f823251209fd0be49b98d88b8e198086eea075fcc5cafa358600281",
+   "file_sha256": "5623b285cfbf93140d5cd4f4d75d0dff7732252dd5e6f6d33ca99de62842638f",
+   "verified": true
+  },
+  {
+   "key": "doc_nginx_zero",
+   "page": "nginx 1.26 ngx_http_core_module — client_max_body_size",
+   "file": "nginx_core.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Setting size to 0 disables checking of client request body size.",
+   "must": "Setting size to 0 disables checking of client request body size.",
+   "lines": [
+    "Setting size to 0 disables checking of client request body size."
+   ],
+   "sha256": "27436b2f0846ca25bf9402755c2f3a42c3f4cdc21d0ec43f2d2a28450db40e95",
+   "file_sha256": "5623b285cfbf93140d5cd4f4d75d0dff7732252dd5e6f6d33ca99de62842638f",
+   "verified": true
+  },
+  {
+   "key": "doc_nginx_tempfile",
+   "page": "nginx 1.26 ngx_http_core_module — client_body_buffer_size",
+   "file": "nginx_core.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "In case the request body is larger than the buffer, the whole body or only its part is written to a temporary file",
+   "must": "In case the request body is larger than the buffer, the whole body or only its part is written to a temporary file",
+   "lines": [
+    "In case the request body is larger than the buffer, the whole body or only its part is written to a temporary file"
+   ],
+   "sha256": "c0907f473de40d47e8264cc568e7819c31fa7fb3e9af3d8489b2c07545bfb831",
+   "file_sha256": "5623b285cfbf93140d5cd4f4d75d0dff7732252dd5e6f6d33ca99de62842638f",
+   "verified": true
+  },
+  {
+   "key": "doc_rfc_413",
+   "page": "RFC 9110 — 15.5.14. 413 Content Too Large",
+   "file": "rfc9110.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "The 413 (Content Too Large) status code indicates that the server is refusing to process a request because the request content is larger than the server is willing or able to process.",
+   "must": "The 413 (Content Too Large) status code indicates that the server is refusing to process a request because the request content is larger than the server is willing or able to process.",
+   "lines": [
+    "The 413 (Content Too Large) status code indicates that the server is refusing to process a request because the request content is larger than the server is willing or able to process."
+   ],
+   "sha256": "850378ef2a9b8c3ec2977910a0f657ecf03e3b8ea7ee0c1b143721b88f08d3f1",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "doc_rfc_close",
+   "page": "RFC 9110 — 15.5.14. 413 Content Too Large",
+   "file": "rfc9110.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "The server MAY terminate the request, if the protocol version in use allows it; otherwise, the server MAY close the connection.",
+   "must": "The server MAY terminate the request, if the protocol version in use allows it; otherwise, the server MAY close the connection.",
+   "lines": [
+    "The server MAY terminate the request, if the protocol version in use allows it; otherwise, the server MAY close the connection."
+   ],
+   "sha256": "acc9fa47c0ab0e81bb9aa3f4ee56398706ff292b8ff607e8bea97792f94b3422",
+   "file_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "verified": true
+  },
+  {
+   "key": "doc_aiohttp_exception",
+   "page": "aiohttp 3.14 web reference — Application.make_handler()",
+   "file": "aiohttp_web_reference.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "client_max_size – client’s maximum size in a request, in bytes. If a POST request exceeds this value, it raises an HTTPRequestEntityTooLarge exception.",
+   "must": "client_max_size – client’s maximum size in a request, in bytes. If a POST request exceeds this value, it raises an HTTPRequestEntityTooLarge exception.",
+   "lines": [
+    "client_max_size – client’s maximum size in a request, in bytes. If a POST request exceeds this value, it raises an HTTPRequestEntityTooLarge exception."
+   ],
+   "sha256": "1f65a169961de8744642c4611bdb92ec303c7ee0ce151c5d2a0dedb2e4abcbae",
+   "file_sha256": "24f43b095f5ea5e4db0f3726dd61edfe5042d59d4c1e8eff170e97d10c967bcc",
+   "verified": true
+  },
+  {
+   "key": "doc_aiohttp_default",
+   "page": "aiohttp 3.14 web reference — Application.make_handler()",
+   "file": "aiohttp_web_reference.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "client_max_size = 1024**2",
+   "must": "client_max_size = 1024**2",
+   "lines": [
+    "client_max_size = 1024**2"
+   ],
+   "sha256": "c6b969f7b46e9a53abd886bb68745603f2d9a3b7788018b8da3d750da60b2c70",
+   "file_sha256": "24f43b095f5ea5e4db0f3726dd61edfe5042d59d4c1e8eff170e97d10c967bcc",
+   "verified": true
+  },
+  {
+   "key": "doc_cloudflare_limit",
+   "page": "Cloudflare Support — Error 413",
+   "file": "cloudflare_413.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "For incoming requests to a domain proxied through Cloudflare, the upload limit depends on the domain's plan. Requests exceeding this limit receive a 413 Request Entity Too Large error.",
+   "must": "For incoming requests to a domain proxied through Cloudflare, the upload limit depends on the domain's plan. Requests exceeding this limit receive a 413 Request Entity Too Large error.",
+   "lines": [
+    "For incoming requests to a domain proxied through Cloudflare, the upload limit depends on the domain's plan. Requests exceeding this limit receive a 413 Request Entity Too Large error."
+   ],
+   "sha256": "3434991eda35c8fea66c4ccbfa5553f33a2ab53442c2ff24d7ed1f6d5381046a",
+   "file_sha256": "c15c4e68f12c7a34034b6d090742f95d788081a20cbbaad755c2990679d4e776",
+   "verified": true
+  },
+  {
+   "key": "doc_cloudflare_table",
+   "page": "Cloudflare Support — Error 413",
+   "file": "cloudflare_413.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "Max upload size 100 MB 100 MB 200 MB Up to 5 GB",
+   "must": "Max upload size 100 MB 100 MB 200 MB Up to 5 GB",
+   "lines": [
+    "Max upload size 100 MB 100 MB 200 MB Up to 5 GB"
+   ],
+   "sha256": "85c92bb21037d8548e621e3e75c4fc6289a5dfb8cccc18957d2ad0c48437c0ae",
+   "file_sha256": "c15c4e68f12c7a34034b6d090742f95d788081a20cbbaad755c2990679d4e776",
+   "verified": true
+  },
+  {
+   "key": "doc_cloudflare_mitigate",
+   "page": "Cloudflare Support — Error 413",
+   "file": "cloudflare_413.txt",
+   "line_start": null,
+   "line_end": null,
+   "quote": "For uploads to a proxied domain, use smaller, separate requests if your application supports them",
+   "must": "For uploads to a proxied domain, use smaller, separate requests if your application supports them",
+   "lines": [
+    "For uploads to a proxied domain, use smaller, separate requests if your application supports them"
+   ],
+   "sha256": "cebb44cd913c8ded2dd9006062cd299d84fb0f4aa08efa0b41d4b48e79bae463",
+   "file_sha256": "c15c4e68f12c7a34034b6d090742f95d788081a20cbbaad755c2990679d4e776",
+   "verified": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_nginx_default",
+   "page": "nginx 1.26.3, src/http/ngx_http_core_module.c, client_max_body_size default",
+   "file": "src/nginx_ngx_http_core_module.c",
+   "line_start": 3786,
+   "line_end": 3787,
+   "quote": "ngx_conf_merge_off_value(conf->client_max_body_size, prev->client_max_body_size, 1 * 1024 * 1024);",
+   "must": "1 * 1024 * 1024",
+   "lines": [
+    "    ngx_conf_merge_off_value(conf->client_max_body_size,",
+    "                              prev->client_max_body_size, 1 * 1024 * 1024);"
+   ],
+   "sha256": "1d09c99be9609c596e5f2b947337fa9ac6f0d98f5679ebf30b379d33ee6b16a2",
+   "file_sha256": "15bba4f76a8760cfaee7a3f7b0bb528612f9ac35805a49467b76c04cceb6911f",
+   "verified": true
+  },
+  {
+   "key": "src_nginx_buffer_default",
+   "page": "nginx 1.26.3, src/http/ngx_http_core_module.c, client_body_buffer_size default",
+   "file": "src/nginx_ngx_http_core_module.c",
+   "line_start": 3788,
+   "line_end": 3790,
+   "quote": "ngx_conf_merge_size_value(conf->client_body_buffer_size, prev->client_body_buffer_size, (size_t) 2 * ngx_pagesize);",
+   "must": "(size_t) 2 * ngx_pagesize",
+   "lines": [
+    "    ngx_conf_merge_size_value(conf->client_body_buffer_size,",
+    "                              prev->client_body_buffer_size,",
+    "                              (size_t) 2 * ngx_pagesize);"
+   ],
+   "sha256": "bfcf1d8e87de8cd4ff1fea1b8175d0407d0d12721ccccb4e0d8c270e60f8512c",
+   "file_sha256": "15bba4f76a8760cfaee7a3f7b0bb528612f9ac35805a49467b76c04cceb6911f",
+   "verified": true
+  },
+  {
+   "key": "src_nginx_cl_check",
+   "page": "nginx 1.26.3, src/http/ngx_http_core_module.c, Content-Length check",
+   "file": "src/nginx_ngx_http_core_module.c",
+   "line_start": 985,
+   "line_end": 997,
+   "quote": "if (r->headers_in.content_length_n != -1 && !r->discard_body && clcf->client_max_body_size && clcf->client_max_body_size < r->headers_in.content_length_n) { ngx_log_error(NGX_LOG_ERR, r->connection->log, 0, \"client intended to send too large body: %O bytes\", r->headers_in.content_length_n); r->expect_tested = 1; (void) ngx_http_discard_request_body(r); ngx_http_finalize_request(r, NGX_HTTP_REQUEST_ENTITY_TOO_LARGE); return NGX_OK;",
+   "must": "client intended to send too large body: %O bytes",
+   "lines": [
+    "    if (r->headers_in.content_length_n != -1",
+    "        && !r->discard_body",
+    "        && clcf->client_max_body_size",
+    "        && clcf->client_max_body_size < r->headers_in.content_length_n)",
+    "    {",
+    "        ngx_log_error(NGX_LOG_ERR, r->connection->log, 0,",
+    "                      \"client intended to send too large body: %O bytes\",",
+    "                      r->headers_in.content_length_n);",
+    "",
+    "        r->expect_tested = 1;",
+    "        (void) ngx_http_discard_request_body(r);",
+    "        ngx_http_finalize_request(r, NGX_HTTP_REQUEST_ENTITY_TOO_LARGE);",
+    "        return NGX_OK;"
+   ],
+   "sha256": "ed70b37521c28fce494bda8f8a60f784474c9dd7460fb3bfaee855afdbd6865d",
+   "file_sha256": "15bba4f76a8760cfaee7a3f7b0bb528612f9ac35805a49467b76c04cceb6911f",
+   "verified": true
+  },
+  {
+   "key": "src_nginx_chunked_check",
+   "page": "nginx 1.26.3, src/http/ngx_http_request_body.c, chunked body check",
+   "file": "src/nginx_ngx_http_request_body.c",
+   "line_start": 1142,
+   "line_end": 1154,
+   "quote": "if (clcf->client_max_body_size && clcf->client_max_body_size - r->headers_in.content_length_n < rb->chunked->size) { ngx_log_error(NGX_LOG_ERR, r->connection->log, 0, \"client intended to send too large chunked \" \"body: %O+%O bytes\", r->headers_in.content_length_n, rb->chunked->size); r->lingering_close = 1; return NGX_HTTP_REQUEST_ENTITY_TOO_LARGE;",
+   "must": "client intended to send too large chunked",
+   "lines": [
+    "                if (clcf->client_max_body_size",
+    "                    && clcf->client_max_body_size",
+    "                       - r->headers_in.content_length_n < rb->chunked->size)",
+    "                {",
+    "                    ngx_log_error(NGX_LOG_ERR, r->connection->log, 0,",
+    "                                  \"client intended to send too large chunked \"",
+    "                                  \"body: %O+%O bytes\",",
+    "                                  r->headers_in.content_length_n,",
+    "                                  rb->chunked->size);",
+    "",
+    "                    r->lingering_close = 1;",
+    "",
+    "                    return NGX_HTTP_REQUEST_ENTITY_TOO_LARGE;"
+   ],
+   "sha256": "618ffb60e4fe455868988c6bfd61b1ae861e1bea06551fa3c88ae9a577f846d0",
+   "file_sha256": "3655f037685d466ce8787338248330e939f7f58010a14f468306ecf4a38c8413",
+   "verified": true
+  },
+  {
+   "key": "src_nginx_413_page",
+   "page": "nginx 1.26.3, src/http/ngx_http_special_response.c, 413 HTML body",
+   "file": "src/nginx_ngx_http_special_response.c",
+   "line_start": 196,
+   "line_end": 201,
+   "quote": "static char ngx_http_error_413_page[] = \"<html>\" CRLF \"<head><title>413 Request Entity Too Large</title></head>\" CRLF \"<body>\" CRLF \"<center><h1>413 Request Entity Too Large</h1></center>\" CRLF;",
+   "must": "413 Request Entity Too Large",
+   "lines": [
+    "static char ngx_http_error_413_page[] =",
+    "\"<html>\" CRLF",
+    "\"<head><title>413 Request Entity Too Large</title></head>\" CRLF",
+    "\"<body>\" CRLF",
+    "\"<center><h1>413 Request Entity Too Large</h1></center>\" CRLF",
+    ";"
+   ],
+   "sha256": "80e82965e017477f72d3fe65ddb40ec225cea75f6fdee3433cc698958e2003a0",
+   "file_sha256": "c3d067efd17f32a1ddda4b70c45819e7511483c51384cae6407ac96a5b54306a",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_default",
+   "page": "aiohttp 3.14.5, aiohttp/web_request.py, BaseRequest.__init__ defaults",
+   "file": "src/aiohttp_web_request.py",
+   "line_start": 187,
+   "line_end": 190,
+   "quote": "*, client_max_size: int = 1024**2, client_max_fields: int = 1000, state: dict[RequestKey[Any] | str, Any] | None = None,",
+   "must": "client_max_size: int = 1024**2",
+   "lines": [
+    "        *,",
+    "        client_max_size: int = 1024**2,",
+    "        client_max_fields: int = 1000,",
+    "        state: dict[RequestKey[Any] | str, Any] | None = None,"
+   ],
+   "sha256": "84528bfbd19767980e05a3832e29ffc8fbf0b70e47bcb7219122616cd2f11af8",
+   "file_sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_read_check",
+   "page": "aiohttp 3.14.5, aiohttp/web_request.py, BaseRequest.read()",
+   "file": "src/aiohttp_web_request.py",
+   "line_start": 742,
+   "line_end": 761,
+   "quote": "async def read(self) -> bytes: \"\"\"Read request body if present. Returns bytes object with full request content. \"\"\" if self._read_bytes is None: # Raise the buffer limits so compressed payloads decompress in # larger chunks instead of many small pause/resume cycles. if self._client_max_size: self._payload.set_read_chunk_size(self._client_max_size) body = bytearray() while True: chunk = await self._payload.readany() body.extend(chunk) if self._client_max_size: body_size = len(body) if body_size > self._client_max_size: raise HTTPRequestEntityTooLarge(self._client_max_size) if not chunk: break",
+   "must": "if body_size > self._client_max_size:",
+   "lines": [
+    "    async def read(self) -> bytes:",
+    "        \"\"\"Read request body if present.",
+    "",
+    "        Returns bytes object with full request content.",
+    "        \"\"\"",
+    "        if self._read_bytes is None:",
+    "            # Raise the buffer limits so compressed payloads decompress in",
+    "            # larger chunks instead of many small pause/resume cycles.",
+    "            if self._client_max_size:",
+    "                self._payload.set_read_chunk_size(self._client_max_size)",
+    "            body = bytearray()",
+    "            while True:",
+    "                chunk = await self._payload.readany()",
+    "                body.extend(chunk)",
+    "                if self._client_max_size:",
+    "                    body_size = len(body)",
+    "                    if body_size > self._client_max_size:",
+    "                        raise HTTPRequestEntityTooLarge(self._client_max_size)",
+    "                if not chunk:",
+    "                    break"
+   ],
+   "sha256": "09d5c5ef1d95696fa8e094ce5139726d3a439b3c72ea3f2127258c598d3b3478",
+   "file_sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_content_property",
+   "page": "aiohttp 3.14.5, aiohttp/web_request.py, BaseRequest.content",
+   "file": "src/aiohttp_web_request.py",
+   "line_start": 711,
+   "line_end": 714,
+   "quote": "@reify def content(self) -> StreamReader: \"\"\"Return raw payload stream.\"\"\" return self._payload",
+   "must": "Return raw payload stream.",
+   "lines": [
+    "    @reify",
+    "    def content(self) -> StreamReader:",
+    "        \"\"\"Return raw payload stream.\"\"\"",
+    "        return self._payload"
+   ],
+   "sha256": "28d2b7a1c6d76a340fba4cc391e320616eff123eccdc872cabc51f752df59edf",
+   "file_sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_iter_chunked",
+   "page": "aiohttp 3.14.5, aiohttp/streams.py, StreamReader.iter_chunked()",
+   "file": "src/aiohttp_streams.py",
+   "line_start": 159,
+   "line_end": 162,
+   "quote": "def iter_chunked(self, n: int) -> AsyncStreamIterator[bytes]: \"\"\"Returns an asynchronous iterator that yields chunks of size n.\"\"\" self.set_read_chunk_size(n) return AsyncStreamIterator(lambda: self.read(n))",
+   "must": "return AsyncStreamIterator(lambda: self.read(n))",
+   "lines": [
+    "    def iter_chunked(self, n: int) -> AsyncStreamIterator[bytes]:",
+    "        \"\"\"Returns an asynchronous iterator that yields chunks of size n.\"\"\"",
+    "        self.set_read_chunk_size(n)",
+    "        return AsyncStreamIterator(lambda: self.read(n))"
+   ],
+   "sha256": "ed3ba37db2cd0eb66b44af17d7963b7e53dc726c92ac946165990083ea3e233f",
+   "file_sha256": "14c7f018cea18a4b83bc0336a07c16e5d3e4b07479a6192893c9b3bddf43ecb7",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_exception_text",
+   "page": "aiohttp 3.14.5, aiohttp/web_exceptions.py, HTTPRequestEntityTooLarge",
+   "file": "src/aiohttp_web_exceptions.py",
+   "line_start": 315,
+   "line_end": 320,
+   "quote": "class HTTPRequestEntityTooLarge(HTTPClientError): status_code = 413 def __init__(self, max_size: float, actual_size: float = 0, **kwargs: Any) -> None: kwargs.setdefault(\"text\", f\"Maximum request body size {max_size} exceeded.\") super().__init__(**kwargs)",
+   "must": "Maximum request body size {max_size} exceeded.",
+   "lines": [
+    "class HTTPRequestEntityTooLarge(HTTPClientError):",
+    "    status_code = 413",
+    "",
+    "    def __init__(self, max_size: float, actual_size: float = 0, **kwargs: Any) -> None:",
+    "        kwargs.setdefault(\"text\", f\"Maximum request body size {max_size} exceeded.\")",
+    "        super().__init__(**kwargs)"
+   ],
+   "sha256": "53d2c526dcafb7a9271b55acb830421dd7c6f900cf37cdf85ca7bb2a58085419",
+   "file_sha256": "0ac106f3c75020d612169925084ffb6d980bd485631e8cb97654d25501873d14",
+   "verified": true
+  },
+  {
+   "key": "src_starlette_form_limit",
+   "page": "Starlette 1.10.0, starlette/formparsers.py, FormParser field limit",
+   "file": "src/starlette_formparsers.py",
+   "line_start": 98,
+   "line_end": 108,
+   "quote": "def on_field_name(self, data: bytes, start: int, end: int) -> None: self._current_field_size += end - start if self._current_field_size > self.max_part_size: raise MultiPartException(f\"Field exceeded maximum size of {int(self.max_part_size / 1024)}KB.\") self._field_name += data[start:end] def on_field_data(self, data: bytes, start: int, end: int) -> None: self._current_field_size += end - start if self._current_field_size > self.max_part_size: raise MultiPartException(f\"Field exceeded maximum size of {int(self.max_part_size / 1024)}KB.\") self._field_value += data[start:end]",
+   "must": "Field exceeded maximum size of",
+   "lines": [
+    "    def on_field_name(self, data: bytes, start: int, end: int) -> None:",
+    "        self._current_field_size += end - start",
+    "        if self._current_field_size > self.max_part_size:",
+    "            raise MultiPartException(f\"Field exceeded maximum size of {int(self.max_part_size / 1024)}KB.\")",
+    "        self._field_name += data[start:end]",
+    "",
+    "    def on_field_data(self, data: bytes, start: int, end: int) -> None:",
+    "        self._current_field_size += end - start",
+    "        if self._current_field_size > self.max_part_size:",
+    "            raise MultiPartException(f\"Field exceeded maximum size of {int(self.max_part_size / 1024)}KB.\")",
+    "        self._field_value += data[start:end]"
+   ],
+   "sha256": "ea709695992dcc56023e1d08e6d47d260368eae8174e08832b7447f7679a1d64",
+   "file_sha256": "6fe3b95bd253788f4001a9a462607a841d591f4001639b58994ba69468c9d0e2",
+   "verified": true
+  },
+  {
+   "key": "src_starlette_mp_defaults",
+   "page": "Starlette 1.10.0, starlette/formparsers.py, MultiPartParser defaults",
+   "file": "src/starlette_formparsers.py",
+   "line_start": 134,
+   "line_end": 137,
+   "quote": "class MultiPartParser: spool_max_size = 1024 * 1024 # 1MB \"\"\"The maximum size of the spooled temporary file used to store file data.\"\"\" max_part_size = 1024 * 1024 # 1MB",
+   "must": "spool_max_size = 1024 * 1024",
+   "lines": [
+    "class MultiPartParser:",
+    "    spool_max_size = 1024 * 1024  # 1MB",
+    "    \"\"\"The maximum size of the spooled temporary file used to store file data.\"\"\"",
+    "    max_part_size = 1024 * 1024  # 1MB"
+   ],
+   "sha256": "c72268b8b4ff36cad164b0d45642fd3d9b3006729f7495c44b8401ef76e85af8",
+   "file_sha256": "6fe3b95bd253788f4001a9a462607a841d591f4001639b58994ba69468c9d0e2",
+   "verified": true
+  },
+  {
+   "key": "src_starlette_part_limit",
+   "page": "Starlette 1.10.0, starlette/formparsers.py, text part limit",
+   "file": "src/starlette_formparsers.py",
+   "line_start": 169,
+   "line_end": 175,
+   "quote": "def on_part_data(self, data: bytes, start: int, end: int) -> None: message_bytes = data[start:end] if self._current_part.file is None: if len(self._current_part.data) + len(message_bytes) > self.max_part_size: raise MultiPartException(f\"Part exceeded maximum size of {int(self.max_part_size / 1024)}KB.\") self._current_part.data.extend(message_bytes) else:",
+   "must": "Part exceeded maximum size of",
+   "lines": [
+    "    def on_part_data(self, data: bytes, start: int, end: int) -> None:",
+    "        message_bytes = data[start:end]",
+    "        if self._current_part.file is None:",
+    "            if len(self._current_part.data) + len(message_bytes) > self.max_part_size:",
+    "                raise MultiPartException(f\"Part exceeded maximum size of {int(self.max_part_size / 1024)}KB.\")",
+    "            self._current_part.data.extend(message_bytes)",
+    "        else:"
+   ],
+   "sha256": "f790fbddbe6d33c0f0dd0c1593e3e6237be54207ea5bef5dea9924dad058a731",
+   "file_sha256": "6fe3b95bd253788f4001a9a462607a841d591f4001639b58994ba69468c9d0e2",
+   "verified": true
+  },
+  {
+   "key": "src_starlette_spool",
+   "page": "Starlette 1.10.0, starlette/formparsers.py, SpooledTemporaryFile",
+   "file": "src/starlette_formparsers.py",
+   "line_start": 217,
+   "line_end": 219,
+   "quote": "filename = _user_safe_decode(options[b\"filename\"], self._charset) tempfile = SpooledTemporaryFile(max_size=self.spool_max_size) self._files_to_close_on_error.append(tempfile)",
+   "must": "SpooledTemporaryFile(max_size=self.spool_max_size)",
+   "lines": [
+    "            filename = _user_safe_decode(options[b\"filename\"], self._charset)",
+    "            tempfile = SpooledTemporaryFile(max_size=self.spool_max_size)",
+    "            self._files_to_close_on_error.append(tempfile)"
+   ],
+   "sha256": "c9965bd7b28b7ddab3c0c3e5b7459f33cc39f4234f2d16e7b8d189d013a06097",
+   "file_sha256": "6fe3b95bd253788f4001a9a462607a841d591f4001639b58994ba69468c9d0e2",
+   "verified": true
+  },
+  {
+   "key": "src_starlette_400",
+   "page": "Starlette 1.10.0, starlette/requests.py, form parse error",
+   "file": "src/starlette_requests.py",
+   "line_start": 295,
+   "line_end": 298,
+   "quote": "except MultiPartException as exc: if \"app\" in self.scope: raise HTTPException(status_code=400, detail=exc.message) raise exc",
+   "must": "HTTPException(status_code=400, detail=exc.message)",
+   "lines": [
+    "                except MultiPartException as exc:",
+    "                    if \"app\" in self.scope:",
+    "                        raise HTTPException(status_code=400, detail=exc.message)",
+    "                    raise exc"
+   ],
+   "sha256": "0e77677591baf00d2db8a76539df5c7ed27157bfc545c5a60e862e312a01fcf6",
+   "file_sha256": "86da15ffa9b425831728bde97a8d56f5f80156dfa701ff1aff891e0882820454",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_chunked_reader",
+   "page": "Gunicorn 27.0.1, gunicorn/http/message.py, set_body_reader",
+   "file": "src/gunicorn_http_message.py",
+   "line_start": 450,
+   "line_end": 461,
+   "quote": "if chunked: # two potentially dangerous cases: # a) CL + TE (TE overrides CL.. only safe if the recipient sees it that way too) # b) chunked HTTP/1.0 (always faulty) if self.version < (1, 1): # framing wonky, see RFC 9112 Section 6.1 raise InvalidHeader(\"TRANSFER-ENCODING\", req=self) if content_length is not None: # we cannot be certain the message framing we understood matches proxy intent # -> whatever happens next, remaining input must not be trusted raise InvalidHeader(\"CONTENT-LENGTH\", req=self) self.body = Body(ChunkedReader(self, self.unreader))",
+   "must": "self.body = Body(ChunkedReader(self, self.unreader))",
+   "lines": [
+    "        if chunked:",
+    "            # two potentially dangerous cases:",
+    "            #  a) CL + TE (TE overrides CL.. only safe if the recipient sees it that way too)",
+    "            #  b) chunked HTTP/1.0 (always faulty)",
+    "            if self.version < (1, 1):",
+    "                # framing wonky, see RFC 9112 Section 6.1",
+    "                raise InvalidHeader(\"TRANSFER-ENCODING\", req=self)",
+    "            if content_length is not None:",
+    "                # we cannot be certain the message framing we understood matches proxy intent",
+    "                #  -> whatever happens next, remaining input must not be trusted",
+    "                raise InvalidHeader(\"CONTENT-LENGTH\", req=self)",
+    "            self.body = Body(ChunkedReader(self, self.unreader))"
+   ],
+   "sha256": "6e9cd03e80b6530f52b73227fa353bbbefc43d28003c740b7ec085628764c5d1",
+   "file_sha256": "408e5f03f30353f9cd8358046157ddbc1da793ab5f092761e6e711c40e310368",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_chunked_read",
+   "page": "Gunicorn 27.0.1, gunicorn/http/body.py, ChunkedReader.read()",
+   "file": "src/gunicorn_http_body.py",
+   "line_start": 46,
+   "line_end": 60,
+   "quote": "def read(self, size): if not isinstance(size, int): raise TypeError(\"size must be an integer type\") if size < 0: raise ValueError(\"Size must be positive.\") if size == 0: return b\"\" if self.parser: while self.buf.tell() < size: try: self.buf.write(next(self.parser)) except StopIteration: self.parser = None break",
+   "must": "self.buf.write(next(self.parser))",
+   "lines": [
+    "    def read(self, size):",
+    "        if not isinstance(size, int):",
+    "            raise TypeError(\"size must be an integer type\")",
+    "        if size < 0:",
+    "            raise ValueError(\"Size must be positive.\")",
+    "        if size == 0:",
+    "            return b\"\"",
+    "",
+    "        if self.parser:",
+    "            while self.buf.tell() < size:",
+    "                try:",
+    "                    self.buf.write(next(self.parser))",
+    "                except StopIteration:",
+    "                    self.parser = None",
+    "                    break"
+   ],
+   "sha256": "fcfb8015b7edf6f524969ca2b43d29bfaa8e18589fb9f8161c8735ed2db52e5e",
+   "file_sha256": "c46c000fc93b6be5299249febba76b9998b9a940696b8962f72d335097628d3a",
+   "verified": true
+  },
+  {
+   "key": "src_gunicorn_wsgi_input",
+   "page": "Gunicorn 27.0.1, gunicorn/http/wsgi.py, base_environ and default_environ",
+   "file": "src/gunicorn_http_wsgi.py",
+   "line_start": 88,
+   "line_end": 99,
+   "quote": "\"wsgi.run_once\": False, \"wsgi.file_wrapper\": FileWrapper, \"wsgi.input_terminated\": True, \"SERVER_SOFTWARE\": SERVER_SOFTWARE, } def default_environ(req, sock, cfg): env = base_environ(cfg) env.update({ \"wsgi.input\": req.body, \"gunicorn.socket\": sock,",
+   "must": "wsgi.input_terminated",
+   "lines": [
+    "        \"wsgi.run_once\": False,",
+    "        \"wsgi.file_wrapper\": FileWrapper,",
+    "        \"wsgi.input_terminated\": True,",
+    "        \"SERVER_SOFTWARE\": SERVER_SOFTWARE,",
+    "    }",
+    "",
+    "",
+    "def default_environ(req, sock, cfg):",
+    "    env = base_environ(cfg)",
+    "    env.update({",
+    "        \"wsgi.input\": req.body,",
+    "        \"gunicorn.socket\": sock,"
+   ],
+   "sha256": "d90ec6857e96e0af68b58ce5d6e8f3518bafff58a786d618ad433b6eb10e690d",
+   "file_sha256": "2b8be67bf98bb3f1dcee2f301cb5830c27d86336ba796f612840b8bab64a96b0",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_multipart_size",
+   "page": "aiohttp 3.14.5, aiohttp/web_request.py, BaseRequest.multipart()",
+   "file": "src/aiohttp_web_request.py",
+   "line_start": 776,
+   "line_end": 785,
+   "quote": "async def multipart(self) -> MultipartReader: \"\"\"Return async iterator to process BODY as multipart.\"\"\" return MultipartReader( self._headers, self._payload, client_max_size=self._client_max_size, max_field_size=self._protocol.max_field_size, max_headers=self._protocol.max_headers, max_size_error_cls=HTTPRequestEntityTooLarge,)",
+   "must": "client_max_size=self._client_max_size,",
+   "lines": [
+    "    async def multipart(self) -> MultipartReader:",
+    "        \"\"\"Return async iterator to process BODY as multipart.\"\"\"",
+    "        return MultipartReader(",
+    "            self._headers,",
+    "            self._payload,",
+    "            client_max_size=self._client_max_size,",
+    "            max_field_size=self._protocol.max_field_size,",
+    "            max_headers=self._protocol.max_headers,",
+    "            max_size_error_cls=HTTPRequestEntityTooLarge,",
+    "        )"
+   ],
+   "sha256": "2f84438b0cec02872f343e1ce9c3d96fb3453fe88383b4b19f5857c69e971703",
+   "file_sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_post_check",
+   "page": "aiohttp 3.14.5, aiohttp/web_request.py, BaseRequest.post() multipart branch",
+   "file": "src/aiohttp_web_request.py",
+   "line_start": 806,
+   "line_end": 817,
+   "quote": "if content_type == \"multipart/form-data\": out = MultiDict() multipart = await self.multipart() max_size = self._client_max_size max_fields = self._client_max_fields payload = self._payload while (field:= await multipart.next()) is not None: # This check is needed for empty payloads, which still add # overhead without entering the loop and the check below. if 0 < max_size < payload.total_bytes: raise HTTPRequestEntityTooLarge(max_size)",
+   "must": "if 0 < max_size < payload.total_bytes:",
+   "lines": [
+    "        if content_type == \"multipart/form-data\":",
+    "            out = MultiDict()",
+    "            multipart = await self.multipart()",
+    "            max_size = self._client_max_size",
+    "            max_fields = self._client_max_fields",
+    "",
+    "            payload = self._payload",
+    "            while (field := await multipart.next()) is not None:",
+    "                # This check is needed for empty payloads, which still add",
+    "                # overhead without entering the loop and the check below.",
+    "                if 0 < max_size < payload.total_bytes:",
+    "                    raise HTTPRequestEntityTooLarge(max_size)"
+   ],
+   "sha256": "75a58c35bba6d493039a475a3f2c151a047f0c4c77236291f70cae946a56ee5f",
+   "file_sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_part_read",
+   "page": "aiohttp 3.14.5, aiohttp/multipart.py, BodyPartReader.read()",
+   "file": "src/aiohttp_multipart.py",
+   "line_start": 343,
+   "line_end": 349,
+   "quote": "if self._at_eof: return b\"\" data = bytearray() while not self._at_eof: data.extend(await self.read_chunk(self.chunk_size)) if len(data) > self._client_max_size: raise self._max_size_error_cls(self._client_max_size)",
+   "must": "if len(data) > self._client_max_size:",
+   "lines": [
+    "        if self._at_eof:",
+    "            return b\"\"",
+    "        data = bytearray()",
+    "        while not self._at_eof:",
+    "            data.extend(await self.read_chunk(self.chunk_size))",
+    "            if len(data) > self._client_max_size:",
+    "                raise self._max_size_error_cls(self._client_max_size)"
+   ],
+   "sha256": "77af30e93fcedd77474616b4a7af0c6446ca77792dbccda14133a737373d849a",
+   "file_sha256": "c1436dbf370e052bdf3b28481d841dcab9e8dbf0db9bfee8599a33dd1d788234",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_part_read_chunk",
+   "page": "aiohttp 3.14.5, aiohttp/multipart.py, BodyPartReader.read_chunk()",
+   "file": "src/aiohttp_multipart.py",
+   "line_start": 359,
+   "line_end": 376,
+   "quote": "async def read_chunk(self, size: int = chunk_size) -> bytes: \"\"\"Reads body part content chunk of the specified size. size: chunk size \"\"\" if self._at_eof: return b\"\" carry = self._b64_carry want = size - len(carry) if carry: self._b64_carry = b\"\" want = max(want, self._boundary_len) if self._length is not None: fresh = await self._read_chunk_from_length(want) else: fresh = await self._read_chunk_from_stream(want) chunk = carry + fresh self._read_bytes += len(fresh)",
+   "must": "async def read_chunk(self, size: int = chunk_size)",
+   "lines": [
+    "    async def read_chunk(self, size: int = chunk_size) -> bytes:",
+    "        \"\"\"Reads body part content chunk of the specified size.",
+    "",
+    "        size: chunk size",
+    "        \"\"\"",
+    "        if self._at_eof:",
+    "            return b\"\"",
+    "        carry = self._b64_carry",
+    "        want = size - len(carry)",
+    "        if carry:",
+    "            self._b64_carry = b\"\"",
+    "            want = max(want, self._boundary_len)",
+    "        if self._length is not None:",
+    "            fresh = await self._read_chunk_from_length(want)",
+    "        else:",
+    "            fresh = await self._read_chunk_from_stream(want)",
+    "        chunk = carry + fresh",
+    "        self._read_bytes += len(fresh)"
+   ],
+   "sha256": "283ed173da44951c5d70c3bf541abdf71907fe230a38ca49fdfb81503b1aa5c2",
+   "file_sha256": "c1436dbf370e052bdf3b28481d841dcab9e8dbf0db9bfee8599a33dd1d788234",
+   "verified": true
+  },
+  {
+   "key": "src_aiohttp_multipart_reader",
+   "page": "aiohttp 3.14.5, aiohttp/multipart.py, MultipartReader._get_part_reader()",
+   "file": "src/aiohttp_multipart.py",
+   "line_start": 832,
+   "line_end": 846,
+   "quote": "if self.multipart_reader_cls is None: return type(self)( headers, self._content, client_max_size=self._client_max_size, max_field_size=self._max_field_size, max_headers=self._max_headers, max_size_error_cls=self._max_size_error_cls,) return self.multipart_reader_cls( headers, self._content, client_max_size=self._client_max_size, max_field_size=self._max_field_size, max_headers=self._max_headers,",
+   "must": "client_max_size=self._client_max_size,",
+   "lines": [
+    "            if self.multipart_reader_cls is None:",
+    "                return type(self)(",
+    "                    headers,",
+    "                    self._content,",
+    "                    client_max_size=self._client_max_size,",
+    "                    max_field_size=self._max_field_size,",
+    "                    max_headers=self._max_headers,",
+    "                    max_size_error_cls=self._max_size_error_cls,",
+    "                )",
+    "            return self.multipart_reader_cls(",
+    "                headers,",
+    "                self._content,",
+    "                client_max_size=self._client_max_size,",
+    "                max_field_size=self._max_field_size,",
+    "                max_headers=self._max_headers,"
+   ],
+   "sha256": "9c486375f1be691ea0ae04352bbee2802028b71eb45c250b0b30f560576237c6",
+   "file_sha256": "c1436dbf370e052bdf3b28481d841dcab9e8dbf0db9bfee8599a33dd1d788234",
+   "verified": true
+  },
+  {
+   "key": "src_starlette_form_signature",
+   "page": "Starlette 1.10.0, starlette/requests.py, Request.form()",
+   "file": "src/starlette_requests.py",
+   "line_start": 317,
+   "line_end": 326,
+   "quote": "def form( self, *, max_files: int | float = 1000, max_fields: int | float = 1000, max_part_size: int = 1024 * 1024,) -> AwaitableOrContextManager[FormData]: return AwaitableOrContextManagerWrapper( self._get_form(max_files=max_files, max_fields=max_fields, max_part_size=max_part_size))",
+   "must": "max_part_size: int = 1024 * 1024",
+   "lines": [
+    "    def form(",
+    "        self,",
+    "        *,",
+    "        max_files: int | float = 1000,",
+    "        max_fields: int | float = 1000,",
+    "        max_part_size: int = 1024 * 1024,",
+    "    ) -> AwaitableOrContextManager[FormData]:",
+    "        return AwaitableOrContextManagerWrapper(",
+    "            self._get_form(max_files=max_files, max_fields=max_fields, max_part_size=max_part_size)",
+    "        )"
+   ],
+   "sha256": "71305397ee3cd5a1677364ac1b156ad80bd6136b5531000f6b7e1b7a7036f36a",
+   "file_sha256": "86da15ffa9b425831728bde97a8d56f5f80156dfa701ff1aff891e0882820454",
+   "verified": true
+  },
+  {
+   "key": "src_fastapi_form_parse",
+   "page": "FastAPI 0.162.7, fastapi/routing.py, body form parsing",
+   "file": "src/fastapi_routing.py",
+   "line_start": 453,
+   "line_end": 456,
+   "quote": "if body_field: if is_body_form: body = await request.form() file_stack.push_async_callback(body.close)",
+   "must": "body = await request.form()",
+   "lines": [
+    "            if body_field:",
+    "                if is_body_form:",
+    "                    body = await request.form()",
+    "                    file_stack.push_async_callback(body.close)"
+   ],
+   "sha256": "9082ca54c33b4d25f76fbef98b3dbfb302ba025db213e1cfa1dbd2f36b06e005",
+   "file_sha256": "ca8791eabd4420688941a1d7e5bbb65a51454409f34ffd0313a27dac6beaf4b8",
+   "verified": true
+  },
+  {
+   "key": "src_curl_expect_threshold",
+   "page": "curl 8.14.1, lib/http.h, EXPECT_100_THRESHOLD",
+   "file": "src/curl_http.h",
+   "line_start": 163,
+   "line_end": 170,
+   "quote": "/* EXPECT_100_THRESHOLD is the request body size limit for when libcurl will * automatically add an \"Expect: 100-continue\" header in HTTP requests. When * the size is unknown, it will always add it. * */ #ifndef EXPECT_100_THRESHOLD #define EXPECT_100_THRESHOLD (1024*1024) #endif",
+   "must": "#define EXPECT_100_THRESHOLD (1024*1024)",
+   "lines": [
+    "/* EXPECT_100_THRESHOLD is the request body size limit for when libcurl will",
+    " * automatically add an \"Expect: 100-continue\" header in HTTP requests. When",
+    " * the size is unknown, it will always add it.",
+    " *",
+    " */",
+    "#ifndef EXPECT_100_THRESHOLD",
+    "#define EXPECT_100_THRESHOLD (1024*1024)",
+    "#endif"
+   ],
+   "sha256": "2774c3e9fff600d9c4959001d83ef9b7e30f249007750d4946a864dc7a3172a4",
+   "file_sha256": "68a0baa2286cef574a2f0c77776cb183deec8f8db3dc8b58beaf40e57b5a08e5",
+   "verified": true
+  },
+  {
+   "key": "src_curl_expect_add",
+   "page": "curl 8.14.1, lib/http.c, addexpect()",
+   "file": "src/curl_http.c",
+   "line_start": 2322,
+   "line_end": 2331,
+   "quote": "else if(!data->state.disableexpect && (httpversion == 11)) { /* if not doing HTTP 1.0 or version 2, or disabled explicitly, we add an Expect: 100-continue to the headers which actually speeds up post operations (as there is one packet coming back from the web server) */ curl_off_t client_len = Curl_creader_client_length(data); if(client_len > EXPECT_100_THRESHOLD || client_len < 0) { result = curlx_dyn_addn(r, STRCONST(\"Expect: 100-continue\\r\\n\")); if(result) return result; *announced_exp100 = TRUE;",
+   "must": "if(client_len > EXPECT_100_THRESHOLD || client_len < 0)",
+   "lines": [
+    "  else if(!data->state.disableexpect && (httpversion == 11)) {",
+    "    /* if not doing HTTP 1.0 or version 2, or disabled explicitly, we add an",
+    "       Expect: 100-continue to the headers which actually speeds up post",
+    "       operations (as there is one packet coming back from the web server) */",
+    "    curl_off_t client_len = Curl_creader_client_length(data);",
+    "    if(client_len > EXPECT_100_THRESHOLD || client_len < 0) {",
+    "      result = curlx_dyn_addn(r, STRCONST(\"Expect: 100-continue\\r\\n\"));",
+    "      if(result)",
+    "        return result;",
+    "      *announced_exp100 = TRUE;"
+   ],
+   "sha256": "9f74496cf1d40eb0dd7a7c8515a64d2cf15b3b0f03c0a96e53dcd91e42fc9a7c",
+   "file_sha256": "214de58b7467fd8ad7f66e042527ff2b41c2ac6b5b1dbdfda81a43b031a59c89",
+   "verified": true
+  }
+ ],
+ "downloads": {
+  "fetched_at": "2026-12-25T21:21:57",
+  "docs": [
+   {
+    "name": "nginx_core",
+    "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html",
+    "status": 200,
+    "bytes": 157542,
+    "file": "nginx_core.html",
+    "sha256": "548b425b2d275c5ae9282dfe49f076fbd98b15f3b8aae5f16cd675116cb19ca3",
+    "fetched_at": "2026-12-25T21:21:58",
+    "text_file": "nginx_core.txt",
+    "text_sha256": "5623b285cfbf93140d5cd4f4d75d0dff7732252dd5e6f6d33ca99de62842638f"
+   },
+   {
+    "name": "rfc9110",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+    "status": 200,
+    "bytes": 502941,
+    "file": "rfc9110.txt",
+    "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+    "fetched_at": "2026-12-25T21:21:58"
+   },
+   {
+    "name": "aiohttp_web_reference",
+    "url": "https://docs.aiohttp.org/en/stable/web_reference.html",
+    "status": 200,
+    "bytes": 462834,
+    "file": "aiohttp_web_reference.html",
+    "sha256": "65f762189d469c83e600389fc8bc6a0d152095262ff0a83d8e5daeb1fb56c431",
+    "fetched_at": "2026-12-25T21:21:58",
+    "text_file": "aiohttp_web_reference.txt",
+    "text_sha256": "24f43b095f5ea5e4db0f3726dd61edfe5042d59d4c1e8eff170e97d10c967bcc"
+   },
+   {
+    "name": "cloudflare_413",
+    "url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-413/",
+    "status": 200,
+    "bytes": 125090,
+    "file": "cloudflare_413.html",
+    "sha256": "0e3feee54da08666d5b86bc2bcf1bdae979584f56876cd6050b0f816ed31b044",
+    "fetched_at": "2026-12-25T21:21:58",
+    "text_file": "cloudflare_413.txt",
+    "text_sha256": "c15c4e68f12c7a34034b6d090742f95d788081a20cbbaad755c2990679d4e776"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "nginx-source",
+    "url": "https://nginx.org/download/nginx-1.26.3.tar.gz",
+    "member": "nginx-1.26.3/src/http/ngx_http_core_module.c",
+    "file": "src/nginx_ngx_http_core_module.c",
+    "sha256": "15bba4f76a8760cfaee7a3f7b0bb528612f9ac35805a49467b76c04cceb6911f",
+    "bytes": 146798
+   },
+   {
+    "kind": "nginx-source",
+    "url": "https://nginx.org/download/nginx-1.26.3.tar.gz",
+    "member": "nginx-1.26.3/src/http/ngx_http_request_body.c",
+    "file": "src/nginx_ngx_http_request_body.c",
+    "sha256": "3655f037685d466ce8787338248330e939f7f58010a14f468306ecf4a38c8413",
+    "bytes": 35394
+   },
+   {
+    "kind": "nginx-source",
+    "url": "https://nginx.org/download/nginx-1.26.3.tar.gz",
+    "member": "nginx-1.26.3/src/http/ngx_http_special_response.c",
+    "file": "src/nginx_ngx_http_special_response.c",
+    "sha256": "c3d067efd17f32a1ddda4b70c45819e7511483c51384cae6407ac96a5b54306a",
+    "bytes": 22185
+   },
+   {
+    "kind": "installed-source",
+    "package": "aiohttp",
+    "version": "3.14.5",
+    "relative": "web_request.py",
+    "file": "src/aiohttp_web_request.py",
+    "sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+    "bytes": 35422
+   },
+   {
+    "kind": "installed-source",
+    "package": "aiohttp",
+    "version": "3.14.5",
+    "relative": "web_exceptions.py",
+    "file": "src/aiohttp_web_exceptions.py",
+    "sha256": "0ac106f3c75020d612169925084ffb6d980bd485631e8cb97654d25501873d14",
+    "bytes": 10354
+   },
+   {
+    "kind": "installed-source",
+    "package": "starlette",
+    "version": "1.10.0",
+    "relative": "formparsers.py",
+    "file": "src/starlette_formparsers.py",
+    "sha256": "6fe3b95bd253788f4001a9a462607a841d591f4001639b58994ba69468c9d0e2",
+    "bytes": 11732
+   },
+   {
+    "kind": "installed-source",
+    "package": "starlette",
+    "version": "1.10.0",
+    "relative": "requests.py",
+    "file": "src/starlette_requests.py",
+    "sha256": "86da15ffa9b425831728bde97a8d56f5f80156dfa701ff1aff891e0882820454",
+    "bytes": 13313
+   },
+   {
+    "kind": "installed-source",
+    "package": "aiohttp",
+    "version": "3.14.5",
+    "relative": "streams.py",
+    "file": "src/aiohttp_streams.py",
+    "sha256": "14c7f018cea18a4b83bc0336a07c16e5d3e4b07479a6192893c9b3bddf43ecb7",
+    "bytes": 24745
+   },
+   {
+    "kind": "installed-source",
+    "package": "aiohttp",
+    "version": "3.14.5",
+    "relative": "multipart.py",
+    "file": "src/aiohttp_multipart.py",
+    "sha256": "c1436dbf370e052bdf3b28481d841dcab9e8dbf0db9bfee8599a33dd1d788234",
+    "bytes": 46536
+   },
+   {
+    "kind": "installed-source",
+    "package": "gunicorn",
+    "version": "27.0.1",
+    "relative": "http/body.py",
+    "file": "src/gunicorn_http_body.py",
+    "sha256": "c46c000fc93b6be5299249febba76b9998b9a940696b8962f72d335097628d3a",
+    "bytes": 12050
+   },
+   {
+    "kind": "installed-source",
+    "package": "gunicorn",
+    "version": "27.0.1",
+    "relative": "http/message.py",
+    "file": "src/gunicorn_http_message.py",
+    "sha256": "408e5f03f30353f9cd8358046157ddbc1da793ab5f092761e6e711c40e310368",
+    "bytes": 39605
+   },
+   {
+    "kind": "installed-source",
+    "package": "gunicorn",
+    "version": "27.0.1",
+    "relative": "http/wsgi.py",
+    "file": "src/gunicorn_http_wsgi.py",
+    "sha256": "2b8be67bf98bb3f1dcee2f301cb5830c27d86336ba796f612840b8bab64a96b0",
+    "bytes": 19851
+   },
+   {
+    "kind": "installed-source",
+    "package": "fastapi",
+    "version": "0.162.7",
+    "relative": "routing.py",
+    "file": "src/fastapi_routing.py",
+    "sha256": "ca8791eabd4420688941a1d7e5bbb65a51454409f34ffd0313a27dac6beaf4b8",
+    "bytes": 260393
+   },
+   {
+    "kind": "github-source",
+    "url": "https://raw.githubusercontent.com/curl/curl/curl-8_14_1/lib/http.c",
+    "tag": "curl-8_14_1",
+    "member": "lib/http.c",
+    "file": "src/curl_http.c",
+    "sha256": "214de58b7467fd8ad7f66e042527ff2b41c2ac6b5b1dbdfda81a43b031a59c89",
+    "bytes": 150109
+   },
+   {
+    "kind": "github-source",
+    "url": "https://raw.githubusercontent.com/curl/curl/curl-8_14_1/lib/http.h",
+    "tag": "curl-8_14_1",
+    "member": "lib/http.h",
+    "file": "src/curl_http.h",
+    "sha256": "68a0baa2286cef574a2f0c77776cb183deec8f8db3dc8b58beaf40e57b5a08e5",
+    "bytes": 10713
+   }
+  ],
+  "updated_at": "2026-12-26T05:25:00"
+ }
+}

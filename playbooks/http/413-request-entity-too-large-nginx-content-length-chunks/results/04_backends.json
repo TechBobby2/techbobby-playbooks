@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "cells": 15,
+  "runs_each": 5,
+  "runs_total": 75,
+  "servers": 3,
+  "boundary": 1048576,
+  "five_mb": 5242880
+ },
+ "cells": {
+  "gunicorn_cl_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 134,
+   "body": "{\"received\": 1048577, \"content_length\": \"1048577\", \"transfer_encoding\": null, \"read_mode\": \"content_length\", \"input_terminated\": true}",
+   "received": 1048577,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gunicorn_cl_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 134,
+   "body": "{\"received\": 5242880, \"content_length\": \"5242880\", \"transfer_encoding\": null, \"read_mode\": \"content_length\", \"input_terminated\": true}",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gunicorn_chunked_no_body": {
+   "status": null,
+   "reason": "",
+   "bytes": 0,
+   "response_before_body": false,
+   "timeout_ms": 2000,
+   "body": "",
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gunicorn_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 131,
+   "bytes_sent_before_response": 5242880,
+   "total": 5242880,
+   "client_error": "",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "uvicorn_cl_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 63,
+   "body": "{\"received\": 1048577, \"headers\": {\"content-length\": \"1048577\"}}",
+   "received": 1048577,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "uvicorn_cl_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 63,
+   "body": "{\"received\": 5242880, \"headers\": {\"content-length\": \"5242880\"}}",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "uvicorn_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 66,
+   "bytes_sent_before_response": 5242880,
+   "total": 5242880,
+   "client_error": "",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_raw_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 20,
+   "body": "{\"received\":5242880}",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_multipart_text_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 40,
+   "body": "{\"field\":{\"file\":false,\"bytes\":1048576}}",
+   "received": null,
+   "file": false,
+   "bytes_read": 1048576,
+   "rolled": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_multipart_text_1m_plus1": {
+   "status": 400,
+   "reason": "Bad Request",
+   "bytes": 50,
+   "body": "{\"detail\":\"Part exceeded maximum size of 1024KB.\"}",
+   "received": null,
+   "detail": "Part exceeded maximum size of 1024KB.",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_urlencoded_1048571": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 40,
+   "body": "{\"field\":{\"file\":false,\"bytes\":1048571}}",
+   "received": null,
+   "file": false,
+   "bytes_read": 1048571,
+   "rolled": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_urlencoded_1048572": {
+   "status": 400,
+   "reason": "Bad Request",
+   "bytes": 51,
+   "body": "{\"detail\":\"Field exceeded maximum size of 1024KB.\"}",
+   "received": null,
+   "detail": "Field exceeded maximum size of 1024KB.",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_file_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 55,
+   "body": "{\"upload\":{\"file\":true,\"bytes\":1048576,\"rolled\":false}}",
+   "received": null,
+   "file": true,
+   "bytes_read": 1048576,
+   "rolled": false,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_file_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 54,
+   "body": "{\"upload\":{\"file\":true,\"bytes\":1048577,\"rolled\":true}}",
+   "received": null,
+   "file": true,
+   "bytes_read": 1048577,
+   "rolled": true,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "fastapi_file_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 54,
+   "body": "{\"upload\":{\"file\":true,\"bytes\":5242880,\"rolled\":true}}",
+   "received": null,
+   "file": true,
+   "bytes_read": 5242880,
+   "rolled": true,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-25T23:13:44"
+}

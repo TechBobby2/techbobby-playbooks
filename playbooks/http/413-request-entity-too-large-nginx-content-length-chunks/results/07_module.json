@@ -1,0 +1,237 @@
+{
+ "fetched_at": "2026-12-25T23:18:15",
+ "plain": "layers: nginx=1 MiB, aiohttp=1 MiB -> lowest limit: nginx at 1 MiB (header-time for Content-Length; chunk-time for chunked)\n413 nginx-413: limit unknown; raise client_max_body_size in the server or location block, or send smaller parts\n413 aiohttp-body: limit 1 MiB; raise client_max_size on the Application or send smaller parts\n400 starlette-part: limit 1 MiB; raise max_part_size in request.form(max_part_size=...) or send a file part",
+ "plain_exit": 0,
+ "json": "{\"layers\": [{\"layer\": \"cloudflare\", \"limit_bytes\": 104857600, \"when\": \"edge, before the origin\"}, {\"layer\": \"nginx\", \"limit_bytes\": 26214400, \"when\": \"header-time for Content-Length; chunk-time for chunked\"}, {\"layer\": \"aiohttp\", \"limit_bytes\": 1048576, \"when\": \"read-time (request.read(), post() or multipart())\"}], \"lowest_limit\": \"aiohttp\", \"lowest_limit_bytes\": 1048576, \"lowest_limit_when\": \"read-time (request.read(), post() or multipart())\", \"unlimited\": false, \"size_bytes\": 31457280, \"first_for_size\": {\"layer\": \"nginx\", \"limit_bytes\": 26214400, \"when\": \"header-time for Content-Length; chunk-time for chunked\", \"accepted\": false}}",
+ "json_exit": 0,
+ "classify_json": "{\"status\": 413, \"kind\": \"aiohttp-body\", \"limit_bytes\": 1048576, \"server\": null, \"next\": \"raise client_max_size on the Application or send smaller parts\"}",
+ "classify_exit": 0,
+ "plan_plain": "layers: cloudflare=100 MiB, nginx=25 MiB, aiohttp=1 MiB -> lowest limit: aiohttp at 1 MiB (read-time (request.read(), post() or multipart())); 30 MiB: nginx rejects first at 25 MiB\n413 nginx-413: limit unknown; raise client_max_body_size in the server or location block, or send smaller parts\n413 aiohttp-body: limit 1 MiB; raise client_max_size on the Application or send smaller parts\n400 starlette-part: limit 1 MiB; raise max_part_size in request.form(max_part_size=...) or send a file part",
+ "plan_block": "default 1m + aiohttp 1 MiB: layers: nginx=1 MiB, aiohttp=1 MiB -> lowest limit: nginx at 1 MiB (header-time for Content-Length; chunk-time for chunked)\nnginx 25m + aiohttp 1 MiB + Cloudflare free: layers: cloudflare=100 MiB, nginx=25 MiB, aiohttp=1 MiB -> lowest limit: aiohttp at 1 MiB (read-time (request.read(), post() or multipart()))\nnginx 200m + aiohttp 200 MiB + Cloudflare free: layers: cloudflare=100 MiB, nginx=200 MiB, aiohttp=200 MiB -> lowest limit: cloudflare at 100 MiB (edge, before the origin)\nnginx 2m + aiohttp 0 + Cloudflare pro: layers: cloudflare=100 MiB, nginx=2 MiB -> lowest limit: nginx at 2 MiB (header-time for Content-Length; chunk-time for chunked)\nall off: layers: none configured; no body limit in this stack",
+ "plan_texts": {
+  "default_no_cdn": "layers: nginx=1 MiB, aiohttp=1 MiB -> lowest limit: nginx at 1 MiB (header-time for Content-Length; chunk-time for chunked)",
+  "nginx25_aio1_free": "layers: cloudflare=100 MiB, nginx=25 MiB, aiohttp=1 MiB -> lowest limit: aiohttp at 1 MiB (read-time (request.read(), post() or multipart()))",
+  "nginx200_aio200_free": "layers: cloudflare=100 MiB, nginx=200 MiB, aiohttp=200 MiB -> lowest limit: cloudflare at 100 MiB (edge, before the origin)",
+  "nginx2_aio0_pro": "layers: cloudflare=100 MiB, nginx=2 MiB -> lowest limit: nginx at 2 MiB (header-time for Content-Length; chunk-time for chunked)",
+  "all_off": "layers: none configured; no body limit in this stack"
+ },
+ "plans": {
+  "default_no_cdn": {
+   "layers": [
+    {
+     "layer": "nginx",
+     "limit_bytes": 1048576,
+     "when": "header-time for Content-Length; chunk-time for chunked"
+    },
+    {
+     "layer": "aiohttp",
+     "limit_bytes": 1048576,
+     "when": "read-time (request.read(), post() or multipart())"
+    }
+   ],
+   "lowest_limit": "nginx",
+   "lowest_limit_bytes": 1048576,
+   "lowest_limit_when": "header-time for Content-Length; chunk-time for chunked",
+   "unlimited": false
+  },
+  "nginx25_aio1_free": {
+   "layers": [
+    {
+     "layer": "cloudflare",
+     "limit_bytes": 104857600,
+     "when": "edge, before the origin"
+    },
+    {
+     "layer": "nginx",
+     "limit_bytes": 26214400,
+     "when": "header-time for Content-Length; chunk-time for chunked"
+    },
+    {
+     "layer": "aiohttp",
+     "limit_bytes": 1048576,
+     "when": "read-time (request.read(), post() or multipart())"
+    }
+   ],
+   "lowest_limit": "aiohttp",
+   "lowest_limit_bytes": 1048576,
+   "lowest_limit_when": "read-time (request.read(), post() or multipart())",
+   "unlimited": false
+  },
+  "nginx200_aio200_free": {
+   "layers": [
+    {
+     "layer": "cloudflare",
+     "limit_bytes": 104857600,
+     "when": "edge, before the origin"
+    },
+    {
+     "layer": "nginx",
+     "limit_bytes": 209715200,
+     "when": "header-time for Content-Length; chunk-time for chunked"
+    },
+    {
+     "layer": "aiohttp",
+     "limit_bytes": 209715200,
+     "when": "read-time (request.read(), post() or multipart())"
+    }
+   ],
+   "lowest_limit": "cloudflare",
+   "lowest_limit_bytes": 104857600,
+   "lowest_limit_when": "edge, before the origin",
+   "unlimited": false
+  },
+  "nginx2_aio0_pro": {
+   "layers": [
+    {
+     "layer": "cloudflare",
+     "limit_bytes": 104857600,
+     "when": "edge, before the origin"
+    },
+    {
+     "layer": "nginx",
+     "limit_bytes": 2097152,
+     "when": "header-time for Content-Length; chunk-time for chunked"
+    }
+   ],
+   "lowest_limit": "nginx",
+   "lowest_limit_bytes": 2097152,
+   "lowest_limit_when": "header-time for Content-Length; chunk-time for chunked",
+   "unlimited": false
+  },
+  "all_off": {
+   "layers": [],
+   "lowest_limit": null,
+   "lowest_limit_bytes": null,
+   "lowest_limit_when": null,
+   "unlimited": true
+  }
+ },
+ "sizes": {
+  "default_no_cdn_2m": {
+   "size_bytes": 2097152,
+   "layer": "nginx",
+   "limit_bytes": 1048576,
+   "accepted": false
+  },
+  "nginx25_aio1_free_1m": {
+   "size_bytes": 1048576,
+   "layer": null,
+   "limit_bytes": null,
+   "accepted": true
+  },
+  "nginx25_aio1_free_2m": {
+   "size_bytes": 2097152,
+   "layer": "aiohttp",
+   "limit_bytes": 1048576,
+   "accepted": false
+  },
+  "nginx25_aio1_free_30m": {
+   "size_bytes": 31457280,
+   "layer": "nginx",
+   "limit_bytes": 26214400,
+   "accepted": false
+  },
+  "nginx25_aio1_free_150m": {
+   "size_bytes": 157286400,
+   "layer": "cloudflare",
+   "limit_bytes": 104857600,
+   "accepted": false
+  },
+  "nginx2_aio0_pro_3m": {
+   "size_bytes": 3145728,
+   "layer": "nginx",
+   "limit_bytes": 2097152,
+   "accepted": false
+  }
+ },
+ "measured": {
+  "nginx_html": {
+   "status": 413,
+   "kind": "nginx-413",
+   "limit_bytes": null,
+   "server": "nginx/1.26.3",
+   "next": "raise client_max_body_size in the server or location block, or send smaller parts"
+  },
+  "nginx_json": {
+   "status": 413,
+   "kind": "nginx-413",
+   "limit_bytes": null,
+   "server": "nginx/1.26.3",
+   "next": "raise client_max_body_size in the server or location block, or send smaller parts"
+  },
+  "aiohttp_body": {
+   "status": 413,
+   "kind": "aiohttp-body",
+   "limit_bytes": 1048576,
+   "server": null,
+   "next": "raise client_max_size on the Application or send smaller parts"
+  },
+  "aiohttp_post_body": {
+   "status": 413,
+   "kind": "aiohttp-body",
+   "limit_bytes": 1048576,
+   "server": null,
+   "next": "raise client_max_size on the Application or send smaller parts"
+  },
+  "starlette_part": {
+   "status": 400,
+   "kind": "starlette-part",
+   "limit_bytes": 1048576,
+   "server": null,
+   "next": "raise max_part_size in request.form(max_part_size=...) or send a file part"
+  },
+  "accepted": {
+   "status": 200,
+   "kind": "accepted",
+   "limit_bytes": null,
+   "server": null,
+   "next": "no 413 in this response; check whether another layer rejected the request earlier"
+  }
+ },
+ "fallbacks": {
+  "error_page_json_with_server": {
+   "status": 413,
+   "kind": "nginx-413",
+   "limit_bytes": null,
+   "server": "nginx/1.26.3",
+   "next": "raise client_max_body_size in the server or location block, or send smaller parts"
+  },
+  "error_page_json_without_server": {
+   "status": 413,
+   "kind": "generic-413",
+   "limit_bytes": null,
+   "server": null,
+   "next": "413 with none of the measured messages: a custom error_page or another release. Check the Server header and the proxy log, save the exact body, and add its regex to PATTERNS so the next one is named"
+  },
+  "nginx_html_without_server": {
+   "status": 413,
+   "kind": "nginx-413",
+   "limit_bytes": null,
+   "server": null,
+   "next": "raise client_max_body_size in the server or location block, or send smaller parts"
+  },
+  "custom_page_without_server": {
+   "status": 413,
+   "kind": "generic-413",
+   "limit_bytes": null,
+   "server": null,
+   "next": "413 with none of the measured messages: a custom error_page or another release. Check the Server header and the proxy log, save the exact body, and add its regex to PATTERNS so the next one is named"
+  },
+  "error_page_json_after_pattern": {
+   "kind": "custom-error-page"
+  }
+ },
+ "constants": {
+  "nginx_default": 1048576,
+  "aiohttp_default": 1048576,
+  "starlette_max_part": 1048576,
+  "starlette_spool": 1048576,
+  "cloudflare_free": 104857600,
+  "cloudflare_pro": 104857600,
+  "cloudflare_business": 209715200,
+  "cloudflare_enterprise": 5242880000,
+  "parse_25m": 26214400,
+  "nginx_limit_from_config": 26214400,
+  "nginx_limit_default": 1048576
+ }
+}

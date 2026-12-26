@@ -1,0 +1,111 @@
+{
+ "meta": {
+  "cells": 10,
+  "runs_each": 5,
+  "runs_total": 50,
+  "default_client_max_size": 1048576,
+  "small_limit": 1024,
+  "multipart_boundary": "----tb92boundary",
+  "text_overhead_bytes": 92,
+  "file_overhead_bytes": 151,
+  "urlencoded_prefix": "field="
+ },
+ "cells": {
+  "post_url_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 132,
+   "body": "{\"received\": 1048570, \"fields\": 1, \"mode\": \"post\", \"content_type\": \"application/x-www-form-urlencoded\", \"content_length\": \"1048576\"}",
+   "received": 1048570,
+   "fields": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "post_url_1m_plus1": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 43,
+   "body": "Maximum request body size 1048576 exceeded.",
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "post_mp_text_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 118,
+   "body": "{\"received\": 1048484, \"fields\": 1, \"mode\": \"post\", \"content_type\": \"multipart/form-data\", \"content_length\": \"1048576\"}",
+   "received": 1048484,
+   "fields": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "post_mp_text_1m_plus1": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 43,
+   "body": "Maximum request body size 1048576 exceeded.",
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "post_mp_file_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 118,
+   "body": "{\"received\": 1048425, \"fields\": 1, \"mode\": \"post\", \"content_type\": \"multipart/form-data\", \"content_length\": \"1048576\"}",
+   "received": 1048425,
+   "fields": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "post_mp_file_1m_plus1": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 43,
+   "body": "Maximum request body size 1048576 exceeded.",
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "post_url_1024_limit_1024": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 126,
+   "body": "{\"received\": 1018, \"fields\": 1, \"mode\": \"post\", \"content_type\": \"application/x-www-form-urlencoded\", \"content_length\": \"1024\"}",
+   "received": 1018,
+   "fields": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "post_url_1025_limit_1024": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 40,
+   "body": "Maximum request body size 1024 exceeded.",
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "part_text_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 88,
+   "body": "{\"received\": 1048576, \"parts\": 1, \"mode\": \"multipart_part\", \"content_length\": \"1048668\"}",
+   "received": 1048576,
+   "fields": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "part_text_1m_plus1": {
+   "status": 413,
+   "reason": "Request Entity Too Large",
+   "bytes": 43,
+   "body": "Maximum request body size 1048576 exceeded.",
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-25T23:12:12"
+}

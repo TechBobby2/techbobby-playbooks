@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import inspect; from aiohttp.web import Application; print(inspect.signature(Application.__init__).parameters['client_max_size'].default)\"",
+   "stdout": "1048576",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "1048576",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 2,
+   "command": "python3 -c \"from starlette.formparsers import MultiPartParser as M; print(M.max_part_size, M.spool_max_size)\"",
+   "stdout": "1048576 1048576",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "1048576 1048576",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 3,
+   "command": "python3 snippet_before.py | tail -1",
+   "stdout": "413 Request Entity Too Large Maximum request body size 1024 exceeded.",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "413 Request Entity Too Large Maximum request body size 1024 exceeded.",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 4,
+   "command": "python3 payloadlimit.py --nginx 25m --aiohttp 1048576 --cloudflare free --size 30m | head -1",
+   "stdout": "layers: cloudflare=100 MiB, nginx=25 MiB, aiohttp=1 MiB -> lowest limit: aiohttp at 1 MiB (read-time (request.read(), post() or multipart())); 30 MiB: nginx rejects first at 25 MiB",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "layers: cloudflare=100 MiB, nginx=25 MiB, aiohttp=1 MiB -> lowest limit: aiohttp at 1 MiB (read-time (request.read(), post() or multipart())); 30 MiB: nginx rejects first at 25 MiB",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  {
+   "index": 5,
+   "command": "python3 payloadlimit.py --status 413 --body \"Maximum request body size 1048576 exceeded.\" --json",
+   "stdout": "{\"status\": 413, \"kind\": \"aiohttp-body\", \"limit_bytes\": 1048576, \"server\": null, \"next\": \"raise client_max_size on the Application or send smaller parts\"}",
+   "stderr": "",
+   "status": 0,
+   "output_first_line": "{\"status\": 413, \"kind\": \"aiohttp-body\", \"limit_bytes\": 1048576, \"server\": null, \"next\": \"raise client_max_size on the Application or send smaller parts\"}",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ ]
+}

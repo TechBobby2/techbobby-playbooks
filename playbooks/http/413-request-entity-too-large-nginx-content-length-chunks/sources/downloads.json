@@ -1,0 +1,182 @@
+{
+ "fetched_at": "2026-12-25T21:21:57",
+ "docs": [
+  {
+   "name": "nginx_core",
+   "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html",
+   "status": 200,
+   "bytes": 157542,
+   "file": "nginx_core.html",
+   "sha256": "548b425b2d275c5ae9282dfe49f076fbd98b15f3b8aae5f16cd675116cb19ca3",
+   "fetched_at": "2026-12-25T21:21:58",
+   "text_file": "nginx_core.txt",
+   "text_sha256": "5623b285cfbf93140d5cd4f4d75d0dff7732252dd5e6f6d33ca99de62842638f"
+  },
+  {
+   "name": "rfc9110",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+   "status": 200,
+   "bytes": 502941,
+   "file": "rfc9110.txt",
+   "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "fetched_at": "2026-12-25T21:21:58"
+  },
+  {
+   "name": "aiohttp_web_reference",
+   "url": "https://docs.aiohttp.org/en/stable/web_reference.html",
+   "status": 200,
+   "bytes": 462834,
+   "file": "aiohttp_web_reference.html",
+   "sha256": "65f762189d469c83e600389fc8bc6a0d152095262ff0a83d8e5daeb1fb56c431",
+   "fetched_at": "2026-12-25T21:21:58",
+   "text_file": "aiohttp_web_reference.txt",
+   "text_sha256": "24f43b095f5ea5e4db0f3726dd61edfe5042d59d4c1e8eff170e97d10c967bcc"
+  },
+  {
+   "name": "cloudflare_413",
+   "url": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-413/",
+   "status": 200,
+   "bytes": 125090,
+   "file": "cloudflare_413.html",
+   "sha256": "0e3feee54da08666d5b86bc2bcf1bdae979584f56876cd6050b0f816ed31b044",
+   "fetched_at": "2026-12-25T21:21:58",
+   "text_file": "cloudflare_413.txt",
+   "text_sha256": "c15c4e68f12c7a34034b6d090742f95d788081a20cbbaad755c2990679d4e776"
+  }
+ ],
+ "sources": [
+  {
+   "kind": "nginx-source",
+   "url": "https://nginx.org/download/nginx-1.26.3.tar.gz",
+   "member": "nginx-1.26.3/src/http/ngx_http_core_module.c",
+   "file": "src/nginx_ngx_http_core_module.c",
+   "sha256": "15bba4f76a8760cfaee7a3f7b0bb528612f9ac35805a49467b76c04cceb6911f",
+   "bytes": 146798
+  },
+  {
+   "kind": "nginx-source",
+   "url": "https://nginx.org/download/nginx-1.26.3.tar.gz",
+   "member": "nginx-1.26.3/src/http/ngx_http_request_body.c",
+   "file": "src/nginx_ngx_http_request_body.c",
+   "sha256": "3655f037685d466ce8787338248330e939f7f58010a14f468306ecf4a38c8413",
+   "bytes": 35394
+  },
+  {
+   "kind": "nginx-source",
+   "url": "https://nginx.org/download/nginx-1.26.3.tar.gz",
+   "member": "nginx-1.26.3/src/http/ngx_http_special_response.c",
+   "file": "src/nginx_ngx_http_special_response.c",
+   "sha256": "c3d067efd17f32a1ddda4b70c45819e7511483c51384cae6407ac96a5b54306a",
+   "bytes": 22185
+  },
+  {
+   "kind": "installed-source",
+   "package": "aiohttp",
+   "version": "3.14.5",
+   "relative": "web_request.py",
+   "file": "src/aiohttp_web_request.py",
+   "sha256": "00f9eddf058f708617a0bc3456b548124f8d57b99c6ab7c5aa162267f942713d",
+   "bytes": 35422
+  },
+  {
+   "kind": "installed-source",
+   "package": "aiohttp",
+   "version": "3.14.5",
+   "relative": "web_exceptions.py",
+   "file": "src/aiohttp_web_exceptions.py",
+   "sha256": "0ac106f3c75020d612169925084ffb6d980bd485631e8cb97654d25501873d14",
+   "bytes": 10354
+  },
+  {
+   "kind": "installed-source",
+   "package": "starlette",
+   "version": "1.10.0",
+   "relative": "formparsers.py",
+   "file": "src/starlette_formparsers.py",
+   "sha256": "6fe3b95bd253788f4001a9a462607a841d591f4001639b58994ba69468c9d0e2",
+   "bytes": 11732
+  },
+  {
+   "kind": "installed-source",
+   "package": "starlette",
+   "version": "1.10.0",
+   "relative": "requests.py",
+   "file": "src/starlette_requests.py",
+   "sha256": "86da15ffa9b425831728bde97a8d56f5f80156dfa701ff1aff891e0882820454",
+   "bytes": 13313
+  },
+  {
+   "kind": "installed-source",
+   "package": "aiohttp",
+   "version": "3.14.5",
+   "relative": "streams.py",
+   "file": "src/aiohttp_streams.py",
+   "sha256": "14c7f018cea18a4b83bc0336a07c16e5d3e4b07479a6192893c9b3bddf43ecb7",
+   "bytes": 24745
+  },
+  {
+   "kind": "installed-source",
+   "package": "aiohttp",
+   "version": "3.14.5",
+   "relative": "multipart.py",
+   "file": "src/aiohttp_multipart.py",
+   "sha256": "c1436dbf370e052bdf3b28481d841dcab9e8dbf0db9bfee8599a33dd1d788234",
+   "bytes": 46536
+  },
+  {
+   "kind": "installed-source",
+   "package": "gunicorn",
+   "version": "27.0.1",
+   "relative": "http/body.py",
+   "file": "src/gunicorn_http_body.py",
+   "sha256": "c46c000fc93b6be5299249febba76b9998b9a940696b8962f72d335097628d3a",
+   "bytes": 12050
+  },
+  {
+   "kind": "installed-source",
+   "package": "gunicorn",
+   "version": "27.0.1",
+   "relative": "http/message.py",
+   "file": "src/gunicorn_http_message.py",
+   "sha256": "408e5f03f30353f9cd8358046157ddbc1da793ab5f092761e6e711c40e310368",
+   "bytes": 39605
+  },
+  {
+   "kind": "installed-source",
+   "package": "gunicorn",
+   "version": "27.0.1",
+   "relative": "http/wsgi.py",
+   "file": "src/gunicorn_http_wsgi.py",
+   "sha256": "2b8be67bf98bb3f1dcee2f301cb5830c27d86336ba796f612840b8bab64a96b0",
+   "bytes": 19851
+  },
+  {
+   "kind": "installed-source",
+   "package": "fastapi",
+   "version": "0.162.7",
+   "relative": "routing.py",
+   "file": "src/fastapi_routing.py",
+   "sha256": "ca8791eabd4420688941a1d7e5bbb65a51454409f34ffd0313a27dac6beaf4b8",
+   "bytes": 260393
+  },
+  {
+   "kind": "github-source",
+   "url": "https://raw.githubusercontent.com/curl/curl/curl-8_14_1/lib/http.c",
+   "tag": "curl-8_14_1",
+   "member": "lib/http.c",
+   "file": "src/curl_http.c",
+   "sha256": "214de58b7467fd8ad7f66e042527ff2b41c2ac6b5b1dbdfda81a43b031a59c89",
+   "bytes": 150109
+  },
+  {
+   "kind": "github-source",
+   "url": "https://raw.githubusercontent.com/curl/curl/curl-8_14_1/lib/http.h",
+   "tag": "curl-8_14_1",
+   "member": "lib/http.h",
+   "file": "src/curl_http.h",
+   "sha256": "68a0baa2286cef574a2f0c77776cb183deec8f8db3dc8b58beaf40e57b5a08e5",
+   "bytes": 10713
+  }
+ ],
+ "updated_at": "2026-12-26T05:25:00"
+}

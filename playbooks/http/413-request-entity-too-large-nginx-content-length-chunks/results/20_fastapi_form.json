@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "cells": 6,
+  "runs_each": 5,
+  "runs_total": 30,
+  "server": "uvicorn",
+  "fastapi": "0.162.7",
+  "default_max_part_size": 1048576,
+  "raised_max_part_size": 2097152,
+  "boundary": 1048576,
+  "raised_boundary": 2097152,
+  "form_param_has_max_part_size": false
+ },
+ "cells": {
+  "form_param_text_1m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 23,
+   "body": "{\"field_bytes\":1048576}",
+   "field_bytes": 1048576,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "form_param_text_1m_plus1": {
+   "status": 400,
+   "reason": "Bad Request",
+   "bytes": 50,
+   "body": "{\"detail\":\"Part exceeded maximum size of 1024KB.\"}",
+   "detail": "Part exceeded maximum size of 1024KB.",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "request_form_default_1m_plus1": {
+   "status": 400,
+   "reason": "Bad Request",
+   "bytes": 50,
+   "body": "{\"detail\":\"Part exceeded maximum size of 1024KB.\"}",
+   "detail": "Part exceeded maximum size of 1024KB.",
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "request_form_2m_text_1m_plus1": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 34,
+   "body": "{\"fields\":1,\"field_bytes\":1048577}",
+   "field_bytes": 1048577,
+   "fields": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "request_form_2m_text_2m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 34,
+   "body": "{\"fields\":1,\"field_bytes\":2097152}",
+   "field_bytes": 2097152,
+   "fields": 1,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "request_form_2m_text_2m_plus1": {
+   "status": 400,
+   "reason": "Bad Request",
+   "bytes": 50,
+   "body": "{\"detail\":\"Part exceeded maximum size of 2048KB.\"}",
+   "detail": "Part exceeded maximum size of 2048KB.",
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-26T10:04:30"
+}

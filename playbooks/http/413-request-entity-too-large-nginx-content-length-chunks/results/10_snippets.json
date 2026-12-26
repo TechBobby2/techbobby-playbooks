@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5,
+  "diff_lines": [
+   8
+  ]
+ },
+ "files": {
+  "before": {
+   "returncode": 0,
+   "stdout": "413 Request Entity Too Large Maximum request body size 1024 exceeded.",
+   "stderr": "",
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "file": "snippet_before.py",
+   "runs": 5,
+   "identical_runs": 5
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "200 OK {\"bytes\": 1500}",
+   "stderr": "",
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "file": "snippet_after.py",
+   "runs": 5,
+   "identical_runs": 5
+  }
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "meta": {
+  "workers": 5,
+  "cells": 15,
+  "runs_each": 5,
+  "runs_total": 75,
+  "five_mb": 5242880,
+  "gunicorn": "27.0.1",
+  "wsgi_read": "CONTENT_LENGTH bytes when declared, else wsgi.input.read() to EOF",
+  "chunked_reader": "gunicorn.http.body.ChunkedReader",
+  "versions": {
+   "gevent": "26.9.0",
+   "tornado": "6.6.2",
+   "uvicorn": "0.54.0",
+   "eventlet": null
+  },
+  "not_installed": [
+   "eventlet"
+  ]
+ },
+ "workers": {
+  "sync": {
+   "worker_class": "gunicorn.workers.sync.SyncWorker",
+   "app": "wsgi_app:app",
+   "chunked_headers_only": {
+    "status": null,
+    "reason": "",
+    "server": "",
+    "response_before_body": false,
+    "bytes": 0,
+    "received": null,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "chunked_5m": {
+    "status": 200,
+    "reason": "OK",
+    "server": "gunicorn",
+    "bytes": 131,
+    "bytes_sent_before_response": 5242880,
+    "total": 5242880,
+    "client_error": "",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "cl_5m": {
+    "status": 200,
+    "reason": "OK",
+    "bytes": 134,
+    "server": "gunicorn",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   }
+  },
+  "gthread": {
+   "worker_class": "gunicorn.workers.gthread.ThreadWorker",
+   "app": "wsgi_app:app",
+   "chunked_headers_only": {
+    "status": null,
+    "reason": "",
+    "server": "",
+    "response_before_body": false,
+    "bytes": 0,
+    "received": null,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "chunked_5m": {
+    "status": 200,
+    "reason": "OK",
+    "server": "gunicorn",
+    "bytes": 131,
+    "bytes_sent_before_response": 5242880,
+    "total": 5242880,
+    "client_error": "",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "cl_5m": {
+    "status": 200,
+    "reason": "OK",
+    "bytes": 134,
+    "server": "gunicorn",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   }
+  },
+  "gevent": {
+   "worker_class": "gunicorn.workers.ggevent.GeventWorker",
+   "app": "wsgi_app:app",
+   "chunked_headers_only": {
+    "status": null,
+    "reason": "",
+    "server": "",
+    "response_before_body": false,
+    "bytes": 0,
+    "received": null,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "chunked_5m": {
+    "status": 200,
+    "reason": "OK",
+    "server": "gunicorn",
+    "bytes": 131,
+    "bytes_sent_before_response": 5242880,
+    "total": 5242880,
+    "client_error": "",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "cl_5m": {
+    "status": 200,
+    "reason": "OK",
+    "bytes": 134,
+    "server": "gunicorn",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   }
+  },
+  "tornado": {
+   "worker_class": "gunicorn.workers.gtornado.TornadoWorker",
+   "app": "wsgi_app:app",
+   "chunked_headers_only": {
+    "status": null,
+    "reason": "",
+    "server": "",
+    "response_before_body": false,
+    "bytes": 0,
+    "received": null,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "chunked_5m": {
+    "status": 200,
+    "reason": "OK",
+    "server": "TornadoServer/6.6.2",
+    "bytes": 132,
+    "bytes_sent_before_response": 5242880,
+    "total": 5242880,
+    "client_error": "",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "cl_5m": {
+    "status": 200,
+    "reason": "OK",
+    "bytes": 135,
+    "server": "TornadoServer/6.6.2",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   }
+  },
+  "uvicorn": {
+   "worker_class": "uvicorn.workers.UvicornWorker",
+   "app": "asgi_app:app",
+   "chunked_headers_only": {
+    "status": null,
+    "reason": "",
+    "server": "",
+    "response_before_body": false,
+    "bytes": 0,
+    "received": null,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "chunked_5m": {
+    "status": 200,
+    "reason": "OK",
+    "server": "uvicorn",
+    "bytes": 66,
+    "bytes_sent_before_response": 5242880,
+    "total": 5242880,
+    "client_error": "",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   },
+   "cl_5m": {
+    "status": 200,
+    "reason": "OK",
+    "bytes": 63,
+    "server": "uvicorn",
+    "received": 5242880,
+    "identical_runs": 5,
+    "runs": 5
+   }
+  }
+ },
+ "cells": {
+  "sync_chunked_headers_only": {
+   "status": null,
+   "reason": "",
+   "server": "",
+   "response_before_body": false,
+   "bytes": 0,
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "sync_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "server": "gunicorn",
+   "bytes": 131,
+   "bytes_sent_before_response": 5242880,
+   "total": 5242880,
+   "client_error": "",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "sync_cl_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 134,
+   "server": "gunicorn",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gthread_chunked_headers_only": {
+   "status": null,
+   "reason": "",
+   "server": "",
+   "response_before_body": false,
+   "bytes": 0,
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gthread_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "server": "gunicorn",
+   "bytes": 131,
+   "bytes_sent_before_response": 5242880,
+   "total": 5242880,
+   "client_error": "",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gthread_cl_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 134,
+   "server": "gunicorn",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gevent_chunked_headers_only": {
+   "status": null,
+   "reason": "",
+   "server": "",
+   "response_before_body": false,
+   "bytes": 0,
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gevent_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "server": "gunicorn",
+   "bytes": 131,
+   "bytes_sent_before_response": 5242880,
+   "total": 5242880,
+   "client_error": "",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "gevent_cl_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 134,
+   "server": "gunicorn",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "tornado_chunked_headers_only": {
+   "status": null,
+   "reason": "",
+   "server": "",
+   "response_before_body": false,
+   "bytes": 0,
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "tornado_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "server": "TornadoServer/6.6.2",
+   "bytes": 132,
+   "bytes_sent_before_response": 5242880,
+   "total": 5242880,
+   "client_error": "",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "tornado_cl_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 135,
+   "server": "TornadoServer/6.6.2",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "uvicorn_chunked_headers_only": {
+   "status": null,
+   "reason": "",
+   "server": "",
+   "response_before_body": false,
+   "bytes": 0,
+   "received": null,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "uvicorn_chunked_5m": {
+   "status": 200,
+   "reason": "OK",
+   "server": "uvicorn",
+   "bytes": 66,
+   "bytes_sent_before_response": 5242880,
+   "total": 5242880,
+   "client_error": "",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  },
+  "uvicorn_cl_5m": {
+   "status": 200,
+   "reason": "OK",
+   "bytes": 63,
+   "server": "uvicorn",
+   "received": 5242880,
+   "identical_runs": 5,
+   "runs": 5
+  }
+ },
+ "fetched_at": "2026-12-25T23:16:24"
+}

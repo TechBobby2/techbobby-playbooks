@@ -1,0 +1,235 @@
+Error 413 · Cloudflare Support docs
+Skip to content Documentation Index
+Fetch the complete documentation index at: https://developers.cloudflare.com/support/llms.txt
+Use this file to discover all available pages before exploring further.
+Docs Directory API SDKs Changelog
+Search Ctrl K
+Log in Dashboard
+Home
+/ Support
+/ …
+Troubleshooting HTTP Status Codes
+/ 4xx Client Error
+/ Error 413
+Error 413
+Last updated Oct 29, 2026 |
+Copy as Markdown |
+View as Markdown |
+Agent setup
+Overview 413 Payload Too Large Common use cases Cloudflare-specific information Outbound uploads from Containers and Durable Objects
+413 Payload Too Large
+The
+413 Payload Too Large
+status code indicates that the server refuses to process the request because the payload sent by the client exceeds the server's acceptable size limit. The server may optionally close the connection. If this refusal would only happen temporarily, then the server should send a
+Retry-After
+header to specify when the client should try the request again.
+For more details, refer to RFC 9110 ↗︎ .
+Common use cases
+The
+413 Payload Too Large
+status code often occurs when clients attempt to upload large files, such as videos or images, or send oversized request bodies, like JSON or XML payloads, that exceed the server's size limits. This can also happen during file transfers or API requests involving large datasets, prompting the server to reject the request.
+Cloudflare-specific information
+For incoming requests to a domain proxied through Cloudflare, the upload limit depends on the domain's plan. Requests exceeding this limit receive a
+413 Request Entity Too Large
+error.
+Free
+Pro
+Business
+Enterprise
+Availability
+Yes
+Yes
+Yes
+Yes
+Max upload size
+100 MB
+100 MB
+200 MB
+Up to 5 GB
+Keep in mind, customers can adjust the Maximum Upload Size from the zone's Network page. Enterprise customers can self-serve any value up to 5 GB; uploads larger than 5 GB require additional configuration — contact your account team. Setting the limit below the size of an incoming request causes a
+413
+.
+For uploads to a proxied domain, use smaller, separate requests if your application supports them, change your DNS record to DNS-only , or upgrade your plan .
+Outbound uploads from Containers and Durable Objects
+Cloudflare limits each HTTP request body sent to an external service by a Durable Object or through a Container outbound handler to 100 MiB by default . Increasing Maximum Upload Size for your application's domain does not increase this limit.
+Check which request returned
+413
+: the incoming upload to your application or the outbound upload to another service. The destination service can also reject oversized requests.
+For the applicable limits, upload guidance, and how to request an increase, refer to:
+Containers outbound HTTP request body size .
+Durable Objects outbound HTTP request body size .
+Previous Error 412 Next Error 414
+Was this helpful?
+Yes
+No
+On this page
+Overview
+413 Payload Too Large
+Common use cases
+Cloudflare-specific information
+Outbound uploads from Containers and Durable Objects
+Support
+/
+Overview
+Contacting Cloudflare Support
+Third-Party Software
+Overview
+Content Management System (CMS)
+Overview
+Cloudflare WordPress Plugin Automatic Cache Management
+How do I enable HTTP2 Server Push in WordPress
+Improving web security for content management systems like WordPress
+Speed Up WordPress and Improve Performance
+What settings are applied when I click Optimize Cloudflare for WordPress in Cloudflare's WordPress plugin
+WordPress Jetpack and Cloudflare
+WordPress.com and Cloudflare
+Forum Software
+Overview
+Using Cloudflare with various forums
+Others
+Overview
+Configure Cloudflare and Heroku over HTTPS
+Reduce data transfer (egress costs) between Azure and Cloudflare
+Troubleshooting
+Overview
+General Troubleshooting
+Overview
+Cannot locate dashboard account
+Cloudflare traffic not being sent to the geographically closest data center
+Gathering information for troubleshooting sites
+Not receiving emails from Cloudflare
+Potential disruption of services for Russian users
+Potential ISP blocking of Cloudflare IP addresses
+Third-party load balancers
+Troubleshoot crawl errors
+HTTP Status Codes
+Overview
+1xx Informational
+2xx Success
+3xx Redirection
+4xx Client Error
+Overview
+Error 400
+Error 401
+Error 403
+Error 404
+Error 405
+Error 406
+Error 407
+Error 408
+Error 409
+Error 410
+Error 411
+Error 412
+Error 413
+Error 414
+Error 415
+Error 416
+Error 417
+Error 421
+Error 429
+Error 451
+Error 499
+Cloudflare 10xxx errors
+Overview
+Error 10028
+Error 10043
+Error 10044
+Error 10045
+Error 10046
+Error 10047
+Error 10048
+Error 10049
+Error 10050
+Error 10051
+Error 10052
+Error 10053
+Error 10054
+Error 10055
+Error 10056
+Error 10058
+Error 10059
+Error 10060
+Cloudflare 1xxx errors
+Overview
+Error 1000
+Error 1001
+Error 1002
+Error 1003
+Error 1004
+Error 1005
+Error 1006, 1007, 1008 or 1106
+Error 1009
+Error 1010
+Error 1011
+Error 1012
+Error 1013
+Error 1014
+Error 1015
+Error 1016
+Error 1018
+Error 1019
+Error 1020
+Error 1023
+Error 1025
+Error 1033
+Error 1034
+Error 1035
+Error 1036
+Error 1037
+Error 1040
+Error 1041
+Error 1101
+Error 1102
+Error 1104
+Error 1200
+Cloudflare 5xx errors
+Overview
+Error 500
+Error 501
+Error 502 or 504
+Error 503
+Error 520
+Error 521
+Error 522
+Error 523
+Error 524
+Error 525
+Error 526
+Error 530
+Cloudflare error diagnostic headers
+Restoring Visitor IPs
+Overview
+Restoring original visitor IPs
+Cloudflare Status
+Disruptive Maintenance
+Agent resources
+Agent setup ↗︎
+Cloudflare Skills ↗︎
+Code Mode MCP Server ↗︎
+Domain-specific MCP Servers ↗︎ MCP
+Support llms.txt ↗︎
+Support llms-full.txt ↗︎
+Cloudflare Docs llms.txt ↗︎
+Cloudflare Docs llms-full.txt ↗︎
+Getting started
+Plans Contact sales Partners Find a partner Startups Under attack? Domain name search
+Company
+About Careers Investors Press Press kit Global network
+Public interest
+Project Galileo Athenian Project Cloudflare for Campaigns Project Fairshot Impact/ESG
+Compliance
+Compliance resources Trust Hub Data Protection Responsible AI Transparency report Report abuse
+Resources
+App innovation report Cloudflare Radar Case studies Status Support Events Blog
+Developers
+Documentation Learning center Community
+Solutions
+SSE and SASE platform Cloudflare AI Cloud AI Security Frontend Development Platform Multi-Tenant Platform Development Web Security Platform
+Start Building
+Log In
+© 2026 Cloudflare, Inc.
+Privacy policy | Report security issues | Terms of use | Trademark
+|
+Your privacy choices
+Docs
