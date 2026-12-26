@@ -1,15 +1,16 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 23/23 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 24/24 playbooks)
 
-Twenty-three reproductions of operational errors. Each playbook has a probe that records its
+Twenty-four reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
   CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError, SQLite readonly
-  database, recursion limit, executor shutdown, 413 body-limit and asyncpg connection
+  database, recursion limit, executor shutdown, 413 body-limit, asyncpg connection and
+  PermissionError errno 1 EPERM
   playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
@@ -27,7 +28,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twenty-three playbooks.
+runs all twenty-four playbooks.
 
 ## What a measurement looks like
 
@@ -77,6 +78,7 @@ the READMEs keep the recorded precision.
 | `RuntimeError: cannot schedule new futures after interpreter shutdown`, `... after shutdown`, `Executor shutdown has been called`, `Event loop is closed`, `can't register atexit after shutdown` | [executor shutdown](playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/) | The pool's own `_shutdown` flag gives the short message and the module global gives the long one; asyncio keeps its own flag. Call `shutdown(wait=True)` before main returns, own the work with a non-daemon thread and `join()` it; `SubmitGate` turns a late `submit()` into a counted `None` (droppable work only). |
 | `413 Request Entity Too Large`, `413 Content Too Large`, `Maximum request body size 1048576 exceeded.`, `Part exceeded maximum size of 1024KB.`, or a chunked upload cut with no 413 | [413 Request Entity Too Large](playbooks/http/413-request-entity-too-large-nginx-content-length-chunks/) | nginx refuses from `Content-Length` at header time (1m = 1,048,576 bytes; 1,048,577 -> 413); aiohttp counts only in `read()`, `post()` and `multipart()`'s `part.read()`, so a handler that never reads, `request.content.iter_chunked()` or a `part.read_chunk()` loop reads 2 MiB without a 413. FastAPI's 1 MiB `max_part_size` returns 400 for a text field, and `await request.form(max_part_size=...)` raises it. `payloadlimit.py` names the layer and the limit. |
 | `InterfaceError: cannot perform operation: another operation is in progress`, `connection has been released back to the pool`, `current transaction is aborted` (25P02), `connection was closed in the middle of operation` (08003) | [asyncpg: another operation in progress](playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/) | asyncpg raises the message before any SQL when a second call meets one in flight on one Connection: 2 callers fail in 11.17 µs, 5 in 2.16 µs, 20 in 1.49 µs, and the next `SELECT 1` still works. Two guards raise the same text (`_Atomic.__enter__` for statement calls, `Protocol._check_state` for execute() without arguments, BEGIN, a cursor fetch and the pool reset). Await the cancelled task (0.41 ms) and the next query waits 1.45 ms for the server's cancel; `pool.release()` while busy kills the connection with 08003. `connbusy.py` classifies the text and `one_at_a_time(conn)` serialises one Connection, pool proxy included. |
+| `PermissionError: [Errno 1] Operation not permitted`, EPERM (1) vs EACCES (13), `CapEff` / `CapBnd`, `CAP_NET_RAW`, `CAP_SYS_NICE`, `CAP_CHOWN`, `SECCOMP_RET_ERRNO` | [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | errno 1 is a policy refusal, not mode bits: 24 capability-gated calls (CapEff 0 against 41 CapBnd bits) returned EPERM; 14 filtered calls split into 5 EPERM (two with no capability named), 5 ENOSYS likely from the filter and 4 calls let through; EACCES 13 answered a 0000 file, port 80, a low nice value and an ICMP datagram socket. `eperm.py` (`explain()`) names the gate, the capability and whether it sits in CapBnd and CapEff; three sysctls that read 1 here still leave CAP_BPF or CAP_SYSLOG a way past (modules_disabled 1 does not). |
 
 ## Recorded with
 
@@ -89,7 +91,7 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError |
@@ -153,7 +155,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [executor shutdown](playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/) | 39 | 9 | 48 |
 | [413 Request Entity Too Large](playbooks/http/413-request-entity-too-large-nginx-content-length-chunks/) | 22 | 4 | 26 |
 | [asyncpg: another operation in progress](playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/) | 31 | 10 | 41 |
-| **Total** | **1087** | **165** | **1252** |
+| [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | 22 | 3 | 25 |
+| **Total** | **1109** | **168** | **1277** |
 
 What the live tests start:
 
@@ -204,20 +207,23 @@ What the live tests start:
   path, the pool proxy lock and its unchained query error, the cancel wait and the four
   source-only texts; without PostgreSQL server binaries they are skipped and the 31 replay
   checks still pass.
+- PermissionError errno 1 EPERM: 3 tests spawn child interpreters to run the eperm.py CLI
+  (plain text, JSON, and a synthetic status file with a capability already in CapEff or absent
+  from CapBnd); nothing opens a socket or needs root.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 23 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 24 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
 ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value, SQLite
-readonly database, RecursionError C limit, executor shutdown, 413 Request Entity Too Large and
-asyncpg: another operation in progress) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 23 run
+readonly database, RecursionError C limit, executor shutdown, 413 Request Entity Too Large,
+asyncpg: another operation in progress and PermissionError errno 1 EPERM) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 24 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 23 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 24 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -262,11 +268,16 @@ replay tests and 4 live cells that start an aiohttp server, run the two quick-fi
 scripts and start nginx 1.26.3 for one boundary when that binary is present. The asyncpg
 connection playbook pins asyncpg 0.32.0, pgserver 0.1.4 and pytest 8.3.4; its 41 checks are 31
 replay tests and 10 live cells that start a private PostgreSQL 16.2 cluster (skipped when no
-PostgreSQL server binaries are found).
+PostgreSQL server binaries are found). The PermissionError errno 1 EPERM playbook needs only
+pytest and runs on the standard library: its 25 checks are 22 replay tests and 3 live cells that
+run the eperm.py CLI in child interpreters on a synthetic status text shaped like the measured
+host (uid 1000, CapEff 0, 41 CapBnd bits, Seccomp 2, NoNewPrivs 1), so they need no root, no
+capability and no VM that matches. Its probes, not run in CI, need Linux x86-64 with /proc and a
+uid that is not 0.
 
 ## Layout
 
-    run_all.sh          run all 23 playbooks
+    run_all.sh          run all 24 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you

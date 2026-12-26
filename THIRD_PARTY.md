@@ -116,6 +116,17 @@ represented there are:
   of source lines from asyncpg 0.32.0 (Apache-2.0: `connection.py`, `pool.py`, `cursor.py`,
   `transaction.py`, `connresource.py`, `protocol.pyx`, `exceptions/`).
 
+- PermissionError errno 1 EPERM sources
+  (`playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/sources/`):
+  the Linux man-pages 6.20 pages `capabilities(7)`, `errno(3)`, `seccomp(2)`, `ptrace(2)`,
+  `chown(2)`, `chmod(2)`, `kill(2)`, `sched_setscheduler(2)`, `prlimit(2)`, `xattr(7)`,
+  `raw(7)`, `mknod(2)`, `chroot(2)`, `clock_settime(2)`, `sethostname(2)`, `unshare(2)`,
+  `user_namespaces(7)`, `open(2)` under the man-pages project's license; the Docker Docs seccomp
+  security profile page (Apache-2.0); and verbatim copies of 25 Linux 6.12 kernel source files
+  (`security/commoncap.c`, `kernel/sys.c`, `kernel/module/main.c`, `kernel/bpf/syscall.c`,
+  `kernel/printk/printk.c`, `fs/open.c`, `fs/namei.c`, `fs/inode.c`, `net/ipv4/af_inet.c` and
+  others; GPL-2.0) and CPython 3.12.16 `Modules/resource.c` (PSF-2.0).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 
