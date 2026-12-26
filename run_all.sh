@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the tests for all 22 playbooks from the repository root.
+# Run the tests for all 23 playbooks from the repository root.
 #
 #   ./run_all.sh            create .venv if needed, install the pinned requirements, run all tests
 #   ./run_all.sh --no-install   use the current python3 and its installed packages
