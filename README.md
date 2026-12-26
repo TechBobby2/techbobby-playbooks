@@ -1,15 +1,15 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 21/21 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 22/22 playbooks)
 
-Twenty-one reproductions of operational errors. Each playbook has a probe that records its
+Twenty-two reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
   CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError, SQLite readonly
-  database, recursion limit and executor shutdown playbooks; loopback
+  database, recursion limit, executor shutdown and 413 body-limit playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -26,7 +26,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twenty-one playbooks.
+runs all twenty-two playbooks.
 
 ## What a measurement looks like
 
@@ -74,6 +74,7 @@ the READMEs keep the recorded precision.
 | `SQLITE_READONLY` (8), `SQLITE_READONLY_DIRECTORY` (1544), `SQLITE_READONLY_DBMOVED` (1032), `SQLITE_READONLY_ROLLBACK` (776), or `sqlite3.OperationalError: attempt to write a readonly database` | [SQLite readonly database](playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/) | One sentence hides four read-only codes and a directory code. Read `exc.sqlite_errorcode`: 8 is a file mode, `mode=ro` or `query_only`; 1544 a 0555 folder (WAL fails the `SELECT`); 1032 an unlinked file; 776 a synced hot journal. Fix, then open a new connection; `busy_timeout` never waits on it. `sqlguard.py` names the owner, the mount flag and the fix in one line. |
 | `RecursionError: maximum recursion depth exceeded`, `... while getting the repr of an object`, `... while decoding a JSON array from a unicode string`, `... while pickling an object`, or a suffix-less stop far below the Python limit | [RecursionError C limit](playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/) | CPython 3.12-3.13 has two counters: `sys.setrecursionlimit()` (default 1,000) and a fixed C limit of 10,000. Read the suffix for the C caller and `failure_depth(exc)` when there is none; below about 1,880 KiB of stack plain `repr()` dies by SIGSEGV before any RecursionError. `recurguard.py` names the limit and estimates the depth. |
 | `RuntimeError: cannot schedule new futures after interpreter shutdown`, `... after shutdown`, `Executor shutdown has been called`, `Event loop is closed`, `can't register atexit after shutdown` | [executor shutdown](playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/) | The pool's own `_shutdown` flag gives the short message and the module global gives the long one; asyncio keeps its own flag. Call `shutdown(wait=True)` before main returns, own the work with a non-daemon thread and `join()` it; `SubmitGate` turns a late `submit()` into a counted `None` (droppable work only). |
+| `413 Request Entity Too Large`, `413 Content Too Large`, `Maximum request body size 1048576 exceeded.`, `Part exceeded maximum size of 1024KB.`, or a chunked upload cut with no 413 | [413 Request Entity Too Large](playbooks/http/413-request-entity-too-large-nginx-content-length-chunks/) | nginx refuses from `Content-Length` at header time (1m = 1,048,576 bytes; 1,048,577 -> 413); aiohttp counts only in `read()`, `post()` and `multipart()`'s `part.read()`, so a handler that never reads, `request.content.iter_chunked()` or a `part.read_chunk()` loop reads 2 MiB without a 413. FastAPI's 1 MiB `max_part_size` returns 400 for a text field, and `await request.form(max_part_size=...)` raises it. `payloadlimit.py` names the layer and the limit. |
 
 ## Recorded with
 
@@ -93,13 +94,13 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | urllib3 | 2.8.0 | HTTP truncation, Content-Encoding |
 | httpx | 0.28.1 | HTTP truncation, Content-Encoding, 431 header limits, JSONDecodeError |
 | h11 | 0.16.0 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits |
-| aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits |
+| aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits, 413 body limits |
 | httptools | 0.9.0 | 431 header limits |
-| starlette | 1.10.0 | 431 header limits, JSONDecodeError |
+| starlette | 1.10.0 | 431 header limits, JSONDecodeError, 413 body limits |
 | pydantic | 2.14.3 | JSONDecodeError |
 | websockets | 17.4 | WebSocket |
 | nginx source | `release-1.27.3` decision table (Python model, no nginx binary) | nginx 499/408 |
-| nginx | 1.26.3 binary (gzip on, gzip_proxied any, loopback) | Content-Encoding |
+| nginx | 1.26.3 binary (gzip on, gzip_proxied any, loopback) | Content-Encoding, 413 body limits |
 | brotli (Python) | 1.2.1 | Content-Encoding codec probe |
 | zstandard (Python) | 0.26.0 | Content-Encoding codec probe |
 | backports.zstd | 1.9.0 | Content-Encoding codec probe |
@@ -108,14 +109,14 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | pgserver | 0.1.4 | PostgreSQL deadlock live tests |
 | `/bin/dash`, bash | dash, 5.2.37 | Linux exits |
 | GNU coreutils `timeout` | 9.7 | Linux exits |
-| Gunicorn | 27.0.1 | Gunicorn timeout, CLOSE_WAIT, 431 header limits, JSONDecodeError |
-| uvicorn | 0.54.0 | Gunicorn timeout, CLOSE_WAIT, 431 header limits, JSONDecodeError |
-| FastAPI | 0.162.7 | CLOSE_WAIT framework cells, JSONDecodeError |
+| Gunicorn | 27.0.1 | Gunicorn timeout, CLOSE_WAIT, 431 header limits, JSONDecodeError, 413 body limits |
+| uvicorn | 0.54.0 | Gunicorn timeout, CLOSE_WAIT, 431 header limits, JSONDecodeError, 413 body limits |
+| FastAPI | 0.162.7 | CLOSE_WAIT framework cells, JSONDecodeError, 413 body limits |
 | Flask | 3.1.3 | CLOSE_WAIT framework cells, JSONDecodeError |
 | Redis | 6.2.14 (redislite 6.2.912183 wheel binary) | Redis OOM |
 | redis-py | 8.1.0 | Redis OOM |
 | OpenSSL | 3.5.7 (Python `ssl` module and CLI) | TLS alert 40 |
-| curl | 8.14.1 | curl exit codes, Content-Encoding, 431 header limits |
+| curl | 8.14.1 | curl exit codes, Content-Encoding, 431 header limits, 413 body limits |
 | OpenSSL | 3.5.10 (curl build) | curl exit codes |
 
 ## Tests and CI
@@ -148,7 +149,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [SQLite readonly database](playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/) | 52 | 12 | 64 |
 | [RecursionError C limit](playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/) | 59 | 21 | 80 |
 | [executor shutdown](playbooks/python/runtimeerror-cannot-schedule-new-futures-after-interpreter-shutdown/) | 39 | 9 | 48 |
-| **Total** | **1034** | **151** | **1185** |
+| [413 Request Entity Too Large](playbooks/http/413-request-entity-too-large-nginx-content-length-chunks/) | 22 | 4 | 26 |
+| **Total** | **1056** | **155** | **1211** |
 
 What the live tests start:
 
@@ -191,19 +193,23 @@ What the live tests start:
 - Executor shutdown: 9 tests spawn child interpreters to re-run the six shutdown paths
   (explicit shutdown, atexit, asyncio, ProcessPoolExecutor, daemon and non-daemon threads) and
   the two quick-fix snippets.
+- 413 body limits: 4 tests start an aiohttp 3.14.5 server on loopback, run the two quick-fix
+  snippet scripts (client_max_size 1024 and 2048) and start nginx 1.26.3 when the binary named
+  in probes/common.py exists (skipped otherwise) to re-run the 1 MiB boundary.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 21 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 22 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
 ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value, SQLite
-readonly database, RecursionError C limit and executor shutdown) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 21 run
+readonly database, RecursionError C limit, executor shutdown and 413 Request Entity Too Large)
+on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 22 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 21 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 22 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -242,11 +248,14 @@ server. The SQLite readonly database playbook needs only pytest: its 64 checks a
 tests and 12 live cells that chmod real files in a temporary directory and spawn child processes
 to rebuild a synced hot journal (the writer is killed after the magic reaches disk). The
 RecursionError C limit playbook needs only pytest: its 80 checks are 59 replay tests and 21 live
-cells that spawn child processes to re-run the boundary of each limit or stack size.
+cells that spawn child processes to re-run the boundary of each limit or stack size. The 413
+Request Entity Too Large playbook pins aiohttp 3.14.5 and pytest 8.3.4; its 26 checks are 22
+replay tests and 4 live cells that start an aiohttp server, run the two quick-fix snippet
+scripts and start nginx 1.26.3 for one boundary when that binary is present.
 
 ## Layout
 
-    run_all.sh          run all 21 playbooks
+    run_all.sh          run all 22 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
