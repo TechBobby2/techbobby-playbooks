@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "cells": 5,
+  "runs_each": 5,
+  "calls": 25,
+  "all_identical": true
+ },
+ "cells": {
+  "cleanup_await_then_reraise": {
+   "label": "await in cleanup, then re-raise",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cleanup": "cleanup-start cleanup-end",
+   "cancelled": true,
+   "cancelling": 1,
+   "elapsed_min_ms": 50.2,
+   "elapsed_max_ms": 50.3
+  },
+  "second_cancel_interrupts_cleanup": {
+   "label": "second cancel() 30 ms into a 0.2 s cleanup",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cleanup": "cleanup-start",
+   "cancelled": true,
+   "cancelling": 2,
+   "elapsed_min_ms": 0.0,
+   "elapsed_max_ms": 0.0
+  },
+  "uncancel_then_continue_await": {
+   "label": "uncancel(), await 0.02 s, return",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelled": false,
+   "cancelling": 0,
+   "uncancel_ret": 0,
+   "returned_value": "continued cancelling=0",
+   "elapsed_min_ms": 20.2,
+   "elapsed_max_ms": 20.2
+  },
+  "shield_then_await_inner": {
+   "label": "catch shield's CancelledError, await inner",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelled": false,
+   "cancelling": 1,
+   "inner_cancelled": false,
+   "returned_value": "inner-done",
+   "elapsed_min_ms": 70.2,
+   "elapsed_max_ms": 70.3
+  },
+  "swallow_then_second_cancel": {
+   "label": "caught once, waits again, second cancel()",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 2,
+   "caught": true,
+   "pending_after_50ms": true,
+   "cancelling_after_50ms": 1
+  }
+ }
+}

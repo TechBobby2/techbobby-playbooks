@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5,
+  "diff_lines": [
+   17
+  ],
+  "after_diff_lines": [
+   17,
+   18,
+   19
+  ],
+  "before_lines": 21,
+  "total_lines": 23,
+  "identical_files": true
+ },
+ "files": {
+  "before": {
+   "runs": 5,
+   "returncode": 1,
+   "stdout": "cleanup ran",
+   "stdout_lines": [
+    "cleanup ran"
+   ],
+   "stdout_lines_count": 1,
+   "stderr_lines": 20,
+   "stderr_first": "Traceback (most recent call last):",
+   "stderr_last": "asyncio.exceptions.CancelledError",
+   "identical_runs": 5
+  },
+  "after": {
+   "runs": 5,
+   "returncode": 0,
+   "stdout": "cleanup ran\nshutdown complete",
+   "stdout_lines": [
+    "cleanup ran",
+    "shutdown complete"
+   ],
+   "stdout_lines_count": 2,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "identical_runs": 5
+  }
+ },
+ "diff": [
+  "--- before",
+  "+++ after",
+  "@@ -14,7 +14,9 @@",
+  "     task = asyncio.create_task(worker())",
+  "     await asyncio.sleep(0.05)",
+  "     task.cancel()",
+  "-    await task",
+  "+    for r in await asyncio.gather(task, return_exceptions=True):",
+  "+        if isinstance(r, Exception):",
+  "+            raise r",
+  "     print(\"shutdown complete\")",
+  " ",
+  " "
+ ]
+}

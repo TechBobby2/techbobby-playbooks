@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "cells": 9,
+  "runs_each": 5,
+  "calls": 45,
+  "all_identical": true
+ },
+ "cells": {
+  "await_cancelled_task": {
+   "label": "await task (cancelled)",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "msg": "",
+   "caller_cancelled": false,
+   "caller_cancelling": 0,
+   "task_cancelled": true
+  },
+  "await_cancelled_task_twice": {
+   "label": "await task twice",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "task_cancelled": true,
+   "second_await": "CancelledError",
+   "task_done": true
+  },
+  "result_after_cancel": {
+   "label": "task.result() after cancel",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "msg": "",
+   "task_cancelled": true
+  },
+  "result_before_delivery": {
+   "label": "task.result() right after cancel()",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "InvalidStateError",
+   "task_cancelled": true,
+   "pending_right_after_cancel": true
+  },
+  "exception_after_cancel": {
+   "label": "task.exception() after cancel",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "msg": "",
+   "task_cancelled": true
+  },
+  "cancel_after_done": {
+   "label": "task.cancel() after done",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "NoException",
+   "cancel_ret": false,
+   "value_kept": true,
+   "cancelled": false,
+   "cancelling": 0
+  },
+  "cancelled_and_cancelling": {
+   "label": "task.cancelled() / cancelling()",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 1,
+   "done": true
+  },
+  "await_from_other_task": {
+   "label": "another task awaits it",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "waiter_caught": "CancelledError",
+   "waiter_cancelling": 0,
+   "waiter_cancelled": false
+  },
+  "asyncio_run_leftover": {
+   "label": "asyncio.run() with a leftover task",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "bg_cleanup": true,
+   "bg_cancelled": true,
+   "bg_cancelling": 1,
+   "elapsed_min_ms": 10.3,
+   "elapsed_max_ms": 10.5
+  }
+ }
+}

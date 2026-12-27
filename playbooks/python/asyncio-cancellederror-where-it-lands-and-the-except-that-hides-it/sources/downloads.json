@@ -1,0 +1,125 @@
+{
+ "fetched_at": "2026-12-27T21:15:52",
+ "docs": [
+  {
+   "name": "py_asyncio_task",
+   "url": "https://docs.python.org/3.12/library/asyncio-task.html",
+   "status": 200,
+   "bytes": 156345,
+   "file": "py_asyncio_task.html",
+   "sha256": "5a2fe860f76c5a60fe673b06d4d7b101c8b1bfea2dd6f48bd99090ada0475943",
+   "text_file": "py_asyncio_task.txt",
+   "text_sha256": "dd8573c65562d92477ba866e65579b37dd4ece68ffc136ba4940c8acdac91ebb",
+   "fetched_at": "2026-12-27T21:15:52"
+  },
+  {
+   "name": "py_asyncio_exceptions",
+   "url": "https://docs.python.org/3.12/library/asyncio-exceptions.html",
+   "status": 200,
+   "bytes": 20777,
+   "file": "py_asyncio_exceptions.html",
+   "sha256": "c52114ba30dd1d9bbe4a3a53a8cb46266327947152144347847f95929a83ac70",
+   "text_file": "py_asyncio_exceptions.txt",
+   "text_sha256": "3c33c83402c36c0d28d9bced9d61179af769f00ec387994ca77c9f184f14d718",
+   "fetched_at": "2026-12-27T21:15:52"
+  },
+  {
+   "name": "py_asyncio_runner",
+   "url": "https://docs.python.org/3.12/library/asyncio-runner.html",
+   "status": 200,
+   "bytes": 33463,
+   "file": "py_asyncio_runner.html",
+   "sha256": "a911cb423ae7c9a5af4c17645e364e8ab4bcde7abf2ca2cc8e7b81ebaf11ecef",
+   "text_file": "py_asyncio_runner.txt",
+   "text_sha256": "e85f06f9d499f0f13cc9bde32029dafebad55f0471cd6dc10bb299910583e626",
+   "fetched_at": "2026-12-27T21:15:52"
+  },
+  {
+   "name": "py_asyncio_eventloop",
+   "url": "https://docs.python.org/3.12/library/asyncio-eventloop.html",
+   "status": 200,
+   "bytes": 230565,
+   "file": "py_asyncio_eventloop.html",
+   "sha256": "5a9f81bce1c27df464654f044406052c004d522c8210260a54ff07f013021ad7",
+   "text_file": "py_asyncio_eventloop.txt",
+   "text_sha256": "ac535c04cccf0edf75c05408eab7e3faa2f34c4634b610049c1a079bc0f15521",
+   "fetched_at": "2026-12-27T21:15:52"
+  },
+  {
+   "name": "py_concurrent_futures",
+   "url": "https://docs.python.org/3.12/library/concurrent.futures.html",
+   "status": 200,
+   "bytes": 90622,
+   "file": "py_concurrent_futures.html",
+   "sha256": "f278849b065e242dca3b41eccfa7c48231f35c673947f6f8b903aeb786f17ead",
+   "text_file": "py_concurrent_futures.txt",
+   "text_sha256": "18bab7d9795325d06ace30a0f5f0b748eb3d1afc4296226ec61fad5add11f2cb",
+   "fetched_at": "2026-12-27T21:15:52"
+  }
+ ],
+ "sources": [
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Lib/asyncio/tasks.py",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/tasks.py",
+   "file": "src/Lib_asyncio_tasks.py",
+   "sha256": "6f6aad82d597fea1800004075b9a2481604da0035f1143af1eb267823ec460e3",
+   "bytes": 37362
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Lib/asyncio/timeouts.py",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/timeouts.py",
+   "file": "src/Lib_asyncio_timeouts.py",
+   "sha256": "3e40ca0dca3e54776579797837cd4936d73d04aae09fe0cf83ce1e5449d00163",
+   "bytes": 5321
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Lib/asyncio/taskgroups.py",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/taskgroups.py",
+   "file": "src/Lib_asyncio_taskgroups.py",
+   "sha256": "1d2bcd2da66524b45024841b94100cd6e7a7825a1b8f8ee125bf16b4ad0ca9bc",
+   "bytes": 9559
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Lib/asyncio/futures.py",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/futures.py",
+   "file": "src/Lib_asyncio_futures.py",
+   "sha256": "f6daaf2a051fc61ea146811d7d4b4db1cac31d7f4777aa4d10617812d78bd943",
+   "bytes": 14340
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Lib/asyncio/exceptions.py",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/exceptions.py",
+   "file": "src/Lib_asyncio_exceptions.py",
+   "sha256": "a5971f88be14cd1417d59adf539ae48c5d818f95362a4e0eb00017e3690ab37b",
+   "bytes": 1752
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Lib/asyncio/runners.py",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/runners.py",
+   "file": "src/Lib_asyncio_runners.py",
+   "sha256": "739e0ecbb335cfec821a39f9e225583b5911bb6e3894ef93782005f852c54263",
+   "bytes": 7230
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Lib/concurrent/futures/_base.py",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/concurrent/futures/_base.py",
+   "file": "src/Lib_concurrent_futures__base.py",
+   "sha256": "8c6d5f09f7c535d40fa1c30ebfcb35e0601c2abf32286a82cf151af7ddf72473",
+   "bytes": 22833
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import sys, asyncio; print(sys.version.split()[0], ' '.join(c.__name__ for c in asyncio.CancelledError.__mro__))\"",
+   "output_first_line": "3.12.16 CancelledError BaseException object",
+   "stdout": "3.12.16 CancelledError BaseException object",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 2,
+   "command": "python3 snippet_before.py",
+   "output_first_line": "cleanup ran",
+   "stdout": "cleanup ran",
+   "status": 1,
+   "stderr": "Traceback (most recent call last):\n  File \"/workspace/work/article96/sandbox/snippet_before.py\", line 21, in <module>\n    asyncio.run(main())\n  File \"/usr/local/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/workspace/work/article96/sandbox/snippet_before.py\", line 17, in main\n    await task\n  File \"/workspace/work/article96/sandbox/snippet_before.py\", line 8, in worker\n    await asyncio.sleep(30)\n  File \"/usr/local/lib/python3.12/asyncio/tasks.py\", line 665, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError",
+   "stderr_last": "asyncio.exceptions.CancelledError",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 3,
+   "command": "python3 snippet_after.py",
+   "output_first_line": "cleanup ran",
+   "stdout": "cleanup ran\nshutdown complete",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 4,
+   "command": "python3 cancelscope.py --text \"asyncio.exceptions.CancelledError\" --cancelled no --cancelling 1 --returned",
+   "output_first_line": "CANCELLED: gate swallowed-cancel - the coroutine caught CancelledError and returned a value: task.cancelled() is False and task.cancelling() is still 1, so the caller cannot tell it was cancelled. Re-raise after cleanup; call task.uncancel() before returning only when you really own the cancel request",
+   "stdout": "CANCELLED: gate swallowed-cancel - the coroutine caught CancelledError and returned a value: task.cancelled() is False and task.cancelling() is still 1, so the caller cannot tell it was cancelled. Re-raise after cleanup; call task.uncancel() before returning only when you really own the cancel request",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 5,
+   "command": "python3 cancelscope.py --json --text \"unhandled errors in a TaskGroup (1 sub-exception)\"",
+   "output_first_line": "{\"action\": \"a TaskGroup child failed with another exception: the remaining children were cancelled and the group raised ExceptionGroup('unhandled errors in a TaskGroup'). Handle the ExceptionGroup; the siblings were already cancelled\", \"cancelled\": null, \"cancelling\": 0, \"class\": \"ExceptionGroup\", \"gate\": \"group-exception\", \"kind\": \"GROUP\", \"message\": \"unhandled errors in a TaskGroup (1 sub-exception)\", \"reraised\": false, \"returned\": false, \"scope\": \"\"}",
+   "stdout": "{\"action\": \"a TaskGroup child failed with another exception: the remaining children were cancelled and the group raised ExceptionGroup('unhandled errors in a TaskGroup'). Handle the ExceptionGroup; the siblings were already cancelled\", \"cancelled\": null, \"cancelling\": 0, \"class\": \"ExceptionGroup\", \"gate\": \"group-exception\", \"kind\": \"GROUP\", \"message\": \"unhandled errors in a TaskGroup (1 sub-exception)\", \"reraised\": false, \"returned\": false, \"scope\": \"\"}",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  }
+ ]
+}

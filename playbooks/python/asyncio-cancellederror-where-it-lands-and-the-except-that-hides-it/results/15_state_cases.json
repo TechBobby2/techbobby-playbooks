@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "cells": 8,
+  "runs_each": 5,
+  "calls": 40,
+  "all_identical": true
+ },
+ "cells": {
+  "shield_await_inner_reraise": {
+   "label": "catch shield's CancelledError, await inner, raise",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 1,
+   "inner_cancelled": false,
+   "inner_result": "inner-done",
+   "elapsed_min_ms": 70.1,
+   "elapsed_max_ms": 70.1
+  },
+  "shield_return_inner_uncancel": {
+   "label": "catch shield's CancelledError, await inner, uncancel(), return",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "returned_value": "inner-done",
+   "cancelled": false,
+   "cancelling": 0,
+   "inner_cancelled": false,
+   "elapsed_min_ms": 70.1,
+   "elapsed_max_ms": 70.3
+  },
+  "timeout_prior_cancel": {
+   "label": "swallow one cancel, then timeout(0.05) expires",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "TimeoutError",
+   "cancelled": false,
+   "cancelling": 1,
+   "swallowed": true,
+   "cancelling_at_entry": 1
+  },
+  "normal_return_no_cancel": {
+   "label": "returns with no cancel at all (control)",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "returned_value": "normal",
+   "cancelled": false,
+   "cancelling": 0
+  },
+  "caller_try_except_cancel": {
+   "label": "caller cancelled while awaiting one task, try/except returns",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "returned_value": "swallowed-outer",
+   "waiter_cancelled": false,
+   "waiter_cancelling": 1,
+   "worker_cancelled": true,
+   "worker_cancelling": 1
+  },
+  "caller_gather_keeps_cancel": {
+   "label": "caller cancelled while awaiting gather, CancelledError out",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "waiter_cancelled": true,
+   "waiter_cancelling": 1,
+   "worker_cancelled": true,
+   "worker_cancelling": 1
+  },
+  "gather_hides_real_exception": {
+   "label": "cleanup raises ValueError inside gather(return_exceptions=True)",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "returned_value": "ValueError: cleanup failed",
+   "cancelled": false,
+   "cancelling": 1
+  },
+  "shield_second_cancel_in_handler": {
+   "label": "second cancel during the handler: plain await inner_task vs await asyncio.shield(inner_task)",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 2,
+   "inner_cancelled": false,
+   "inner_result": "inner-done",
+   "plain_outcome": "CancelledError",
+   "plain_cancelled": true,
+   "plain_cancelling": 2,
+   "plain_inner_cancelled": true,
+   "plain_inner_result": ""
+  }
+ }
+}

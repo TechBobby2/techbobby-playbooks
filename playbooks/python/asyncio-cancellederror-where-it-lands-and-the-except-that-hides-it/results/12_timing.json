@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "cells": 10,
+  "sessions": 5,
+  "rounds_each": 9,
+  "runs_total": 450
+ },
+ "cells": {
+  "explain_us": {
+   "label": "cancelscope.explain()",
+   "outcome": "ok",
+   "median_us": 1.73,
+   "min_us": 1.61,
+   "max_us": 10.93,
+   "session_low_us": 1.66,
+   "session_high_us": 1.94,
+   "calls_per_s": 578034
+  },
+  "gate_us": {
+   "label": "cancelscope.gate()",
+   "outcome": "ok",
+   "median_us": 0.74,
+   "min_us": 0.69,
+   "max_us": 2.69,
+   "session_low_us": 0.73,
+   "session_high_us": 0.83,
+   "calls_per_s": 1351351
+  },
+  "from_text_us": {
+   "label": "cancelscope.from_text()",
+   "outcome": "ok",
+   "median_us": 0.86,
+   "min_us": 0.8,
+   "max_us": 4.71,
+   "session_low_us": 0.83,
+   "session_high_us": 1.01,
+   "calls_per_s": 1162790
+  },
+  "kind_of_us": {
+   "label": "cancelscope.kind_of()",
+   "outcome": "ok",
+   "median_us": 0.16,
+   "min_us": 0.15,
+   "max_us": 0.93,
+   "session_low_us": 0.15,
+   "session_high_us": 0.18,
+   "calls_per_s": 6250000
+  },
+  "cancel_sleep_us": {
+   "label": "create_task(sleep) + cancel + await",
+   "outcome": "ok",
+   "median_us": 16.08,
+   "min_us": 15.01,
+   "max_us": 52.54,
+   "session_low_us": 15.34,
+   "session_high_us": 18.06,
+   "calls_per_s": 62189
+  },
+  "cancel_event_us": {
+   "label": "create_task(Event.wait) + cancel + await",
+   "outcome": "ok",
+   "median_us": 14.51,
+   "min_us": 13.64,
+   "max_us": 35.46,
+   "session_low_us": 14.18,
+   "session_high_us": 15.08,
+   "calls_per_s": 68917
+  },
+  "timeout_zero_us": {
+   "label": "asyncio.timeout(0) to TimeoutError",
+   "outcome": "ok",
+   "median_us": 14.31,
+   "min_us": 12.34,
+   "max_us": 33.16,
+   "session_low_us": 12.93,
+   "session_high_us": 17.18,
+   "calls_per_s": 69881
+  },
+  "wait_for_zero_us": {
+   "label": "wait_for(sleep, 0) to TimeoutError",
+   "outcome": "ok",
+   "median_us": 13.18,
+   "min_us": 12.1,
+   "max_us": 38.41,
+   "session_low_us": 12.58,
+   "session_high_us": 14.3,
+   "calls_per_s": 75872
+  },
+  "shield_cancel_us": {
+   "label": "shield(inner) + cancel outer",
+   "outcome": "ok",
+   "median_us": 27.89,
+   "min_us": 26.25,
+   "max_us": 47.52,
+   "session_low_us": 26.68,
+   "session_high_us": 29.53,
+   "calls_per_s": 35855
+  },
+  "taskgroup_fail_us": {
+   "label": "TaskGroup one child ValueError",
+   "outcome": "ok",
+   "median_us": 33.7,
+   "min_us": 31.35,
+   "max_us": 85.71,
+   "session_low_us": 32.35,
+   "session_high_us": 37.36,
+   "calls_per_s": 29673
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "python_implementation": "CPython",
+ "libc": "glibc 2.41",
+ "cpus": 4,
+ "mem_total_kb": 4023792,
+ "uid": 1000,
+ "euid": 1000,
+ "gid": 1000,
+ "pid": 3,
+ "ppid": 2,
+ "hostname": "workspace",
+ "asyncio": {
+  "module": "asyncio",
+  "policy": "_UnixDefaultEventLoopPolicy",
+  "loop_class": "_UnixSelectorEventLoop",
+  "task_class": "_asyncio.Task",
+  "has_cancel": true,
+  "has_cancelled": true,
+  "has_cancelling": true,
+  "has_uncancel": true,
+  "has_timeout": true,
+  "has_taskgroup": true,
+  "running_loop_here": false
+ },
+ "exceptions": {
+  "cancelled_mro": "CancelledError -> BaseException -> object",
+  "cancelled_module": "asyncio.exceptions",
+  "cancelled_is_baseexception": true,
+  "cancelled_is_exception": false,
+  "cancelled_is_concurrent": false,
+  "cf_cancelled_mro": "CancelledError -> Error -> Exception -> BaseException -> object",
+  "timeout_is_builtin": true,
+  "timeout_module": "builtins",
+  "base_exception_group": true,
+  "exception_group": true
+ },
+ "versions": {
+  "pytest": "8.3.4",
+  "pyflakes": "4.1.0"
+ },
+ "sample": {
+  "before_cancelled": false,
+  "before_cancelling": 0,
+  "cancel_return": true,
+  "caught": true,
+  "cancelling": 1,
+  "after_cancelled": true,
+  "after_cancelling": 1
+ }
+}

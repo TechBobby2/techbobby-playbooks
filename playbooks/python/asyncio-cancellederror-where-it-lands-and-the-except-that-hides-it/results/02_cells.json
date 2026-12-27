@@ -1,0 +1,382 @@
+{
+ "meta": {
+  "cells": 32,
+  "runs_each": 5,
+  "calls": 160,
+  "groups": {
+   "delivery": 8,
+   "swallow": 8,
+   "scope": 15,
+   "leak": 1
+  },
+  "outcomes": {
+   "CancelledError": 14,
+   "NoException": 2,
+   "returned": 10,
+   "TimeoutError": 2,
+   "ValueError": 1,
+   "ExceptionGroup": 2,
+   "warning": 1
+  },
+  "all_identical": true
+ },
+ "cells": {
+  "cancel_during_sleep": {
+   "label": "cancel() while awaiting asyncio.sleep(10)",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 1,
+   "cleanup": true,
+   "msg": "",
+   "caller_cancelling": 0
+  },
+  "cancel_before_start": {
+   "label": "cancel() before the task has run once",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 1,
+   "body_started": false
+  },
+  "cancel_after_done": {
+   "label": "cancel() after the task finished",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "NoException",
+   "cancel_ret": false,
+   "cancelled": false,
+   "cancelling": 0,
+   "returned_value": "done-value"
+  },
+  "cancel_during_sync_sleep": {
+   "label": "cancel() from a thread during time.sleep(0.1)",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 1,
+   "past_await": false,
+   "elapsed_min_ms": 100.7,
+   "elapsed_max_ms": 100.8,
+   "request_at_min_ms": 20.3,
+   "request_at_max_ms": 20.4,
+   "after_request_min_ms": 80.3,
+   "after_request_max_ms": 80.4
+  },
+  "cancel_with_message": {
+   "label": "cancel('draining') message",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 1,
+   "msg": "draining",
+   "arg_count": 1
+  },
+  "cancel_twice": {
+   "label": "cancel() twice before the next loop cycle",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "second_cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 2,
+   "cancelling_before_await": 2
+  },
+  "cancel_self_then_await": {
+   "label": "current_task().cancel() then await",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancel_ret": true,
+   "cancelled": false,
+   "cancelling": 1,
+   "caught": true,
+   "returned_value": "caught-own-cancel"
+  },
+  "cancel_cleanup_finally": {
+   "label": "finally: await sleep(0.05) then re-raise",
+   "group": "delivery",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 1,
+   "cleanup": "start end",
+   "elapsed_min_ms": 50.2,
+   "elapsed_max_ms": 50.3
+  },
+  "swallow_bare_except": {
+   "label": "except: (bare) returns a value",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancel_ret": true,
+   "cancelled": false,
+   "cancelling": 1,
+   "returned_value": "swallowed"
+  },
+  "swallow_base_exception": {
+   "label": "except BaseException: returns a value",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancel_ret": true,
+   "cancelled": false,
+   "cancelling": 1,
+   "returned_value": "swallowed"
+  },
+  "catch_exception_only": {
+   "label": "except Exception: does not catch it",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 1
+  },
+  "catch_reraise": {
+   "label": "except CancelledError: raise (re-raise)",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 1,
+   "cleanup": "handled then re-raised",
+   "caught": true
+  },
+  "catch_uncancel_return": {
+   "label": "catch, task.uncancel(), return",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancel_ret": true,
+   "cancelled": false,
+   "cancelling": 0,
+   "cancelling_before": 1,
+   "cancelling_after": 0,
+   "returned_value": "uncancelled"
+  },
+  "catch_uncancel_reraise": {
+   "label": "catch, task.uncancel(), re-raise",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 0
+  },
+  "swallow_keep_waiting": {
+   "label": "catch and await sleep(10) again",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 2,
+   "caught": true,
+   "cancelling_after_50ms": 1,
+   "pending_after_50ms": true,
+   "cancelled_after_50ms": false
+  },
+  "swallow_return_later": {
+   "label": "catch, await sleep(0.05), return",
+   "group": "swallow",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelled": false,
+   "cancelling": 1,
+   "returned_value": "returned-after-delay",
+   "elapsed_min_ms": 50.2,
+   "elapsed_max_ms": 50.3
+  },
+  "timeout_cm_expired": {
+   "label": "asyncio.timeout(0.05) expires",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "TimeoutError",
+   "cancelled": false,
+   "cancelling": 0,
+   "elapsed_min_ms": 50.3,
+   "elapsed_max_ms": 50.6
+  },
+  "timeout_cm_swallow": {
+   "label": "timeout: inner except CancelledError returns",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelled": false,
+   "cancelling": 0,
+   "returned_value": "returned-inside-timeout",
+   "elapsed_min_ms": 50.3,
+   "elapsed_max_ms": 50.5
+  },
+  "timeout_cm_uncancel_return": {
+   "label": "timeout: inner uncancel() then returns",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelled": false,
+   "cancelling": 0,
+   "uncancel_ret": 0,
+   "returned_value": "returned-after-uncancel"
+  },
+  "timeout_cm_outer_cancel": {
+   "label": "outer cancel() inside timeout(5)",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "cancelled": true,
+   "cancelling": 1
+  },
+  "wait_for_timeout": {
+   "label": "wait_for(sleep(1), 0.05) expires",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "TimeoutError",
+   "cancelled": false,
+   "cancelling": 0,
+   "elapsed_min_ms": 50.3,
+   "elapsed_max_ms": 50.4
+  },
+  "wait_for_inner_swallows": {
+   "label": "wait_for: inner suppresses and returns late",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelled": false,
+   "cancelling": 0,
+   "returned_value": "late-result",
+   "elapsed_min_ms": 100.6,
+   "elapsed_max_ms": 100.8
+  },
+  "shield_outer_cancel": {
+   "label": "shield(inner) outer cancelled",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancelled": true,
+   "cancelling": 1,
+   "inner_cancelled_now": false,
+   "inner_done_now": false,
+   "inner_finished_later": true,
+   "inner_cancelled_final": false
+  },
+  "shield_normal": {
+   "label": "shield(inner) control, no cancel",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelling": 0,
+   "returned_value": "inner-done"
+  },
+  "gather_outer_cancel": {
+   "label": "gather(a, b) cancelled",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "cancel_ret": true,
+   "first_cancelled": true,
+   "second_cancelled": true,
+   "gathered_cancelled": false
+  },
+  "gather_child_cancelled": {
+   "label": "gather: one child raises CancelledError",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "CancelledError",
+   "msg": "child",
+   "sibling_cancelled": false,
+   "sibling_done": false
+  },
+  "gather_one_fails": {
+   "label": "gather: one child raises ValueError",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "ValueError",
+   "sibling_cancelled": false,
+   "sibling_done": false
+  },
+  "gather_return_exceptions_child": {
+   "label": "gather(return_exceptions=True), child cancelled",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "returned",
+   "cancelling": 0,
+   "first_cancelled": true,
+   "returned_value": "CancelledError, ok"
+  },
+  "taskgroup_one_fails": {
+   "label": "TaskGroup: one child raises ValueError",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "ExceptionGroup",
+   "msg": "unhandled errors in a TaskGroup (1 sub-exception)",
+   "sub_count": 1,
+   "siblings_cancelled": true
+  },
+  "taskgroup_child_swallows": {
+   "label": "TaskGroup: cancelled sibling swallows, 0.1 s",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "ExceptionGroup",
+   "elapsed_min_ms": 110.6,
+   "elapsed_max_ms": 110.8
+  },
+  "taskgroup_child_self_cancel": {
+   "label": "TaskGroup: child cancels itself",
+   "group": "scope",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "NoException",
+   "child_cancelled": true,
+   "child_cancelling": 1
+  },
+  "destroyed_pending": {
+   "label": "pending task dropped and garbage collected",
+   "group": "leak",
+   "runs": 5,
+   "identical_runs": 5,
+   "outcome": "warning",
+   "warning_count": 1,
+   "message": "Task was destroyed but it is pending!"
+  }
+ }
+}

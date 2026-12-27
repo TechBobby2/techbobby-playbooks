@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "cells": 10,
+  "sessions": 5,
+  "runs_each": 5,
+  "runs_total": 250
+ },
+ "cells": {
+  "sleep": {
+   "label": "await asyncio.sleep(10)",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 6.93,
+   "min": 4.82,
+   "max": 13.87,
+   "session_low": 5.01,
+   "session_high": 10.34,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "event_wait": {
+   "label": "await Event().wait()",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 5.3,
+   "min": 4.28,
+   "max": 10.12,
+   "session_low": 4.57,
+   "session_high": 5.75,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "queue_get": {
+   "label": "await Queue().get()",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 5.47,
+   "min": 4.66,
+   "max": 10.35,
+   "session_low": 5.12,
+   "session_high": 7.12,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "lock_acquire": {
+   "label": "await Lock.acquire() (held)",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 10.01,
+   "min": 5.4,
+   "max": 13.75,
+   "session_low": 6.32,
+   "session_high": 10.28,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "semaphore_acquire": {
+   "label": "await Semaphore(1).acquire() (held)",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 7.38,
+   "min": 5.43,
+   "max": 12.82,
+   "session_low": 5.66,
+   "session_high": 9.92,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "condition_wait": {
+   "label": "await Condition.wait()",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 7.88,
+   "min": 5.08,
+   "max": 15.37,
+   "session_low": 6.07,
+   "session_high": 10.17,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "future_await": {
+   "label": "await loop.create_future()",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 5.33,
+   "min": 4.13,
+   "max": 10.57,
+   "session_low": 4.83,
+   "session_high": 8.24,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "gather_nested": {
+   "label": "await gather(sleep(10), sleep(10))",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 25.42,
+   "min": 17.8,
+   "max": 31.81,
+   "session_low": 21.14,
+   "session_high": 25.99,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "stream_read": {
+   "label": "await StreamReader.read(10) (silent peer)",
+   "kind": "",
+   "outcome": "CancelledError",
+   "median": 8.31,
+   "min": 6.87,
+   "max": 12.77,
+   "session_low": 7.37,
+   "session_high": 9.0,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "run_in_executor": {
+   "label": "await loop.run_in_executor(None, time.sleep, 0.1)",
+   "kind": "executor",
+   "outcome": "CancelledError",
+   "median": 15.33,
+   "min": 12.54,
+   "max": 20.52,
+   "session_low": 14.0,
+   "session_high": 18.1,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  }
+ }
+}

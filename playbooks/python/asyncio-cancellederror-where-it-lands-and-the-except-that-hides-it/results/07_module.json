@@ -1,0 +1,453 @@
+{
+ "constants": {
+  "kinds": 4,
+  "scopes": 6,
+  "gates": 13,
+  "samples": 4
+ },
+ "from_text": {
+  "kind": "CANCELLED",
+  "message": "draining",
+  "arg_count": 1,
+  "class": "CancelledError"
+ },
+ "bad_text_error": "not a cancellation line: 'hello'",
+ "from_text_log": [
+  {
+   "line": "  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)",
+   "kind": "GROUP",
+   "message": "unhandled errors in a TaskGroup (1 sub-exception)",
+   "gate": "group-exception"
+  },
+  {
+   "line": "ERROR:asyncio:Task was destroyed but it is pending!",
+   "kind": "PENDING_DESTROYED",
+   "message": "Task was destroyed but it is pending!",
+   "gate": "destroyed-pending"
+  }
+ ],
+ "explain_cells": {
+  "unhandled_cancel": "cancel_during_sleep",
+  "reraised_cancel": "catch_reraise",
+  "swallowed_cancel": "swallow_bare_except",
+  "uncancel_kept": "catch_uncancel_return",
+  "timeout_elapsed": "timeout_cm_expired",
+  "timeout_swallowed": "timeout_cm_swallow",
+  "wait_for_late_result": "wait_for_inner_swallows",
+  "shield_orphan": "shield_outer_cancel",
+  "gather_children_cancelled": "gather_outer_cancel",
+  "gather_propagated": "gather_child_cancelled",
+  "group_exception": "taskgroup_one_fails",
+  "destroyed_pending": "destroyed_pending"
+ },
+ "explain_states": {
+  "unhandled_cancel": {
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false
+  },
+  "reraised_cancel": {
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "reraised": true
+  },
+  "swallowed_cancel": {
+   "cancelled": false,
+   "cancelling": 1,
+   "returned": true
+  },
+  "uncancel_kept": {
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true
+  },
+  "timeout_elapsed": {
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": false
+  },
+  "timeout_swallowed": {
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true,
+   "scope": "timeout"
+  },
+  "wait_for_late_result": {
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true,
+   "scope": "wait_for"
+  },
+  "shield_orphan": {
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "scope": "shield"
+  },
+  "gather_children_cancelled": {
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false,
+   "scope": "gather"
+  },
+  "gather_propagated": {
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false,
+   "scope": "gather-child"
+  },
+  "group_exception": {
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false
+  },
+  "destroyed_pending": {
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false
+  }
+ },
+ "explains": {
+  "unhandled_cancel": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "unhandled-cancel",
+   "action": "a CancelledError reached a caller that did not expect it. On a shutdown path replace `await task` with `await asyncio.gather(task, return_exceptions=True)` and re-raise any item that is an Exception; a bare try/except asyncio.CancelledError also works, but it swallows your own caller's cancel as well; if you cancelled the task on purpose, catching CancelledError is the confirmation, not a failure",
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "reraised": false,
+   "scope": ""
+  },
+  "reraised_cancel": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "reraised-cancel",
+   "action": "the handler caught CancelledError, cleaned up and re-raised: cleanup ran, the task is marked cancelled and cancelling() is 1. Nothing to change",
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "reraised": true,
+   "scope": ""
+  },
+  "swallowed_cancel": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "swallowed-cancel",
+   "action": "the coroutine caught CancelledError and returned a value: task.cancelled() is False and task.cancelling() is still 1, so the caller cannot tell it was cancelled. Re-raise after cleanup; call task.uncancel() before returning only when you really own the cancel request",
+   "cancelled": false,
+   "cancelling": 1,
+   "returned": true,
+   "reraised": false,
+   "scope": ""
+  },
+  "uncancel_kept": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "uncancel-kept",
+   "action": "task.uncancel() brought the count to 0 and the task returned normally: cancelling() is 0 and cancelled() is False. Use uncancel() only inside a block that owns the cancel request, as asyncio.timeout() and TaskGroup do",
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true,
+   "reraised": false,
+   "scope": ""
+  },
+  "timeout_elapsed": {
+   "class": "TimeoutError",
+   "kind": "TIMEOUT",
+   "message": "",
+   "gate": "timeout-elapsed",
+   "action": "the asyncio.timeout() or wait_for() deadline fired and the CancelledError it caused was converted into TimeoutError: the inner await was cancelled and cancelling() is back at 0. Catch TimeoutError outside the context manager",
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": false,
+   "reraised": false,
+   "scope": ""
+  },
+  "timeout_swallowed": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "timeout-swallowed",
+   "action": "the timeout fired, but the body caught CancelledError and returned: TimeoutError was never raised and cancelling() is 0. Do not catch CancelledError inside asyncio.timeout(); let it reach __aexit__ so it can raise TimeoutError",
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true,
+   "reraised": false,
+   "scope": "timeout"
+  },
+  "wait_for_late_result": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "wait-for-late-result",
+   "action": "wait_for() timed out, but the inner coroutine suppressed CancelledError and returned a value: wait_for() returns that value instead of raising TimeoutError. Re-raise CancelledError in the inner coroutine after cleanup",
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true,
+   "reraised": false,
+   "scope": "wait_for"
+  },
+  "shield_orphan": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "shield-orphan",
+   "action": "the outer task was cancelled while awaiting asyncio.shield(inner): the outer got CancelledError, the inner was not cancelled and keeps running. Keep a reference to the inner task and, in the except asyncio.CancelledError handler, await asyncio.shield(inner_task) and re-raise: a plain await inner_task loses the inner to a second cancel. Or cancel it in a finally block",
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "reraised": false,
+   "scope": "shield"
+  },
+  "gather_children_cancelled": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "gate": "gather-children-cancelled",
+   "action": "gather() itself was cancelled: every unfinished child was cancelled too. This is the outer cancel path and the children end with cancelled() True",
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false,
+   "reraised": false,
+   "scope": "gather"
+  },
+  "gather_propagated": {
+   "class": "CancelledError",
+   "kind": "CANCELLED",
+   "message": "child",
+   "gate": "gather-propagated",
+   "action": "one gathered child raised CancelledError: gather() propagates CancelledError to its awaiter and does NOT cancel the other children. Track children yourself or use TaskGroup, which cancels siblings",
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false,
+   "reraised": false,
+   "scope": "gather-child"
+  },
+  "group_exception": {
+   "class": "ExceptionGroup",
+   "kind": "GROUP",
+   "message": "unhandled errors in a TaskGroup (1 sub-exception)",
+   "gate": "group-exception",
+   "action": "a TaskGroup child failed with another exception: the remaining children were cancelled and the group raised ExceptionGroup('unhandled errors in a TaskGroup'). Handle the ExceptionGroup; the siblings were already cancelled",
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false,
+   "reraised": false,
+   "scope": ""
+  },
+  "destroyed_pending": {
+   "class": "PendingDestroyed",
+   "kind": "PENDING_DESTROYED",
+   "message": "Task was destroyed but it is pending!",
+   "gate": "destroyed-pending",
+   "action": "'Task was destroyed but it is pending!': a pending task was garbage collected because nothing held a strong reference. Keep every create_task() result in a set or dict until it completes",
+   "cancelled": null,
+   "cancelling": 0,
+   "returned": false,
+   "reraised": false,
+   "scope": ""
+  }
+ },
+ "roundtrip": [
+  {
+   "line": "asyncio.exceptions.CancelledError",
+   "kind": "CANCELLED",
+   "message": "",
+   "round_trip": true
+  },
+  {
+   "line": "asyncio.exceptions.CancelledError: child",
+   "kind": "CANCELLED",
+   "message": "child",
+   "round_trip": true
+  },
+  {
+   "line": "asyncio.exceptions.CancelledError: draining",
+   "kind": "CANCELLED",
+   "message": "draining",
+   "round_trip": true
+  },
+  {
+   "line": "unhandled errors in a TaskGroup (1 sub-exception)",
+   "kind": "GROUP",
+   "message": "unhandled errors in a TaskGroup (1 sub-exception)",
+   "round_trip": true
+  },
+  {
+   "line": "Task was destroyed but it is pending!",
+   "kind": "PENDING_DESTROYED",
+   "message": "Task was destroyed but it is pending!",
+   "round_trip": true
+  },
+  {
+   "line": "TimeoutError",
+   "kind": "TIMEOUT",
+   "message": "",
+   "round_trip": true
+  }
+ ],
+ "cli": {
+  "plain": {
+   "args": [],
+   "stdout": "CANCELLED: gate unhandled-cancel\nCANCELLED: gate swallowed-cancel\nTIMEOUT: gate timeout-elapsed\nPENDING_DESTROYED: gate destroyed-pending",
+   "stderr": "",
+   "returncode": 0
+  },
+  "swallowed": {
+   "args": [
+    "--text",
+    "asyncio.exceptions.CancelledError",
+    "--cancelled",
+    "no",
+    "--cancelling",
+    "1",
+    "--returned"
+   ],
+   "stdout": "CANCELLED: gate swallowed-cancel - the coroutine caught CancelledError and returned a value: task.cancelled() is False and task.cancelling() is still 1, so the caller cannot tell it was cancelled. Re-raise after cleanup; call task.uncancel() before returning only when you really own the cancel request",
+   "stderr": "",
+   "returncode": 0
+  },
+  "shield": {
+   "args": [
+    "--text",
+    "asyncio.exceptions.CancelledError",
+    "--scope",
+    "shield",
+    "--cancelled",
+    "yes",
+    "--cancelling",
+    "1"
+   ],
+   "stdout": "CANCELLED: gate shield-orphan - the outer task was cancelled while awaiting asyncio.shield(inner): the outer got CancelledError, the inner was not cancelled and keeps running. Keep a reference to the inner task and, in the except asyncio.CancelledError handler, await asyncio.shield(inner_task) and re-raise: a plain await inner_task loses the inner to a second cancel. Or cancel it in a finally block",
+   "stderr": "",
+   "returncode": 0
+  },
+  "timeout": {
+   "args": [
+    "--text",
+    "TimeoutError"
+   ],
+   "stdout": "TIMEOUT: gate timeout-elapsed - the asyncio.timeout() or wait_for() deadline fired and the CancelledError it caused was converted into TimeoutError: the inner await was cancelled and cancelling() is back at 0. Catch TimeoutError outside the context manager",
+   "stderr": "",
+   "returncode": 0
+  },
+  "group": {
+   "args": [
+    "--text",
+    "unhandled errors in a TaskGroup (1 sub-exception)"
+   ],
+   "stdout": "GROUP: gate group-exception - a TaskGroup child failed with another exception: the remaining children were cancelled and the group raised ExceptionGroup('unhandled errors in a TaskGroup'). Handle the ExceptionGroup; the siblings were already cancelled",
+   "stderr": "",
+   "returncode": 0
+  },
+  "pending": {
+   "args": [
+    "--text",
+    "Task was destroyed but it is pending!"
+   ],
+   "stdout": "PENDING_DESTROYED: gate destroyed-pending - 'Task was destroyed but it is pending!': a pending task was garbage collected because nothing held a strong reference. Keep every create_task() result in a set or dict until it completes",
+   "stderr": "",
+   "returncode": 0
+  },
+  "json": {
+   "args": [
+    "--json",
+    "--text",
+    "asyncio.exceptions.CancelledError: draining",
+    "--cancelled",
+    "no",
+    "--cancelling",
+    "1",
+    "--returned"
+   ],
+   "stdout": "{\"action\": \"the coroutine caught CancelledError and returned a value: task.cancelled() is False and task.cancelling() is still 1, so the caller cannot tell it was cancelled. Re-raise after cleanup; call task.uncancel() before returning only when you really own the cancel request\", \"cancelled\": false, \"cancelling\": 1, \"class\": \"CancelledError\", \"gate\": \"swallowed-cancel\", \"kind\": \"CANCELLED\", \"message\": \"draining\", \"reraised\": false, \"returned\": true, \"scope\": \"\"}",
+   "stderr": "",
+   "returncode": 0
+  },
+  "reraised": {
+   "args": [
+    "--text",
+    "asyncio.exceptions.CancelledError",
+    "--cancelled",
+    "yes",
+    "--cancelling",
+    "1",
+    "--reraised"
+   ],
+   "stdout": "CANCELLED: gate reraised-cancel - the handler caught CancelledError, cleaned up and re-raised: cleanup ran, the task is marked cancelled and cancelling() is 1. Nothing to change",
+   "stderr": "",
+   "returncode": 0
+  },
+  "bad": {
+   "args": [
+    "--text",
+    "hello"
+   ],
+   "stdout": "",
+   "stderr": "not a cancellation line: 'hello'",
+   "returncode": 2
+  }
+ },
+ "from_task": {
+  "cancelled": {
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "scope": "",
+   "gate": "unhandled-cancel"
+  },
+  "swallowed_value": "swallowed",
+  "swallowed": {
+   "cancelled": false,
+   "cancelling": 1,
+   "returned": true,
+   "scope": "",
+   "gate": "swallowed-cancel"
+  },
+  "uncancelled_value": "uncancelled",
+  "uncancelled": {
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true,
+   "scope": "",
+   "gate": "uncancel-kept"
+  },
+  "reraised": {
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "scope": "",
+   "reraised": true,
+   "gate": "reraised-cancel"
+  },
+  "returned_value": "done",
+  "returned": {
+   "cancelled": false,
+   "cancelling": 0,
+   "returned": true,
+   "scope": "",
+   "gate": "uncancel-kept"
+  },
+  "pending_error": "the task is still pending; await it before reading its final state",
+  "future": {
+   "cancelled": true,
+   "cancelling": 0,
+   "returned": false,
+   "scope": "",
+   "gate": "unhandled-cancel"
+  },
+  "shield": {
+   "cancelled": true,
+   "cancelling": 1,
+   "returned": false,
+   "scope": "shield",
+   "gate": "shield-orphan"
+  }
+ }
+}
