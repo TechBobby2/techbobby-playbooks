@@ -1,0 +1,502 @@
+{
+ "constants": {
+  "content_types": 4,
+  "record_versions": 5,
+  "http_prefixes": 8,
+  "gates": 10,
+  "samples": 4
+ },
+ "from_text": {
+  "reason": "WRONG_VERSION_NUMBER",
+  "library": "SSL",
+  "errno": 1,
+  "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+  "code_line": 1011
+ },
+ "bad_text_error": "not an [SSL: REASON] message: 'hello'",
+ "headers": {
+  "nginx_400": {
+   "enough": true,
+   "type_byte": 72,
+   "type": "unknown(72)",
+   "version": "0x5454",
+   "version_major": 84,
+   "version_name": "unknown",
+   "length": 20527
+  },
+  "ssh_banner": {
+   "enough": true,
+   "type_byte": 83,
+   "type": "unknown(83)",
+   "version": "0x5348",
+   "version_major": 83,
+   "version_name": "unknown",
+   "length": 11570
+  },
+  "get_request": {
+   "enough": true,
+   "type_byte": 71,
+   "type": "unknown(71)",
+   "version": "0x4554",
+   "version_major": 69,
+   "version_name": "unknown",
+   "length": 8239
+  },
+  "record_0303": {
+   "enough": true,
+   "type_byte": 22,
+   "type": "handshake",
+   "version": "0x0303",
+   "version_major": 3,
+   "version_name": "TLS 1.2",
+   "length": 5
+  },
+  "record_0200": {
+   "enough": true,
+   "type_byte": 22,
+   "type": "handshake",
+   "version": "0x0200",
+   "version_major": 2,
+   "version_name": "unknown",
+   "length": 5
+  },
+  "four_bytes": {
+   "enough": false,
+   "bytes": 4
+  },
+  "ssl2_hello": {
+   "enough": true,
+   "type_byte": 128,
+   "type": "unknown(128)",
+   "version": "0x2e01",
+   "version_major": 46,
+   "version_name": "unknown",
+   "length": 769
+  },
+  "zero_alert": {
+   "enough": true,
+   "type_byte": 21,
+   "type": "alert",
+   "version": "0x0303",
+   "version_major": 3,
+   "version_name": "TLS 1.2",
+   "length": 2
+  }
+ },
+ "explains": {
+  "http_400": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "WRONG_VERSION_NUMBER",
+   "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "gate": "plain-text-port",
+   "action": "the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://",
+   "header": {
+    "enough": true,
+    "type_byte": 72,
+    "type": "unknown(72)",
+    "version": "0x5454",
+    "version_major": 84,
+    "version_name": "unknown",
+    "length": 20527
+   },
+   "first_bytes": "HTTP/"
+  },
+  "ssh_banner": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "WRONG_VERSION_NUMBER",
+   "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "gate": "plain-text-port",
+   "action": "the port answered with bytes that are not HTTP and not a 0x03 TLS record (a protocol banner such as SSH, or binary): check that the port number is the service you meant and use that service's own client; send https:// to the TLS port",
+   "header": {
+    "enough": true,
+    "type_byte": 83,
+    "type": "unknown(83)",
+    "version": "0x5348",
+    "version_major": 83,
+    "version_name": "unknown",
+    "length": 11570
+   },
+   "first_bytes": "SSH-2"
+  },
+  "zero_bytes": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "WRONG_VERSION_NUMBER",
+   "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "gate": "plain-text-port",
+   "action": "the port answered with bytes that are not HTTP and not a 0x03 TLS record (a protocol banner such as SSH, or binary): check that the port number is the service you meant and use that service's own client; send https:// to the TLS port",
+   "header": {
+    "enough": true,
+    "type_byte": 0,
+    "type": "unknown(0)",
+    "version": "0x0000",
+    "version_major": 0,
+    "version_name": "unknown",
+    "length": 0
+   },
+   "first_bytes": "\u0000\u0000\u0000\u0000\u0000"
+  },
+  "get_request": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "HTTP_REQUEST",
+   "message": "[SSL: HTTP_REQUEST] http request (_ssl.c:1011)",
+   "gate": "http-request",
+   "action": "the five bytes start with an HTTP method: the peer is an HTTPS listener that received a plaintext request. Send an HTTPS request to this port, or an HTTP one to the plain port",
+   "header": {
+    "enough": true,
+    "type_byte": 71,
+    "type": "unknown(71)",
+    "version": "0x4554",
+    "version_major": 69,
+    "version_name": "unknown",
+    "length": 8239
+   },
+   "first_bytes": "GET /"
+  },
+  "connect_request": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "HTTPS_PROXY_REQUEST",
+   "message": "[SSL: HTTPS_PROXY_REQUEST] https proxy request (_ssl.c:1011)",
+   "gate": "https-proxy-request",
+   "action": "CONNECT arrived at the TLS port: it is an HTTP proxy tunnel request. Send it to the proxy port, not the TLS port",
+   "header": {
+    "enough": true,
+    "type_byte": 67,
+    "type": "unknown(67)",
+    "version": "0x4f4e",
+    "version_major": 79,
+    "version_name": "unknown",
+    "length": 20037
+   },
+   "first_bytes": "CONNE"
+  },
+  "short_http": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "UNEXPECTED_EOF_WHILE_READING",
+   "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)",
+   "gate": "unexpected-eof",
+   "action": "the peer closed before sending a ServerHello (fewer than five bytes arrived): wrong port, idle timeout, or a plain service that closes on binary input. Compare the port's protocol with openssl s_client",
+   "header": {
+    "enough": false,
+    "bytes": 4
+   },
+   "first_bytes": "HTTP"
+  },
+  "handshake_timeout": {
+   "class": "TimeoutError",
+   "library": null,
+   "errno": null,
+   "reason": "HANDSHAKE_TIMEOUT",
+   "message": "_ssl.c:994: The handshake operation timed out",
+   "gate": "handshake-timeout",
+   "action": "no ServerHello arrived within the socket timeout: the peer accepted TCP and stayed silent. Check whether the port speaks TLS at all before raising the timeout"
+  },
+  "alert_protocol_version": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "TLSV1_ALERT_PROTOCOL_VERSION",
+   "message": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1011)",
+   "gate": "alert-protocol-version",
+   "action": "the peer sent a protocol_version alert: client and server share no TLS version. Align minimum_version/maximum_version with the server's ssl_protocols",
+   "header": {
+    "enough": true,
+    "type_byte": 21,
+    "type": "alert",
+    "version": "0x0303",
+    "version_major": 3,
+    "version_name": "TLS 1.2",
+    "length": 2
+   },
+   "first_bytes": "\u0015\u0003\u0003\u0000\u0002"
+  },
+  "alert_handshake_failure": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE",
+   "message": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)",
+   "gate": "alert-handshake-failure",
+   "action": "the peer sent a handshake_failure alert: no shared cipher suite, or a client certificate the server requires",
+   "header": {
+    "enough": true,
+    "type_byte": 21,
+    "type": "alert",
+    "version": "0x0303",
+    "version_major": 3,
+    "version_name": "TLS 1.2",
+    "length": 2
+   },
+   "first_bytes": "\u0015\u0003\u0003\u0000\u0002"
+  },
+  "unexpected_message": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "UNEXPECTED_MESSAGE",
+   "message": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)",
+   "gate": "unexpected-message",
+   "action": "the record header is valid TLS framing (version major 3) but the message inside is not a ServerHello: the port is TLS-framed but not what the client expects, for example the client's own ClientHello echoed back; header 0x0303 handshake",
+   "header": {
+    "enough": true,
+    "type_byte": 22,
+    "type": "handshake",
+    "version": "0x0303",
+    "version_major": 3,
+    "version_name": "TLS 1.2",
+    "length": 5
+   },
+   "first_bytes": "\u0016\u0003\u0003\u0000\u0005"
+  },
+  "wrong_version_valid_header": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "WRONG_VERSION_NUMBER",
+   "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "gate": "unexpected-message",
+   "action": "the first record header is valid TLS framing (0x0301): the version mismatch came later, so align minimum_version/maximum_version with ssl_protocols; header 0x0301 handshake",
+   "header": {
+    "enough": true,
+    "type_byte": 22,
+    "type": "handshake",
+    "version": "0x0301",
+    "version_major": 3,
+    "version_name": "TLS 1.0",
+    "length": 178
+   },
+   "first_bytes": "\u0016\u0003\u0001\u0000²"
+  },
+  "record_layer_failure": {
+   "class": "SSLError",
+   "library": "SSL",
+   "errno": 1,
+   "reason": "RECORD_LAYER_FAILURE",
+   "message": "[SSL] record layer failure (_ssl.c:1011)",
+   "gate": "record-layer-failure",
+   "action": "the first record header is valid TLS framing (0x0303): a later record failed at tlsany_meth.c:81; the queue holds WRONG_VERSION_NUMBER (0A00010B) then record layer failure (0A000139), and the peer was sent alert 70",
+   "header": {
+    "enough": true,
+    "type_byte": 22,
+    "type": "handshake",
+    "version": "0x0303",
+    "version_major": 3,
+    "version_name": "TLS 1.2",
+    "length": 4
+   },
+   "first_bytes": "\u0016\u0003\u0003\u0000\u0004"
+  }
+ },
+ "cli": {
+  "plain": {
+   "args": [],
+   "stdout": "WRONG_VERSION_NUMBER: gate plain-text-port\nHTTP_REQUEST: gate http-request\nHTTPS_PROXY_REQUEST: gate https-proxy-request\nUNEXPECTED_EOF_WHILE_READING: gate unexpected-eof",
+   "stderr": "",
+   "returncode": 0
+  },
+  "text": {
+   "args": [
+    "--text",
+    "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+    "--hex",
+    "48 54 54 50 2f"
+   ],
+   "stdout": "WRONG_VERSION_NUMBER: gate plain-text-port - the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://",
+   "stderr": "",
+   "returncode": 0
+  },
+  "ssh": {
+   "args": [
+    "--text",
+    "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+    "--hex",
+    "53 53 48 2d 32"
+   ],
+   "stdout": "WRONG_VERSION_NUMBER: gate plain-text-port - the port answered with bytes that are not HTTP and not a 0x03 TLS record (a protocol banner such as SSH, or binary): check that the port number is the service you meant and use that service's own client; send https:// to the TLS port",
+   "stderr": "",
+   "returncode": 0
+  },
+  "json": {
+   "args": [
+    "--json",
+    "--text",
+    "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+    "--hex",
+    "485454502f"
+   ],
+   "stdout": "{\"action\": \"the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://\", \"class\": \"SSLError\", \"errno\": 1, \"first_bytes\": \"HTTP/\", \"gate\": \"plain-text-port\", \"header\": {\"enough\": true, \"length\": 20527, \"type\": \"unknown(72)\", \"type_byte\": 72, \"version\": \"0x5454\", \"version_major\": 84, \"version_name\": \"unknown\"}, \"library\": \"SSL\", \"message\": \"[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)\", \"reason\": \"WRONG_VERSION_NUMBER\"}",
+   "stderr": "",
+   "returncode": 0
+  },
+  "timeout": {
+   "args": [
+    "--text",
+    "_ssl.c:994: The handshake operation timed out"
+   ],
+   "stdout": "HANDSHAKE_TIMEOUT: gate handshake-timeout - no ServerHello arrived within the socket timeout: the peer accepted TCP and stayed silent. Check whether the port speaks TLS at all before raising the timeout",
+   "stderr": "",
+   "returncode": 0
+  },
+  "http_request": {
+   "args": [
+    "--text",
+    "[SSL: HTTP_REQUEST] http request (_ssl.c:1011)",
+    "--hex",
+    "474554202f"
+   ],
+   "stdout": "HTTP_REQUEST: gate http-request - the five bytes start with an HTTP method: the peer is an HTTPS listener that received a plaintext request. Send an HTTPS request to this port, or an HTTP one to the plain port",
+   "stderr": "",
+   "returncode": 0
+  },
+  "layer_failure": {
+   "args": [
+    "--text",
+    "[SSL] record layer failure (_ssl.c:1011)",
+    "--hex",
+    "16 03 03 00 04"
+   ],
+   "stdout": "RECORD_LAYER_FAILURE: gate record-layer-failure - the first record header is valid TLS framing (0x0303): a later record failed at tlsany_meth.c:81; the queue holds WRONG_VERSION_NUMBER (0A00010B) then record layer failure (0A000139), and the peer was sent alert 70",
+   "stderr": "",
+   "returncode": 0
+  },
+  "layer_failure_json": {
+   "args": [
+    "--json",
+    "--text",
+    "[SSL] record layer failure (_ssl.c:1011)",
+    "--hex",
+    "16 03 03 00 04"
+   ],
+   "stdout": "{\"action\": \"the first record header is valid TLS framing (0x0303): a later record failed at tlsany_meth.c:81; the queue holds WRONG_VERSION_NUMBER (0A00010B) then record layer failure (0A000139), and the peer was sent alert 70\", \"class\": \"SSLError\", \"errno\": 1, \"first_bytes\": \"\\u0016\\u0003\\u0003\\u0000\\u0004\", \"gate\": \"record-layer-failure\", \"header\": {\"enough\": true, \"length\": 4, \"type\": \"handshake\", \"type_byte\": 22, \"version\": \"0x0303\", \"version_major\": 3, \"version_name\": \"TLS 1.2\"}, \"library\": \"SSL\", \"message\": \"[SSL] record layer failure (_ssl.c:1011)\", \"reason\": \"RECORD_LAYER_FAILURE\"}",
+   "stderr": "",
+   "returncode": 0
+  },
+  "prefixed": {
+   "args": [
+    "--text",
+    "ssl.SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+    "--hex",
+    "48 54 54 50 2f"
+   ],
+   "stdout": "WRONG_VERSION_NUMBER: gate plain-text-port - the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://",
+   "stderr": "",
+   "returncode": 0
+  },
+  "prefixed_layer": {
+   "args": [
+    "--text",
+    "ssl.SSLError: [SSL] record layer failure (_ssl.c:1011)",
+    "--hex",
+    "16 03 03 00 04"
+   ],
+   "stdout": "RECORD_LAYER_FAILURE: gate record-layer-failure - the first record header is valid TLS framing (0x0303): a later record failed at tlsany_meth.c:81; the queue holds WRONG_VERSION_NUMBER (0A00010B) then record layer failure (0A000139), and the peer was sent alert 70",
+   "stderr": "",
+   "returncode": 0
+  },
+  "curl": {
+   "args": [
+    "--text",
+    "curl: (35) TLS connect error: error:0A00010B:SSL routines::wrong version number",
+    "--hex",
+    "48 54 54 50 2f"
+   ],
+   "stdout": "WRONG_VERSION_NUMBER: gate plain-text-port - the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://",
+   "stderr": "",
+   "returncode": 0
+  },
+  "curl_json": {
+   "args": [
+    "--json",
+    "--text",
+    "curl: (35) TLS connect error: error:0A00010B:SSL routines::wrong version number",
+    "--hex",
+    "48 54 54 50 2f"
+   ],
+   "stdout": "{\"action\": \"the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://\", \"class\": \"SSLError\", \"errno\": null, \"first_bytes\": \"HTTP/\", \"gate\": \"plain-text-port\", \"header\": {\"enough\": true, \"length\": 20527, \"type\": \"unknown(72)\", \"type_byte\": 72, \"version\": \"0x5454\", \"version_major\": 84, \"version_name\": \"unknown\"}, \"library\": \"SSL\", \"message\": \"curl: (35) TLS connect error: error:0A00010B:SSL routines::wrong version number\", \"reason\": \"WRONG_VERSION_NUMBER\"}",
+   "stderr": "",
+   "returncode": 0
+  }
+ },
+ "roundtrip": [
+  {
+   "message": "[SSL: HTTPS_PROXY_REQUEST] https proxy request (_ssl.c:1011)",
+   "reason": "HTTPS_PROXY_REQUEST",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL: HTTP_REQUEST] http request (_ssl.c:1011)",
+   "reason": "HTTP_REQUEST",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)",
+   "reason": "SSLV3_ALERT_HANDSHAKE_FAILURE",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1011)",
+   "reason": "TLSV1_ALERT_PROTOCOL_VERSION",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)",
+   "reason": "UNEXPECTED_EOF_WHILE_READING",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL: UNEXPECTED_MESSAGE] unexpected message (_ssl.c:1011)",
+   "reason": "UNEXPECTED_MESSAGE",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL: UNSUPPORTED_PROTOCOL] unsupported protocol (_ssl.c:1011)",
+   "reason": "UNSUPPORTED_PROTOCOL",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "reason": "WRONG_VERSION_NUMBER",
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  },
+  {
+   "message": "[SSL] record layer failure (_ssl.c:1011)",
+   "reason": null,
+   "library": "SSL",
+   "code_line": 1011,
+   "round_trip": true
+  }
+ ],
+ "layer_only": {
+  "reason": null,
+  "library": "SSL",
+  "code_line": 1011,
+  "reason_of": "RECORD_LAYER_FAILURE"
+ }
+}

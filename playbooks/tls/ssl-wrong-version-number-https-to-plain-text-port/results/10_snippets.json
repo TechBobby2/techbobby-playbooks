@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5,
+  "diff_lines": [
+   18
+  ],
+  "total_lines": 24,
+  "identical_files": true
+ },
+ "files": {
+  "before": {
+   "runs": 5,
+   "returncode": 0,
+   "stdout": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "stdout_lines": [
+    "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)"
+   ],
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "identical_runs": 5
+  },
+  "after": {
+   "runs": 5,
+   "returncode": 0,
+   "stdout": "200 ok",
+   "stdout_lines": [
+    "200 ok"
+   ],
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "identical_runs": 5
+  }
+ },
+ "diff": [
+  "--- before",
+  "+++ after",
+  "@@ -15,7 +15,7 @@",
+  " ",
+  " server = http.server.HTTPServer((\"127.0.0.1\", 0), Handler)",
+  " threading.Thread(target=server.serve_forever, daemon=True).start()",
+  "-conn = http.client.HTTPSConnection(\"127.0.0.1\", server.server_address[1], timeout=3)",
+  "+conn = http.client.HTTPConnection(\"127.0.0.1\", server.server_address[1], timeout=3)",
+  " try:",
+  "     conn.request(\"GET\", \"/health\")",
+  "     response = conn.getresponse()"
+ ]
+}

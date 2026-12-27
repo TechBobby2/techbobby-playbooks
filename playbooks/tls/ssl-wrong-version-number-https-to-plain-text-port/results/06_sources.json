@@ -1,0 +1,712 @@
+{
+ "verified_at": "2026-12-27T13:34:59",
+ "total": 42,
+ "verified": 42,
+ "docs_total": 17,
+ "source_total": 25,
+ "missing": [],
+ "quotes": [
+  {
+   "key": "doc_py_sslerror",
+   "file": "py_ssl.txt",
+   "page": "Python 3.12 docs — ssl.SSLError",
+   "must": "Raised to signal an error from the underlying SSL implementation (currently provided by the OpenSSL library). This signifies some problem in the higher-level encryption and authentication layer that's superimposed on the underlying network connection. This error is a subtype of OSError. The error code and message of SSLError instances are provided by the OpenSSL library.",
+   "quote": "Raised to signal an error from the underlying SSL implementation (currently provided by the OpenSSL library). This error is a subtype of OSError. The error code and message of SSLError instances are provided by the OpenSSL library.",
+   "verified": true,
+   "sha256": "7669ea30d7286ac1c4780e309e6cc443cb1126804dc9e64f0e79b1a5e86d3953"
+  },
+  {
+   "key": "doc_py_reason",
+   "file": "py_ssl.txt",
+   "page": "Python 3.12 docs — SSLError.reason",
+   "must": "A string mnemonic designating the reason this error occurred, for example CERTIFICATE_VERIFY_FAILED. The range of possible values depends on the OpenSSL version.",
+   "quote": "A string mnemonic designating the reason this error occurred, for example CERTIFICATE_VERIFY_FAILED. The range of possible values depends on the OpenSSL version.",
+   "verified": true,
+   "sha256": "7669ea30d7286ac1c4780e309e6cc443cb1126804dc9e64f0e79b1a5e86d3953"
+  },
+  {
+   "key": "doc_py_library",
+   "file": "py_ssl.txt",
+   "page": "Python 3.12 docs — SSLError.library",
+   "must": "A string mnemonic designating the OpenSSL submodule in which the error occurred, such as SSL, PEM or X509. The range of possible values depends on the OpenSSL version.",
+   "quote": "A string mnemonic designating the OpenSSL submodule in which the error occurred, such as SSL, PEM or X509.",
+   "verified": true,
+   "sha256": "7669ea30d7286ac1c4780e309e6cc443cb1126804dc9e64f0e79b1a5e86d3953"
+  },
+  {
+   "key": "doc_py_ssleoferror",
+   "file": "py_ssl.txt",
+   "page": "Python 3.12 docs — ssl.SSLEOFError",
+   "must": "A subclass of SSLError raised when the SSL connection has been terminated abruptly. Generally, you shouldn't try to reuse the underlying transport when this error is encountered.",
+   "quote": "A subclass of SSLError raised when the SSL connection has been terminated abruptly. Generally, you shouldn't try to reuse the underlying transport when this error is encountered.",
+   "verified": true,
+   "sha256": "7669ea30d7286ac1c4780e309e6cc443cb1126804dc9e64f0e79b1a5e86d3953"
+  },
+  {
+   "key": "doc_py_wrap_socket",
+   "file": "py_ssl.txt",
+   "page": "Python 3.12 docs — SSLContext.wrap_socket",
+   "must": "On client connections, the optional parameter server_hostname specifies the hostname of the service which we are connecting to.",
+   "quote": "On client connections, the optional parameter server_hostname specifies the hostname of the service which we are connecting to.",
+   "verified": true,
+   "sha256": "7669ea30d7286ac1c4780e309e6cc443cb1126804dc9e64f0e79b1a5e86d3953"
+  },
+  {
+   "key": "doc_py_urlerror",
+   "file": "py_urlerror.txt",
+   "page": "Python 3.12 docs — urllib.error.URLError",
+   "must": "The reason for this error. It can be a message string or another exception instance.",
+   "quote": "The reason for this error. It can be a message string or another exception instance.",
+   "verified": true,
+   "sha256": "addd0cfe30361df066dd5b8d4f862fa080b73f12547e3539ed811fcf55501c95"
+  },
+  {
+   "key": "doc_ossl_ssl_connect",
+   "file": "ossl_ssl_connect.txt",
+   "page": "OpenSSL 3.5 docs — SSL_connect(3)",
+   "must": "SSL_connect() initiates the TLS/SSL handshake with a server. The communication channel must already have been set and assigned to the ssl by setting an underlying BIO.",
+   "quote": "SSL_connect() initiates the TLS/SSL handshake with a server. The communication channel must already have been set and assigned to the ssl by setting an underlying BIO.",
+   "verified": true,
+   "sha256": "87b5e28b45b72e563271351fc9d642489d8e4d329f1a02495343750ad9ed0143"
+  },
+  {
+   "key": "doc_ossl_error_ssl",
+   "file": "ossl_ssl_get_error.txt",
+   "page": "OpenSSL 3.5 docs — SSL_get_error(3)",
+   "must": "A non-recoverable, fatal error in the SSL library occurred, usually a protocol error. The OpenSSL error queue contains more information on the error.",
+   "quote": "SSL_ERROR_SSL: A non-recoverable, fatal error in the SSL library occurred, usually a protocol error. The OpenSSL error queue contains more information on the error.",
+   "verified": true,
+   "sha256": "2343a3b8818a528f2998a55360ed37c1a471a61108034ec95c0319d1eb603ccb"
+  },
+  {
+   "key": "doc_ossl_error_eof",
+   "file": "ossl_ssl_get_error.txt",
+   "page": "OpenSSL 3.5 docs — SSL_get_error(3), unexpected EOF",
+   "must": "Since OpenSSL 3.0 the returned error is SSL_ERROR_SSL with a meaningful error on the error stack (SSL_R_UNEXPECTED_EOF_WHILE_READING).",
+   "quote": "Since OpenSSL 3.0 the returned error is SSL_ERROR_SSL with a meaningful error on the error stack (SSL_R_UNEXPECTED_EOF_WHILE_READING).",
+   "verified": true,
+   "sha256": "2343a3b8818a528f2998a55360ed37c1a471a61108034ec95c0319d1eb603ccb"
+  },
+  {
+   "key": "doc_ossl_err_format",
+   "file": "ossl_err_error_string.txt",
+   "page": "OpenSSL 3.5 docs — ERR_error_string(3)",
+   "must": "error code is an 8 digit hexadecimal number, library name and reason string are ASCII text.",
+   "quote": "The string will have the following format: error:[error code]:[library name]::[reason string]. error code is an 8 digit hexadecimal number, library name and reason string are ASCII text.",
+   "verified": true,
+   "sha256": "a6d494d4e7e8f711333972dc5d5075c401285473c661966b549f0e8ff2ea6393"
+  },
+  {
+   "key": "doc_ossl_s_client",
+   "file": "ossl_s_client.txt",
+   "page": "OpenSSL 3.5 docs — openssl-s_client(1)",
+   "must": "This command implements a generic SSL/TLS client which connects to a remote host using SSL/TLS. It is a very useful diagnostic tool for SSL servers.",
+   "quote": "This command implements a generic SSL/TLS client which connects to a remote host using SSL/TLS. It is a very useful diagnostic tool for SSL servers.",
+   "verified": true,
+   "sha256": "8713aa3005977a73684dfc3b14c9178bd9b8013f721003a97bfaaee9ba2b6e15"
+  },
+  {
+   "key": "doc_nginx_ssl",
+   "file": "nginx_ssl.txt",
+   "page": "nginx docs — ngx_http_ssl_module",
+   "must": "The ngx_http_ssl_module module provides the necessary support for HTTPS.",
+   "quote": "The ngx_http_ssl_module module provides the necessary support for HTTPS.",
+   "verified": true,
+   "sha256": "3c06ce9a43a0700ebea518cf165d8449321f6fbc61b6c14b31ed41a19c1328aa"
+  },
+  {
+   "key": "doc_rfc8446_record",
+   "file": "rfc8446.txt",
+   "page": "RFC 8446 §5.1 — TLSPlaintext",
+   "must": "struct { ContentType type; ProtocolVersion legacy_record_version; uint16 length; opaque fragment[TLSPlaintext.length]; } TLSPlaintext;",
+   "quote": "struct { ContentType type; ProtocolVersion legacy_record_version; uint16 length; opaque fragment[TLSPlaintext.length]; } TLSPlaintext;",
+   "verified": true,
+   "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd"
+  },
+  {
+   "key": "doc_rfc8446_version",
+   "file": "rfc8446.txt",
+   "page": "RFC 8446 §5.1 — legacy_record_version",
+   "must": "legacy_record_version: MUST be set to 0x0303 for all records generated by a TLS 1.3 implementation other than an initial ClientHello",
+   "quote": "legacy_record_version: MUST be set to 0x0303 for all records generated by a TLS 1.3 implementation other than an initial ClientHello (i.e., one not generated after a HelloRetryRequest), where it MAY also be 0x0301 for compatibility purposes.",
+   "verified": true,
+   "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd"
+  },
+  {
+   "key": "doc_rfc5246_record",
+   "file": "rfc5246.txt",
+   "page": "RFC 5246 §6.2.1 — TLSPlaintext",
+   "must": "struct { ContentType type; ProtocolVersion version; uint16 length; opaque fragment[TLSPlaintext.length]; } TLSPlaintext;",
+   "quote": "struct { ContentType type; ProtocolVersion version; uint16 length; opaque fragment[TLSPlaintext.length]; } TLSPlaintext;",
+   "verified": true,
+   "sha256": "2ebe1b8e651696aeacc8ab3848bedb465505737901ea3b691acf40c392958feb"
+  },
+  {
+   "key": "doc_curl_ssl_error",
+   "file": "curl_errors.txt",
+   "page": "libcurl errors — CURLE_SSL_CONNECT_ERROR (35)",
+   "must": "A problem occurred somewhere in the SSL/TLS handshake. You really want the error buffer and read the message there as it pinpoints the problem slightly more.",
+   "quote": "CURLE_SSL_CONNECT_ERROR (35): A problem occurred somewhere in the SSL/TLS handshake. You really want the error buffer and read the message there as it pinpoints the problem slightly more.",
+   "verified": true,
+   "sha256": "5c74b42bb395c6abefb2572bead0b57e3ae3225d653356f454260fd1212c2fe9"
+  },
+  {
+   "key": "doc_curl_exit",
+   "file": "curl_manpage.txt",
+   "page": "curl man page — EXIT CODES",
+   "must": "35 SSL connect error. The SSL handshaking failed.",
+   "quote": "35 SSL connect error. The SSL handshaking failed.",
+   "verified": true,
+   "sha256": "d8e4e585b4dd263502a7ef087ac42dd2e4ef3a9ee1094ad559522a20480ff3ec"
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "src_version_major",
+   "file": "src/ssl_record_methods_tlsany_meth.c",
+   "start": 56,
+   "end": 60,
+   "page": "OpenSSL 3.5.10, ssl/record/methods/tlsany_meth.c, tls_validate_record_header()",
+   "must": "if ((rec->rec_version >> 8) != SSL3_VERSION_MAJOR) {",
+   "quote": "    } else {\n        if (rl->version == TLS_ANY_VERSION) {\n            if ((rec->rec_version >> 8) != SSL3_VERSION_MAJOR) {\n                if (rl->is_first_record) {\n                    unsigned char *p;",
+   "lines": [
+    "    } else {",
+    "        if (rl->version == TLS_ANY_VERSION) {",
+    "            if ((rec->rec_version >> 8) != SSL3_VERSION_MAJOR) {",
+    "                if (rl->is_first_record) {",
+    "                    unsigned char *p;"
+   ],
+   "verified": true,
+   "sha256": "ebd216f2a04b300ea38dc8b089842988c62e59ed87fb5959bffac3e2e3d1da84"
+  },
+  {
+   "key": "src_http_prefix",
+   "file": "src/ssl_record_methods_tlsany_meth.c",
+   "start": 62,
+   "end": 73,
+   "page": "OpenSSL 3.5.10, ssl/record/methods/tlsany_meth.c, HTTP method prefixes",
+   "must": "HAS_PREFIX((char *)p, \"CONNE\")",
+   "quote": "                    /*\n                     * Go back to start of packet, look at the five bytes that\n                     * we have.\n                     */\n                    p = rl->packet;\n                    if (HAS_PREFIX((char *)p, \"GET \") || HAS_PREFIX((char *)p, \"POST \") || HAS_PREFIX((char *)p, \"HEAD \") || HAS_PREFIX((char *)p, \"PATCH\") || HAS_PREFIX((char *)p, \"OPTIO\") || HAS_PREFIX((char *)p, \"DELET\") || HAS_PREFIX((char *)p, \"TRACE\") || HAS_PREFIX((char *)p, \"PUT \")) {\n                        RLAYERfatal(rl, SSL_AD_NO_ALERT, SSL_R_HTTP_REQUEST);\n                        return 0;\n                    } else if (HAS_PREFIX((char *)p, \"CONNE\")) {\n                        RLAYERfatal(rl, SSL_AD_NO_ALERT,\n                            SSL_R_HTTPS_PROXY_REQUEST);\n                        return 0;",
+   "lines": [
+    "                    /*",
+    "                     * Go back to start of packet, look at the five bytes that",
+    "                     * we have.",
+    "                     */",
+    "                    p = rl->packet;",
+    "                    if (HAS_PREFIX((char *)p, \"GET \") || HAS_PREFIX((char *)p, \"POST \") || HAS_PREFIX((char *)p, \"HEAD \") || HAS_PREFIX((char *)p, \"PATCH\") || HAS_PREFIX((char *)p, \"OPTIO\") || HAS_PREFIX((char *)p, \"DELET\") || HAS_PREFIX((char *)p, \"TRACE\") || HAS_PREFIX((char *)p, \"PUT \")) {",
+    "                        RLAYERfatal(rl, SSL_AD_NO_ALERT, SSL_R_HTTP_REQUEST);",
+    "                        return 0;",
+    "                    } else if (HAS_PREFIX((char *)p, \"CONNE\")) {",
+    "                        RLAYERfatal(rl, SSL_AD_NO_ALERT,",
+    "                            SSL_R_HTTPS_PROXY_REQUEST);",
+    "                        return 0;"
+   ],
+   "verified": true,
+   "sha256": "ebd216f2a04b300ea38dc8b089842988c62e59ed87fb5959bffac3e2e3d1da84"
+  },
+  {
+   "key": "src_wrong_version",
+   "file": "src/ssl_record_methods_tlsany_meth.c",
+   "start": 74,
+   "end": 79,
+   "page": "OpenSSL 3.5.10, ssl/record/methods/tlsany_meth.c, SSL_R_WRONG_VERSION_NUMBER",
+   "must": "SSL_R_WRONG_VERSION_NUMBER);",
+   "quote": "                    }\n\n                    /* Doesn't look like TLS - don't send an alert */\n                    RLAYERfatal(rl, SSL_AD_NO_ALERT,\n                        SSL_R_WRONG_VERSION_NUMBER);\n                    return 0;",
+   "lines": [
+    "                    }",
+    "",
+    "                    /* Doesn't look like TLS - don't send an alert */",
+    "                    RLAYERfatal(rl, SSL_AD_NO_ALERT,",
+    "                        SSL_R_WRONG_VERSION_NUMBER);",
+    "                    return 0;"
+   ],
+   "verified": true,
+   "sha256": "ebd216f2a04b300ea38dc8b089842988c62e59ed87fb5959bffac3e2e3d1da84"
+  },
+  {
+   "key": "src_ssl2_record",
+   "file": "src/ssl_record_methods_tls_common.c",
+   "start": 636,
+   "end": 659,
+   "page": "OpenSSL 3.5.10, ssl/record/methods/tls_common.c, tls_get_record_common()",
+   "must": "thisrr->rec_version = version;",
+   "quote": "                /* Pull apart the header into the TLS_RL_RECORD */\n                if (!PACKET_get_1(&pkt, &type)\n                    || !PACKET_get_net_2(&pkt, &version)\n                    || !PACKET_get_net_2_len(&pkt, &thisrr->length)) {\n                    if (rl->msg_callback != NULL)\n                        rl->msg_callback(0, 0, SSL3_RT_HEADER, p, 5, rl->cbarg);\n                    RLAYERfatal(rl, SSL_AD_DECODE_ERROR, ERR_R_INTERNAL_ERROR);\n                    return OSSL_RECORD_RETURN_FATAL;\n                }\n                thisrr->type = type;\n                thisrr->rec_version = version;\n\n                /*\n                 * When we call validate_record_header() only records actually\n                 * received in SSLv2 format should have the record version set\n                 * to SSL2_VERSION. This way validate_record_header() can know\n                 * what format the record was in based on the version.\n                 */\n                if (thisrr->rec_version == SSL2_VERSION) {\n                    RLAYERfatal(rl, SSL_AD_PROTOCOL_VERSION,\n                        SSL_R_WRONG_VERSION_NUMBER);\n                    return OSSL_RECORD_RETURN_FATAL;\n                }",
+   "lines": [
+    "",
+    "                /* Pull apart the header into the TLS_RL_RECORD */",
+    "                if (!PACKET_get_1(&pkt, &type)",
+    "                    || !PACKET_get_net_2(&pkt, &version)",
+    "                    || !PACKET_get_net_2_len(&pkt, &thisrr->length)) {",
+    "                    if (rl->msg_callback != NULL)",
+    "                        rl->msg_callback(0, 0, SSL3_RT_HEADER, p, 5, rl->cbarg);",
+    "                    RLAYERfatal(rl, SSL_AD_DECODE_ERROR, ERR_R_INTERNAL_ERROR);",
+    "                    return OSSL_RECORD_RETURN_FATAL;",
+    "                }",
+    "                thisrr->type = type;",
+    "                thisrr->rec_version = version;",
+    "",
+    "                /*",
+    "                 * When we call validate_record_header() only records actually",
+    "                 * received in SSLv2 format should have the record version set",
+    "                 * to SSL2_VERSION. This way validate_record_header() can know",
+    "                 * what format the record was in based on the version.",
+    "                 */",
+    "                if (thisrr->rec_version == SSL2_VERSION) {",
+    "                    RLAYERfatal(rl, SSL_AD_PROTOCOL_VERSION,",
+    "                        SSL_R_WRONG_VERSION_NUMBER);",
+    "                    return OSSL_RECORD_RETURN_FATAL;",
+    "                }"
+   ],
+   "verified": true,
+   "sha256": "445bc87040a539c653268400de3e3031dde04f96e409315d7820e6c07f5dd3bd"
+  },
+  {
+   "key": "src_reason_http",
+   "file": "src/include_openssl_sslerr.h",
+   "start": 132,
+   "end": 133,
+   "page": "OpenSSL 3.5.10, include/openssl/sslerr.h",
+   "must": "SSL_R_HTTP_REQUEST 156",
+   "quote": "#define SSL_R_HTTPS_PROXY_REQUEST 155\n#define SSL_R_HTTP_REQUEST 156",
+   "lines": [
+    "#define SSL_R_HTTPS_PROXY_REQUEST 155",
+    "#define SSL_R_HTTP_REQUEST 156"
+   ],
+   "verified": true,
+   "sha256": "7a9dab7a198ea5c17fe5cf8e1905a54ae88c0044a86c1accf1e7cc9e7de374e2"
+  },
+  {
+   "key": "src_reason_alert",
+   "file": "src/include_openssl_sslerr.h",
+   "start": 316,
+   "end": 316,
+   "page": "OpenSSL 3.5.10, include/openssl/sslerr.h",
+   "must": "SSL_R_TLSV1_ALERT_PROTOCOL_VERSION 1070",
+   "quote": "#define SSL_R_TLSV1_ALERT_PROTOCOL_VERSION 1070",
+   "lines": [
+    "#define SSL_R_TLSV1_ALERT_PROTOCOL_VERSION 1070"
+   ],
+   "verified": true,
+   "sha256": "7a9dab7a198ea5c17fe5cf8e1905a54ae88c0044a86c1accf1e7cc9e7de374e2"
+  },
+  {
+   "key": "src_reason_eof",
+   "file": "src/include_openssl_sslerr.h",
+   "start": 337,
+   "end": 338,
+   "page": "OpenSSL 3.5.10, include/openssl/sslerr.h",
+   "must": "SSL_R_UNEXPECTED_EOF_WHILE_READING 294",
+   "quote": "#define SSL_R_UNEXPECTED_EOF_WHILE_READING 294\n#define SSL_R_UNEXPECTED_MESSAGE 244",
+   "lines": [
+    "#define SSL_R_UNEXPECTED_EOF_WHILE_READING 294",
+    "#define SSL_R_UNEXPECTED_MESSAGE 244"
+   ],
+   "verified": true,
+   "sha256": "7a9dab7a198ea5c17fe5cf8e1905a54ae88c0044a86c1accf1e7cc9e7de374e2"
+  },
+  {
+   "key": "src_reason_wrong",
+   "file": "src/include_openssl_sslerr.h",
+   "start": 376,
+   "end": 376,
+   "page": "OpenSSL 3.5.10, include/openssl/sslerr.h",
+   "must": "SSL_R_WRONG_VERSION_NUMBER 267",
+   "quote": "#define SSL_R_WRONG_VERSION_NUMBER 267",
+   "lines": [
+    "#define SSL_R_WRONG_VERSION_NUMBER 267"
+   ],
+   "verified": true,
+   "sha256": "7a9dab7a198ea5c17fe5cf8e1905a54ae88c0044a86c1accf1e7cc9e7de374e2"
+  },
+  {
+   "key": "src_has_prefix",
+   "file": "src/include_internal_common.h",
+   "start": 57,
+   "end": 59,
+   "page": "OpenSSL 3.5.10, include/internal/common.h, HAS_PREFIX",
+   "must": "#define HAS_PREFIX(str, pre)",
+   "quote": "/* Check if |pre|, which must be a string literal, is a prefix of |str| */\n#define HAS_PREFIX(str, pre) (strncmp(str, pre \"\", sizeof(pre) - 1) == 0)\n/* As before, and if check succeeds, advance |str| past the prefix |pre| */",
+   "lines": [
+    "/* Check if |pre|, which must be a string literal, is a prefix of |str| */",
+    "#define HAS_PREFIX(str, pre) (strncmp(str, pre \"\", sizeof(pre) - 1) == 0)",
+    "/* As before, and if check succeeds, advance |str| past the prefix |pre| */"
+   ],
+   "verified": true,
+   "sha256": "be731d3834cb963da213e16bec6a095ba8d8fdc14df764f1e86a7dca5c208585"
+  },
+  {
+   "key": "src_py_ssl_enum",
+   "file": "src/Modules__ssl.c",
+   "start": 186,
+   "end": 200,
+   "page": "CPython 3.12.16, Modules/_ssl.c, enum py_ssl_error",
+   "must": "PY_SSL_ERROR_EOF,",
+   "quote": "enum py_ssl_error {\n    /* these mirror ssl.h */\n    PY_SSL_ERROR_NONE,\n    PY_SSL_ERROR_SSL,\n    PY_SSL_ERROR_WANT_READ,\n    PY_SSL_ERROR_WANT_WRITE,\n    PY_SSL_ERROR_WANT_X509_LOOKUP,\n    PY_SSL_ERROR_SYSCALL,     /* look at error stack/return value/errno */\n    PY_SSL_ERROR_ZERO_RETURN,\n    PY_SSL_ERROR_WANT_CONNECT,\n    /* start of non ssl.h errorcodes */\n    PY_SSL_ERROR_EOF,         /* special case of SSL_ERROR_SYSCALL */\n    PY_SSL_ERROR_NO_SOCKET,   /* socket has been GC'd */\n    PY_SSL_ERROR_INVALID_ERROR_CODE\n};",
+   "lines": [
+    "enum py_ssl_error {",
+    "    /* these mirror ssl.h */",
+    "    PY_SSL_ERROR_NONE,",
+    "    PY_SSL_ERROR_SSL,",
+    "    PY_SSL_ERROR_WANT_READ,",
+    "    PY_SSL_ERROR_WANT_WRITE,",
+    "    PY_SSL_ERROR_WANT_X509_LOOKUP,",
+    "    PY_SSL_ERROR_SYSCALL,     /* look at error stack/return value/errno */",
+    "    PY_SSL_ERROR_ZERO_RETURN,",
+    "    PY_SSL_ERROR_WANT_CONNECT,",
+    "    /* start of non ssl.h errorcodes */",
+    "    PY_SSL_ERROR_EOF,         /* special case of SSL_ERROR_SYSCALL */",
+    "    PY_SSL_ERROR_NO_SOCKET,   /* socket has been GC'd */",
+    "    PY_SSL_ERROR_INVALID_ERROR_CODE",
+    "};"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_reason_lookup",
+   "file": "src/Modules__ssl.c",
+   "start": 450,
+   "end": 475,
+   "page": "CPython 3.12.16, Modules/_ssl.c, fill_and_set_sslerror()",
+   "must": "reason_obj = PyDict_GetItemWithError(state->err_codes_to_names, key);",
+   "quote": "    if (errcode != 0) {\n        int lib, reason;\n\n        lib = ERR_GET_LIB(errcode);\n        reason = ERR_GET_REASON(errcode);\n        key = Py_BuildValue(\"ii\", lib, reason);\n        if (key == NULL)\n            goto fail;\n        reason_obj = PyDict_GetItemWithError(state->err_codes_to_names, key);\n        Py_DECREF(key);\n        if (reason_obj == NULL && PyErr_Occurred()) {\n            goto fail;\n        }\n        key = PyLong_FromLong(lib);\n        if (key == NULL)\n            goto fail;\n        lib_obj = PyDict_GetItemWithError(state->lib_codes_to_names, key);\n        Py_DECREF(key);\n        if (lib_obj == NULL && PyErr_Occurred()) {\n            goto fail;\n        }\n        if (errstr == NULL)\n            errstr = ERR_reason_error_string(errcode);\n    }\n    if (errstr == NULL)",
+   "lines": [
+    "",
+    "    if (errcode != 0) {",
+    "        int lib, reason;",
+    "",
+    "        lib = ERR_GET_LIB(errcode);",
+    "        reason = ERR_GET_REASON(errcode);",
+    "        key = Py_BuildValue(\"ii\", lib, reason);",
+    "        if (key == NULL)",
+    "            goto fail;",
+    "        reason_obj = PyDict_GetItemWithError(state->err_codes_to_names, key);",
+    "        Py_DECREF(key);",
+    "        if (reason_obj == NULL && PyErr_Occurred()) {",
+    "            goto fail;",
+    "        }",
+    "        key = PyLong_FromLong(lib);",
+    "        if (key == NULL)",
+    "            goto fail;",
+    "        lib_obj = PyDict_GetItemWithError(state->lib_codes_to_names, key);",
+    "        Py_DECREF(key);",
+    "        if (lib_obj == NULL && PyErr_Occurred()) {",
+    "            goto fail;",
+    "        }",
+    "        if (errstr == NULL)",
+    "            errstr = ERR_reason_error_string(errcode);",
+    "    }",
+    "    if (errstr == NULL)"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_message_format",
+   "file": "src/Modules__ssl.c",
+   "start": 515,
+   "end": 528,
+   "page": "CPython 3.12.16, Modules/_ssl.c, message format",
+   "must": "msg = PyUnicode_FromFormat(\"[%S: %S] %s (_ssl.c:%d)\",",
+   "quote": "    if (verify_obj && reason_obj && lib_obj)\n        msg = PyUnicode_FromFormat(\"[%S: %S] %s: %S (_ssl.c:%d)\",\n                                   lib_obj, reason_obj, errstr, verify_obj,\n                                   lineno);\n    else if (reason_obj && lib_obj)\n        msg = PyUnicode_FromFormat(\"[%S: %S] %s (_ssl.c:%d)\",\n                                   lib_obj, reason_obj, errstr, lineno);\n    else if (lib_obj)\n        msg = PyUnicode_FromFormat(\"[%S] %s (_ssl.c:%d)\",\n                                   lib_obj, errstr, lineno);\n    else\n        msg = PyUnicode_FromFormat(\"%s (_ssl.c:%d)\", errstr, lineno);\n    if (msg == NULL)",
+   "lines": [
+    "",
+    "    if (verify_obj && reason_obj && lib_obj)",
+    "        msg = PyUnicode_FromFormat(\"[%S: %S] %s: %S (_ssl.c:%d)\",",
+    "                                   lib_obj, reason_obj, errstr, verify_obj,",
+    "                                   lineno);",
+    "    else if (reason_obj && lib_obj)",
+    "        msg = PyUnicode_FromFormat(\"[%S: %S] %s (_ssl.c:%d)\",",
+    "                                   lib_obj, reason_obj, errstr, lineno);",
+    "    else if (lib_obj)",
+    "        msg = PyUnicode_FromFormat(\"[%S] %s (_ssl.c:%d)\",",
+    "                                   lib_obj, errstr, lineno);",
+    "    else",
+    "        msg = PyUnicode_FromFormat(\"%s (_ssl.c:%d)\", errstr, lineno);",
+    "    if (msg == NULL)"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_errno_value",
+   "file": "src/Modules__ssl.c",
+   "start": 531,
+   "end": 533,
+   "page": "CPython 3.12.16, Modules/_ssl.c, SSLError(errno, message)",
+   "must": "init_value = Py_BuildValue(\"iN\", ERR_GET_REASON(ssl_errno), msg);",
+   "quote": "    init_value = Py_BuildValue(\"iN\", ERR_GET_REASON(ssl_errno), msg);\n    if (init_value == NULL)\n        goto fail;",
+   "lines": [
+    "    init_value = Py_BuildValue(\"iN\", ERR_GET_REASON(ssl_errno), msg);",
+    "    if (init_value == NULL)",
+    "        goto fail;"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_reason_attr",
+   "file": "src/Modules__ssl.c",
+   "start": 538,
+   "end": 545,
+   "page": "CPython 3.12.16, Modules/_ssl.c, .reason attribute",
+   "must": "state->str_reason, reason_obj",
+   "quote": "        goto fail;\n\n    if (reason_obj == NULL)\n        reason_obj = Py_None;\n    if (PyObject_SetAttr(err_value, state->str_reason, reason_obj))\n        goto fail;\n\n    if (lib_obj == NULL)",
+   "lines": [
+    "        goto fail;",
+    "",
+    "    if (reason_obj == NULL)",
+    "        reason_obj = Py_None;",
+    "    if (PyObject_SetAttr(err_value, state->str_reason, reason_obj))",
+    "        goto fail;",
+    "",
+    "    if (lib_obj == NULL)"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_eof_mapping",
+   "file": "src/Modules__ssl.c",
+   "start": 672,
+   "end": 688,
+   "page": "CPython 3.12.16, Modules/_ssl.c, UNEXPECTED_EOF_WHILE_READING",
+   "must": "SSL_R_UNEXPECTED_EOF_WHILE_READING",
+   "quote": "                    ERR_GET_REASON(e) == SSL_R_CERTIFICATE_VERIFY_FAILED) {\n                type = state->PySSLCertVerificationErrorObject;\n            }\n#if defined(SSL_R_UNEXPECTED_EOF_WHILE_READING)\n            /* OpenSSL 3.0 changed transport EOF from SSL_ERROR_SYSCALL with\n             * zero return value to SSL_ERROR_SSL with a special error code. */\n            if (ERR_GET_LIB(e) == ERR_LIB_SSL &&\n                    ERR_GET_REASON(e) == SSL_R_UNEXPECTED_EOF_WHILE_READING) {\n                p = PY_SSL_ERROR_EOF;\n                type = state->PySSLEOFErrorObject;\n                errstr = \"EOF occurred in violation of protocol\";\n            }\n#endif\n            if (ERR_GET_LIB(e) == ERR_LIB_SYS) {\n                // A system error is being reported; reason is set to errno\n                errno = ERR_GET_REASON(e);\n                return PyErr_SetFromErrno(PyExc_OSError);",
+   "lines": [
+    "                    ERR_GET_REASON(e) == SSL_R_CERTIFICATE_VERIFY_FAILED) {",
+    "                type = state->PySSLCertVerificationErrorObject;",
+    "            }",
+    "#if defined(SSL_R_UNEXPECTED_EOF_WHILE_READING)",
+    "            /* OpenSSL 3.0 changed transport EOF from SSL_ERROR_SYSCALL with",
+    "             * zero return value to SSL_ERROR_SSL with a special error code. */",
+    "            if (ERR_GET_LIB(e) == ERR_LIB_SSL &&",
+    "                    ERR_GET_REASON(e) == SSL_R_UNEXPECTED_EOF_WHILE_READING) {",
+    "                p = PY_SSL_ERROR_EOF;",
+    "                type = state->PySSLEOFErrorObject;",
+    "                errstr = \"EOF occurred in violation of protocol\";",
+    "            }",
+    "#endif",
+    "            if (ERR_GET_LIB(e) == ERR_LIB_SYS) {",
+    "                // A system error is being reported; reason is set to errno",
+    "                errno = ERR_GET_REASON(e);",
+    "                return PyErr_SetFromErrno(PyExc_OSError);"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_handshake_timeout",
+   "file": "src/Modules__ssl.c",
+   "start": 990,
+   "end": 997,
+   "page": "CPython 3.12.16, Modules/_ssl.c, do_handshake() timeout",
+   "must": "The handshake operation timed out",
+   "quote": "        }\n\n        if (sockstate == SOCKET_HAS_TIMED_OUT) {\n            PyErr_SetString(PyExc_TimeoutError,\n                            ERRSTR(\"The handshake operation timed out\"));\n            goto error;\n        } else if (sockstate == SOCKET_HAS_BEEN_CLOSED) {\n            PyErr_SetString(get_state_sock(self)->PySSLErrorObject,",
+   "lines": [
+    "        }",
+    "",
+    "        if (sockstate == SOCKET_HAS_TIMED_OUT) {",
+    "            PyErr_SetString(PyExc_TimeoutError,",
+    "                            ERRSTR(\"The handshake operation timed out\"));",
+    "            goto error;",
+    "        } else if (sockstate == SOCKET_HAS_BEEN_CLOSED) {",
+    "            PyErr_SetString(get_state_sock(self)->PySSLErrorObject,"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_handshake_call",
+   "file": "src/Modules__ssl.c",
+   "start": 1006,
+   "end": 1012,
+   "page": "CPython 3.12.16, Modules/_ssl.c, do_handshake() calls PySSL_SetError",
+   "must": "return PySSL_SetError(self, ret, __FILE__, __LINE__);",
+   "quote": "        }\n    } while (err.ssl == SSL_ERROR_WANT_READ ||\n             err.ssl == SSL_ERROR_WANT_WRITE);\n    Py_XDECREF(sock);\n    if (ret < 1)\n        return PySSL_SetError(self, ret, __FILE__, __LINE__);\n    if (PySSL_ChainExceptions(self) < 0)",
+   "lines": [
+    "        }",
+    "    } while (err.ssl == SSL_ERROR_WANT_READ ||",
+    "             err.ssl == SSL_ERROR_WANT_WRITE);",
+    "    Py_XDECREF(sock);",
+    "    if (ret < 1)",
+    "        return PySSL_SetError(self, ret, __FILE__, __LINE__);",
+    "    if (PySSL_ChainExceptions(self) < 0)"
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  },
+  {
+   "key": "src_nginx_plain",
+   "file": "src/src_http_ngx_http_request.c",
+   "start": 2064,
+   "end": 2071,
+   "page": "nginx 1.27.0, src/http/ngx_http_request.c",
+   "must": "client sent plain HTTP request to HTTPS port",
+   "quote": "        const char               *s;\n        ngx_http_ssl_srv_conf_t  *sscf;\n\n        if (c->ssl == NULL) {\n            ngx_log_error(NGX_LOG_INFO, c->log, 0,\n                          \"client sent plain HTTP request to HTTPS port\");\n            ngx_http_finalize_request(r, NGX_HTTP_TO_HTTPS);\n            return;",
+   "lines": [
+    "        const char               *s;",
+    "        ngx_http_ssl_srv_conf_t  *sscf;",
+    "",
+    "        if (c->ssl == NULL) {",
+    "            ngx_log_error(NGX_LOG_INFO, c->log, 0,",
+    "                          \"client sent plain HTTP request to HTTPS port\");",
+    "            ngx_http_finalize_request(r, NGX_HTTP_TO_HTTPS);",
+    "            return;"
+   ],
+   "verified": true,
+   "sha256": "5b2ade104ea1f1b5b4b87a00064b3c5b5909eaec2575e72d2b5df5c60de4b100"
+  },
+  {
+   "key": "src_nginx_497",
+   "file": "src/src_http_ngx_http_special_response.c",
+   "start": 274,
+   "end": 281,
+   "page": "nginx 1.27.0, src/http/ngx_http_special_response.c",
+   "must": "400 The plain HTTP request was sent to HTTPS port",
+   "quote": "static char ngx_http_error_497_page[] =\n\"<html>\" CRLF\n\"<head><title>400 The plain HTTP request was sent to HTTPS port</title></head>\"\nCRLF\n\"<body>\" CRLF\n\"<center><h1>400 Bad Request</h1></center>\" CRLF\n\"<center>The plain HTTP request was sent to HTTPS port</center>\" CRLF\n;",
+   "lines": [
+    "static char ngx_http_error_497_page[] =",
+    "\"<html>\" CRLF",
+    "\"<head><title>400 The plain HTTP request was sent to HTTPS port</title></head>\"",
+    "CRLF",
+    "\"<body>\" CRLF",
+    "\"<center><h1>400 Bad Request</h1></center>\" CRLF",
+    "\"<center>The plain HTTP request was sent to HTTPS port</center>\" CRLF",
+    ";"
+   ],
+   "verified": true,
+   "sha256": "c3d067efd17f32a1ddda4b70c45819e7511483c51384cae6407ac96a5b54306a"
+  },
+  {
+   "key": "src_nginx_parse_error",
+   "file": "src/src_http_ngx_http_request.c",
+   "start": 1201,
+   "end": 1216,
+   "page": "nginx 1.27.0, src/http/ngx_http_request.c, request-line parse error",
+   "must": "ngx_http_finalize_request(r, NGX_HTTP_BAD_REQUEST);",
+   "quote": "        if (rc != NGX_AGAIN) {\n\n            /* there was error while a request line parsing */\n\n            ngx_log_error(NGX_LOG_INFO, c->log, 0,\n                          ngx_http_client_errors[rc - NGX_HTTP_CLIENT_ERROR]);\n\n            if (rc == NGX_HTTP_PARSE_INVALID_VERSION) {\n                ngx_http_finalize_request(r, NGX_HTTP_VERSION_NOT_SUPPORTED);\n\n            } else {\n                ngx_http_finalize_request(r, NGX_HTTP_BAD_REQUEST);\n            }\n\n            break;\n        }",
+   "lines": [
+    "        if (rc != NGX_AGAIN) {",
+    "",
+    "            /* there was error while a request line parsing */",
+    "",
+    "            ngx_log_error(NGX_LOG_INFO, c->log, 0,",
+    "                          ngx_http_client_errors[rc - NGX_HTTP_CLIENT_ERROR]);",
+    "",
+    "            if (rc == NGX_HTTP_PARSE_INVALID_VERSION) {",
+    "                ngx_http_finalize_request(r, NGX_HTTP_VERSION_NOT_SUPPORTED);",
+    "",
+    "            } else {",
+    "                ngx_http_finalize_request(r, NGX_HTTP_BAD_REQUEST);",
+    "            }",
+    "",
+    "            break;",
+    "        }"
+   ],
+   "verified": true,
+   "sha256": "5b2ade104ea1f1b5b4b87a00064b3c5b5909eaec2575e72d2b5df5c60de4b100"
+  },
+  {
+   "key": "src_nginx_400",
+   "file": "src/src_http_ngx_http_special_response.c",
+   "start": 100,
+   "end": 105,
+   "page": "nginx 1.27.0, src/http/ngx_http_special_response.c, the ordinary 400 page",
+   "must": "<title>400 Bad Request</title>",
+   "quote": "static char ngx_http_error_400_page[] =\n\"<html>\" CRLF\n\"<head><title>400 Bad Request</title></head>\" CRLF\n\"<body>\" CRLF\n\"<center><h1>400 Bad Request</h1></center>\" CRLF\n;",
+   "lines": [
+    "static char ngx_http_error_400_page[] =",
+    "\"<html>\" CRLF",
+    "\"<head><title>400 Bad Request</title></head>\" CRLF",
+    "\"<body>\" CRLF",
+    "\"<center><h1>400 Bad Request</h1></center>\" CRLF",
+    ";"
+   ],
+   "verified": true,
+   "sha256": "c3d067efd17f32a1ddda4b70c45819e7511483c51384cae6407ac96a5b54306a"
+  },
+  {
+   "key": "src_after_first",
+   "file": "src/ssl_record_methods_tlsany_meth.c",
+   "start": 80,
+   "end": 84,
+   "page": "OpenSSL 3.5.10, ssl/record/methods/tlsany_meth.c, after the first record",
+   "must": "RLAYERfatal(rl, SSL_AD_PROTOCOL_VERSION,",
+   "quote": "                } else {\n                    RLAYERfatal(rl, SSL_AD_PROTOCOL_VERSION,\n                        SSL_R_WRONG_VERSION_NUMBER);\n                    return 0;\n                }",
+   "lines": [
+    "                } else {",
+    "                    RLAYERfatal(rl, SSL_AD_PROTOCOL_VERSION,",
+    "                        SSL_R_WRONG_VERSION_NUMBER);",
+    "                    return 0;",
+    "                }"
+   ],
+   "verified": true,
+   "sha256": "ebd216f2a04b300ea38dc8b089842988c62e59ed87fb5959bffac3e2e3d1da84"
+  },
+  {
+   "key": "src_after_alert_version",
+   "file": "src/ssl_record_methods_tlsany_meth.c",
+   "start": 92,
+   "end": 112,
+   "page": "OpenSSL 3.5.10, ssl/record/methods/tlsany_meth.c, negotiated version",
+   "must": "} else if (rec->rec_version != rl->version) {",
+   "quote": "        } else if (rec->rec_version != rl->version) {\n            if ((rl->version & 0xFF00) == (rec->rec_version & 0xFF00)) {\n                if (rec->type == SSL3_RT_ALERT) {\n                    /*\n                     * The record is using an incorrect version number,\n                     * but what we've got appears to be an alert. We\n                     * haven't read the body yet to check whether its a\n                     * fatal or not - but chances are it is. We probably\n                     * shouldn't send a fatal alert back. We'll just\n                     * end.\n                     */\n                    RLAYERfatal(rl, SSL_AD_NO_ALERT,\n                        SSL_R_WRONG_VERSION_NUMBER);\n                    return 0;\n                }\n                /* Send back error using their minor version number */\n                rl->version = (unsigned short)rec->rec_version;\n            }\n            RLAYERfatal(rl, SSL_AD_PROTOCOL_VERSION,\n                SSL_R_WRONG_VERSION_NUMBER);\n            return 0;",
+   "lines": [
+    "        } else if (rec->rec_version != rl->version) {",
+    "            if ((rl->version & 0xFF00) == (rec->rec_version & 0xFF00)) {",
+    "                if (rec->type == SSL3_RT_ALERT) {",
+    "                    /*",
+    "                     * The record is using an incorrect version number,",
+    "                     * but what we've got appears to be an alert. We",
+    "                     * haven't read the body yet to check whether its a",
+    "                     * fatal or not - but chances are it is. We probably",
+    "                     * shouldn't send a fatal alert back. We'll just",
+    "                     * end.",
+    "                     */",
+    "                    RLAYERfatal(rl, SSL_AD_NO_ALERT,",
+    "                        SSL_R_WRONG_VERSION_NUMBER);",
+    "                    return 0;",
+    "                }",
+    "                /* Send back error using their minor version number */",
+    "                rl->version = (unsigned short)rec->rec_version;",
+    "            }",
+    "            RLAYERfatal(rl, SSL_AD_PROTOCOL_VERSION,",
+    "                SSL_R_WRONG_VERSION_NUMBER);",
+    "            return 0;"
+   ],
+   "verified": true,
+   "sha256": "ebd216f2a04b300ea38dc8b089842988c62e59ed87fb5959bffac3e2e3d1da84"
+  },
+  {
+   "key": "src_record_layer_failure",
+   "file": "src/include_openssl_sslerr.h",
+   "start": 246,
+   "end": 246,
+   "page": "OpenSSL 3.5.10, include/openssl/sslerr.h, SSL_R_RECORD_LAYER_FAILURE",
+   "must": "SSL_R_RECORD_LAYER_FAILURE 313",
+   "quote": "#define SSL_R_RECORD_LAYER_FAILURE 313",
+   "lines": [
+    "#define SSL_R_RECORD_LAYER_FAILURE 313"
+   ],
+   "verified": true,
+   "sha256": "7a9dab7a198ea5c17fe5cf8e1905a54ae88c0044a86c1accf1e7cc9e7de374e2"
+  },
+  {
+   "key": "src_peek_last_error",
+   "file": "src/Modules__ssl.c",
+   "start": 590,
+   "end": 592,
+   "page": "CPython 3.12.16, Modules/_ssl.c, PySSL_SetError() peeks the last error",
+   "must": "e = ERR_peek_last_error();",
+   "quote": "    assert(ret <= 0);\n    e = ERR_peek_last_error();",
+   "lines": [
+    "    assert(ret <= 0);",
+    "    e = ERR_peek_last_error();",
+    ""
+   ],
+   "verified": true,
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd"
+  }
+ ]
+}

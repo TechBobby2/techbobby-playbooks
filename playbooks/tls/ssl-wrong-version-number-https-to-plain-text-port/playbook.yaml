@@ -1,0 +1,13 @@
+slug: ssl-wrong-version-number-https-to-plain-text-port
+category: tls
+article_url: https://techbobby.com/ssl-wrong-version-number-https-to-plain-text-port/
+date: 2026-12-27
+python: "3.12"
+tests_count: 23
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  openssl: 3.5.10

@@ -1,0 +1,236 @@
+{
+ "meta": {
+  "cells": 9,
+  "runs_each": 5,
+  "calls": 45,
+  "all_identical": true,
+  "server_timeout_s": 0.35,
+  "cert": {
+   "subject": "CN=localhost",
+   "issuer": "CN=localhost",
+   "not_before": "Dec 27 02:15:36 2026 GMT",
+   "not_after": "Jan 26 02:15:36 2027 GMT",
+   "sha256_fingerprint": "B4:BC:F3:DF:32:6C:77:22:D4:16:B0:00:69:AB:C8:DC:F6:3C:8F:A9:95:8B:C8:38:1D:E4:1C:9B:58:CA:14:36",
+   "cert_sha256": "d1a12fd9317c7325c8b9b40d495bee57d03e4a73da1e1fd9c0a7a50be60b5078",
+   "cert_bytes": 1151,
+   "key_bytes": 1704
+  }
+ },
+ "cells": {
+  "server_plain_get": {
+   "label": "client sends GET / HTTP/1.1",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": false,
+    "class": "SSLError",
+    "module": "ssl",
+    "message": "[SSL: HTTP_REQUEST] http request (_ssl.c:1011)",
+    "reason": "HTTP_REQUEST",
+    "library": "SSL",
+    "errno": 1,
+    "errno_name": "EPERM",
+    "code_line": 1011,
+    "outer_reason": "HTTP_REQUEST",
+    "reason_from_message": "HTTP_REQUEST",
+    "outcome": "HTTP_REQUEST"
+   },
+   "client": {
+    "payload_bytes": 54
+   }
+  },
+  "server_plain_post": {
+   "label": "client sends POST /login HTTP/1.1",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": false,
+    "class": "SSLError",
+    "module": "ssl",
+    "message": "[SSL: HTTP_REQUEST] http request (_ssl.c:1011)",
+    "reason": "HTTP_REQUEST",
+    "library": "SSL",
+    "errno": 1,
+    "errno_name": "EPERM",
+    "code_line": 1011,
+    "outer_reason": "HTTP_REQUEST",
+    "reason_from_message": "HTTP_REQUEST",
+    "outcome": "HTTP_REQUEST"
+   },
+   "client": {
+    "payload_bytes": 60
+   }
+  },
+  "server_http_response": {
+   "label": "client sends HTTP/1.1 400 Bad Request",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": false,
+    "class": "SSLError",
+    "module": "ssl",
+    "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+    "reason": "WRONG_VERSION_NUMBER",
+    "library": "SSL",
+    "errno": 1,
+    "errno_name": "EPERM",
+    "code_line": 1011,
+    "outer_reason": "WRONG_VERSION_NUMBER",
+    "reason_from_message": "WRONG_VERSION_NUMBER",
+    "outcome": "WRONG_VERSION_NUMBER"
+   },
+   "client": {
+    "payload_bytes": 47
+   }
+  },
+  "server_ssh_banner": {
+   "label": "client sends SSH-2.0-OpenSSH_9.6p1",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": false,
+    "class": "SSLError",
+    "module": "ssl",
+    "message": "[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+    "reason": "WRONG_VERSION_NUMBER",
+    "library": "SSL",
+    "errno": 1,
+    "errno_name": "EPERM",
+    "code_line": 1011,
+    "outer_reason": "WRONG_VERSION_NUMBER",
+    "reason_from_message": "WRONG_VERSION_NUMBER",
+    "outcome": "WRONG_VERSION_NUMBER"
+   },
+   "client": {
+    "payload_bytes": 32
+   }
+  },
+  "server_close_now": {
+   "label": "client closes without sending",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": false,
+    "class": "SSLEOFError",
+    "module": "ssl",
+    "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)",
+    "reason": "UNEXPECTED_EOF_WHILE_READING",
+    "library": "SSL",
+    "errno": 8,
+    "errno_name": "ENOEXEC",
+    "code_line": 1011,
+    "outer_reason": "UNEXPECTED_EOF_WHILE_READING",
+    "reason_from_message": "UNEXPECTED_EOF_WHILE_READING",
+    "outcome": "UNEXPECTED_EOF_WHILE_READING"
+   },
+   "client": {
+    "payload_bytes": 0
+   }
+  },
+  "server_silent_350ms": {
+   "label": "client sends nothing for 0.6 s",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": false,
+    "class": "TimeoutError",
+    "module": "builtins",
+    "message": "_ssl.c:994: The handshake operation timed out",
+    "reason": null,
+    "library": null,
+    "errno": null,
+    "errno_name": null,
+    "code_line": 994,
+    "outer_reason": null,
+    "reason_from_message": null,
+    "outcome": "TimeoutError"
+   },
+   "client": {
+    "payload_bytes": 0
+   }
+  },
+  "server_tls13_client": {
+   "label": "TLS client, default context",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": true,
+    "class": null,
+    "reason": null,
+    "library": null,
+    "errno": null,
+    "errno_name": null,
+    "message": "",
+    "code_line": null,
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "received": "GET / HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n",
+    "received_bytes": 54
+   },
+   "client": {
+    "ok": true,
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "response": "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok"
+   }
+  },
+  "server_tls12_client": {
+   "label": "TLS client, maximum_version TLSv1.2",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": true,
+    "class": null,
+    "reason": null,
+    "library": null,
+    "errno": null,
+    "errno_name": null,
+    "message": "",
+    "code_line": null,
+    "version": "TLSv1.2",
+    "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+    "received": "GET / HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n",
+    "received_bytes": 54
+   },
+   "client": {
+    "ok": true,
+    "version": "TLSv1.2",
+    "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+    "response": "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok"
+   }
+  },
+  "server_tls13_client_tls12": {
+   "label": "TLS client max TLSv1.2, server min TLSv1.3",
+   "runs": 5,
+   "identical_runs": 5,
+   "server": {
+    "ok": false,
+    "class": "SSLError",
+    "module": "ssl",
+    "message": "[SSL: UNSUPPORTED_PROTOCOL] unsupported protocol (_ssl.c:1011)",
+    "reason": "UNSUPPORTED_PROTOCOL",
+    "library": "SSL",
+    "errno": 1,
+    "errno_name": "EPERM",
+    "code_line": 1011,
+    "outer_reason": "UNSUPPORTED_PROTOCOL",
+    "reason_from_message": "UNSUPPORTED_PROTOCOL",
+    "outcome": "UNSUPPORTED_PROTOCOL"
+   },
+   "client": {
+    "ok": false,
+    "class": "SSLError",
+    "module": "ssl",
+    "message": "[SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1011)",
+    "reason": "TLSV1_ALERT_PROTOCOL_VERSION",
+    "library": "SSL",
+    "errno": 1,
+    "errno_name": "EPERM",
+    "code_line": 1011,
+    "outer_reason": "TLSV1_ALERT_PROTOCOL_VERSION",
+    "reason_from_message": "TLSV1_ALERT_PROTOCOL_VERSION",
+    "outcome": "TLSV1_ALERT_PROTOCOL_VERSION"
+   }
+  }
+ }
+}

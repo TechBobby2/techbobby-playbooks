@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "cells": 10,
+  "sessions": 5,
+  "runs_each": 5,
+  "runs_total": 250
+ },
+ "cells": {
+  "http400_wvn_us": {
+   "label": "HTTP/1.1 400 page -> WRONG_VERSION_NUMBER",
+   "outcome": "WRONG_VERSION_NUMBER",
+   "median": 278.93,
+   "min": 242.1,
+   "max": 391.61,
+   "session_low": 261.23,
+   "session_high": 343.77,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "ssh_wvn_us": {
+   "label": "SSH-2.0 banner -> WRONG_VERSION_NUMBER",
+   "outcome": "WRONG_VERSION_NUMBER",
+   "median": 259.07,
+   "min": 241.17,
+   "max": 309.04,
+   "session_low": 253.1,
+   "session_high": 273.44,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "smtp_wvn_us": {
+   "label": "220 SMTP banner -> WRONG_VERSION_NUMBER",
+   "outcome": "WRONG_VERSION_NUMBER",
+   "median": 270.84,
+   "min": 226.47,
+   "max": 406.12,
+   "session_low": 251.69,
+   "session_high": 278.79,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "zero_wvn_us": {
+   "label": "five zero bytes -> WRONG_VERSION_NUMBER",
+   "outcome": "WRONG_VERSION_NUMBER",
+   "median": 260.08,
+   "min": 225.15,
+   "max": 370.64,
+   "session_low": 253.76,
+   "session_high": 294.04,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "ssl2ver_wvn_us": {
+   "label": "record version 0200 -> WRONG_VERSION_NUMBER",
+   "outcome": "WRONG_VERSION_NUMBER",
+   "median": 271.3,
+   "min": 242.75,
+   "max": 344.11,
+   "session_low": 258.41,
+   "session_high": 290.09,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "get_http_request_us": {
+   "label": "GET / HTTP/1.1 -> HTTP_REQUEST",
+   "outcome": "HTTP_REQUEST",
+   "median": 265.71,
+   "min": 225.57,
+   "max": 357.6,
+   "session_low": 251.6,
+   "session_high": 297.91,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "alert40_us": {
+   "label": "alert 40 (handshake_failure) -> SSLV3_ALERT_HANDSHAKE_FAILURE",
+   "outcome": "SSLV3_ALERT_HANDSHAKE_FAILURE",
+   "median": 261.63,
+   "min": 236.27,
+   "max": 452.65,
+   "session_low": 259.0,
+   "session_high": 265.68,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "alert70_us": {
+   "label": "alert 70 (protocol_version) -> TLSV1_ALERT_PROTOCOL_VERSION",
+   "outcome": "TLSV1_ALERT_PROTOCOL_VERSION",
+   "median": 274.23,
+   "min": 236.34,
+   "max": 319.45,
+   "session_low": 260.27,
+   "session_high": 302.7,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "eof_close_us": {
+   "label": "close after ClientHello -> UNEXPECTED_EOF_WHILE_READING",
+   "outcome": "UNEXPECTED_EOF_WHILE_READING",
+   "median": 268.77,
+   "min": 238.27,
+   "max": 352.59,
+   "session_low": 246.1,
+   "session_high": 302.51,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  },
+  "hs_garbage_us": {
+   "label": "handshake record 0303 garbage -> UNEXPECTED_MESSAGE",
+   "outcome": "UNEXPECTED_MESSAGE",
+   "median": 291.02,
+   "min": 246.93,
+   "max": 419.12,
+   "session_low": 272.98,
+   "session_high": 334.61,
+   "runs": 25,
+   "sessions": 5,
+   "unit": "µs"
+  }
+ }
+}

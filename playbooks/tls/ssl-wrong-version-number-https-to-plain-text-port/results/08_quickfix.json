@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import ssl; print(ssl.OPENSSL_VERSION, ssl.OPENSSL_VERSION_INFO)\"",
+   "output_first_line": "OpenSSL 3.5.10 1 Dec 2026 (3, 5, 0, 10, 0)",
+   "stdout": "OpenSSL 3.5.10 1 Dec 2026 (3, 5, 0, 10, 0)",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 2,
+   "command": "python3 snippet_before.py",
+   "output_first_line": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "stdout": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 3,
+   "command": "python3 snippet_after.py",
+   "output_first_line": "200 ok",
+   "stdout": "200 ok",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 4,
+   "command": "python3 wvn.py --text \"[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1011)\" --hex \"48 54 54 50 2f\"",
+   "output_first_line": "WRONG_VERSION_NUMBER: gate plain-text-port - the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://",
+   "stdout": "WRONG_VERSION_NUMBER: gate plain-text-port - the peer answered with HTTP: the port speaks plain HTTP. Use http:// for this port, or the TLS port for https://",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 5,
+   "command": "python3 wvn.py --json --text \"[SSL: HTTP_REQUEST] http request (_ssl.c:1011)\" --hex \"47 45 54 20 2f\"",
+   "output_first_line": "{\"action\": \"the five bytes start with an HTTP method: the peer is an HTTPS listener that received a plaintext request. Send an HTTPS request to this port, or an HTTP one to the plain port\", \"class\": \"SSLError\", \"errno\": 1, \"first_bytes\": \"GET /\", \"gate\": \"http-request\", \"header\": {\"enough\": true, \"length\": 8239, \"type\": \"unknown(71)\", \"type_byte\": 71, \"version\": \"0x4554\", \"version_major\": 69, \"version_name\": \"unknown\"}, \"library\": \"SSL\", \"message\": \"[SSL: HTTP_REQUEST] http request (_ssl.c:1011)\", \"reason\": \"HTTP_REQUEST\"}",
+   "stdout": "{\"action\": \"the five bytes start with an HTTP method: the peer is an HTTPS listener that received a plaintext request. Send an HTTPS request to this port, or an HTTP one to the plain port\", \"class\": \"SSLError\", \"errno\": 1, \"first_bytes\": \"GET /\", \"gate\": \"http-request\", \"header\": {\"enough\": true, \"length\": 8239, \"type\": \"unknown(71)\", \"type_byte\": 71, \"version\": \"0x4554\", \"version_major\": 69, \"version_name\": \"unknown\"}, \"library\": \"SSL\", \"message\": \"[SSL: HTTP_REQUEST] http request (_ssl.c:1011)\", \"reason\": \"HTTP_REQUEST\"}",
+   "status": 0,
+   "stderr": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  }
+ ]
+}

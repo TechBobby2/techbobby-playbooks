@@ -1,0 +1,211 @@
+{
+ "fetched_at": "2026-12-27T11:12:19",
+ "docs": [
+  {
+   "name": "py_ssl",
+   "url": "https://docs.python.org/3/library/ssl.html",
+   "status": 200,
+   "bytes": 364261,
+   "file": "py_ssl.html",
+   "sha256": "37e89ed6719b6eccc5f4de5e864248564d5512f3f62e4fd7fc485cede10d8482",
+   "text_file": "py_ssl.txt",
+   "text_sha256": "7669ea30d7286ac1c4780e309e6cc443cb1126804dc9e64f0e79b1a5e86d3953",
+   "fetched_at": "2026-12-27T11:12:19"
+  },
+  {
+   "name": "py_urlerror",
+   "url": "https://docs.python.org/3/library/urllib.error.html",
+   "status": 200,
+   "bytes": 24409,
+   "file": "py_urlerror.html",
+   "sha256": "73139adeed6150c9baaaa39ccd6ec0db7f09c53f9bb3af1e7d8354d1e45af78f",
+   "text_file": "py_urlerror.txt",
+   "text_sha256": "addd0cfe30361df066dd5b8d4f862fa080b73f12547e3539ed811fcf55501c95",
+   "fetched_at": "2026-12-27T11:12:19"
+  },
+  {
+   "name": "py_httpclient",
+   "url": "https://docs.python.org/3/library/http.client.html",
+   "status": 200,
+   "bytes": 101648,
+   "file": "py_httpclient.html",
+   "sha256": "864e296373379578363cc5c4a32d1f5c1c0cf95e4e6ddf06040aaea3bfe3f8d2",
+   "text_file": "py_httpclient.txt",
+   "text_sha256": "ac9f62e950153e4e78bc9b191fe7af0163bddac2f619d05e0f6f389fad99bc99",
+   "fetched_at": "2026-12-27T11:12:19"
+  },
+  {
+   "name": "ossl_ssl_connect",
+   "url": "https://docs.openssl.org/3.5/man3/SSL_connect/",
+   "status": 200,
+   "bytes": 1078301,
+   "file": "ossl_ssl_connect.html",
+   "sha256": "bdd257253004324f0b9cd4770d532306d58c96ae5737d5b99db4250c896a6fc4",
+   "text_file": "ossl_ssl_connect.txt",
+   "text_sha256": "87b5e28b45b72e563271351fc9d642489d8e4d329f1a02495343750ad9ed0143",
+   "fetched_at": "2026-12-27T11:12:19"
+  },
+  {
+   "name": "ossl_ssl_get_error",
+   "url": "https://docs.openssl.org/3.5/man3/SSL_get_error/",
+   "status": 200,
+   "bytes": 1084701,
+   "file": "ossl_ssl_get_error.html",
+   "sha256": "1484f5ae91d4851f3896caaa56210b3e7f8efdd1f56bf84ce9f721f004ae0c0e",
+   "text_file": "ossl_ssl_get_error.txt",
+   "text_sha256": "2343a3b8818a528f2998a55360ed37c1a471a61108034ec95c0319d1eb603ccb",
+   "fetched_at": "2026-12-27T11:12:20"
+  },
+  {
+   "name": "ossl_err_error_string",
+   "url": "https://docs.openssl.org/3.5/man3/ERR_error_string/",
+   "status": 200,
+   "bytes": 1078525,
+   "file": "ossl_err_error_string.html",
+   "sha256": "fece8b619a5bfd23b384e256cfb18ba4e674f2907979673822403e1886a070e4",
+   "text_file": "ossl_err_error_string.txt",
+   "text_sha256": "a6d494d4e7e8f711333972dc5d5075c401285473c661966b549f0e8ff2ea6393",
+   "fetched_at": "2026-12-27T11:12:20"
+  },
+  {
+   "name": "ossl_s_client",
+   "url": "https://docs.openssl.org/3.5/man1/openssl-s_client/",
+   "status": 200,
+   "bytes": 85131,
+   "file": "ossl_s_client.html",
+   "sha256": "f2b9a98c12ef996e1ed41ac768578124e19b3b45abce629798c081f29d97d4c9",
+   "text_file": "ossl_s_client.txt",
+   "text_sha256": "8713aa3005977a73684dfc3b14c9178bd9b8013f721003a97bfaaee9ba2b6e15",
+   "fetched_at": "2026-12-27T11:12:20"
+  },
+  {
+   "name": "nginx_ssl",
+   "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html",
+   "status": 200,
+   "bytes": 65817,
+   "file": "nginx_ssl.html",
+   "sha256": "e043ec7b3a9713006c54c780bdd37d9b605fc1aec376a972d9e42de7dbb93e3d",
+   "text_file": "nginx_ssl.txt",
+   "text_sha256": "3c06ce9a43a0700ebea518cf165d8449321f6fbc61b6c14b31ed41a19c1328aa",
+   "fetched_at": "2026-12-27T11:12:20"
+  },
+  {
+   "name": "curl_errors",
+   "url": "https://curl.se/libcurl/c/libcurl-errors.html",
+   "status": 200,
+   "bytes": 40716,
+   "file": "curl_errors.html",
+   "sha256": "032206d54a7fd023e4303ca830180e81d0028d04c51f2a72c2eb7c082d948198",
+   "text_file": "curl_errors.txt",
+   "text_sha256": "5c74b42bb395c6abefb2572bead0b57e3ae3225d653356f454260fd1212c2fe9",
+   "fetched_at": "2026-12-27T11:12:20"
+  },
+  {
+   "name": "curl_manpage",
+   "url": "https://curl.se/docs/manpage.html",
+   "status": 200,
+   "bytes": 466732,
+   "file": "curl_manpage.html",
+   "sha256": "3a890f3ff774059dfb35c29da77c219c4f5d1f39ca624939638d3017e7ca16a8",
+   "text_file": "curl_manpage.txt",
+   "text_sha256": "d8e4e585b4dd263502a7ef087ac42dd2e4ef3a9ee1094ad559522a20480ff3ec",
+   "fetched_at": "2026-12-27T11:12:20"
+  },
+  {
+   "name": "rfc8446",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+   "status": 200,
+   "bytes": 337736,
+   "file": "rfc8446.html",
+   "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd",
+   "text_file": "rfc8446.txt",
+   "text_sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd",
+   "fetched_at": "2026-12-27T11:12:21"
+  },
+  {
+   "name": "rfc5246",
+   "url": "https://www.rfc-editor.org/rfc/rfc5246.txt",
+   "status": 200,
+   "bytes": 222395,
+   "file": "rfc5246.html",
+   "sha256": "2ebe1b8e651696aeacc8ab3848bedb465505737901ea3b691acf40c392958feb",
+   "text_file": "rfc5246.txt",
+   "text_sha256": "2ebe1b8e651696aeacc8ab3848bedb465505737901ea3b691acf40c392958feb",
+   "fetched_at": "2026-12-27T11:12:21"
+  }
+ ],
+ "sources": [
+  {
+   "kind": "openssl",
+   "release": "OpenSSL 3.5.10",
+   "relative": "ssl/record/methods/tlsany_meth.c",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.10/ssl/record/methods/tlsany_meth.c",
+   "file": "src/ssl_record_methods_tlsany_meth.c",
+   "sha256": "ebd216f2a04b300ea38dc8b089842988c62e59ed87fb5959bffac3e2e3d1da84",
+   "bytes": 6540
+  },
+  {
+   "kind": "openssl",
+   "release": "OpenSSL 3.5.10",
+   "relative": "ssl/record/methods/tls_common.c",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.10/ssl/record/methods/tls_common.c",
+   "file": "src/ssl_record_methods_tls_common.c",
+   "sha256": "445bc87040a539c653268400de3e3031dde04f96e409315d7820e6c07f5dd3bd",
+   "bytes": 68786
+  },
+  {
+   "kind": "openssl",
+   "release": "OpenSSL 3.5.10",
+   "relative": "include/openssl/sslerr.h",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.10/include/openssl/sslerr.h",
+   "file": "src/include_openssl_sslerr.h",
+   "sha256": "7a9dab7a198ea5c17fe5cf8e1905a54ae88c0044a86c1accf1e7cc9e7de374e2",
+   "bytes": 15413
+  },
+  {
+   "kind": "openssl",
+   "release": "OpenSSL 3.5.10",
+   "relative": "include/internal/common.h",
+   "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.10/include/internal/common.h",
+   "file": "src/include_internal_common.h",
+   "sha256": "be731d3834cb963da213e16bec6a095ba8d8fdc14df764f1e86a7dca5c208585",
+   "bytes": 9752
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Modules/_ssl.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/_ssl.c",
+   "file": "src/Modules__ssl.c",
+   "sha256": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd",
+   "bytes": 193640
+  },
+  {
+   "kind": "nginx",
+   "release": "nginx 1.27.0",
+   "relative": "src/http/modules/ngx_http_ssl_module.c",
+   "url": "https://raw.githubusercontent.com/nginx/nginx/release-1.27.0/src/http/modules/ngx_http_ssl_module.c",
+   "file": "src/src_http_modules_ngx_http_ssl_module.c",
+   "sha256": "c86e053fe114d1958296b51750f72e8214a60eae0ec287f1b268086d3219e4cd",
+   "bytes": 39949
+  },
+  {
+   "kind": "nginx",
+   "release": "nginx 1.27.0",
+   "relative": "src/http/ngx_http_request.c",
+   "url": "https://raw.githubusercontent.com/nginx/nginx/release-1.27.0/src/http/ngx_http_request.c",
+   "file": "src/src_http_ngx_http_request.c",
+   "sha256": "5b2ade104ea1f1b5b4b87a00064b3c5b5909eaec2575e72d2b5df5c60de4b100",
+   "bytes": 99337
+  },
+  {
+   "kind": "nginx",
+   "release": "nginx 1.27.0",
+   "relative": "src/http/ngx_http_special_response.c",
+   "url": "https://raw.githubusercontent.com/nginx/nginx/release-1.27.0/src/http/ngx_http_special_response.c",
+   "file": "src/src_http_ngx_http_special_response.c",
+   "sha256": "c3d067efd17f32a1ddda4b70c45819e7511483c51384cae6407ac96a5b54306a",
+   "bytes": 22185
+  }
+ ]
+}
