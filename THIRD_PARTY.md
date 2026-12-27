@@ -138,6 +138,13 @@ represented there are:
   (`src/http/ngx_http_ssl_module.c`, `ngx_http_request.c`, `ngx_http_special_response.c`;
   BSD-2-Clause).
 
+- asyncio.CancelledError sources
+  (`playbooks/python/asyncio-cancellederror-where-it-lands-and-the-except-that-hides-it/sources/`):
+  the Python 3.12 documentation pages (PSF-2.0: asyncio Task, Exceptions, Runner and event
+  loop pages, concurrent.futures page); and verbatim copies of source lines from CPython 3.12.16
+  (`Lib/asyncio/tasks.py`, `timeouts.py`, `taskgroups.py`, `futures.py`, `exceptions.py`,
+  `runners.py`, `Lib/concurrent/futures/_base.py`; PSF-2.0).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 

@@ -29,5 +29,6 @@ playbooks/*/*/results/*.json
 !playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/results/*.json
 !playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/results/*.json
 !playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/results/*.json
+!playbooks/python/asyncio-cancellederror-where-it-lands-and-the-except-that-hides-it/results/*.json
 nginx-src/
 docs/

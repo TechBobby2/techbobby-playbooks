@@ -1,8 +1,8 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 25/25 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 26/26 playbooks)
 
-Twenty-five reproductions of operational errors. Each playbook has a probe that records its
+Twenty-six reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
@@ -10,10 +10,10 @@ that compare the record with the verdict.
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
   CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError, SQLite readonly
   database, recursion limit, executor shutdown, 413 body-limit, asyncpg connection,
-  PermissionError errno 1 EPERM and SSL WRONG_VERSION_NUMBER
+  PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER and asyncio CancelledError
   playbooks; loopback
-  sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
-  and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
+  sockets where a playbook uses them, fresh child interpreters for the asyncio task exception,
+  asyncio CancelledError and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
 - The nginx playbook is a Python model of the nginx 1.27.3 decision table; no nginx binary was
   measured.
@@ -28,7 +28,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twenty-five playbooks.
+runs all twenty-six playbooks.
 
 ## What a measurement looks like
 
@@ -80,6 +80,7 @@ the READMEs keep the recorded precision.
 | `InterfaceError: cannot perform operation: another operation is in progress`, `connection has been released back to the pool`, `current transaction is aborted` (25P02), `connection was closed in the middle of operation` (08003) | [asyncpg: another operation in progress](playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/) | asyncpg raises the message before any SQL when a second call meets one in flight on one Connection: 2 callers fail in 11.17 µs, 5 in 2.16 µs, 20 in 1.49 µs, and the next `SELECT 1` still works. Two guards raise the same text (`_Atomic.__enter__` for statement calls, `Protocol._check_state` for execute() without arguments, BEGIN, a cursor fetch and the pool reset). Await the cancelled task (0.41 ms) and the next query waits 1.45 ms for the server's cancel; `pool.release()` while busy kills the connection with 08003. `connbusy.py` classifies the text and `one_at_a_time(conn)` serialises one Connection, pool proxy included. |
 | `PermissionError: [Errno 1] Operation not permitted`, EPERM (1) vs EACCES (13), `CapEff` / `CapBnd`, `CAP_NET_RAW`, `CAP_SYS_NICE`, `CAP_CHOWN`, `SECCOMP_RET_ERRNO` | [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | errno 1 is a policy refusal, not mode bits: 24 capability-gated calls (CapEff 0 against 41 CapBnd bits) returned EPERM; 14 filtered calls split into 5 EPERM (two with no capability named), 5 ENOSYS likely from the filter and 4 calls let through; EACCES 13 answered a 0000 file, port 80, a low nice value and an ICMP datagram socket. `eperm.py` (`explain()`) names the gate, the capability and whether it sits in CapBnd and CapEff; three sysctls that read 1 here still leave CAP_BPF or CAP_SYSLOG a way past (modules_disabled 1 does not). |
 | `ssl.SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number`, `0A00010B` (curl exit 35), `SSL handshake has read 5 bytes`, `[SSL] record layer failure` | [SSL WRONG_VERSION_NUMBER](playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/) | The first five bytes from the peer are not a `0x03xx` record header: if they start `HTTP/` the port speaks plain HTTP and this URL belongs on `http://`; any other bytes are another protocol, so use that service's client. 42 cells x 5 runs: 20 WRONG_VERSION_NUMBER, 8 HTTP_REQUEST, 6 UNEXPECTED_MESSAGE, 3 EOF, 2 alert 40, 1 alert 70, 1 CONNECT, 1 timeout; ten clients print the same reason; after the first record a version mismatch is alert 70 and `[SSL] record layer failure`. `wvn.py` names the gate and the change. |
+| `asyncio.CancelledError` at shutdown, `task.cancelled()` False with `cancelling()` 1, `asyncio.timeout()` never raises TimeoutError, `wait_for` returns late, `shield` leaves its inner running, `Task was destroyed but it is pending!` | [asyncio CancelledError](playbooks/python/asyncio-cancellederror-where-it-lands-and-the-except-that-hides-it/) | `CancelledError` is thrown in at the next suspending await, and a bare `except` that returns leaves `cancelling()` 1. Replace `await task` with `gather(task, return_exceptions=True)` and re-raise any `Exception`; in the shield handler `await asyncio.shield(inner_task)` and re-raise. `cancelscope.py` names the gate and the change. |
 
 ## Recorded with
 
@@ -92,7 +93,7 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database |
 | pytest | 8.3.4 | all |
 | requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError, SSL WRONG_VERSION_NUMBER |
@@ -159,7 +160,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [asyncpg: another operation in progress](playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/) | 31 | 10 | 41 |
 | [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | 22 | 3 | 25 |
 | [SSL WRONG_VERSION_NUMBER](playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/) | 21 | 2 | 23 |
-| **Total** | **1130** | **170** | **1300** |
+| [asyncio CancelledError](playbooks/python/asyncio-cancellederror-where-it-lands-and-the-except-that-hides-it/) | 30 | 8 | 38 |
+| **Total** | **1160** | **178** | **1338** |
 
 What the live tests start:
 
@@ -216,6 +218,10 @@ What the live tests start:
 - SSL WRONG_VERSION_NUMBER: 2 tests spawn child interpreters to run the wvn.py CLI (the four
   samples, a Python log line, the curl error line from the record and a JSON dictionary);
   nothing opens a socket, needs root or reads a certificate.
+- asyncio CancelledError: 8 live tests run the cancelscope.py CLI and the two quick-fix scripts
+  in child interpreters, run real tasks through from_task() and the three-line gather loop,
+  and re-run two groups of cancellation cells in forked child processes (Linux only, no
+  network).
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
 folder and runs each one as its own matrix job on every push and pull request: all 25 playbooks
@@ -224,12 +230,13 @@ curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzi
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
 ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value, SQLite
 readonly database, RecursionError C limit, executor shutdown, 413 Request Entity Too Large,
-asyncpg: another operation in progress, PermissionError errno 1 EPERM and SSL WRONG_VERSION_NUMBER) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 25 run
+asyncpg: another operation in progress, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER
+and asyncio CancelledError) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 26 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 25 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 26 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -283,11 +290,15 @@ uid that is not 0. The SSL WRONG_VERSION_NUMBER playbook needs only pytest and r
 standard library: its 23 checks are 21 replay tests and 2 live cells that run the wvn.py CLI in
 child interpreters on the recorded Python and curl error lines; its probes, not run in CI, need
 Linux x86-64 with OpenSSL 3.x, curl and openssl on PATH, and requests and httpx for the client
-matrix.
+matrix. The asyncio CancelledError playbook needs only pytest and runs on the standard library:
+its 38 checks are 30 replay tests and 8 live tests that run the cancelscope.py CLI and the two
+quick-fix scripts in child interpreters, run real tasks through from_task() and the gather
+loop, and re-run two groups of cancellation cells in forked child processes; its probes, not
+run in CI, need Linux x86-64 and CPython 3.12.
 
 ## Layout
 
-    run_all.sh          run all 25 playbooks
+    run_all.sh          run all 26 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
