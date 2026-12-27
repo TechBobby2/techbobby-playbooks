@@ -127,6 +127,17 @@ represented there are:
   `kernel/printk/printk.c`, `fs/open.c`, `fs/namei.c`, `fs/inode.c`, `net/ipv4/af_inet.c` and
   others; GPL-2.0) and CPython 3.12.16 `Modules/resource.c` (PSF-2.0).
 
+- SSL WRONG_VERSION_NUMBER sources
+  (`playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/sources/`): the Python 3.12
+  documentation pages (PSF-2.0); the OpenSSL 3.5 documentation pages (Apache-2.0); the nginx
+  `ngx_http_ssl_module` documentation page (BSD-2-Clause); the RFC 8446 and RFC 5246 texts
+  (IETF Trust); the libcurl error list and the curl manual page (curl license); and verbatim
+  copies of source lines from OpenSSL 3.5.10 (`ssl/record/methods/tlsany_meth.c`,
+  `ssl/record/tls_common.c`, `include/openssl/sslerr.h`, `include/internal/common.h`;
+  Apache-2.0), CPython 3.12.16 (`Modules/_ssl.c`; PSF-2.0) and nginx 1.27.0
+  (`src/http/ngx_http_ssl_module.c`, `ngx_http_request.c`, `ngx_http_special_response.c`;
+  BSD-2-Clause).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 

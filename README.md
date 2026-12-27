@@ -1,16 +1,16 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 24/24 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 25/25 playbooks)
 
-Twenty-four reproductions of operational errors. Each playbook has a probe that records its
+Twenty-five reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
 - Measured on one Linux VM (4 vCPUs; kernel 6.12.118, host build string `6.12.118-guest-1.2`,
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
   CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError, SQLite readonly
-  database, recursion limit, executor shutdown, 413 body-limit, asyncpg connection and
-  PermissionError errno 1 EPERM
+  database, recursion limit, executor shutdown, 413 body-limit, asyncpg connection,
+  PermissionError errno 1 EPERM and SSL WRONG_VERSION_NUMBER
   playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception
   and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
@@ -28,7 +28,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twenty-four playbooks.
+runs all twenty-five playbooks.
 
 ## What a measurement looks like
 
@@ -79,6 +79,7 @@ the READMEs keep the recorded precision.
 | `413 Request Entity Too Large`, `413 Content Too Large`, `Maximum request body size 1048576 exceeded.`, `Part exceeded maximum size of 1024KB.`, or a chunked upload cut with no 413 | [413 Request Entity Too Large](playbooks/http/413-request-entity-too-large-nginx-content-length-chunks/) | nginx refuses from `Content-Length` at header time (1m = 1,048,576 bytes; 1,048,577 -> 413); aiohttp counts only in `read()`, `post()` and `multipart()`'s `part.read()`, so a handler that never reads, `request.content.iter_chunked()` or a `part.read_chunk()` loop reads 2 MiB without a 413. FastAPI's 1 MiB `max_part_size` returns 400 for a text field, and `await request.form(max_part_size=...)` raises it. `payloadlimit.py` names the layer and the limit. |
 | `InterfaceError: cannot perform operation: another operation is in progress`, `connection has been released back to the pool`, `current transaction is aborted` (25P02), `connection was closed in the middle of operation` (08003) | [asyncpg: another operation in progress](playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/) | asyncpg raises the message before any SQL when a second call meets one in flight on one Connection: 2 callers fail in 11.17 µs, 5 in 2.16 µs, 20 in 1.49 µs, and the next `SELECT 1` still works. Two guards raise the same text (`_Atomic.__enter__` for statement calls, `Protocol._check_state` for execute() without arguments, BEGIN, a cursor fetch and the pool reset). Await the cancelled task (0.41 ms) and the next query waits 1.45 ms for the server's cancel; `pool.release()` while busy kills the connection with 08003. `connbusy.py` classifies the text and `one_at_a_time(conn)` serialises one Connection, pool proxy included. |
 | `PermissionError: [Errno 1] Operation not permitted`, EPERM (1) vs EACCES (13), `CapEff` / `CapBnd`, `CAP_NET_RAW`, `CAP_SYS_NICE`, `CAP_CHOWN`, `SECCOMP_RET_ERRNO` | [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | errno 1 is a policy refusal, not mode bits: 24 capability-gated calls (CapEff 0 against 41 CapBnd bits) returned EPERM; 14 filtered calls split into 5 EPERM (two with no capability named), 5 ENOSYS likely from the filter and 4 calls let through; EACCES 13 answered a 0000 file, port 80, a low nice value and an ICMP datagram socket. `eperm.py` (`explain()`) names the gate, the capability and whether it sits in CapBnd and CapEff; three sysctls that read 1 here still leave CAP_BPF or CAP_SYSLOG a way past (modules_disabled 1 does not). |
+| `ssl.SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number`, `0A00010B` (curl exit 35), `SSL handshake has read 5 bytes`, `[SSL] record layer failure` | [SSL WRONG_VERSION_NUMBER](playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/) | The first five bytes from the peer are not a `0x03xx` record header: if they start `HTTP/` the port speaks plain HTTP and this URL belongs on `http://`; any other bytes are another protocol, so use that service's client. 42 cells x 5 runs: 20 WRONG_VERSION_NUMBER, 8 HTTP_REQUEST, 6 UNEXPECTED_MESSAGE, 3 EOF, 2 alert 40, 1 alert 70, 1 CONNECT, 1 timeout; ten clients print the same reason; after the first record a version mismatch is alert 70 and `[SSL] record layer failure`. `wvn.py` names the gate and the change. |
 
 ## Recorded with
 
@@ -91,12 +92,12 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database |
 | pytest | 8.3.4 | all |
-| requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError |
-| urllib3 | 2.8.0 | HTTP truncation, Content-Encoding |
-| httpx | 0.28.1 | HTTP truncation, Content-Encoding, 431 header limits, JSONDecodeError |
+| requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError, SSL WRONG_VERSION_NUMBER |
+| urllib3 | 2.8.0 | HTTP truncation, Content-Encoding, SSL WRONG_VERSION_NUMBER |
+| httpx | 0.28.1 | HTTP truncation, Content-Encoding, 431 header limits, JSONDecodeError, SSL WRONG_VERSION_NUMBER |
 | h11 | 0.16.0 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits |
 | aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits, 413 body limits |
 | httptools | 0.9.0 | 431 header limits |
@@ -104,6 +105,7 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | pydantic | 2.14.3 | JSONDecodeError |
 | websockets | 17.4 | WebSocket |
 | nginx source | `release-1.27.3` decision table (Python model, no nginx binary) | nginx 499/408 |
+| nginx source | `release-1.27.0` source line ranges (emulated 497/400 page bytes, no nginx binary) | SSL WRONG_VERSION_NUMBER |
 | nginx | 1.26.3 binary (gzip on, gzip_proxied any, loopback) | Content-Encoding, 413 body limits |
 | brotli (Python) | 1.2.1 | Content-Encoding codec probe |
 | zstandard (Python) | 0.26.0 | Content-Encoding codec probe |
@@ -120,8 +122,8 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | Redis | 6.2.14 (redislite 6.2.912183 wheel binary) | Redis OOM |
 | redis-py | 8.1.0 | Redis OOM |
 | OpenSSL | 3.5.7 (Python `ssl` module and CLI) | TLS alert 40 |
-| curl | 8.14.1 | curl exit codes, Content-Encoding, 431 header limits, 413 body limits |
-| OpenSSL | 3.5.10 (curl build) | curl exit codes |
+| curl | 8.14.1 | curl exit codes, Content-Encoding, 431 header limits, 413 body limits, SSL WRONG_VERSION_NUMBER |
+| OpenSSL | 3.5.10 (Python `ssl` module, openssl CLI, curl build) | SSL WRONG_VERSION_NUMBER |
 
 ## Tests and CI
 
@@ -156,7 +158,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [413 Request Entity Too Large](playbooks/http/413-request-entity-too-large-nginx-content-length-chunks/) | 22 | 4 | 26 |
 | [asyncpg: another operation in progress](playbooks/python/asyncpg-cannot-perform-operation-another-operation-is-in-progress/) | 31 | 10 | 41 |
 | [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | 22 | 3 | 25 |
-| **Total** | **1109** | **168** | **1277** |
+| [SSL WRONG_VERSION_NUMBER](playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/) | 21 | 2 | 23 |
+| **Total** | **1130** | **170** | **1300** |
 
 What the live tests start:
 
@@ -210,20 +213,23 @@ What the live tests start:
 - PermissionError errno 1 EPERM: 3 tests spawn child interpreters to run the eperm.py CLI
   (plain text, JSON, and a synthetic status file with a capability already in CapEff or absent
   from CapBnd); nothing opens a socket or needs root.
+- SSL WRONG_VERSION_NUMBER: 2 tests spawn child interpreters to run the wvn.py CLI (the four
+  samples, a Python log line, the curl error line from the record and a JSON dictionary);
+  nothing opens a socket, needs root or reads a certificate.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 24 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 25 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
 ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value, SQLite
 readonly database, RecursionError C limit, executor shutdown, 413 Request Entity Too Large,
-asyncpg: another operation in progress and PermissionError errno 1 EPERM) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 24 run
+asyncpg: another operation in progress, PermissionError errno 1 EPERM and SSL WRONG_VERSION_NUMBER) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 25 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 24 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 25 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -273,11 +279,15 @@ pytest and runs on the standard library: its 25 checks are 22 replay tests and 3
 run the eperm.py CLI in child interpreters on a synthetic status text shaped like the measured
 host (uid 1000, CapEff 0, 41 CapBnd bits, Seccomp 2, NoNewPrivs 1), so they need no root, no
 capability and no VM that matches. Its probes, not run in CI, need Linux x86-64 with /proc and a
-uid that is not 0.
+uid that is not 0. The SSL WRONG_VERSION_NUMBER playbook needs only pytest and runs on the
+standard library: its 23 checks are 21 replay tests and 2 live cells that run the wvn.py CLI in
+child interpreters on the recorded Python and curl error lines; its probes, not run in CI, need
+Linux x86-64 with OpenSSL 3.x, curl and openssl on PATH, and requests and httpx for the client
+matrix.
 
 ## Layout
 
-    run_all.sh          run all 24 playbooks
+    run_all.sh          run all 25 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
