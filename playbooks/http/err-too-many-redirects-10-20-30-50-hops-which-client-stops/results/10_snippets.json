@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5,
+  "total_lines": 32,
+  "before_lines": 32,
+  "after_lines": 32,
+  "diff_lines": [
+   8
+  ],
+  "compare": {
+   "before": "proto = \"http\"",
+   "after": "proto = self.headers.get(\"X-Forwarded-Proto\", \"http\")"
+  }
+ },
+ "files": {
+  "before": {
+   "returncode": 1,
+   "stdout": "",
+   "stdout_lines": [],
+   "stdout_lines_count": 0,
+   "stderr_last": "requests.exceptions.TooManyRedirects: Exceeded 5 redirects.",
+   "stderr_lines": 16,
+   "identical_runs": 5
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "200 200 ok",
+   "stdout_lines": [
+    "200 200 ok"
+   ],
+   "stdout_lines_count": 1,
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5
+  }
+ }
+}

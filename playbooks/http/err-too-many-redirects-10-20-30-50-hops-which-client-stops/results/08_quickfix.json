@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "args": [
+    "python3",
+    "-c",
+    "import requests; print(requests.models.DEFAULT_REDIRECT_LIMIT)"
+   ],
+   "returncode": 0,
+   "stdout": "30",
+   "stderr_last": "",
+   "output_first_line": "30",
+   "identical_runs": 5
+  },
+  {
+   "index": 2,
+   "args": [
+    "python3",
+    "-c",
+    "import httpx; c=httpx.Client(); print(c.max_redirects); c.close()"
+   ],
+   "returncode": 0,
+   "stdout": "20",
+   "stderr_last": "",
+   "output_first_line": "20",
+   "identical_runs": 5
+  },
+  {
+   "index": 3,
+   "args": [
+    "python3",
+    "-c",
+    "import aiohttp, inspect; print(inspect.signature(aiohttp.ClientSession._request).parameters['max_redirects'].default)"
+   ],
+   "returncode": 0,
+   "stdout": "10",
+   "stderr_last": "",
+   "output_first_line": "10",
+   "identical_runs": 5
+  },
+  {
+   "index": 4,
+   "args": [
+    "python3",
+    "-c",
+    "import urllib.request; print(urllib.request.HTTPRedirectHandler.max_redirections, urllib.request.HTTPRedirectHandler.max_repeats)"
+   ],
+   "returncode": 0,
+   "stdout": "10 4",
+   "stderr_last": "",
+   "output_first_line": "10 4",
+   "identical_runs": 5
+  },
+  {
+   "index": 5,
+   "args": [
+    "python3",
+    "hopscope.py",
+    "--text",
+    "curl: (47) Maximum (50) redirects followed",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"client\": \"curl\", \"limit\": 50, \"largest_chain\": 50, \"exit_code\": 47, \"gate\": \"unknown\", \"action\": \"count the hops with curl -L -w %{num_redirects}; then rerun with --redirects\"}",
+   "stderr_last": "",
+   "output_first_line": "{\"client\": \"curl\", \"limit\": 50, \"largest_chain\": 50, \"exit_code\": 47, \"gate\": \"unknown\", \"action\": \"count the hops with curl -L -w %{num_redirects}; then rerun with --redirects\"}",
+   "identical_runs": 5
+  }
+ ]
+}

@@ -1,0 +1,482 @@
+{
+ "constants": {
+  "clients": 6,
+  "codes": 5,
+  "samples": 4,
+  "patterns": 6,
+  "limits": {
+   "urllib": 10,
+   "requests": 30,
+   "httpx": 20,
+   "aiohttp": 10,
+   "curl": 50,
+   "chromium": 20
+  },
+  "largest_chain": {
+   "urllib": 10,
+   "requests": 30,
+   "httpx": 20,
+   "aiohttp": 9,
+   "curl": 50,
+   "chromium": 19
+  }
+ },
+ "classify": {
+  "urllib": "urllib",
+  "requests": "requests",
+  "httpx": "httpx",
+  "aiohttp": "aiohttp",
+  "curl": "curl",
+  "chromium": "chromium",
+  "unknown": "unknown"
+ },
+ "classify_extra": {
+  "upper_urllib": "urllib",
+  "upper_requests": "requests",
+  "upper_httpx": "httpx",
+  "upper_aiohttp": "aiohttp",
+  "upper_curl": "curl",
+  "upper_chromium": "chromium",
+  "curl_libcurl": "curl",
+  "requests_no_period": "requests",
+  "chromium_bare": "chromium"
+ },
+ "followable": {
+  "301_location": true,
+  "307_location": true,
+  "301_no_location": false,
+  "302_no_location": false,
+  "304": false,
+  "300": false,
+  "200": false
+ },
+ "parsed": {
+  "urllib": {
+   "client": "urllib",
+   "limit": 10,
+   "largest_chain": 10,
+   "exit_code": 0
+  },
+  "requests": {
+   "client": "requests",
+   "limit": 30,
+   "largest_chain": 30,
+   "exit_code": 0
+  },
+  "httpx": {
+   "client": "httpx",
+   "limit": 20,
+   "largest_chain": 20,
+   "exit_code": 0
+  },
+  "aiohttp": {
+   "client": "aiohttp",
+   "limit": 10,
+   "largest_chain": 9,
+   "exit_code": 0
+  },
+  "curl": {
+   "client": "curl",
+   "limit": 50,
+   "largest_chain": 50,
+   "exit_code": 47
+  },
+  "chromium": {
+   "client": "chromium",
+   "limit": 20,
+   "largest_chain": 19,
+   "exit_code": 0
+  }
+ },
+ "next_method": {
+  "301": {
+   "GET": "GET",
+   "HEAD": "HEAD",
+   "POST": "GET",
+   "PUT": "GET",
+   "DELETE": "GET",
+   "body_kept": false
+  },
+  "302": {
+   "GET": "GET",
+   "HEAD": "HEAD",
+   "POST": "GET",
+   "PUT": "GET",
+   "DELETE": "GET",
+   "body_kept": false
+  },
+  "303": {
+   "GET": "GET",
+   "HEAD": "HEAD",
+   "POST": "GET",
+   "PUT": "GET",
+   "DELETE": "GET",
+   "body_kept": false
+  },
+  "307": {
+   "GET": "GET",
+   "HEAD": "HEAD",
+   "POST": "POST",
+   "PUT": "PUT",
+   "DELETE": "DELETE",
+   "body_kept": true
+  },
+  "308": {
+   "GET": "GET",
+   "HEAD": "HEAD",
+   "POST": "POST",
+   "PUT": "PUT",
+   "DELETE": "DELETE",
+   "body_kept": true
+  }
+ },
+ "gates": {
+  "urllib": {
+   "at_edge": "within",
+   "over_by_one": "over-cap",
+   "edge": 10
+  },
+  "requests": {
+   "at_edge": "within",
+   "over_by_one": "over-cap",
+   "edge": 30
+  },
+  "httpx": {
+   "at_edge": "within",
+   "over_by_one": "over-cap",
+   "edge": 20
+  },
+  "aiohttp": {
+   "at_edge": "within",
+   "over_by_one": "over-cap",
+   "edge": 9
+  },
+  "curl": {
+   "at_edge": "within",
+   "over_by_one": "over-cap",
+   "edge": 50
+  },
+  "chromium": {
+   "at_edge": "within",
+   "over_by_one": "over-cap",
+   "edge": 19
+  }
+ },
+ "explains": {
+  "requests_31": {
+   "client": "requests",
+   "limit": 30,
+   "largest_chain": 30,
+   "redirects": 31,
+   "gate": "over-cap",
+   "action": "raise max_redirects only after you have found which Location repeats"
+  },
+  "requests_30": {
+   "client": "requests",
+   "limit": 30,
+   "largest_chain": 30,
+   "redirects": 30,
+   "gate": "within",
+   "action": "the chain fits this client; the failure is not the hop cap"
+  },
+  "httpx_21": {
+   "client": "httpx",
+   "limit": 20,
+   "largest_chain": 20,
+   "redirects": 21,
+   "gate": "over-cap",
+   "action": "raise max_redirects only after you have found which Location repeats"
+  },
+  "httpx_20": {
+   "client": "httpx",
+   "limit": 20,
+   "largest_chain": 20,
+   "redirects": 20,
+   "gate": "within",
+   "action": "the chain fits this client; the failure is not the hop cap"
+  },
+  "urllib_11": {
+   "client": "urllib",
+   "limit": 10,
+   "largest_chain": 10,
+   "redirects": 11,
+   "gate": "over-cap",
+   "action": "urllib's cap is the class attribute; a loop of two URLs trips max_repeats=4 first"
+  },
+  "urllib_9": {
+   "client": "urllib",
+   "limit": 10,
+   "largest_chain": 10,
+   "redirects": 9,
+   "gate": "within",
+   "action": "the chain fits urllib's 10-redirect cap; a two-URL loop trips max_repeats=4 after 9 requests"
+  },
+  "curl_51": {
+   "client": "curl",
+   "limit": 50,
+   "largest_chain": 50,
+   "redirects": 51,
+   "gate": "over-cap",
+   "action": "raise max_redirects only after you have found which Location repeats"
+  },
+  "curl_50": {
+   "client": "curl",
+   "limit": 50,
+   "largest_chain": 50,
+   "redirects": 50,
+   "gate": "within",
+   "action": "the chain fits this client; the failure is not the hop cap"
+  },
+  "chromium_20": {
+   "client": "chromium",
+   "limit": 20,
+   "largest_chain": 19,
+   "redirects": 20,
+   "gate": "over-cap",
+   "action": "fixed cap kMaxRedirects=20; fix the Location the browser keeps following"
+  },
+  "aiohttp_10": {
+   "client": "aiohttp",
+   "limit": 10,
+   "largest_chain": 9,
+   "redirects": 10,
+   "gate": "over-cap",
+   "action": "raise max_redirects only after you have found which Location repeats"
+  },
+  "requests_5_hops6": {
+   "client": "requests",
+   "limit": 5,
+   "largest_chain": 30,
+   "redirects": 6,
+   "gate": "over-cap",
+   "action": "raise max_redirects only after you have found which Location repeats"
+  },
+  "requests_5_hops5": {
+   "client": "requests",
+   "limit": 5,
+   "largest_chain": 30,
+   "redirects": 5,
+   "gate": "within",
+   "action": "the chain fits this client; the failure is not the hop cap"
+  }
+ },
+ "edge_cases": {
+  "next_method_200": {
+   "error": "not a redirect status: 200"
+  },
+  "next_method_lower": {
+   "value": "GET"
+  },
+  "next_method_304": {
+   "error": "not a redirect status: 304"
+  },
+  "body_kept_302": {
+   "value": false
+  },
+  "body_kept_300": {
+   "error": "not a redirect status: 300"
+  },
+  "gate_unknown_client": {
+   "error": "unknown client: 'wget'"
+  },
+  "gate_negative": {
+   "error": "redirects must be zero or positive"
+  },
+  "gate_limit_zero_curl_within": {
+   "value": "within"
+  },
+  "gate_limit_zero_curl_over": {
+   "value": "over-cap"
+  },
+  "gate_limit_zero_requests_within": {
+   "value": "within"
+  },
+  "gate_limit_zero_aiohttp": {
+   "value": "over-cap"
+  },
+  "gate_negative_limit": {
+   "error": "limit must be non-negative"
+  },
+  "parse_curl_zero": {
+   "value": {
+    "client": "curl",
+    "limit": 0,
+    "largest_chain": 50,
+    "exit_code": 47
+   }
+  },
+  "parse_unknown": {
+   "error": "no known redirect error in the text"
+  },
+  "parse_ambiguous": {
+   "error": "ambiguous: multiple client redirect errors matched"
+  },
+  "parse_chromium_bare": {
+   "value": {
+    "client": "chromium",
+    "limit": 20,
+    "largest_chain": 19
+   }
+  },
+  "parse_curl_libcurl": {
+   "value": {
+    "client": "curl",
+    "limit": 50,
+    "largest_chain": 50,
+    "exit_code": 47
+   }
+  },
+  "limit_unknown": {
+   "error": "unknown client: 'wget'"
+  }
+ },
+ "cli": {
+  "samples": {
+   "args": [],
+   "returncode": 0,
+   "stdout": "requests limit 30  requests.exceptions.TooManyRedirects: Exceeded 30 redirects.\nhttpx    limit 20  httpx.TooManyRedirects: Exceeded maximum allowed redirects.\ncurl     limit 50  curl: (47) Maximum (50) redirects followed\nurllib   limit 10  urllib.error.HTTPError: HTTP Error 302: The HTTP server retu",
+   "stderr": ""
+  },
+  "text_requests": {
+   "args": [
+    "--text",
+    "requests.exceptions.TooManyRedirects: Exceeded 30 redirects.",
+    "--redirects",
+    "31"
+   ],
+   "returncode": 0,
+   "stdout": "requests limit 30 largest chain 30: over-cap",
+   "stderr": ""
+  },
+  "text_httpx_json": {
+   "args": [
+    "--text",
+    "httpx.TooManyRedirects: Exceeded maximum allowed redirects.",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"client\": \"httpx\", \"limit\": 20, \"largest_chain\": 20, \"gate\": \"unknown\", \"action\": \"count the hops with curl -L -w %{num_redirects}; then rerun with --redirects\"}",
+   "stderr": ""
+  },
+  "client_requests_30": {
+   "args": [
+    "--client",
+    "requests",
+    "--redirects",
+    "30"
+   ],
+   "returncode": 0,
+   "stdout": "within",
+   "stderr": ""
+  },
+  "code_307": {
+   "args": [
+    "--code",
+    "307",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"code\": 307, \"next_method_from_POST\": \"POST\", \"body_kept\": true}",
+   "stderr": ""
+  },
+  "exit_47": {
+   "args": [
+    "--exit-code",
+    "47",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"exit_code\": 47, \"client\": \"curl\", \"meaning\": \"too many redirects\"}",
+   "stderr": ""
+  },
+  "bad_text": {
+   "args": [
+    "--text",
+    "boom"
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stderr": "no known redirect error in the text"
+  },
+  "bad_code": {
+   "args": [
+    "--code",
+    "200"
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stderr": "not a redirect status: 200"
+  },
+  "bad_code_304": {
+   "args": [
+    "--code",
+    "304"
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stderr": "not a redirect status: 304"
+  },
+  "bad_exit": {
+   "args": [
+    "--exit-code",
+    "46"
+   ],
+   "returncode": 2,
+   "stdout": "exit 46: unknown",
+   "stderr": ""
+  },
+  "text_upper": {
+   "args": [
+    "--text",
+    "REQUESTS.EXCEPTIONS.TOOMANYREDIRECTS: EXCEEDED 30 REDIRECTS.",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"client\": \"requests\", \"limit\": 30, \"largest_chain\": 30, \"gate\": \"unknown\", \"action\": \"count the hops with curl -L -w %{num_redirects}; then rerun with --redirects\"}",
+   "stderr": ""
+  },
+  "text_custom_6": {
+   "args": [
+    "--text",
+    "requests.exceptions.TooManyRedirects: Exceeded 5 redirects.",
+    "--redirects",
+    "6"
+   ],
+   "returncode": 0,
+   "stdout": "requests limit 5 largest chain 30: over-cap",
+   "stderr": ""
+  },
+  "text_curl_zero_hops0": {
+   "args": [
+    "--text",
+    "curl: (47) Maximum (0) redirects followed",
+    "--redirects",
+    "0"
+   ],
+   "returncode": 0,
+   "stdout": "curl limit 0 largest chain 50: within",
+   "stderr": ""
+  },
+  "text_curl_zero_hops1": {
+   "args": [
+    "--text",
+    "curl: (47) Maximum (0) redirects followed",
+    "--redirects",
+    "1",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"client\": \"curl\", \"limit\": 0, \"largest_chain\": 50, \"exit_code\": 47, \"redirects\": 1, \"gate\": \"over-cap\", \"action\": \"raise max_redirects only after you have found which Location repeats\"}",
+   "stderr": ""
+  },
+  "text_ambiguous": {
+   "args": [
+    "--text",
+    "requests.exceptions.TooManyRedirects: Exceeded 30 redirects.\nhttpx.TooManyRedirects: Exceeded maximum allowed redirects."
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stderr": "ambiguous: multiple client redirect errors matched"
+  }
+ }
+}

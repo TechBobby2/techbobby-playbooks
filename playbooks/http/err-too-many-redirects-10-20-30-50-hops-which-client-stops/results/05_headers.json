@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "clients": 5,
+  "runs_each": 5,
+  "code": 302,
+  "header_sent": {
+   "Authorization": "Bearer s",
+   "Cookie": "sid=1"
+  }
+ },
+ "cells": {
+  "requests": {
+   "same_port": {
+    "authorization_present": true,
+    "cookie_present": false,
+    "identical": 5
+   },
+   "other_port": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   },
+   "other_host": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   }
+  },
+  "httpx": {
+   "same_port": {
+    "authorization_present": true,
+    "cookie_present": false,
+    "identical": 5
+   },
+   "other_port": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   },
+   "other_host": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   }
+  },
+  "aiohttp": {
+   "same_port": {
+    "authorization_present": true,
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   },
+   "other_host": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   }
+  },
+  "urllib": {
+   "same_port": {
+    "authorization_present": true,
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "authorization_present": true,
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_host": {
+    "authorization_present": true,
+    "cookie_present": true,
+    "identical": 5
+   }
+  },
+  "curl": {
+   "same_port": {
+    "authorization_present": true,
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   },
+   "other_host": {
+    "authorization_present": false,
+    "cookie_present": false,
+    "identical": 5
+   }
+  }
+ },
+ "summary": {
+  "strip_auth_other_port": [
+   "requests",
+   "httpx",
+   "aiohttp",
+   "curl"
+  ],
+  "keep_auth_other_port": [
+   "urllib"
+  ],
+  "strip_auth_other_host": [
+   "requests",
+   "httpx",
+   "aiohttp",
+   "curl"
+  ],
+  "keep_auth_other_host": [
+   "urllib"
+  ]
+ }
+}

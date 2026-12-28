@@ -1,0 +1,492 @@
+{
+ "total": 38,
+ "verified": 38,
+ "docs_total": 17,
+ "source_total": 21,
+ "missing": [],
+ "quotes": [
+  {
+   "key": "rfc9110_301_note",
+   "page": "RFC 9110 §15.4.2",
+   "file": "rfc9110.txt",
+   "must": "For historical reasons, a user agent MAY change the request method from POST to GET for the subsequent request. If this behavior is undesired, the 308 (Permanent Redirect) status code can be used instead.",
+   "quote": "For historical reasons, a user agent MAY change the request method from POST to GET for the subsequent request. If this behavior is undesired, the 308 (Permanent Redirect) status code can be used instead.",
+   "found": true
+  },
+  {
+   "key": "rfc9110_301_cacheable",
+   "page": "RFC 9110 §15.4.2",
+   "file": "rfc9110.txt",
+   "must": "A 301 response is heuristically cacheable; i.e., unless otherwise indicated by the method definition or explicit cache controls (see Section 4.2.2 of [CACHING]).",
+   "quote": "A 301 response is heuristically cacheable; i.e., unless otherwise indicated by the method definition or explicit cache controls (see Section 4.2.2 of [CACHING]).",
+   "found": true
+  },
+  {
+   "key": "rfc9110_302_note",
+   "page": "RFC 9110 §15.4.3",
+   "file": "rfc9110.txt",
+   "must": "For historical reasons, a user agent MAY change the request method from POST to GET for the subsequent request. If this behavior is undesired, the 307 (Temporary Redirect) status code can be used instead.",
+   "quote": "For historical reasons, a user agent MAY change the request method from POST to GET for the subsequent request. If this behavior is undesired, the 307 (Temporary Redirect) status code can be used instead.",
+   "found": true
+  },
+  {
+   "key": "rfc9110_303_any",
+   "page": "RFC 9110 §15.4.4",
+   "file": "rfc9110.txt",
+   "must": "This status code is applicable to any HTTP method.",
+   "quote": "This status code is applicable to any HTTP method.",
+   "found": true
+  },
+  {
+   "key": "rfc9110_303_equiv",
+   "page": "RFC 9110 §15.4.4",
+   "file": "rfc9110.txt",
+   "must": "Note that the new URI in the Location header field is not considered equivalent to the target URI.",
+   "quote": "Note that the new URI in the Location header field is not considered equivalent to the target URI.",
+   "found": true
+  },
+  {
+   "key": "rfc9110_307_must_not",
+   "page": "RFC 9110 §15.4.8",
+   "file": "rfc9110.txt",
+   "must": "The 307 (Temporary Redirect) status code indicates that the target resource resides temporarily under a different URI and the user agent MUST NOT change the request method if it performs an automatic redirection to that URI.",
+   "quote": "The 307 (Temporary Redirect) status code indicates that the target resource resides temporarily under a different URI and the user agent MUST NOT change the request method if it performs an automatic redirection to that URI.",
+   "found": true
+  },
+  {
+   "key": "rfc9110_308_cacheable",
+   "page": "RFC 9110 §15.4.9",
+   "file": "rfc9110.txt",
+   "must": "A 308 response is heuristically cacheable; i.e., unless otherwise indicated by the method definition or explicit cache controls (see Section 4.2.2 of [CACHING]).",
+   "quote": "A 308 response is heuristically cacheable; i.e., unless otherwise indicated by the method definition or explicit cache controls (see Section 4.2.2 of [CACHING]).",
+   "found": true
+  },
+  {
+   "key": "rfc9110_location",
+   "page": "RFC 9110 §10.2.2",
+   "file": "rfc9110.txt",
+   "must": "For 3xx (Redirection) responses, the Location value refers to the preferred target resource for automatically redirecting the request.",
+   "quote": "For 3xx (Redirection) responses, the Location value refers to the preferred target resource for automatically redirecting the request.",
+   "found": true
+  },
+  {
+   "key": "rfc9111_store",
+   "page": "RFC 9111 §3",
+   "file": "rfc9111.txt",
+   "must": "a status code that is defined as heuristically cacheable (see Section 4.2.2).",
+   "quote": "a status code that is defined as heuristically cacheable (see Section 4.2.2).",
+   "found": true
+  },
+  {
+   "key": "rfc6265_port",
+   "page": "RFC 6265 §8.5",
+   "file": "rfc6265.txt",
+   "must": "Cookies do not provide isolation by port. If a cookie is readable by a service running on one port, the cookie is also readable by a service running on another port of the same server.",
+   "quote": "Cookies do not provide isolation by port. If a cookie is readable by a service running on one port, the cookie is also readable by a service running on another port of the same server.",
+   "found": true
+  },
+  {
+   "key": "fetch_20",
+   "page": "Fetch Standard, HTTP-redirect fetch",
+   "file": "fetch_spec.html",
+   "must": "redirect count is 20, then return a network error",
+   "quote": "If request’s redirect count is 20, then return a network error.",
+   "found": true
+  },
+  {
+   "key": "requests_docs_30",
+   "page": "requests 2.34 API, Session.max_redirects",
+   "file": "requests_api.html",
+   "must": "This defaults to requests.models.DEFAULT_REDIRECT_LIMIT, which is 30.",
+   "quote": "This defaults to requests.models.DEFAULT_REDIRECT_LIMIT, which is 30.",
+   "found": true
+  },
+  {
+   "key": "httpx_docs_max",
+   "page": "httpx 0.28 API, Client",
+   "file": "httpx_api.html",
+   "must": "max_redirects - (optional) The maximum number of redirect responses that should be followed.",
+   "quote": "max_redirects - (optional) The maximum number of redirect responses that should be followed.",
+   "found": true
+  },
+  {
+   "key": "aiohttp_docs_max",
+   "page": "aiohttp 3.14 Client reference",
+   "file": "aiohttp_client_reference.html",
+   "must": "max_redirects ( int ) – Maximum number of redirects to follow.",
+   "quote": "max_redirects ( int ) – Maximum number of redirects to follow.",
+   "found": true
+  },
+  {
+   "key": "curl_max",
+   "page": "curl 8.14 manual, --max-redirs",
+   "file": "curl_manpage.html",
+   "must": "By default the limit is set to 50 redirects.",
+   "quote": "By default the limit is set to 50 redirects.",
+   "found": true
+  },
+  {
+   "key": "curl_post",
+   "page": "curl 8.14 manual, --location",
+   "file": "curl_manpage.html",
+   "must": "When curl follows a redirect and if the request is a POST, it sends the following request with a GET if the HTTP response was 301, 302, or 303.",
+   "quote": "When curl follows a redirect and if the request is a POST, it sends the following request with a GET if the HTTP response was 301, 302, or 303.",
+   "found": true
+  },
+  {
+   "key": "curl_47",
+   "page": "curl 8.14 manual, exit codes",
+   "file": "curl_manpage.html",
+   "must": "47 Too many redirects. When following redirects, curl hit the maximum amount.",
+   "quote": "47 Too many redirects. When following redirects, curl hit the maximum amount.",
+   "found": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "urllib_const",
+   "page": "CPython 3.12.16 Lib/urllib/request.py",
+   "file": "src/urllib_request.py",
+   "start": 644,
+   "end": 647,
+   "must": "max_redirections = 10",
+   "lines": [
+    "    max_repeats = 4",
+    "    # maximum total number of redirections (regardless of URL) before",
+    "    # assuming we're in a loop",
+    "    max_redirections = 10"
+   ],
+   "found": true
+  },
+  {
+   "key": "urllib_cond",
+   "page": "CPython 3.12.16 Lib/urllib/request.py",
+   "file": "src/urllib_request.py",
+   "start": 659,
+   "end": 662,
+   "must": "or code in (301, 302, 303) and m == \"POST\"",
+   "lines": [
+    "        m = req.get_method()",
+    "        if (not (code in (301, 302, 303, 307, 308) and m in (\"GET\", \"HEAD\")",
+    "            or code in (301, 302, 303) and m == \"POST\")):",
+    "            raise HTTPError(req.full_url, code, msg, headers, fp)"
+   ],
+   "found": true
+  },
+  {
+   "key": "urllib_headers",
+   "page": "CPython 3.12.16 Lib/urllib/request.py",
+   "file": "src/urllib_request.py",
+   "start": 675,
+   "end": 681,
+   "must": "CONTENT_HEADERS = (\"content-length\", \"content-type\")",
+   "lines": [
+    "        CONTENT_HEADERS = (\"content-length\", \"content-type\")",
+    "        newheaders = {k: v for k, v in req.headers.items()",
+    "                      if k.lower() not in CONTENT_HEADERS}",
+    "        return Request(newurl,",
+    "                       headers=newheaders,",
+    "                       origin_req_host=req.origin_req_host,",
+    "                       unverifiable=True)"
+   ],
+   "found": true
+  },
+  {
+   "key": "urllib_loop",
+   "page": "CPython 3.12.16 Lib/urllib/request.py",
+   "file": "src/urllib_request.py",
+   "start": 730,
+   "end": 735,
+   "must": "self.inf_msg + msg, headers, fp",
+   "lines": [
+    "        if hasattr(req, 'redirect_dict'):",
+    "            visited = new.redirect_dict = req.redirect_dict",
+    "            if (visited.get(newurl, 0) >= self.max_repeats or",
+    "                len(visited) >= self.max_redirections):",
+    "                raise HTTPError(req.full_url, code,",
+    "                                self.inf_msg + msg, headers, fp)"
+   ],
+   "found": true
+  },
+  {
+   "key": "urllib_msg",
+   "page": "CPython 3.12.16 Lib/urllib/request.py",
+   "file": "src/urllib_request.py",
+   "start": 749,
+   "end": 751,
+   "must": "lead to an infinite loop.",
+   "lines": [
+    "    inf_msg = \"The HTTP server returned a redirect error that would \" \\",
+    "              \"lead to an infinite loop.\\n\" \\",
+    "              \"The last 30x error message was:\\n\""
+   ],
+   "found": true
+  },
+  {
+   "key": "requests_limit",
+   "page": "requests 2.34.2 requests/models.py",
+   "file": "src/requests_models.py",
+   "start": 104,
+   "end": 104,
+   "must": "DEFAULT_REDIRECT_LIMIT: int = 30",
+   "lines": [
+    "DEFAULT_REDIRECT_LIMIT: int = 30"
+   ],
+   "found": true
+  },
+  {
+   "key": "requests_raise",
+   "page": "requests 2.34.2 requests/sessions.py",
+   "file": "src/requests_sessions.py",
+   "start": 216,
+   "end": 219,
+   "must": "f\"Exceeded {self.max_redirects} redirects.\"",
+   "lines": [
+    "            if len(resp.history) >= self.max_redirects:",
+    "                raise TooManyRedirects(",
+    "                    f\"Exceeded {self.max_redirects} redirects.\", response=resp",
+    "                )"
+   ],
+   "found": true
+  },
+  {
+   "key": "requests_method",
+   "page": "requests 2.34.2 requests/sessions.py",
+   "file": "src/requests_sessions.py",
+   "start": 379,
+   "end": 390,
+   "must": "This bizarre behaviour is explained in Issue 1704.",
+   "lines": [
+    "        if response.status_code == codes.see_other and method != \"HEAD\":",
+    "            method = \"GET\"",
+    "",
+    "        # Do what the browsers do, despite standards...",
+    "        # First, turn 302s into GETs.",
+    "        if response.status_code == codes.found and method != \"HEAD\":",
+    "            method = \"GET\"",
+    "",
+    "        # Second, if a POST is responded to with a 301, turn it into a GET.",
+    "        # This bizarre behaviour is explained in Issue 1704.",
+    "        if response.status_code == codes.moved and method == \"POST\":",
+    "            method = \"GET\""
+   ],
+   "found": true
+  },
+  {
+   "key": "requests_auth",
+   "page": "requests 2.34.2 requests/sessions.py",
+   "file": "src/requests_sessions.py",
+   "start": 324,
+   "end": 327,
+   "must": "del headers[\"Authorization\"]",
+   "lines": [
+    "        if \"Authorization\" in headers and self.should_strip_auth(original_url, url):",
+    "            # If we get redirected to a new host, we should strip out any",
+    "            # authentication headers.",
+    "            del headers[\"Authorization\"]"
+   ],
+   "found": true
+  },
+  {
+   "key": "requests_cookie",
+   "page": "requests 2.34.2 requests/sessions.py",
+   "file": "src/requests_sessions.py",
+   "start": 260,
+   "end": 269,
+   "must": "headers.pop(\"Cookie\", None)",
+   "lines": [
+    "            headers = prepared_request.headers",
+    "            headers.pop(\"Cookie\", None)",
+    "",
+    "            # Extract any cookies sent on the response to the cookiejar",
+    "            # in the new request. Because we've mutated our copied prepared",
+    "            # request, use the old one that we haven't yet touched.",
+    "            cookie_jar = cast(\"CookieJar\", prepared_request._cookies)  # type: ignore[reportPrivateUsage]",
+    "            extract_cookies_to_jar(cookie_jar, req, resp.raw)",
+    "            merge_cookies(cookie_jar, self.cookies)",
+    "            prepared_request.prepare_cookies(cookie_jar)"
+   ],
+   "found": true
+  },
+  {
+   "key": "httpx_default",
+   "page": "httpx 0.28.1 httpx/_config.py",
+   "file": "src/httpx_config.py",
+   "start": 248,
+   "end": 248,
+   "must": "DEFAULT_MAX_REDIRECTS = 20",
+   "lines": [
+    "DEFAULT_MAX_REDIRECTS = 20"
+   ],
+   "found": true
+  },
+  {
+   "key": "httpx_raise",
+   "page": "httpx 0.28.1 httpx/_client.py",
+   "file": "src/httpx_client.py",
+   "start": 971,
+   "end": 974,
+   "must": "Exceeded maximum allowed redirects.",
+   "lines": [
+    "            if len(history) > self.max_redirects:",
+    "                raise TooManyRedirects(",
+    "                    \"Exceeded maximum allowed redirects.\", request=request",
+    "                )"
+   ],
+   "found": true
+  },
+  {
+   "key": "httpx_method",
+   "page": "httpx 0.28.1 httpx/_client.py",
+   "file": "src/httpx_client.py",
+   "start": 502,
+   "end": 513,
+   "must": "If a POST is responded to with a 301, turn it into a GET.",
+   "lines": [
+    "        if response.status_code == codes.SEE_OTHER and method != \"HEAD\":",
+    "            method = \"GET\"",
+    "",
+    "        # Do what the browsers do, despite standards...",
+    "        # Turn 302s into GETs.",
+    "        if response.status_code == codes.FOUND and method != \"HEAD\":",
+    "            method = \"GET\"",
+    "",
+    "        # If a POST is responded to with a 301, turn it into a GET.",
+    "        # This bizarre behaviour is explained in 'requests' issue 1704.",
+    "        if response.status_code == codes.MOVED_PERMANENTLY and method == \"POST\":",
+    "            method = \"GET\""
+   ],
+   "found": true
+  },
+  {
+   "key": "httpx_cookie",
+   "page": "httpx 0.28.1 httpx/_client.py",
+   "file": "src/httpx_client.py",
+   "start": 484,
+   "end": 489,
+   "must": "cookies = Cookies(self.cookies)",
+   "lines": [
+    "        cookies = Cookies(self.cookies)",
+    "        return Request(",
+    "            method=method,",
+    "            url=url,",
+    "            headers=headers,",
+    "            cookies=cookies,"
+   ],
+   "found": true
+  },
+  {
+   "key": "aiohttp_limit",
+   "page": "aiohttp 3.14.5 aiohttp/client.py",
+   "file": "src/aiohttp_client.py",
+   "start": 943,
+   "end": 951,
+   "must": "if max_redirects and redirects >= max_redirects:",
+   "lines": [
+    "                        redirects += 1",
+    "                        history.append(resp)",
+    "                        if max_redirects and redirects >= max_redirects:",
+    "                            if req._body is not None:",
+    "                                await req._body.close()",
+    "                            resp.close()",
+    "                            raise TooManyRedirects(",
+    "                                history[0].request_info, tuple(history)",
+    "                            )"
+   ],
+   "found": true
+  },
+  {
+   "key": "aiohttp_method",
+   "page": "aiohttp 3.14.5 aiohttp/client.py",
+   "file": "src/aiohttp_client.py",
+   "start": 953,
+   "end": 959,
+   "must": "method = hdrs.METH_GET",
+   "lines": [
+    "                        # For 301 and 302, mimic IE, now changed in RFC",
+    "                        # https://github.com/kennethreitz/requests/pull/269",
+    "                        if (resp.status == 303 and resp.method != hdrs.METH_HEAD) or (",
+    "                            resp.status in (301, 302) and resp.method == hdrs.METH_POST",
+    "                        ):",
+    "                            method = hdrs.METH_GET",
+    "                            data = None"
+   ],
+   "found": true
+  },
+  {
+   "key": "chromium_kmax",
+   "page": "Chromium 159.0.8154.6 net/url_request/url_request.h",
+   "file": "src/chromium_url_request.h",
+   "start": 107,
+   "end": 110,
+   "must": "static constexpr int kMaxRedirects = 20;",
+   "lines": [
+    "  // Max number of http redirects to follow. The Fetch spec says: \"If",
+    "  // request's redirect count is twenty, return a network error.\"",
+    "  // https://fetch.spec.whatwg.org/#http-redirect-fetch",
+    "  static constexpr int kMaxRedirects = 20;"
+   ],
+   "found": true
+  },
+  {
+   "key": "chromium_decrement",
+   "page": "Chromium 159.0.8154.6 net/url_request/url_request.cc",
+   "file": "src/chromium_url_request.cc",
+   "start": 1143,
+   "end": 1146,
+   "must": "--redirect_limit_;",
+   "lines": [
+    "  url_chain_.push_back(redirect_info.new_url);",
+    "  --redirect_limit_;",
+    "",
+    "  Start();"
+   ],
+   "found": true
+  },
+  {
+   "key": "chromium_err",
+   "page": "Chromium 159.0.8154.6 net/url_request/url_request_job.cc",
+   "file": "src/chromium_url_request_job.cc",
+   "start": 719,
+   "end": 723,
+   "must": "return ERR_TOO_MANY_REDIRECTS;",
+   "lines": [
+    "int URLRequestJob::CanFollowRedirect(const GURL& new_url) {",
+    "  if (request_->redirect_limit_ <= 0) {",
+    "    DVLOG(1) << \"disallowing redirect: exceeds limit\";",
+    "    return ERR_TOO_MANY_REDIRECTS;",
+    "  }"
+   ],
+   "found": true
+  },
+  {
+   "key": "chromium_nav_init",
+   "page": "Chromium 159.0.8154.6 content/browser/loader/navigation_url_loader_impl.h",
+   "file": "src/chromium_navigation_url_loader_impl.h",
+   "start": 321,
+   "end": 321,
+   "must": "int redirect_limit_ = net::URLRequest::kMaxRedirects;",
+   "lines": [
+    "  int redirect_limit_ = net::URLRequest::kMaxRedirects;"
+   ],
+   "found": true
+  },
+  {
+   "key": "chromium_nav_err",
+   "page": "Chromium 159.0.8154.6 content/browser/loader/navigation_url_loader_impl.cc",
+   "file": "src/chromium_navigation_url_loader_impl.cc",
+   "start": 1632,
+   "end": 1637,
+   "must": "} else if (--redirect_limit_ == 0) {",
+   "lines": [
+    "    } else if (--redirect_limit_ == 0) {",
+    "      error = net::ERR_TOO_MANY_REDIRECTS;",
+    "      if (redirect_info.is_signed_exchange_fallback_redirect) {",
+    "        UMA_HISTOGRAM_BOOLEAN(\"SignedExchange.FallbackRedirectLoop\", true);",
+    "      }",
+    "    }"
+   ],
+   "found": true
+  }
+ ]
+}

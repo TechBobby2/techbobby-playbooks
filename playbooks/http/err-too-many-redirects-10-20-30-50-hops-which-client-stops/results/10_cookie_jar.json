@@ -1,0 +1,84 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "set_cookie": "sid=1; Path=/",
+  "code": 302,
+  "host": "127.0.0.1",
+  "port_a": 39359,
+  "port_b": 41849
+ },
+ "cells": {
+  "requests": {
+   "same_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   }
+  },
+  "httpx": {
+   "same_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   }
+  },
+  "aiohttp_default": {
+   "same_port": {
+    "cookie": null,
+    "cookie_present": false,
+    "identical": 5
+   },
+   "other_port": {
+    "cookie": null,
+    "cookie_present": false,
+    "identical": 5
+   }
+  },
+  "aiohttp_unsafe": {
+   "same_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   }
+  },
+  "urllib": {
+   "same_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   }
+  },
+  "curl": {
+   "same_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   },
+   "other_port": {
+    "cookie": "sid=1",
+    "cookie_present": true,
+    "identical": 5
+   }
+  }
+ }
+}

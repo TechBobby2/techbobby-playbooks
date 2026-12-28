@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "errors": {
+  "urllib": {
+   "module": "urllib.error",
+   "qualname": "HTTPError",
+   "name": "HTTPError",
+   "str": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+   "str_len": 132,
+   "code": 302,
+   "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+   "reason_len": 116,
+   "reason_lines": 3,
+   "args_len": 0,
+   "mro": [
+    "HTTPError",
+    "URLError",
+    "OSError",
+    "Exception"
+   ],
+   "location": "/hop/0",
+   "identical_runs": 5
+  },
+  "requests": {
+   "module": "requests.exceptions",
+   "qualname": "TooManyRedirects",
+   "name": "TooManyRedirects",
+   "str": "Exceeded 30 redirects.",
+   "str_len": 22,
+   "args_len": 1,
+   "args": [
+    "Exceeded 30 redirects."
+   ],
+   "mro": [
+    "TooManyRedirects",
+    "RequestException",
+    "OSError",
+    "Exception"
+   ],
+   "response_status": 302,
+   "history_len": 30,
+   "identical_runs": 5
+  },
+  "httpx": {
+   "module": "httpx",
+   "qualname": "TooManyRedirects",
+   "name": "TooManyRedirects",
+   "str": "Exceeded maximum allowed redirects.",
+   "str_len": 35,
+   "args_len": 1,
+   "args": [
+    "Exceeded maximum allowed redirects."
+   ],
+   "mro": [
+    "TooManyRedirects",
+    "RequestError",
+    "HTTPError",
+    "Exception"
+   ],
+   "request_url": "http://127.0.0.1:<port>/hop/0",
+   "identical_runs": 5
+  },
+  "aiohttp": {
+   "module": "aiohttp.client_exceptions",
+   "qualname": "TooManyRedirects",
+   "name": "TooManyRedirects",
+   "str": "0, message='', url='http://127.0.0.1:<port>/hop/10'",
+   "str_len": 51,
+   "args_len": 2,
+   "args": [
+    "RequestInfo(url=URL('http://127.0.0.1:<port>/hop/10'), method='GET', headers=<CIMultiDictProxy('Host': '127.0.0.1:<port>', 'Accept': '*/*', 'Accept-Encoding': 'gzip, deflate', 'User-Agent': 'Python/3.12 aiohttp/3.14.5')>, real_url=URL('http://127.0.0.1:<port>/hop/10'))",
+    "(<ClientResponse(http://127.0.0.1:<port>/hop/10) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/9', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/9) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/8', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/8) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/7', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/7) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/6', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/6) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/5', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/5) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/4', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/4) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/3', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/3) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/2', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/2) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/1', 'Content-Length': '0')>\n, <ClientResponse(http://127.0.0.1:<port>/hop/1) [302 Found]>\n<CIMultiDictProxy('Server': 'BaseHTTP/0.6 Python/3.12.16', 'Date': 'Mon, 28 Dec 2026 12:20:39 GMT', 'Location': '/hop/0', 'Content-Length': '0')>\n)"
+   ],
+   "mro": [
+    "TooManyRedirects",
+    "ClientResponseError",
+    "ClientError",
+    "Exception"
+   ],
+   "status": 0,
+   "message_attr": "",
+   "url": "",
+   "identical_runs": 5
+  },
+  "curl": {
+   "returncode": 47,
+   "stdout": "302 50",
+   "stderr": "curl: (47) Maximum (50) redirects followed",
+   "stderr_len": 42,
+   "stderr_lines": 1,
+   "identical_runs": 5
+  },
+  "chromium": {
+   "name": "net::ERR_TOO_MANY_REDIRECTS",
+   "first_line": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:<port>/hop/20",
+   "after_url": "about:blank",
+   "identical_runs": 5
+  }
+ }
+}

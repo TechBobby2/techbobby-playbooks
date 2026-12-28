@@ -1,0 +1,431 @@
+{
+ "meta": {
+  "clients": 6,
+  "codes": [
+   301,
+   302,
+   303,
+   307,
+   308
+  ],
+  "runs_each": 5,
+  "body": "a=1"
+ },
+ "post": {
+  "requests": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   }
+  },
+  "httpx": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   }
+  },
+  "aiohttp": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": "application/octet-stream",
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": "application/octet-stream",
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   }
+  },
+  "urllib": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "307": {
+    "ok": false,
+    "method": null,
+    "body": null,
+    "content_type": null,
+    "final_status": 307,
+    "error": "urllib.error.HTTPError 307",
+    "identical": 5
+   },
+   "308": {
+    "ok": false,
+    "method": null,
+    "body": null,
+    "content_type": null,
+    "final_status": 308,
+    "error": "urllib.error.HTTPError 308",
+    "identical": 5
+   }
+  },
+  "curl": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": "application/x-www-form-urlencoded",
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": "application/x-www-form-urlencoded",
+    "final_status": 200,
+    "error": null,
+    "identical": 5
+   }
+  },
+  "chromium": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "body": "",
+    "content_type": null,
+    "final_status": 200,
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": "application/x-www-form-urlencoded",
+    "final_status": 200,
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "POST",
+    "body": "a=1",
+    "content_type": "application/x-www-form-urlencoded",
+    "final_status": 200,
+    "identical": 5
+   }
+  }
+ },
+ "get": {
+  "requests": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   }
+  },
+  "httpx": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   }
+  },
+  "aiohttp": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   }
+  },
+  "urllib": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   }
+  },
+  "curl": {
+   "301": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "302": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "303": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "307": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   },
+   "308": {
+    "ok": true,
+    "method": "GET",
+    "identical": 5
+   }
+  },
+  "all_ok": true
+ }
+}

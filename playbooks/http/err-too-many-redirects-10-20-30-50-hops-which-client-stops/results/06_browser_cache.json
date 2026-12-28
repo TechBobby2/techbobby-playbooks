@@ -1,0 +1,84 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "browser_contexts": "fresh per run"
+ },
+ "cells": {
+  "301": {
+   "first_source_hits": 1,
+   "first_target_hits": 1,
+   "second_source_hits": 1,
+   "second_target_hits": 2,
+   "final_path": "/target",
+   "cached": true,
+   "identical": 5
+  },
+  "302": {
+   "first_source_hits": 1,
+   "first_target_hits": 1,
+   "second_source_hits": 2,
+   "second_target_hits": 2,
+   "final_path": "/target",
+   "cached": false,
+   "identical": 5
+  },
+  "303": {
+   "first_source_hits": 1,
+   "first_target_hits": 1,
+   "second_source_hits": 2,
+   "second_target_hits": 2,
+   "final_path": "/target",
+   "cached": false,
+   "identical": 5
+  },
+  "307": {
+   "first_source_hits": 1,
+   "first_target_hits": 1,
+   "second_source_hits": 2,
+   "second_target_hits": 2,
+   "final_path": "/target",
+   "cached": false,
+   "identical": 5
+  },
+  "308": {
+   "first_source_hits": 1,
+   "first_target_hits": 1,
+   "second_source_hits": 1,
+   "second_target_hits": 2,
+   "final_path": "/target",
+   "cached": true,
+   "identical": 5
+  },
+  "301_no_store": {
+   "first_source_hits": 1,
+   "first_target_hits": 1,
+   "second_source_hits": 2,
+   "second_target_hits": 2,
+   "final_path": "/target",
+   "cached": false,
+   "identical": 5
+  },
+  "301_max_age_0": {
+   "first_source_hits": 1,
+   "first_target_hits": 1,
+   "second_source_hits": 2,
+   "second_target_hits": 2,
+   "final_path": "/target",
+   "cached": false,
+   "identical": 5
+  }
+ },
+ "summary": {
+  "cached": [
+   "301",
+   "308"
+  ],
+  "not_cached": [
+   "302",
+   "303",
+   "307",
+   "301_no_store",
+   "301_max_age_0"
+  ]
+ }
+}

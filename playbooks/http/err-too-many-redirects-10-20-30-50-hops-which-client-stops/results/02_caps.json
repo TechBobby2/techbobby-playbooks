@@ -1,0 +1,1016 @@
+{
+ "meta": {
+  "clients": 6,
+  "runs_each": 5,
+  "scan": "chains of 1..60 redirects"
+ },
+ "clients": {
+  "urllib": {
+   "cap": 10,
+   "fail_at": 11,
+   "at_cap": [
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 11
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 11
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 11
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 11
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 11
+    }
+   ],
+   "at_cap_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "at_fail": [
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 11
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 11
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 11
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 11
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 11
+    }
+   ],
+   "at_fail_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "loop": [
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 0,
+     "loop_hits": 9
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 0,
+     "loop_hits": 9
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 0,
+     "loop_hits": 9
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 0,
+     "loop_hits": 9
+    },
+    {
+     "ok": false,
+     "status": 302,
+     "error": {
+      "module": "urllib.error",
+      "name": "HTTPError",
+      "message": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "reason": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+     },
+     "hits": 0,
+     "loop_hits": 9
+    }
+   ],
+   "loop_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   }
+  },
+  "requests": {
+   "cap": 30,
+   "fail_at": 31,
+   "at_cap": [
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 31
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 31
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 31
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 31
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 31
+    }
+   ],
+   "at_cap_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "at_fail": [
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 31
+    }
+   ],
+   "at_fail_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "loop": [
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 0,
+     "loop_hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 0,
+     "loop_hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 0,
+     "loop_hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 0,
+     "loop_hits": 31
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "requests.exceptions",
+      "name": "TooManyRedirects",
+      "message": "Exceeded 30 redirects."
+     },
+     "hits": 0,
+     "loop_hits": 31
+    }
+   ],
+   "loop_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   }
+  },
+  "httpx": {
+   "cap": 20,
+   "fail_at": 21,
+   "at_cap": [
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 21
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 21
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 21
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 21
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 21
+    }
+   ],
+   "at_cap_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "at_fail": [
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 21
+    }
+   ],
+   "at_fail_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "loop": [
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 0,
+     "loop_hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 0,
+     "loop_hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 0,
+     "loop_hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 0,
+     "loop_hits": 21
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "httpx",
+      "name": "TooManyRedirects",
+      "message": "Exceeded maximum allowed redirects."
+     },
+     "hits": 0,
+     "loop_hits": 21
+    }
+   ],
+   "loop_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   }
+  },
+  "aiohttp": {
+   "cap": 9,
+   "fail_at": 10,
+   "at_cap": [
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 10
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 10
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 10
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 10
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "body": "OK hop=0",
+     "hits": 10
+    }
+   ],
+   "at_cap_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "at_fail": [
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/hop/10'",
+      "status": 0
+     },
+     "hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/hop/10'",
+      "status": 0
+     },
+     "hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/hop/10'",
+      "status": 0
+     },
+     "hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/hop/10'",
+      "status": 0
+     },
+     "hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/hop/10'",
+      "status": 0
+     },
+     "hits": 10
+    }
+   ],
+   "at_fail_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "loop": [
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/loop/a'",
+      "status": 0
+     },
+     "hits": 0,
+     "loop_hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/loop/a'",
+      "status": 0
+     },
+     "hits": 0,
+     "loop_hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/loop/a'",
+      "status": 0
+     },
+     "hits": 0,
+     "loop_hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/loop/a'",
+      "status": 0
+     },
+     "hits": 0,
+     "loop_hits": 10
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "aiohttp.client_exceptions",
+      "name": "TooManyRedirects",
+      "message": "0, message='', url='http://127.0.0.1:40851/loop/a'",
+      "status": 0
+     },
+     "hits": 0,
+     "loop_hits": 10
+    }
+   ],
+   "loop_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   }
+  },
+  "curl": {
+   "cap": 50,
+   "fail_at": 51,
+   "at_cap": [
+    {
+     "ok": true,
+     "returncode": 0,
+     "http_code": 200,
+     "num_redirects": 50,
+     "stderr": "",
+     "hits": 51
+    },
+    {
+     "ok": true,
+     "returncode": 0,
+     "http_code": 200,
+     "num_redirects": 50,
+     "stderr": "",
+     "hits": 51
+    },
+    {
+     "ok": true,
+     "returncode": 0,
+     "http_code": 200,
+     "num_redirects": 50,
+     "stderr": "",
+     "hits": 51
+    },
+    {
+     "ok": true,
+     "returncode": 0,
+     "http_code": 200,
+     "num_redirects": 50,
+     "stderr": "",
+     "hits": 51
+    },
+    {
+     "ok": true,
+     "returncode": 0,
+     "http_code": 200,
+     "num_redirects": 50,
+     "stderr": "",
+     "hits": 51
+    }
+   ],
+   "at_cap_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "at_fail": [
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 51
+    }
+   ],
+   "at_fail_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "loop": [
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 0,
+     "loop_hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 0,
+     "loop_hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 0,
+     "loop_hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 0,
+     "loop_hits": 51
+    },
+    {
+     "ok": false,
+     "returncode": 47,
+     "http_code": 302,
+     "num_redirects": 50,
+     "stderr": "curl: (47) Maximum (50) redirects followed",
+     "error": {
+      "module": "curl",
+      "name": "exit 47",
+      "message": "curl: (47) Maximum (50) redirects followed"
+     },
+     "hits": 0,
+     "loop_hits": 51
+    }
+   ],
+   "loop_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   }
+  },
+  "chromium": {
+   "cap": 19,
+   "fail_at": 20,
+   "at_cap": [
+    {
+     "ok": true,
+     "status": 200,
+     "url": "http://127.0.0.1:40851/hop/0",
+     "hits": 20
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "url": "http://127.0.0.1:40851/hop/0",
+     "hits": 20
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "url": "http://127.0.0.1:40851/hop/0",
+     "hits": 20
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "url": "http://127.0.0.1:40851/hop/0",
+     "hits": 20
+    },
+    {
+     "ok": true,
+     "status": 200,
+     "url": "http://127.0.0.1:40851/hop/0",
+     "hits": 20
+    }
+   ],
+   "at_cap_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "at_fail": [
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/hop/20"
+     },
+     "hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/hop/20"
+     },
+     "hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/hop/20"
+     },
+     "hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/hop/20"
+     },
+     "hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/hop/20"
+     },
+     "hits": 20
+    }
+   ],
+   "at_fail_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   },
+   "loop": [
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/loop/a"
+     },
+     "hits": 0,
+     "loop_hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/loop/a"
+     },
+     "hits": 0,
+     "loop_hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/loop/a"
+     },
+     "hits": 0,
+     "loop_hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/loop/a"
+     },
+     "hits": 0,
+     "loop_hits": 20
+    },
+    {
+     "ok": false,
+     "error": {
+      "module": "playwright",
+      "name": "net::ERR_TOO_MANY_REDIRECTS",
+      "message": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at http://127.0.0.1:40851/loop/a"
+     },
+     "hits": 0,
+     "loop_hits": 20
+    }
+   ],
+   "loop_summary": {
+    "runs": 5,
+    "identical": 5,
+    "distinct": 1
+   }
+  }
+ },
+ "custom": {
+  "requests": {
+   "limit": 5,
+   "cap": 5,
+   "fail_at": 6
+  },
+  "httpx": {
+   "limit": 3,
+   "cap": 3,
+   "fail_at": 4
+  },
+  "aiohttp": {
+   "limit": 3,
+   "cap": 2,
+   "fail_at": 3
+  },
+  "curl": {
+   "limit": 3,
+   "cap": 3,
+   "fail_at": 4
+  },
+  "urllib": {
+   "limit": 3,
+   "cap": 3,
+   "fail_at": 4
+  }
+ }
+}
