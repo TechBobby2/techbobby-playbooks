@@ -1,8 +1,8 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 26/26 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 27/27 playbooks)
 
-Twenty-six reproductions of operational errors. Each playbook has a probe that records its
+Twenty-seven reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
@@ -10,10 +10,10 @@ that compare the record with the verdict.
   for the first twelve playbooks and 6.12.123-guest-1.2 for the thread limit, content-encoding,
   CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError, SQLite readonly
   database, recursion limit, executor shutdown, 413 body-limit, asyncpg connection,
-  PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER and asyncio CancelledError
-  playbooks; loopback
+  PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError and
+  MemoryError RAM or RLIMIT_DATA playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception,
-  asyncio CancelledError and thread limit playbooks); no proxies, load balancers, or real networks are in these numbers,
+  asyncio CancelledError, thread limit and MemoryError playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
 - The nginx playbook is a Python model of the nginx 1.27.3 decision table; no nginx binary was
   measured.
@@ -28,7 +28,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twenty-six playbooks.
+runs all twenty-seven playbooks.
 
 ## What a measurement looks like
 
@@ -81,6 +81,7 @@ the READMEs keep the recorded precision.
 | `PermissionError: [Errno 1] Operation not permitted`, EPERM (1) vs EACCES (13), `CapEff` / `CapBnd`, `CAP_NET_RAW`, `CAP_SYS_NICE`, `CAP_CHOWN`, `SECCOMP_RET_ERRNO` | [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | errno 1 is a policy refusal, not mode bits: 24 capability-gated calls (CapEff 0 against 41 CapBnd bits) returned EPERM; 14 filtered calls split into 5 EPERM (two with no capability named), 5 ENOSYS likely from the filter and 4 calls let through; EACCES 13 answered a 0000 file, port 80, a low nice value and an ICMP datagram socket. `eperm.py` (`explain()`) names the gate, the capability and whether it sits in CapBnd and CapEff; three sysctls that read 1 here still leave CAP_BPF or CAP_SYSLOG a way past (modules_disabled 1 does not). |
 | `ssl.SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number`, `0A00010B` (curl exit 35), `SSL handshake has read 5 bytes`, `[SSL] record layer failure` | [SSL WRONG_VERSION_NUMBER](playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/) | The first five bytes from the peer are not a `0x03xx` record header: if they start `HTTP/` the port speaks plain HTTP and this URL belongs on `http://`; any other bytes are another protocol, so use that service's client. 42 cells x 5 runs: 20 WRONG_VERSION_NUMBER, 8 HTTP_REQUEST, 6 UNEXPECTED_MESSAGE, 3 EOF, 2 alert 40, 1 alert 70, 1 CONNECT, 1 timeout; ten clients print the same reason; after the first record a version mismatch is alert 70 and `[SSL] record layer failure`. `wvn.py` names the gate and the change. |
 | `asyncio.CancelledError` at shutdown, `task.cancelled()` False with `cancelling()` 1, `asyncio.timeout()` never raises TimeoutError, `wait_for` returns late, `shield` leaves its inner running, `Task was destroyed but it is pending!` | [asyncio CancelledError](playbooks/python/asyncio-cancellederror-where-it-lands-and-the-except-that-hides-it/) | `CancelledError` is thrown in at the next suspending await, and a bare `except` that returns leaves `cancelling()` 1. Replace `await task` with `gather(task, return_exceptions=True)` and re-raise any `Exception`; in the shield handler `await asyncio.shield(inner_task)` and re-raise. `cancelscope.py` names the gate and the change. |
+| `MemoryError: Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64`, a built-in `MemoryError` with no message, `[Errno 12] Cannot allocate memory` from `mmap(MAP_PRIVATE)`, or `RLIMIT_RSS` that refuses nothing | [MemoryError RAM or RLIMIT_DATA](playbooks/linux/memoryerror-unable-to-allocate-ram-or-rlimit-data/) | The ceiling follows `RLIMIT_DATA` (2,042 down to 250 MiB as the limit goes 2,048 to 256 MiB at fixed RAM), not the RAM; numpy's import spends 161 MiB of it before any array exists (345 against 506 MiB at a 512 MiB limit), `RLIMIT_RSS` refused nothing, `mmap(MAP_PRIVATE)` raises OSError errno 12, and a built-in `MemoryError` carries no message. `memscope.py` computes exact bytes from shape and dtype and names the gate; one dtype step down halves the request. |
 
 ## Recorded with
 
@@ -93,9 +94,10 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database |
 | pytest | 8.3.4 | all |
+| numpy | 2.5.4 (OpenBLAS wheel, default 4 threads on 4 CPUs) | MemoryError RAM or RLIMIT_DATA |
 | requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError, SSL WRONG_VERSION_NUMBER |
 | urllib3 | 2.8.0 | HTTP truncation, Content-Encoding, SSL WRONG_VERSION_NUMBER |
 | httpx | 0.28.1 | HTTP truncation, Content-Encoding, 431 header limits, JSONDecodeError, SSL WRONG_VERSION_NUMBER |
@@ -161,7 +163,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [PermissionError errno 1 EPERM](playbooks/linux/permissionerror-errno-1-operation-not-permitted-eperm-not-eacces/) | 22 | 3 | 25 |
 | [SSL WRONG_VERSION_NUMBER](playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/) | 21 | 2 | 23 |
 | [asyncio CancelledError](playbooks/python/asyncio-cancellederror-where-it-lands-and-the-except-that-hides-it/) | 30 | 8 | 38 |
-| **Total** | **1160** | **178** | **1338** |
+| [MemoryError RAM or RLIMIT_DATA](playbooks/linux/memoryerror-unable-to-allocate-ram-or-rlimit-data/) | 30 | 2 | 32 |
+| **Total** | **1190** | **180** | **1370** |
 
 What the live tests start:
 
@@ -222,21 +225,25 @@ What the live tests start:
   in child interpreters, run real tasks through from_task() and the three-line gather loop,
   and re-run two groups of cancellation cells in forked child processes (Linux only, no
   network).
+- MemoryError: 2 tests re-search three ceiling cells in fresh child processes (bytearray and
+  np.zeros under RLIMIT_DATA 512 MiB, mmap MAP_PRIVATE under RLIMIT_AS 512 MiB, the numpy cell
+  with OPENBLAS_NUM_THREADS=1) and re-run four boundary cells in forked children (mmap private
+  and shared 512 MiB, RLIMIT_RSS 64 MiB with 512 MiB touched, np.ones float32 1 GiB).
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 26 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 27 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
 ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value, SQLite
 readonly database, RecursionError C limit, executor shutdown, 413 Request Entity Too Large,
-asyncpg: another operation in progress, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER
-and asyncio CancelledError) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 26 run
+asyncpg: another operation in progress, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER,
+asyncio CancelledError and MemoryError RAM or RLIMIT_DATA) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 27 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 26 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 27 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -294,11 +301,15 @@ matrix. The asyncio CancelledError playbook needs only pytest and runs on the st
 its 38 checks are 30 replay tests and 8 live tests that run the cancelscope.py CLI and the two
 quick-fix scripts in child interpreters, run real tasks through from_task() and the gather
 loop, and re-run two groups of cancellation cells in forked child processes; its probes, not
-run in CI, need Linux x86-64 and CPython 3.12.
+run in CI, need Linux x86-64 and CPython 3.12. The MemoryError RAM or RLIMIT_DATA playbook pins
+numpy 2.5.4 and pytest 8.3.4; its 32 checks are 30 replay tests and 2 live tests that re-search
+three ceiling cells in fresh child processes and re-run four boundary cells in forked children;
+its probes, not run in CI, need Linux x86-64 with /proc, a shell whose RLIMIT_DATA is 2 GiB and
+four CPUs (the numpy import gap is the OpenBLAS thread pool of this wheel at its default).
 
 ## Layout
 
-    run_all.sh          run all 26 playbooks
+    run_all.sh          run all 27 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you

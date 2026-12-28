@@ -145,6 +145,14 @@ represented there are:
   (`Lib/asyncio/tasks.py`, `timeouts.py`, `taskgroups.py`, `futures.py`, `exceptions.py`,
   `runners.py`, `Lib/concurrent/futures/_base.py`; PSF-2.0).
 
+- MemoryError RAM or RLIMIT_DATA sources
+  (`playbooks/linux/memoryerror-unable-to-allocate-ram-or-rlimit-data/sources/`): the Python 3.12
+  documentation pages (`resource`, `exceptions`, `mmap`; PSF-2.0) and the Linux man-pages
+  `getrlimit(2)` page (man-pages license); and verbatim copies of source lines from Linux 6.12
+  (`mm/mmap.c`, `mm/vma.h`, `mm/util.c`, `Documentation/mm/overcommit-accounting.rst`; GPL-2.0),
+  CPython 3.12.16 (`Python/errors.c`, `Objects/exceptions.c`; PSF-2.0) and numpy 2.5.4
+  (`numpy/_core/_exceptions.py`, `numpy/_core/src/multiarray/ctors.c`, `alloc.c`; BSD-3-Clause).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 
