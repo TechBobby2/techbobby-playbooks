@@ -153,6 +153,19 @@ represented there are:
   CPython 3.12.16 (`Python/errors.c`, `Objects/exceptions.c`; PSF-2.0) and numpy 2.5.4
   (`numpy/_core/_exceptions.py`, `numpy/_core/src/multiarray/ctors.c`, `alloc.c`; BSD-3-Clause).
 
+- ERR_TOO_MANY_REDIRECTS hop limit sources
+  (`playbooks/http/err-too-many-redirects-10-20-30-50-hops-which-client-stops/sources/`): the RFC
+  9110, RFC 9111 and RFC 6265 texts (IETF Trust); the Fetch Standard page (WHATWG); the Python
+  3.12 `urllib.request` documentation page (PSF-2.0); the requests 2.34 API, httpx 0.28 API and
+  aiohttp 3.14 client reference pages (Apache-2.0, BSD-3-Clause and Apache-2.0); the curl 8.14
+  manual page and libcurl error list (curl license); and verbatim copies of source lines from
+  CPython 3.12.16 (`Lib/urllib/request.py`; PSF-2.0), requests 2.34.2 (`requests/models.py`,
+  `sessions.py`, `exceptions.py`; Apache-2.0), httpx 0.28.1 (`httpx/_config.py`, `_client.py`,
+  `_exceptions.py`; BSD-3-Clause), aiohttp 3.14.5 (`aiohttp/client.py`, `client_exceptions.py`;
+  Apache-2.0) and Chromium 159 (`net/url_request/url_request.h`, `url_request.cc`,
+  `url_request_job.cc`, `content/browser/loader/navigation_url_loader_impl.h`, `.cc`;
+  BSD-3-Clause).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 

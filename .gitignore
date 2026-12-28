@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError, 431 header-limit, SQLite readonly database, RecursionError C limit, executor shutdown, 413 body-limit, asyncpg connection, errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError and MemoryError RAM or RLIMIT_DATA playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError, 431 header-limit, SQLite readonly database, RecursionError C limit, executor shutdown, 413 body-limit, asyncpg connection, errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA and ERR_TOO_MANY_REDIRECTS hop limit playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
@@ -31,5 +31,6 @@ playbooks/*/*/results/*.json
 !playbooks/tls/ssl-wrong-version-number-https-to-plain-text-port/results/*.json
 !playbooks/python/asyncio-cancellederror-where-it-lands-and-the-except-that-hides-it/results/*.json
 !playbooks/linux/memoryerror-unable-to-allocate-ram-or-rlimit-data/results/*.json
+!playbooks/http/err-too-many-redirects-10-20-30-50-hops-which-client-stops/results/*.json
 nginx-src/
 docs/
