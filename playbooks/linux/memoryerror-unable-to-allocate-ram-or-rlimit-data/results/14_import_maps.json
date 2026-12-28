@@ -1,0 +1,517 @@
+{
+ "meta": {
+  "settings": 3,
+  "runs_each": 5,
+  "cell": "data_512.numpy_zeros",
+  "cpus": 4
+ },
+ "settings": {
+  "default": {
+   "openblas_num_threads": null,
+   "runs": 5,
+   "before": {
+    "VmSize": 15,
+    "VmRSS": 10,
+    "VmData": 5
+   },
+   "after": {
+    "VmSize": 217,
+    "VmRSS": 25,
+    "VmData": 166
+   },
+   "after_runs": [
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    }
+   ],
+   "identical_runs": 1,
+   "maps_before": 44,
+   "maps_after": 158,
+   "growth": [
+    {
+     "key": "rw-p [anon]",
+     "before_kb": 2540,
+     "after_kb": 163640,
+     "delta_kb": 161100,
+     "before_maps": 6,
+     "after_maps": 16
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+     "before_kb": 0,
+     "after_kb": 19692,
+     "delta_kb": 19692,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+     "before_kb": 0,
+     "after_kb": 7892,
+     "delta_kb": 7892,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "rw-p [heap]",
+     "before_kb": 1240,
+     "after_kb": 4208,
+     "delta_kb": 2968,
+     "before_maps": 1,
+     "after_maps": 1
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+     "before_kb": 0,
+     "after_kb": 2544,
+     "delta_kb": 2544,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r--p /usr/local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+     "before_kb": 0,
+     "after_kb": 2500,
+     "delta_kb": 2500,
+     "before_maps": 0,
+     "after_maps": 3
+    },
+    {
+     "key": "---p /usr/local/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+     "before_kb": 0,
+     "after_kb": 2048,
+     "delta_kb": 2048,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "---p /usr/local/lib/python3.12/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+     "before_kb": 0,
+     "after_kb": 2044,
+     "delta_kb": 2044,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r--p /usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+     "before_kb": 0,
+     "after_kb": 1788,
+     "delta_kb": 1788,
+     "before_maps": 0,
+     "after_maps": 3
+    },
+    {
+     "key": "r--p /lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+     "before_kb": 0,
+     "after_kb": 1240,
+     "delta_kb": 1240,
+     "before_maps": 0,
+     "after_maps": 3
+    }
+   ],
+   "big_anon": [
+    {
+     "kb": 131072,
+     "perms": "rw-p",
+     "path": ""
+    }
+   ],
+   "anon_rw_private_kb": 163640,
+   "data_512_ceiling": [
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    }
+   ]
+  },
+  "threads_1": {
+   "openblas_num_threads": "1",
+   "runs": 5,
+   "before": {
+    "VmSize": 15,
+    "VmRSS": 10,
+    "VmData": 5
+   },
+   "after": {
+    "VmSize": 97,
+    "VmRSS": 25,
+    "VmData": 46
+   },
+   "after_runs": [
+    {
+     "VmSize": 97,
+     "VmRSS": 25,
+     "VmData": 46
+    },
+    {
+     "VmSize": 97,
+     "VmRSS": 25,
+     "VmData": 46
+    },
+    {
+     "VmSize": 97,
+     "VmRSS": 25,
+     "VmData": 46
+    },
+    {
+     "VmSize": 97,
+     "VmRSS": 25,
+     "VmData": 46
+    },
+    {
+     "VmSize": 97,
+     "VmRSS": 24,
+     "VmData": 46
+    }
+   ],
+   "identical_runs": 1,
+   "maps_before": 44,
+   "maps_after": 152,
+   "growth": [
+    {
+     "key": "rw-p [anon]",
+     "before_kb": 2540,
+     "after_kb": 40760,
+     "delta_kb": 38220,
+     "before_maps": 6,
+     "after_maps": 13
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+     "before_kb": 0,
+     "after_kb": 19692,
+     "delta_kb": 19692,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+     "before_kb": 0,
+     "after_kb": 7892,
+     "delta_kb": 7892,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "rw-p [heap]",
+     "before_kb": 1240,
+     "after_kb": 4340,
+     "delta_kb": 3100,
+     "before_maps": 1,
+     "after_maps": 1
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+     "before_kb": 0,
+     "after_kb": 2544,
+     "delta_kb": 2544,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r--p /usr/local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+     "before_kb": 0,
+     "after_kb": 2500,
+     "delta_kb": 2500,
+     "before_maps": 0,
+     "after_maps": 3
+    },
+    {
+     "key": "---p /usr/local/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+     "before_kb": 0,
+     "after_kb": 2048,
+     "delta_kb": 2048,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "---p /usr/local/lib/python3.12/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+     "before_kb": 0,
+     "after_kb": 2044,
+     "delta_kb": 2044,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r--p /usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+     "before_kb": 0,
+     "after_kb": 1788,
+     "delta_kb": 1788,
+     "before_maps": 0,
+     "after_maps": 3
+    },
+    {
+     "key": "r--p /lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+     "before_kb": 0,
+     "after_kb": 1240,
+     "delta_kb": 1240,
+     "before_maps": 0,
+     "after_maps": 3
+    }
+   ],
+   "big_anon": [],
+   "anon_rw_private_kb": 40760,
+   "data_512_ceiling": [
+    {
+     "ceiling_mib": 465,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 466. MiB for an array with shape (61079552,) and data type float64",
+     "after_import_vmdata_mib": 46,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 465,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 466. MiB for an array with shape (61079552,) and data type float64",
+     "after_import_vmdata_mib": 46,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 465,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 466. MiB for an array with shape (61079552,) and data type float64",
+     "after_import_vmdata_mib": 46,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 465,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 466. MiB for an array with shape (61079552,) and data type float64",
+     "after_import_vmdata_mib": 46,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 465,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 466. MiB for an array with shape (61079552,) and data type float64",
+     "after_import_vmdata_mib": 46,
+     "baseline_vmdata_mib": 5
+    }
+   ]
+  },
+  "threads_4": {
+   "openblas_num_threads": "4",
+   "runs": 5,
+   "before": {
+    "VmSize": 15,
+    "VmRSS": 10,
+    "VmData": 5
+   },
+   "after": {
+    "VmSize": 217,
+    "VmRSS": 25,
+    "VmData": 166
+   },
+   "after_runs": [
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    },
+    {
+     "VmSize": 217,
+     "VmRSS": 25,
+     "VmData": 166
+    }
+   ],
+   "identical_runs": 1,
+   "maps_before": 44,
+   "maps_after": 158,
+   "growth": [
+    {
+     "key": "rw-p [anon]",
+     "before_kb": 2540,
+     "after_kb": 163640,
+     "delta_kb": 161100,
+     "before_maps": 6,
+     "after_maps": 16
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+     "before_kb": 0,
+     "after_kb": 19692,
+     "delta_kb": 19692,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+     "before_kb": 0,
+     "after_kb": 7892,
+     "delta_kb": 7892,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "rw-p [heap]",
+     "before_kb": 1240,
+     "after_kb": 4208,
+     "delta_kb": 2968,
+     "before_maps": 1,
+     "after_maps": 1
+    },
+    {
+     "key": "r-xp /usr/local/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+     "before_kb": 0,
+     "after_kb": 2544,
+     "delta_kb": 2544,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r--p /usr/local/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+     "before_kb": 0,
+     "after_kb": 2500,
+     "delta_kb": 2500,
+     "before_maps": 0,
+     "after_maps": 3
+    },
+    {
+     "key": "---p /usr/local/lib/python3.12/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+     "before_kb": 0,
+     "after_kb": 2048,
+     "delta_kb": 2048,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "---p /usr/local/lib/python3.12/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+     "before_kb": 0,
+     "after_kb": 2044,
+     "delta_kb": 2044,
+     "before_maps": 0,
+     "after_maps": 1
+    },
+    {
+     "key": "r--p /usr/local/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+     "before_kb": 0,
+     "after_kb": 1788,
+     "delta_kb": 1788,
+     "before_maps": 0,
+     "after_maps": 3
+    },
+    {
+     "key": "r--p /lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+     "before_kb": 0,
+     "after_kb": 1240,
+     "delta_kb": 1240,
+     "before_maps": 0,
+     "after_maps": 3
+    }
+   ],
+   "big_anon": [
+    {
+     "kb": 131072,
+     "perms": "rw-p",
+     "path": ""
+    }
+   ],
+   "anon_rw_private_kb": 163640,
+   "data_512_ceiling": [
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    },
+    {
+     "ceiling_mib": 345,
+     "first_failure_class": "MemoryError",
+     "first_failure_message": "Unable to allocate 346. MiB for an array with shape (45350912,) and data type float64",
+     "after_import_vmdata_mib": 166,
+     "baseline_vmdata_mib": 5
+    }
+   ]
+  }
+ }
+}

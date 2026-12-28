@@ -1,0 +1,124 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "request_mib": 2042,
+  "next_mib": 2043,
+  "limit_mib": 2048
+ },
+ "meminfo": {
+  "MemTotal": 3929,
+  "SwapTotal": 0,
+  "CommitLimit": 1964,
+  "Committed_AS": 1380
+ },
+ "meminfo_reads": [
+  {
+   "MemTotal": 3929,
+   "SwapTotal": 0,
+   "CommitLimit": 1964,
+   "Committed_AS": 1380
+  },
+  {
+   "MemTotal": 3929,
+   "SwapTotal": 0,
+   "CommitLimit": 1964,
+   "Committed_AS": 1380
+  },
+  {
+   "MemTotal": 3929,
+   "SwapTotal": 0,
+   "CommitLimit": 1964,
+   "Committed_AS": 1380
+  },
+  {
+   "MemTotal": 3929,
+   "SwapTotal": 0,
+   "CommitLimit": 1964,
+   "Committed_AS": 1380
+  },
+  {
+   "MemTotal": 3929,
+   "SwapTotal": 0,
+   "CommitLimit": 1964,
+   "Committed_AS": 1380
+  }
+ ],
+ "sysctl": {
+  "overcommit_memory": "0",
+  "overcommit_ratio": "50",
+  "overcommit_kbytes": "0"
+ },
+ "formula": {
+  "commit_limit_from_ratio_mib": 1964,
+  "commit_limit_matches_proc": true,
+  "mem_plus_swap_mib": 3929
+ },
+ "trials": [
+  {
+   "at_ceiling_mib": 2042,
+   "at_ceiling_ok": true,
+   "at_ceiling_bytes": 2141192192,
+   "at_ceiling_before_vmdata_mib": 5,
+   "next_mib": 2043,
+   "next_ok": false,
+   "next_class": "MemoryError",
+   "next_module": "builtins",
+   "next_message": "",
+   "rlimit_data": 2147483648
+  },
+  {
+   "at_ceiling_mib": 2042,
+   "at_ceiling_ok": true,
+   "at_ceiling_bytes": 2141192192,
+   "at_ceiling_before_vmdata_mib": 5,
+   "next_mib": 2043,
+   "next_ok": false,
+   "next_class": "MemoryError",
+   "next_module": "builtins",
+   "next_message": "",
+   "rlimit_data": 2147483648
+  },
+  {
+   "at_ceiling_mib": 2042,
+   "at_ceiling_ok": true,
+   "at_ceiling_bytes": 2141192192,
+   "at_ceiling_before_vmdata_mib": 5,
+   "next_mib": 2043,
+   "next_ok": false,
+   "next_class": "MemoryError",
+   "next_module": "builtins",
+   "next_message": "",
+   "rlimit_data": 2147483648
+  },
+  {
+   "at_ceiling_mib": 2042,
+   "at_ceiling_ok": true,
+   "at_ceiling_bytes": 2141192192,
+   "at_ceiling_before_vmdata_mib": 5,
+   "next_mib": 2043,
+   "next_ok": false,
+   "next_class": "MemoryError",
+   "next_module": "builtins",
+   "next_message": "",
+   "rlimit_data": 2147483648
+  },
+  {
+   "at_ceiling_mib": 2042,
+   "at_ceiling_ok": true,
+   "at_ceiling_bytes": 2141192192,
+   "at_ceiling_before_vmdata_mib": 5,
+   "next_mib": 2043,
+   "next_ok": false,
+   "next_class": "MemoryError",
+   "next_module": "builtins",
+   "next_message": "",
+   "rlimit_data": 2147483648
+  }
+ ],
+ "at_ceiling_succeeded_runs": 5,
+ "next_failed_runs": 5,
+ "identical_runs": 5,
+ "request_above_commit_limit": true,
+ "request_below_mem_plus_swap": true,
+ "commit_limit_not_enforced_in_mode": true
+}

@@ -1,0 +1,50 @@
+{
+ "float32": {
+  "eps": 1.1920928955078125e-07,
+  "nmant": 23,
+  "precision_digits": 6,
+  "max_relative_rounding": 5.960464477539063e-08,
+  "exact_integer_max": 16777216
+ },
+ "float64": {
+  "eps": 2.220446049250313e-16,
+  "nmant": 52,
+  "precision_digits": 15
+ },
+ "examples": {
+  "one_tenth": {
+   "input": "0.1",
+   "float32": 0.10000000149011612,
+   "float64": 0.1,
+   "relative_error": 1.4901161138336505e-08
+  },
+  "pi": {
+   "input": "pi",
+   "float32": 3.1415927410125732,
+   "float64": 3.141592653589793,
+   "relative_error": 2.782753519183795e-08
+  },
+  "one_plus_half_ulp": {
+   "float32": 1.0,
+   "float64": 1.0000000596046448,
+   "relative_error": 5.960464122267716e-08
+  },
+  "int_16777217": {
+   "input": 16777217,
+   "stored": 16777216,
+   "exact_integer_max": 16777216
+  },
+  "int_100000001": {
+   "input": 100000001,
+   "stored": 100000000
+  }
+ },
+ "array": {
+  "shape": [
+   16384,
+   16384
+  ],
+  "float64_bytes": 2147483648,
+  "float32_bytes": 1073741824
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5,
+  "diff_lines": [
+   5
+  ],
+  "after_diff_lines": [
+   5
+  ],
+  "before_lines": 8,
+  "total_lines": 8,
+  "identical_files": true
+ },
+ "files": {
+  "before": {
+   "runs": 5,
+   "returncode": 1,
+   "stdout": "",
+   "stdout_lines": [],
+   "stdout_lines_count": 0,
+   "stderr_lines": 8,
+   "stderr_first": "Traceback (most recent call last):",
+   "stderr_last": "numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "identical_runs": 5
+  },
+  "after": {
+   "runs": 5,
+   "returncode": 0,
+   "stdout": "1073741824 float32 1.0",
+   "stdout_lines": [
+    "1073741824 float32 1.0"
+   ],
+   "stdout_lines_count": 1,
+   "stderr_lines": 0,
+   "stderr_first": "",
+   "stderr_last": "",
+   "identical_runs": 5
+  }
+ },
+ "diff": [
+  "--- before",
+  "+++ after",
+  "@@ -2,7 +2,7 @@",
+  " import numpy as np",
+  " ",
+  " ROWS, COLS = 16_384, 16_384",
+  "-DTYPE = np.float64",
+  "+DTYPE = np.float32",
+  " ",
+  " arr = np.ones((ROWS, COLS), dtype=DTYPE)",
+  " print(arr.nbytes, arr.dtype, float(arr[0, 0]))"
+ ]
+}

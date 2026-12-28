@@ -1,0 +1,642 @@
+{
+ "constants": {
+  "kinds": 5,
+  "gates": 5,
+  "samples": 4,
+  "units": 7,
+  "dtypes": 16
+ },
+ "constants_lists": {
+  "kinds": [
+   "numpy-array",
+   "builtin",
+   "os-enomem",
+   "killed",
+   "other"
+  ],
+  "gates": [
+   "below-ceiling",
+   "halve-dtype",
+   "chunk-or-memmap",
+   "set-ceiling",
+   "not-a-memory-error"
+  ],
+  "dtypes": [
+   "bool",
+   "int8",
+   "uint8",
+   "int16",
+   "uint16",
+   "float16",
+   "int32",
+   "uint32",
+   "float32",
+   "int64",
+   "uint64",
+   "float64",
+   "complex64",
+   "complex128",
+   "float128",
+   "object"
+  ]
+ },
+ "parsed": {
+  "huge_2d_f64": {
+   "shape": [
+    100000,
+    100000
+   ],
+   "dtype": "float64",
+   "number": 74.5,
+   "unit": "GiB",
+   "printed_bytes": 79993765888,
+   "nbytes": 80000000000,
+   "printed": "74.5 GiB",
+   "size_to_string": "74.5 GiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "sq_32768_f64": {
+   "shape": [
+    32768,
+    32768
+   ],
+   "dtype": "float64",
+   "number": 8.0,
+   "unit": "GiB",
+   "printed_bytes": 8589934592,
+   "nbytes": 8589934592,
+   "printed": "8.00 GiB",
+   "size_to_string": "8.00 GiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "sq_16384_f64": {
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "number": 2.0,
+   "unit": "GiB",
+   "printed_bytes": 2147483648,
+   "nbytes": 2147483648,
+   "printed": "2.00 GiB",
+   "size_to_string": "2.00 GiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "sq_1024_f64": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "dtype": "float64",
+   "number": 8.0,
+   "unit": "MiB",
+   "printed_bytes": 8388608,
+   "nbytes": 8388608,
+   "printed": "8.00 MiB",
+   "size_to_string": "8.00 MiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "sq_512_f32": {
+   "shape": [
+    512,
+    512
+   ],
+   "dtype": "float32",
+   "number": 1.0,
+   "unit": "MiB",
+   "printed_bytes": 1048576,
+   "nbytes": 1048576,
+   "printed": "1.00 MiB",
+   "size_to_string": "1.00 MiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "small_10x10_i64": {
+   "shape": [
+    10,
+    10
+   ],
+   "dtype": "int64",
+   "number": 800.0,
+   "unit": "bytes",
+   "printed_bytes": 800,
+   "nbytes": 800,
+   "printed": "800 bytes",
+   "size_to_string": "800 bytes",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "one_kib_u8": {
+   "shape": [
+    1,
+    1024
+   ],
+   "dtype": "uint8",
+   "number": 1.0,
+   "unit": "KiB",
+   "printed_bytes": 1024,
+   "nbytes": 1024,
+   "printed": "1.00 KiB",
+   "size_to_string": "1.00 KiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "two_kib_f16": {
+   "shape": [
+    1000
+   ],
+   "dtype": "float16",
+   "number": 1.95,
+   "unit": "KiB",
+   "printed_bytes": 1997,
+   "nbytes": 2000,
+   "printed": "1.95 KiB",
+   "size_to_string": "1.95 KiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "zero_shape_f64": {
+   "shape": [
+    0,
+    10
+   ],
+   "dtype": "float64",
+   "number": 0.0,
+   "unit": "bytes",
+   "printed_bytes": 0,
+   "nbytes": 0,
+   "printed": "0 bytes",
+   "size_to_string": "0 bytes",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "three_bool": {
+   "shape": [
+    3
+   ],
+   "dtype": "bool",
+   "number": 3.0,
+   "unit": "bytes",
+   "printed_bytes": 3,
+   "nbytes": 3,
+   "printed": "3 bytes",
+   "size_to_string": "3 bytes",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "complex_2x2x2": {
+   "shape": [
+    2,
+    2,
+    2
+   ],
+   "dtype": "complex128",
+   "number": 128.0,
+   "unit": "bytes",
+   "printed_bytes": 128,
+   "nbytes": 128,
+   "printed": "128 bytes",
+   "size_to_string": "128 bytes",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "sq_1024_f16": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "dtype": "float16",
+   "number": 2.0,
+   "unit": "MiB",
+   "printed_bytes": 2097152,
+   "nbytes": 2097152,
+   "printed": "2.00 MiB",
+   "size_to_string": "2.00 MiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "one_kib_f64": {
+   "shape": [
+    1024
+   ],
+   "dtype": "float64",
+   "number": 8.0,
+   "unit": "KiB",
+   "printed_bytes": 8192,
+   "nbytes": 8192,
+   "printed": "8.00 KiB",
+   "size_to_string": "8.00 KiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "dot_mib_153": {
+   "shape": [
+    20000000
+   ],
+   "dtype": "float64",
+   "number": 153.0,
+   "unit": "MiB",
+   "printed_bytes": 160432128,
+   "nbytes": 160000000,
+   "printed": "153. MiB",
+   "size_to_string": "153. MiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "dot_mib_999": {
+   "shape": [
+    1047527424
+   ],
+   "dtype": "uint8",
+   "number": 999.0,
+   "unit": "MiB",
+   "printed_bytes": 1047527424,
+   "nbytes": 1047527424,
+   "printed": "999. MiB",
+   "size_to_string": "999. MiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  },
+  "one_gib_u8": {
+   "shape": [
+    1073741824
+   ],
+   "dtype": "uint8",
+   "number": 1.0,
+   "unit": "GiB",
+   "printed_bytes": 1073741824,
+   "nbytes": 1073741824,
+   "printed": "1.00 GiB",
+   "size_to_string": "1.00 GiB",
+   "matches_numpy": true,
+   "estimate_matches": true
+  }
+ },
+ "bad_text_error": "not a numpy MemoryError message: 'not a MemoryError line'",
+ "roundtrip": [
+  {
+   "key": "huge_2d_f64",
+   "printed": "74.5 GiB",
+   "round_trip": true
+  },
+  {
+   "key": "sq_32768_f64",
+   "printed": "8.00 GiB",
+   "round_trip": true
+  },
+  {
+   "key": "sq_16384_f64",
+   "printed": "2.00 GiB",
+   "round_trip": true
+  },
+  {
+   "key": "sq_1024_f64",
+   "printed": "8.00 MiB",
+   "round_trip": true
+  },
+  {
+   "key": "sq_512_f32",
+   "printed": "1.00 MiB",
+   "round_trip": true
+  },
+  {
+   "key": "small_10x10_i64",
+   "printed": "800 bytes",
+   "round_trip": true
+  },
+  {
+   "key": "one_kib_u8",
+   "printed": "1.00 KiB",
+   "round_trip": true
+  },
+  {
+   "key": "two_kib_f16",
+   "printed": "1.95 KiB",
+   "round_trip": true
+  },
+  {
+   "key": "zero_shape_f64",
+   "printed": "0 bytes",
+   "round_trip": true
+  },
+  {
+   "key": "three_bool",
+   "printed": "3 bytes",
+   "round_trip": true
+  },
+  {
+   "key": "complex_2x2x2",
+   "printed": "128 bytes",
+   "round_trip": true
+  },
+  {
+   "key": "sq_1024_f16",
+   "printed": "2.00 MiB",
+   "round_trip": true
+  },
+  {
+   "key": "one_kib_f64",
+   "printed": "8.00 KiB",
+   "round_trip": true
+  },
+  {
+   "key": "dot_mib_153",
+   "printed": "153. MiB",
+   "round_trip": true
+  },
+  {
+   "key": "dot_mib_999",
+   "printed": "999. MiB",
+   "round_trip": true
+  },
+  {
+   "key": "one_gib_u8",
+   "printed": "1.00 GiB",
+   "round_trip": true
+  }
+ ],
+ "roundtrip_all": true,
+ "explains": {
+  "two_gib_at_1881": {
+   "kind": "numpy-array",
+   "gate": "halve-dtype",
+   "action": "a half-size dtype of the same family fits the request: float64 to float32, complex128 to complex64, int64 to int32; check the precision you need first",
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "requested_bytes": 2147483648,
+   "ceiling_bytes": 1972371456,
+   "printed": "2.00 GiB",
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64"
+  },
+  "two_gib_at_345": {
+   "kind": "numpy-array",
+   "gate": "chunk-or-memmap",
+   "action": "no dtype step fits: compute in row blocks or open np.memmap instead of allocating the whole shape",
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "requested_bytes": 2147483648,
+   "ceiling_bytes": 361758720,
+   "printed": "2.00 GiB",
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64"
+  },
+  "two_gib_no_ceiling": {
+   "kind": "numpy-array",
+   "gate": "set-ceiling",
+   "action": "pass the limit that binds (RLIMIT_DATA, RLIMIT_AS or the cgroup limit in MiB) to choose the fix; a built-in MemoryError carries no size",
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "requested_bytes": 2147483648,
+   "ceiling_bytes": null,
+   "printed": "2.00 GiB",
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64"
+  },
+  "eight_mib_at_1881": {
+   "kind": "numpy-array",
+   "gate": "below-ceiling",
+   "action": "the request fits under the ceiling you passed: look elsewhere (fragmentation, a second process, or a smaller RLIMIT_AS inside the same child)",
+   "shape": [
+    1024,
+    1024
+   ],
+   "dtype": "float64",
+   "requested_bytes": 8388608,
+   "ceiling_bytes": 1972371456,
+   "printed": "8.00 MiB",
+   "message": "Unable to allocate 8.00 MiB for an array with shape (1024, 1024) and data type float64"
+  },
+  "huge_at_1881": {
+   "kind": "numpy-array",
+   "gate": "chunk-or-memmap",
+   "action": "no dtype step fits: compute in row blocks or open np.memmap instead of allocating the whole shape",
+   "shape": [
+    100000,
+    100000
+   ],
+   "dtype": "float64",
+   "requested_bytes": 80000000000,
+   "ceiling_bytes": 1972371456,
+   "printed": "74.5 GiB",
+   "message": "Unable to allocate 74.5 GiB for an array with shape (100000, 100000) and data type float64"
+  },
+  "huge_at_345": {
+   "kind": "numpy-array",
+   "gate": "chunk-or-memmap",
+   "action": "no dtype step fits: compute in row blocks or open np.memmap instead of allocating the whole shape",
+   "shape": [
+    100000,
+    100000
+   ],
+   "dtype": "float64",
+   "requested_bytes": 80000000000,
+   "ceiling_bytes": 361758720,
+   "printed": "74.5 GiB",
+   "message": "Unable to allocate 74.5 GiB for an array with shape (100000, 100000) and data type float64"
+  },
+  "builtin_empty": {
+   "kind": "builtin",
+   "gate": "set-ceiling",
+   "action": "pass the limit that binds (RLIMIT_DATA, RLIMIT_AS or the cgroup limit in MiB) to choose the fix; a built-in MemoryError carries no size",
+   "shape": null,
+   "dtype": null,
+   "requested_bytes": null,
+   "ceiling_bytes": null,
+   "printed": null,
+   "message": "MemoryError"
+  },
+  "os_enomem": {
+   "kind": "os-enomem",
+   "gate": "not-a-memory-error",
+   "action": "this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix",
+   "shape": null,
+   "dtype": null,
+   "requested_bytes": null,
+   "ceiling_bytes": null,
+   "printed": null,
+   "message": "OSError: [Errno 12] Cannot allocate memory"
+  },
+  "killed_137": {
+   "kind": "killed",
+   "gate": "not-a-memory-error",
+   "action": "this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix",
+   "shape": null,
+   "dtype": null,
+   "requested_bytes": null,
+   "ceiling_bytes": null,
+   "printed": null,
+   "message": "exit 137"
+  },
+  "other": {
+   "kind": "other",
+   "gate": "not-a-memory-error",
+   "action": "this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix",
+   "shape": null,
+   "dtype": null,
+   "requested_bytes": null,
+   "ceiling_bytes": null,
+   "printed": null,
+   "message": "hello"
+  }
+ },
+ "cli": {
+  "plain": {
+   "args": [],
+   "returncode": 0,
+   "stdout": "numpy-array: gate halve-dtype - a half-size dtype of the same family fits the request: float64 to float32, complex128 to complex64, int64 to int32; check the precision you need first\nbuiltin: gate set-ceiling - pass the limit that binds (RLIMIT_DATA, RLIMIT_AS or the cgroup limit in MiB) to choose the fix; a built-in MemoryError carries no size\nos-enomem: gate not-a-memory-error - this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix\nkilled: gate not-a-memory-error - this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix",
+   "stderr": "",
+   "expected_returncode": null
+  },
+  "text": {
+   "args": [
+    "--text",
+    "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+    "--ceiling-mib",
+    "1881"
+   ],
+   "returncode": 0,
+   "stdout": "numpy-array: gate halve-dtype - a half-size dtype of the same family fits the request: float64 to float32, complex128 to complex64, int64 to int32; check the precision you need first",
+   "stderr": "",
+   "expected_returncode": null
+  },
+  "json": {
+   "args": [
+    "--json",
+    "--text",
+    "Unable to allocate 74.5 GiB for an array with shape (100000, 100000) and data type float64",
+    "--ceiling-mib",
+    "1881"
+   ],
+   "returncode": 0,
+   "stdout": "{\"kind\": \"numpy-array\", \"message\": \"Unable to allocate 74.5 GiB for an array with shape (100000, 100000) and data type float64\", \"shape\": [100000, 100000], \"dtype\": \"float64\", \"requested_bytes\": 80000000000, \"ceiling_bytes\": 1972371456, \"gate\": \"chunk-or-memmap\", \"action\": \"no dtype step fits: compute in row blocks or open np.memmap instead of allocating the whole shape\", \"printed\": \"74.5 GiB\"}",
+   "stderr": "",
+   "expected_returncode": null
+  },
+  "exit": {
+   "args": [
+    "--json",
+    "--exit-code",
+    "137"
+   ],
+   "returncode": 0,
+   "stdout": "{\"kind\": \"killed\", \"message\": \"exit 137\", \"shape\": null, \"dtype\": null, \"requested_bytes\": null, \"ceiling_bytes\": null, \"gate\": \"not-a-memory-error\", \"action\": \"this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix\"}",
+   "stderr": "",
+   "expected_returncode": null
+  },
+  "bad": {
+   "args": [
+    "--text",
+    "Unable to allocate 2.00 GiB for an array with shape (abc,) and data type float64"
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stderr": "memscope: not a shape tuple: '(abc,)'",
+   "expected_returncode": 2
+  }
+ },
+ "edge_cases": {
+  "negative_shape": {
+   "raised": "ValueError",
+   "message": "a shape holds non-negative integers only: '(-16384, 16384)'"
+  },
+  "bool_shape": {
+   "raised": "ValueError",
+   "message": "a shape holds non-negative integers only: '(True,)'"
+  },
+  "empty_shape": {
+   "raised": "ValueError",
+   "message": "not a shape tuple: '()'"
+  },
+  "zero_shape": {
+   "raised": null,
+   "shape": [
+    0,
+    0
+   ],
+   "dtype": "float64",
+   "printed": "0 bytes",
+   "printed_bytes": 0,
+   "nbytes": 0,
+   "gate": "below-ceiling"
+  },
+  "empty_text": {
+   "raised": "ValueError",
+   "message": "not a numpy MemoryError message: ''"
+  },
+  "unknown_dtype": {
+   "raised": "ValueError",
+   "message": "unknown dtype 'int128'; add its itemsize to DTYPES"
+  },
+  "float128_dtype": {
+   "raised": null,
+   "shape": [
+    1000,
+    1000
+   ],
+   "dtype": "float128",
+   "printed": "15.3 MiB",
+   "printed_bytes": 16043213,
+   "nbytes": 16000000,
+   "gate": "below-ceiling"
+  },
+  "object_dtype": {
+   "raised": null,
+   "shape": [
+    1000,
+    1000
+   ],
+   "dtype": "object",
+   "printed": "7.63 MiB",
+   "printed_bytes": 8000635,
+   "nbytes": 8000000,
+   "gate": "below-ceiling"
+  },
+  "complex64_dtype": {
+   "raised": null,
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "complex64",
+   "printed": "2.00 GiB",
+   "printed_bytes": 2147483648,
+   "nbytes": 2147483648,
+   "gate": "chunk-or-memmap"
+  },
+  "two_messages": {
+   "raised": "ValueError",
+   "message": "2 numpy messages in one text; pass a single line"
+  },
+  "traceback_prefix": {
+   "raised": null,
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "printed": "2.00 GiB",
+   "printed_bytes": 2147483648,
+   "nbytes": 2147483648,
+   "gate": "chunk-or-memmap"
+  }
+ },
+ "classification": {
+  "empty": "other",
+  "memoryerror": "builtin",
+  "exit_137": "killed",
+  "errno_12": "os-enomem",
+  "numpy": "numpy-array"
+ }
+}

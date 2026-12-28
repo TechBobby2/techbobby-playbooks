@@ -1,0 +1,125 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "python_implementation": "CPython",
+ "libc": "glibc 2.41",
+ "cpus": 4,
+ "mem_total_kb": 4023792,
+ "mem": {
+  "MemTotal": 3929,
+  "MemAvailable": 2876,
+  "CommitLimit": 1964,
+  "Committed_AS": 1462
+ },
+ "uid": 1000,
+ "euid": 1000,
+ "gid": 1000,
+ "pid": 3,
+ "ppid": 2,
+ "hostname": "workspace",
+ "sysctl": {
+  "overcommit_memory": "0",
+  "overcommit_ratio": "50",
+  "overcommit_kbytes": "0",
+  "max_map_count": "65530"
+ },
+ "cgroup": {
+  "path": "0::/shell",
+  "memory_max_present": false,
+  "memory_max": null
+ },
+ "rlimits": {
+  "RLIMIT_DATA": {
+   "soft": 2147483648,
+   "hard": 2147483648,
+   "infinite": false,
+   "mib": 2048
+  },
+  "RLIMIT_AS": {
+   "soft": null,
+   "hard": null,
+   "infinite": true,
+   "mib": null
+  },
+  "RLIMIT_RSS": {
+   "soft": null,
+   "hard": null,
+   "infinite": true,
+   "mib": null
+  },
+  "RLIMIT_STACK": {
+   "soft": 8388608,
+   "hard": null,
+   "infinite": false,
+   "mib": 8
+  },
+  "RLIMIT_NPROC": {
+   "soft": 512,
+   "hard": 512,
+   "infinite": false,
+   "mib": 0
+  },
+  "RLIMIT_NOFILE": {
+   "soft": 1024,
+   "hard": 4096,
+   "infinite": false,
+   "mib": 0
+  }
+ },
+ "numpy": {
+  "version": "2.5.4",
+  "file": "/usr/local/lib/python3.12/site-packages/numpy/__init__.py",
+  "array_memory_error_module": "numpy._core._exceptions",
+  "array_memory_error_name": "MemoryError",
+  "array_memory_error_qualname": "_ArrayMemoryError",
+  "array_memory_error_mro": "MemoryError -> MemoryError -> Exception -> BaseException -> object",
+  "array_memory_error_mro_qualnames": "_ArrayMemoryError -> MemoryError -> Exception -> BaseException -> object",
+  "array_memory_error_is_memory_error": true,
+  "array_memory_error_is_builtin": false,
+  "array_memory_error_bases": [
+   "MemoryError"
+  ]
+ },
+ "exceptions": {
+  "memory_error_module": "builtins",
+  "memory_error_name": "MemoryError",
+  "memory_error_mro": "MemoryError -> Exception -> BaseException -> object",
+  "memory_error_doc": "Out of memory.",
+  "empty_message": "''",
+  "empty_args": []
+ },
+ "versions": {
+  "pytest": "8.3.4",
+  "pyflakes": "4.1.0"
+ },
+ "baseline": {
+  "before": {
+   "VmSize": 14,
+   "VmRSS": 9,
+   "VmData": 4
+  },
+  "after": {
+   "VmSize": 217,
+   "VmRSS": 25,
+   "VmData": 166
+  }
+ },
+ "sample": {
+  "raised": true,
+  "class": "MemoryError",
+  "qualname": "_ArrayMemoryError",
+  "module": "numpy._core._exceptions",
+  "message": "Unable to allocate 74.5 GiB for an array with shape (100000, 100000) and data type float64",
+  "errno": null,
+  "is_memory_error": true,
+  "is_builtin_class": false,
+  "shape": [
+   100000,
+   100000
+  ],
+  "dtype": "float64",
+  "total_size": 80000000000,
+  "args_len": 2
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "command": "python3 -c \"import sys, numpy; print(sys.version.split()[0], numpy.__version__)\"",
+   "output_first_line": "3.12.16 2.5.4",
+   "stdout": "3.12.16 2.5.4",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 2,
+   "command": "python3 snippet_before.py",
+   "output_first_line": "",
+   "stdout": "",
+   "status": 1,
+   "stderr": "Traceback (most recent call last):\n  File \"/workspace/work/article97/sandbox/snippet_before.py\", line 7, in <module>\n    arr = np.ones((ROWS, COLS), dtype=DTYPE)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/_core/numeric.py\", line 232, in ones\n    a = empty(shape, dtype, order, device=device)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nnumpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "stderr_last": "numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 3,
+   "command": "python3 snippet_after.py",
+   "output_first_line": "1073741824 float32 1.0",
+   "stdout": "1073741824 float32 1.0",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 4,
+   "command": "python3 memscope.py --text \"Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64\" --ceiling-mib 1881",
+   "output_first_line": "numpy-array: gate halve-dtype - a half-size dtype of the same family fits the request: float64 to float32, complex128 to complex64, int64 to int32; check the precision you need first",
+   "stdout": "numpy-array: gate halve-dtype - a half-size dtype of the same family fits the request: float64 to float32, complex128 to complex64, int64 to int32; check the precision you need first",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  },
+  {
+   "index": 5,
+   "command": "python3 memscope.py --json --exit-code 137",
+   "output_first_line": "{\"kind\": \"killed\", \"message\": \"exit 137\", \"shape\": null, \"dtype\": null, \"requested_bytes\": null, \"ceiling_bytes\": null, \"gate\": \"not-a-memory-error\", \"action\": \"this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix\"}",
+   "stdout": "{\"kind\": \"killed\", \"message\": \"exit 137\", \"shape\": null, \"dtype\": null, \"requested_bytes\": null, \"ceiling_bytes\": null, \"gate\": \"not-a-memory-error\", \"action\": \"this is not a Python MemoryError: an OSError errno 12 or a SIGKILL (exit 137) takes a different path and a different fix\"}",
+   "status": 0,
+   "stderr": "",
+   "stderr_last": "",
+   "identical_runs": 5,
+   "runs": 5,
+   "statuses_identical": true
+  }
+ ]
+}

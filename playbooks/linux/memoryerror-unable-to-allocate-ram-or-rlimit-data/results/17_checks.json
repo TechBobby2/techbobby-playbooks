@@ -1,0 +1,268 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "numpy": "2.5.4",
+  "ceiling_mib": 1881
+ },
+ "dtypes": {
+  "names": [
+   "bool",
+   "int8",
+   "uint8",
+   "int16",
+   "uint16",
+   "float16",
+   "int32",
+   "uint32",
+   "float32",
+   "int64",
+   "uint64",
+   "float64",
+   "float128",
+   "complex64",
+   "complex128",
+   "object"
+  ],
+  "itemsizes": {
+   "bool": 1,
+   "int8": 1,
+   "uint8": 1,
+   "int16": 2,
+   "uint16": 2,
+   "float16": 2,
+   "int32": 4,
+   "uint32": 4,
+   "float32": 4,
+   "int64": 8,
+   "uint64": 8,
+   "float64": 8,
+   "float128": 16,
+   "complex64": 8,
+   "complex128": 16,
+   "object": 8
+  },
+  "memscope_sizes": {
+   "bool": 1,
+   "int8": 1,
+   "uint8": 1,
+   "int16": 2,
+   "uint16": 2,
+   "float16": 2,
+   "int32": 4,
+   "uint32": 4,
+   "float32": 4,
+   "int64": 8,
+   "uint64": 8,
+   "float64": 8,
+   "complex64": 8,
+   "complex128": 16,
+   "float128": 16,
+   "object": 8
+  },
+  "memscope_count": 16,
+  "names_match": true,
+  "longdouble_name": "float128",
+  "longdouble_itemsize": 16,
+  "object_itemsize": 8,
+  "pointer_bits": 64
+ },
+ "messages": {
+  "float128": {
+   "shape": [
+    1000,
+    1000
+   ],
+   "dtype": "float128",
+   "nbytes": 16000000,
+   "message": "Unable to allocate 15.3 MiB for an array with shape (1000, 1000) and data type float128",
+   "size_string": "15.3 MiB",
+   "memscope_size_string": "15.3 MiB",
+   "parsed_nbytes": 16000000,
+   "parsed_dtype": "float128",
+   "round_trip": true,
+   "estimate_matches": true
+  },
+  "object": {
+   "shape": [
+    1000,
+    1000
+   ],
+   "dtype": "object",
+   "nbytes": 8000000,
+   "message": "Unable to allocate 7.63 MiB for an array with shape (1000, 1000) and data type object",
+   "size_string": "7.63 MiB",
+   "memscope_size_string": "7.63 MiB",
+   "parsed_nbytes": 8000000,
+   "parsed_dtype": "object",
+   "round_trip": true,
+   "estimate_matches": true
+  }
+ },
+ "gates": {
+  "float64": {
+   "dtype": "float64",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "halve-dtype",
+   "expected": "halve-dtype",
+   "matches": true
+  },
+  "float32": {
+   "dtype": "float32",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "halve-dtype",
+   "expected": "halve-dtype",
+   "matches": true
+  },
+  "float128": {
+   "dtype": "float128",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "halve-dtype",
+   "expected": "halve-dtype",
+   "matches": true
+  },
+  "int64": {
+   "dtype": "int64",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "halve-dtype",
+   "expected": "halve-dtype",
+   "matches": true
+  },
+  "uint64": {
+   "dtype": "uint64",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "halve-dtype",
+   "expected": "halve-dtype",
+   "matches": true
+  },
+  "complex128": {
+   "dtype": "complex128",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "halve-dtype",
+   "expected": "halve-dtype",
+   "matches": true
+  },
+  "complex64": {
+   "dtype": "complex64",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "chunk-or-memmap",
+   "expected": "chunk-or-memmap",
+   "matches": true
+  },
+  "float16": {
+   "dtype": "float16",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "chunk-or-memmap",
+   "expected": "chunk-or-memmap",
+   "matches": true
+  },
+  "bool": {
+   "dtype": "bool",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "chunk-or-memmap",
+   "expected": "chunk-or-memmap",
+   "matches": true
+  },
+  "object": {
+   "dtype": "object",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "chunk-or-memmap",
+   "expected": "chunk-or-memmap",
+   "matches": true
+  },
+  "int8": {
+   "dtype": "int8",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "chunk-or-memmap",
+   "expected": "chunk-or-memmap",
+   "matches": true
+  },
+  "uint8": {
+   "dtype": "uint8",
+   "requested_bytes": 2147483648,
+   "ceiling_mib": 1881,
+   "gate": "chunk-or-memmap",
+   "expected": "chunk-or-memmap",
+   "matches": true
+  }
+ },
+ "explains": {
+  "complex64": {
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type complex64",
+   "dtype": "complex64",
+   "kind": "numpy-array",
+   "gate": "chunk-or-memmap",
+   "requested_bytes": 2147483648
+  },
+  "complex128": {
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 8192) and data type complex128",
+   "dtype": "complex128",
+   "kind": "numpy-array",
+   "gate": "halve-dtype",
+   "requested_bytes": 2147483648
+  }
+ },
+ "collision": {
+  "first": {
+   "shape": [
+    20000000
+   ],
+   "dtype": "float64",
+   "nbytes": 160000000,
+   "message": "Unable to allocate 153. MiB for an array with shape (20000000,) and data type float64",
+   "size_string": "153. MiB",
+   "memscope_size_string": "153. MiB",
+   "parsed_nbytes": 160000000,
+   "parsed_dtype": "float64",
+   "round_trip": true,
+   "estimate_matches": true
+  },
+  "second": {
+   "shape": [
+    20050000
+   ],
+   "dtype": "float64",
+   "nbytes": 160400000,
+   "message": "Unable to allocate 153. MiB for an array with shape (20050000,) and data type float64",
+   "size_string": "153. MiB",
+   "memscope_size_string": "153. MiB",
+   "parsed_nbytes": 160400000,
+   "parsed_dtype": "float64",
+   "round_trip": true,
+   "estimate_matches": true
+  },
+  "same_string": true,
+  "same_memscope_string": true
+ },
+ "limits_check": {
+  "commands": [
+   "grep -E 'Max data|Max address' /proc/PID/limits",
+   "grep -E 'VmData|VmSize' /proc/PID/status"
+  ],
+  "runs": 5,
+  "identical_runs": 5,
+  "limits_lines": [
+   "Max data size             2147483648           2147483648           bytes",
+   "Max address space         unlimited            unlimited            bytes"
+  ],
+  "status_lines": [
+   "VmSize:\t  222708 kB",
+   "VmData:\t  170316 kB"
+  ],
+  "status_codes": [
+   0,
+   0
+  ],
+  "child": "import numpy as np (idle child) - python3 -c"
+ }
+}

@@ -1,0 +1,414 @@
+{
+ "meta": {
+  "cells": 15,
+  "runs_each": 5
+ },
+ "cells": {
+  "host_zeros_1gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 8,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": {
+    "vmsize_mib": 219,
+    "vmrss_mib": 24,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 219
+   },
+   "moment": {
+    "vmsize_mib": 1243,
+    "vmrss_mib": 24,
+    "vmdata_mib": 1192,
+    "vmpeak_mib": 1243
+   },
+   "vmdata_delta_import_mib": 162,
+   "vmdata_delta_mib": 1186,
+   "vmsize_delta_mib": 1226,
+   "vmrss_delta_mib": 16,
+   "moment_vmdata_mib": 1192,
+   "moment_vmsize_mib": 1243,
+   "moment_vmrss_mib": 24,
+   "bytes": 1073741824,
+   "first": 0.0
+  },
+  "host_zeros_1gib_touched": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 8,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": {
+    "vmsize_mib": 219,
+    "vmrss_mib": 24,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 219
+   },
+   "moment": {
+    "vmsize_mib": 1243,
+    "vmrss_mib": 1048,
+    "vmdata_mib": 1192,
+    "vmpeak_mib": 1243
+   },
+   "vmdata_delta_import_mib": 162,
+   "vmdata_delta_mib": 1186,
+   "vmsize_delta_mib": 1226,
+   "vmrss_delta_mib": 1040,
+   "moment_vmdata_mib": 1192,
+   "moment_vmsize_mib": 1243,
+   "moment_vmrss_mib": 1048,
+   "bytes": 1073741824,
+   "last": 1.0
+  },
+  "host_bytearray_3gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "MemoryError",
+   "class": "MemoryError",
+   "qualname": "MemoryError",
+   "module": "builtins",
+   "message": "",
+   "errno": null,
+   "is_memory_error": true,
+   "after_import": null,
+   "after": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   }
+  },
+  "host_as_4g_2g5_bytearray": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "MemoryError",
+   "class": "MemoryError",
+   "qualname": "MemoryError",
+   "module": "builtins",
+   "message": "",
+   "errno": null,
+   "is_memory_error": true,
+   "after_import": null,
+   "after": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   }
+  },
+  "rss_64m_bytearray_512m_touched": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 8,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": null,
+   "moment": {
+    "vmsize_mib": 529,
+    "vmrss_mib": 521,
+    "vmdata_mib": 518,
+    "vmpeak_mib": 529
+   },
+   "vmdata_delta_import_mib": 0,
+   "vmdata_delta_mib": 512,
+   "vmsize_delta_mib": 512,
+   "vmrss_delta_mib": 513,
+   "moment_vmdata_mib": 518,
+   "moment_vmsize_mib": 529,
+   "moment_vmrss_mib": 521,
+   "bytes": 536870912,
+   "rss_limit_mib": 64
+  },
+  "data_512_mmap_shared_512m": {
+   "runs": 5,
+   "identical_runs": 4,
+   "diff_fields": [
+    "base",
+    "vmrss_delta_mib"
+   ],
+   "varying_runs": {
+    "vmrss_delta_mib": [
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 8,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": null,
+   "moment": {
+    "vmsize_mib": 529,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 529
+   },
+   "vmdata_delta_import_mib": 0,
+   "vmdata_delta_mib": 0,
+   "vmsize_delta_mib": 512,
+   "vmrss_delta_mib": 1,
+   "moment_vmdata_mib": 6,
+   "moment_vmsize_mib": 529,
+   "moment_vmrss_mib": 9,
+   "bytes": 536870912,
+   "flags": "MAP_SHARED"
+  },
+  "data_512_mmap_private_512m": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "OSError",
+   "class": "OSError",
+   "qualname": "OSError",
+   "module": "builtins",
+   "message": "[Errno 12] Cannot allocate memory",
+   "errno": 12,
+   "is_memory_error": false,
+   "after_import": null,
+   "after": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   }
+  },
+  "data_512_mmap_private_256m": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": null,
+   "moment": {
+    "vmsize_mib": 273,
+    "vmrss_mib": 265,
+    "vmdata_mib": 262,
+    "vmpeak_mib": 273
+   },
+   "vmdata_delta_import_mib": 0,
+   "vmdata_delta_mib": 256,
+   "vmsize_delta_mib": 256,
+   "vmrss_delta_mib": 256,
+   "moment_vmdata_mib": 262,
+   "moment_vmsize_mib": 273,
+   "moment_vmrss_mib": 265,
+   "bytes": 268435456,
+   "flags": "MAP_PRIVATE"
+  },
+  "host_float64_2gib_ones": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "MemoryError",
+   "class": "MemoryError",
+   "qualname": "_ArrayMemoryError",
+   "module": "numpy._core._exceptions",
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "errno": null,
+   "is_memory_error": true,
+   "after_import": null,
+   "after": {
+    "vmsize_mib": 283,
+    "vmrss_mib": 24,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 347
+   }
+  },
+  "host_float32_1gib_ones": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": {
+    "vmsize_mib": 219,
+    "vmrss_mib": 24,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 219
+   },
+   "moment": {
+    "vmsize_mib": 1243,
+    "vmrss_mib": 1048,
+    "vmdata_mib": 1192,
+    "vmpeak_mib": 1243
+   },
+   "vmdata_delta_import_mib": 162,
+   "vmdata_delta_mib": 1186,
+   "vmsize_delta_mib": 1226,
+   "vmrss_delta_mib": 1039,
+   "moment_vmdata_mib": 1192,
+   "moment_vmsize_mib": 1243,
+   "moment_vmrss_mib": 1048,
+   "bytes": 1073741824,
+   "dtype": "float32"
+  },
+  "data_512_zeros_20m": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": {
+    "vmsize_mib": 219,
+    "vmrss_mib": 25,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 219
+   },
+   "moment": {
+    "vmsize_mib": 372,
+    "vmrss_mib": 25,
+    "vmdata_mib": 320,
+    "vmpeak_mib": 372
+   },
+   "vmdata_delta_import_mib": 162,
+   "vmdata_delta_mib": 314,
+   "vmsize_delta_mib": 355,
+   "vmrss_delta_mib": 16,
+   "moment_vmdata_mib": 320,
+   "moment_vmsize_mib": 372,
+   "moment_vmrss_mib": 25,
+   "bytes": 160000000
+  },
+  "data_512_np_zeros_400m": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "MemoryError",
+   "class": "MemoryError",
+   "qualname": "_ArrayMemoryError",
+   "module": "numpy._core._exceptions",
+   "message": "Unable to allocate 400. MiB for an array with shape (52428800,) and data type float64",
+   "errno": null,
+   "is_memory_error": true,
+   "after_import": null,
+   "after": {
+    "vmsize_mib": 283,
+    "vmrss_mib": 25,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 347
+   }
+  },
+  "as_512_np_zeros_400m": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "MemoryError",
+   "class": "MemoryError",
+   "qualname": "_ArrayMemoryError",
+   "module": "numpy._core._exceptions",
+   "message": "Unable to allocate 400. MiB for an array with shape (52428800,) and data type float64",
+   "errno": null,
+   "is_memory_error": true,
+   "after_import": null,
+   "after": {
+    "vmsize_mib": 283,
+    "vmrss_mib": 25,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 347
+   }
+  },
+  "data_512_np_zeros_300m": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "ok",
+   "base": {
+    "vmsize_mib": 17,
+    "vmrss_mib": 9,
+    "vmdata_mib": 6,
+    "vmpeak_mib": 17
+   },
+   "after_import": {
+    "vmsize_mib": 219,
+    "vmrss_mib": 25,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 219
+   },
+   "moment": {
+    "vmsize_mib": 519,
+    "vmrss_mib": 25,
+    "vmdata_mib": 468,
+    "vmpeak_mib": 519
+   },
+   "vmdata_delta_import_mib": 162,
+   "vmdata_delta_mib": 462,
+   "vmsize_delta_mib": 502,
+   "vmrss_delta_mib": 16,
+   "moment_vmdata_mib": 468,
+   "moment_vmsize_mib": 519,
+   "moment_vmrss_mib": 25,
+   "bytes": 314572800
+  },
+  "as_512_np_zeros_300m": {
+   "runs": 5,
+   "identical_runs": 5,
+   "diff_fields": [],
+   "varying_runs": {},
+   "outcome": "MemoryError",
+   "class": "MemoryError",
+   "qualname": "_ArrayMemoryError",
+   "module": "numpy._core._exceptions",
+   "message": "Unable to allocate 300. MiB for an array with shape (39321600,) and data type float64",
+   "errno": null,
+   "is_memory_error": true,
+   "after_import": null,
+   "after": {
+    "vmsize_mib": 283,
+    "vmrss_mib": 25,
+    "vmdata_mib": 168,
+    "vmpeak_mib": 347
+   }
+  }
+ }
+}

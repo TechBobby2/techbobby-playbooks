@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "cells": 2,
+  "runs_each": 5
+ },
+ "cells": {
+  "host_zeros_1gib": {
+   "runs": 5,
+   "pytest": {
+    "outcome": "ok",
+    "vmrss_mib": 32,
+    "vmdata_mib": 1200,
+    "vmsize_mib": 1253
+   },
+   "pytest_runs": [
+    {
+     "outcome": "ok",
+     "vmrss_mib": 32,
+     "vmdata_mib": 1200,
+     "vmsize_mib": 1253
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 32,
+     "vmdata_mib": 1200,
+     "vmsize_mib": 1253
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 32,
+     "vmdata_mib": 1200,
+     "vmsize_mib": 1253
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 32,
+     "vmdata_mib": 1200,
+     "vmsize_mib": 1253
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 32,
+     "vmdata_mib": 1200,
+     "vmsize_mib": 1253
+    }
+   ],
+   "clean": {
+    "outcome": "ok",
+    "moment_vmrss_mib": 24,
+    "moment_vmdata_mib": 1192,
+    "moment_vmsize_mib": 1243
+   },
+   "delta_vmrss_mib": 8,
+   "delta_vmdata_mib": 8,
+   "delta_vmsize_mib": 10
+  },
+  "rss_64m_bytearray_512m_touched": {
+   "runs": 5,
+   "pytest": {
+    "outcome": "ok",
+    "vmrss_mib": 531,
+    "vmdata_mib": 528,
+    "vmsize_mib": 541
+   },
+   "pytest_runs": [
+    {
+     "outcome": "ok",
+     "vmrss_mib": 531,
+     "vmdata_mib": 528,
+     "vmsize_mib": 541
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 531,
+     "vmdata_mib": 528,
+     "vmsize_mib": 541
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 531,
+     "vmdata_mib": 528,
+     "vmsize_mib": 541
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 531,
+     "vmdata_mib": 528,
+     "vmsize_mib": 541
+    },
+    {
+     "outcome": "ok",
+     "vmrss_mib": 531,
+     "vmdata_mib": 528,
+     "vmsize_mib": 541
+    }
+   ],
+   "clean": {
+    "outcome": "ok",
+    "moment_vmrss_mib": 521,
+    "moment_vmdata_mib": 518,
+    "moment_vmsize_mib": 529
+   },
+   "delta_vmrss_mib": 10,
+   "delta_vmdata_mib": 10,
+   "delta_vmsize_mib": 12
+  }
+ }
+}

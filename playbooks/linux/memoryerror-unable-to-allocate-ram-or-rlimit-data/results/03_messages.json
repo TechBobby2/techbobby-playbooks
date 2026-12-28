@@ -1,0 +1,504 @@
+{
+ "meta": {
+  "auto_cases": 16,
+  "raised_cases": 9,
+  "runs_each": 5,
+  "numpy": "2.5.4"
+ },
+ "auto": {
+  "huge_2d_f64": {
+   "shape": [
+    100000,
+    100000
+   ],
+   "dtype": "float64",
+   "nbytes": 80000000000,
+   "total_size": 80000000000,
+   "message": "Unable to allocate 74.5 GiB for an array with shape (100000, 100000) and data type float64",
+   "size_string": "74.5 GiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    100000,
+    100000
+   ],
+   "parsed_dtype": "float64",
+   "parsed_printed_bytes": 79993765888,
+   "parsed_number": 74.5,
+   "parsed_unit": "GiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "sq_32768_f64": {
+   "shape": [
+    32768,
+    32768
+   ],
+   "dtype": "float64",
+   "nbytes": 8589934592,
+   "total_size": 8589934592,
+   "message": "Unable to allocate 8.00 GiB for an array with shape (32768, 32768) and data type float64",
+   "size_string": "8.00 GiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    32768,
+    32768
+   ],
+   "parsed_dtype": "float64",
+   "parsed_printed_bytes": 8589934592,
+   "parsed_number": 8.0,
+   "parsed_unit": "GiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "sq_16384_f64": {
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "nbytes": 2147483648,
+   "total_size": 2147483648,
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "size_string": "2.00 GiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    16384,
+    16384
+   ],
+   "parsed_dtype": "float64",
+   "parsed_printed_bytes": 2147483648,
+   "parsed_number": 2.0,
+   "parsed_unit": "GiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "sq_1024_f64": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "dtype": "float64",
+   "nbytes": 8388608,
+   "total_size": 8388608,
+   "message": "Unable to allocate 8.00 MiB for an array with shape (1024, 1024) and data type float64",
+   "size_string": "8.00 MiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    1024,
+    1024
+   ],
+   "parsed_dtype": "float64",
+   "parsed_printed_bytes": 8388608,
+   "parsed_number": 8.0,
+   "parsed_unit": "MiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "sq_512_f32": {
+   "shape": [
+    512,
+    512
+   ],
+   "dtype": "float32",
+   "nbytes": 1048576,
+   "total_size": 1048576,
+   "message": "Unable to allocate 1.00 MiB for an array with shape (512, 512) and data type float32",
+   "size_string": "1.00 MiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    512,
+    512
+   ],
+   "parsed_dtype": "float32",
+   "parsed_printed_bytes": 1048576,
+   "parsed_number": 1.0,
+   "parsed_unit": "MiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "small_10x10_i64": {
+   "shape": [
+    10,
+    10
+   ],
+   "dtype": "int64",
+   "nbytes": 800,
+   "total_size": 800,
+   "message": "Unable to allocate 800 bytes for an array with shape (10, 10) and data type int64",
+   "size_string": "800 bytes",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    10,
+    10
+   ],
+   "parsed_dtype": "int64",
+   "parsed_printed_bytes": 800,
+   "parsed_number": 800.0,
+   "parsed_unit": "bytes",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "one_kib_u8": {
+   "shape": [
+    1,
+    1024
+   ],
+   "dtype": "uint8",
+   "nbytes": 1024,
+   "total_size": 1024,
+   "message": "Unable to allocate 1.00 KiB for an array with shape (1, 1024) and data type uint8",
+   "size_string": "1.00 KiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    1,
+    1024
+   ],
+   "parsed_dtype": "uint8",
+   "parsed_printed_bytes": 1024,
+   "parsed_number": 1.0,
+   "parsed_unit": "KiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "two_kib_f16": {
+   "shape": [
+    1000
+   ],
+   "dtype": "float16",
+   "nbytes": 2000,
+   "total_size": 2000,
+   "message": "Unable to allocate 1.95 KiB for an array with shape (1000,) and data type float16",
+   "size_string": "1.95 KiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    1000
+   ],
+   "parsed_dtype": "float16",
+   "parsed_printed_bytes": 1997,
+   "parsed_number": 1.95,
+   "parsed_unit": "KiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "zero_shape_f64": {
+   "shape": [
+    0,
+    10
+   ],
+   "dtype": "float64",
+   "nbytes": 0,
+   "total_size": 0,
+   "message": "Unable to allocate 0 bytes for an array with shape (0, 10) and data type float64",
+   "size_string": "0 bytes",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    0,
+    10
+   ],
+   "parsed_dtype": "float64",
+   "parsed_printed_bytes": 0,
+   "parsed_number": 0.0,
+   "parsed_unit": "bytes",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "three_bool": {
+   "shape": [
+    3
+   ],
+   "dtype": "bool",
+   "nbytes": 3,
+   "total_size": 3,
+   "message": "Unable to allocate 3 bytes for an array with shape (3,) and data type bool",
+   "size_string": "3 bytes",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    3
+   ],
+   "parsed_dtype": "bool",
+   "parsed_printed_bytes": 3,
+   "parsed_number": 3.0,
+   "parsed_unit": "bytes",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "complex_2x2x2": {
+   "shape": [
+    2,
+    2,
+    2
+   ],
+   "dtype": "complex128",
+   "nbytes": 128,
+   "total_size": 128,
+   "message": "Unable to allocate 128 bytes for an array with shape (2, 2, 2) and data type complex128",
+   "size_string": "128 bytes",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    2,
+    2,
+    2
+   ],
+   "parsed_dtype": "complex128",
+   "parsed_printed_bytes": 128,
+   "parsed_number": 128.0,
+   "parsed_unit": "bytes",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "sq_1024_f16": {
+   "shape": [
+    1024,
+    1024
+   ],
+   "dtype": "float16",
+   "nbytes": 2097152,
+   "total_size": 2097152,
+   "message": "Unable to allocate 2.00 MiB for an array with shape (1024, 1024) and data type float16",
+   "size_string": "2.00 MiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    1024,
+    1024
+   ],
+   "parsed_dtype": "float16",
+   "parsed_printed_bytes": 2097152,
+   "parsed_number": 2.0,
+   "parsed_unit": "MiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "one_kib_f64": {
+   "shape": [
+    1024
+   ],
+   "dtype": "float64",
+   "nbytes": 8192,
+   "total_size": 8192,
+   "message": "Unable to allocate 8.00 KiB for an array with shape (1024,) and data type float64",
+   "size_string": "8.00 KiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    1024
+   ],
+   "parsed_dtype": "float64",
+   "parsed_printed_bytes": 8192,
+   "parsed_number": 8.0,
+   "parsed_unit": "KiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "dot_mib_153": {
+   "shape": [
+    20000000
+   ],
+   "dtype": "float64",
+   "nbytes": 160000000,
+   "total_size": 160000000,
+   "message": "Unable to allocate 153. MiB for an array with shape (20000000,) and data type float64",
+   "size_string": "153. MiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    20000000
+   ],
+   "parsed_dtype": "float64",
+   "parsed_printed_bytes": 160432128,
+   "parsed_number": 153.0,
+   "parsed_unit": "MiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "dot_mib_999": {
+   "shape": [
+    1047527424
+   ],
+   "dtype": "uint8",
+   "nbytes": 1047527424,
+   "total_size": 1047527424,
+   "message": "Unable to allocate 999. MiB for an array with shape (1047527424,) and data type uint8",
+   "size_string": "999. MiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    1047527424
+   ],
+   "parsed_dtype": "uint8",
+   "parsed_printed_bytes": 1047527424,
+   "parsed_number": 999.0,
+   "parsed_unit": "MiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  },
+  "one_gib_u8": {
+   "shape": [
+    1073741824
+   ],
+   "dtype": "uint8",
+   "nbytes": 1073741824,
+   "total_size": 1073741824,
+   "message": "Unable to allocate 1.00 GiB for an array with shape (1073741824,) and data type uint8",
+   "size_string": "1.00 GiB",
+   "size_to_string_matches": true,
+   "parsed_shape": [
+    1073741824
+   ],
+   "parsed_dtype": "uint8",
+   "parsed_printed_bytes": 1073741824,
+   "parsed_number": 1.0,
+   "parsed_unit": "GiB",
+   "size_round_trips": true,
+   "estimate_matches": true
+  }
+ },
+ "raised": {
+  "np_zeros_2gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "MemoryError",
+   "qualname": "_ArrayMemoryError",
+   "module": "numpy._core._exceptions",
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "message_length": 88,
+   "args_len": 2,
+   "errno": null,
+   "is_memory_error": true,
+   "is_builtin_class": false,
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "total_size": 2147483648
+  },
+  "np_ones_2gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "MemoryError",
+   "qualname": "_ArrayMemoryError",
+   "module": "numpy._core._exceptions",
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "message_length": 88,
+   "args_len": 2,
+   "errno": null,
+   "is_memory_error": true,
+   "is_builtin_class": false,
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "total_size": 2147483648
+  },
+  "np_empty_2gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "MemoryError",
+   "qualname": "_ArrayMemoryError",
+   "module": "numpy._core._exceptions",
+   "message": "Unable to allocate 2.00 GiB for an array with shape (16384, 16384) and data type float64",
+   "message_length": 88,
+   "args_len": 2,
+   "errno": null,
+   "is_memory_error": true,
+   "is_builtin_class": false,
+   "shape": [
+    16384,
+    16384
+   ],
+   "dtype": "float64",
+   "total_size": 2147483648
+  },
+  "builtin_bytes_3gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "MemoryError",
+   "qualname": "MemoryError",
+   "module": "builtins",
+   "message": "",
+   "message_length": 0,
+   "args_len": 0,
+   "errno": null,
+   "is_memory_error": true,
+   "is_builtin_class": true,
+   "shape": null,
+   "dtype": null,
+   "total_size": null
+  },
+  "builtin_bytearray_3gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "MemoryError",
+   "qualname": "MemoryError",
+   "module": "builtins",
+   "message": "",
+   "message_length": 0,
+   "args_len": 0,
+   "errno": null,
+   "is_memory_error": true,
+   "is_builtin_class": true,
+   "shape": null,
+   "dtype": null,
+   "total_size": null
+  },
+  "builtin_list_3gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "MemoryError",
+   "qualname": "MemoryError",
+   "module": "builtins",
+   "message": "",
+   "message_length": 0,
+   "args_len": 0,
+   "errno": null,
+   "is_memory_error": true,
+   "is_builtin_class": true,
+   "shape": null,
+   "dtype": null,
+   "total_size": null
+  },
+  "builtin_str_3gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "MemoryError",
+   "qualname": "MemoryError",
+   "module": "builtins",
+   "message": "",
+   "message_length": 0,
+   "args_len": 0,
+   "errno": null,
+   "is_memory_error": true,
+   "is_builtin_class": true,
+   "shape": null,
+   "dtype": null,
+   "total_size": null
+  },
+  "mmap_private_3gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": false,
+   "class": "OSError",
+   "qualname": "OSError",
+   "module": "builtins",
+   "message": "[Errno 12] Cannot allocate memory",
+   "message_length": 33,
+   "args_len": 2,
+   "errno": 12,
+   "is_memory_error": false,
+   "is_builtin_class": false,
+   "shape": null,
+   "dtype": null,
+   "total_size": null
+  },
+  "mmap_shared_3gib": {
+   "runs": 5,
+   "identical_runs": 5,
+   "ok": true
+  }
+ }
+}

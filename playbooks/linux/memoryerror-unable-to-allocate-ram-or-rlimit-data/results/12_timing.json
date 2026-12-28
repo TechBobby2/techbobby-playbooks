@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "cells": 6,
+  "sessions": 5,
+  "runs_each": 5,
+  "rounds_each": 1,
+  "runs_total": 150,
+  "size_mib": 256
+ },
+ "cells": {
+  "np_zeros_256mib": {
+   "label": "np_zeros_256mib",
+   "sessions": 5,
+   "runs_each": 5,
+   "outcome": "ok",
+   "median_us": 47.0,
+   "min_us": 17.4,
+   "max_us": 135.7,
+   "session_low_us": 19.9,
+   "session_high_us": 62.1,
+   "runs": 25,
+   "median_ms": 0.047,
+   "min_ms": 0.017,
+   "max_ms": 0.136
+  },
+  "np_ones_256mib": {
+   "label": "np_ones_256mib",
+   "sessions": 5,
+   "runs_each": 5,
+   "outcome": "ok",
+   "median_us": 18688.5,
+   "min_us": 18165.7,
+   "max_us": 20516.7,
+   "session_low_us": 18375.1,
+   "session_high_us": 19346.7,
+   "runs": 25,
+   "median_ms": 18.689,
+   "min_ms": 18.166,
+   "max_ms": 20.517
+  },
+  "np_zeros_256mib_fill": {
+   "label": "np_zeros_256mib_fill",
+   "sessions": 5,
+   "runs_each": 5,
+   "outcome": "ok",
+   "median_us": 18552.0,
+   "min_us": 18253.6,
+   "max_us": 19251.4,
+   "session_low_us": 18366.7,
+   "session_high_us": 18749.1,
+   "runs": 25,
+   "median_ms": 18.552,
+   "min_ms": 18.254,
+   "max_ms": 19.251
+  },
+  "np_zeros_74gib_fail": {
+   "label": "np_zeros_74gib_fail",
+   "sessions": 5,
+   "runs_each": 5,
+   "outcome": "ok",
+   "median_us": 2.2,
+   "min_us": 2.2,
+   "max_us": 5.5,
+   "session_low_us": 2.2,
+   "session_high_us": 2.5,
+   "runs": 25,
+   "median_ms": 0.002,
+   "min_ms": 0.002,
+   "max_ms": 0.006
+  },
+  "bytearray_256mib": {
+   "label": "bytearray_256mib",
+   "sessions": 5,
+   "runs_each": 5,
+   "outcome": "ok",
+   "median_us": 65699.4,
+   "min_us": 63831.3,
+   "max_us": 114511.6,
+   "session_low_us": 64738.3,
+   "session_high_us": 66297.7,
+   "runs": 25,
+   "median_ms": 65.699,
+   "min_ms": 63.831,
+   "max_ms": 114.512
+  },
+  "mmap_private_256mib": {
+   "label": "mmap_private_256mib",
+   "sessions": 5,
+   "runs_each": 5,
+   "outcome": "ok",
+   "median_us": 3.5,
+   "min_us": 3.0,
+   "max_us": 6.3,
+   "session_low_us": 3.2,
+   "session_high_us": 3.9,
+   "runs": 25,
+   "median_ms": 0.004,
+   "min_ms": 0.003,
+   "max_ms": 0.006
+  }
+ }
+}

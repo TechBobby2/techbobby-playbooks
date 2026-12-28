@@ -1,0 +1,132 @@
+{
+ "fetched_at": "2026-12-28T11:57:35",
+ "docs": [
+  {
+   "name": "py_resource",
+   "url": "https://docs.python.org/3.12/library/resource.html",
+   "status": 200,
+   "bytes": 53008,
+   "file": "py_resource.html",
+   "sha256": "78a6df3d30f600002dc32596edcf103ffc652d98aaf2d9347902b1d7f8dbd5fb",
+   "text_file": "py_resource.txt",
+   "text_sha256": "0ea7859a34865d1729b0bddf000dc8c8c852b9a42c7e91137cce62b3fd3f8c88",
+   "fetched_at": "2026-12-28T11:57:35"
+  },
+  {
+   "name": "py_exceptions",
+   "url": "https://docs.python.org/3.12/library/exceptions.html",
+   "status": 200,
+   "bytes": 139853,
+   "file": "py_exceptions.html",
+   "sha256": "f8e77ba95dcc8a935b608460c61b9be18985ad7731e7ed41949672f814411a9a",
+   "text_file": "py_exceptions.txt",
+   "text_sha256": "717219e8de1933e922ba397a3765c3c1bb87969a7a6bac586bc591e3a6b7a1b9",
+   "fetched_at": "2026-12-28T11:57:36"
+  },
+  {
+   "name": "py_mmap",
+   "url": "https://docs.python.org/3.12/library/mmap.html",
+   "status": 200,
+   "bytes": 63539,
+   "file": "py_mmap.html",
+   "sha256": "01e86b9a56c8066bd3e9fac39ddf9b3078a74e9d229cbf00764eaf757a25ff8a",
+   "text_file": "py_mmap.txt",
+   "text_sha256": "bf40afbd23456e8917210b36dd33650d9b40005830f14786244dc5359da26a6e",
+   "fetched_at": "2026-12-28T11:57:36"
+  },
+  {
+   "name": "man_getrlimit",
+   "url": "https://man7.org/linux/man-pages/man2/getrlimit.2.html",
+   "status": 200,
+   "bytes": 40703,
+   "file": "man_getrlimit.html",
+   "sha256": "dda67ca38fd25c471e27fbfff20e5790de4a5c1a057f19ebbc94a239a5ae8d75",
+   "text_file": "man_getrlimit.txt",
+   "text_sha256": "31631a3795d863ae8e9418031e7303d597dd4400dab579426472e13d3fec7513",
+   "fetched_at": "2026-12-28T11:57:36"
+  }
+ ],
+ "sources": [
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Python/errors.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Python/errors.c",
+   "file": "src/Python_errors.c",
+   "sha256": "d38cf667e13fb9f298a278759daf6117167f45a08d2c5bae7f279d9ba86a2454",
+   "bytes": 55402
+  },
+  {
+   "kind": "cpython",
+   "release": "CPython 3.12.16",
+   "relative": "Objects/exceptions.c",
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Objects/exceptions.c",
+   "file": "src/Objects_exceptions.c",
+   "sha256": "623128614c3b2ada233875e3e0f0627b75653bc9042013d1e1cf242f3139e839",
+   "bytes": 110638
+  },
+  {
+   "kind": "numpy",
+   "release": "numpy 2.5.4",
+   "relative": "numpy/_core/_exceptions.py",
+   "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/numpy/_core/_exceptions.py",
+   "file": "src/numpy__core__exceptions.py",
+   "sha256": "5fc120d61ab5b94f0bf7088ec05a368d1aba4b4be78c27606051e3de1016f42a",
+   "bytes": 5159
+  },
+  {
+   "kind": "numpy",
+   "release": "numpy 2.5.4",
+   "relative": "numpy/_core/src/multiarray/ctors.c",
+   "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/numpy/_core/src/multiarray/ctors.c",
+   "file": "src/numpy__core_src_multiarray_ctors.c",
+   "sha256": "dc98bee5d646083c0ba15fbab0f30afffd86b3b56b66e83db65a014a52efe45a",
+   "bytes": 126480
+  },
+  {
+   "kind": "numpy",
+   "release": "numpy 2.5.4",
+   "relative": "numpy/_core/src/multiarray/alloc.c",
+   "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/numpy/_core/src/multiarray/alloc.c",
+   "file": "src/numpy__core_src_multiarray_alloc.c",
+   "sha256": "ce8d03653f80284f71af1fb648cd41a896825e21d95a9fcea75b7ac96055f335",
+   "bytes": 18267
+  },
+  {
+   "kind": "linux",
+   "release": "Linux 6.12",
+   "relative": "mm/mmap.c",
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/mm/mmap.c",
+   "file": "src/mm_mmap.c",
+   "sha256": "590721f62c718c191496173fa34cf1187c39f5043a272afd1065fb7358ab9f7d",
+   "bytes": 63033
+  },
+  {
+   "kind": "linux",
+   "release": "Linux 6.12",
+   "relative": "mm/vma.h",
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/mm/vma.h",
+   "file": "src/mm_vma.h",
+   "sha256": "fa984b19aa5098eaa10f3cf069daba01fc3243c31c537809a91f98044e8649ba",
+   "bytes": 16124
+  },
+  {
+   "kind": "linux",
+   "release": "Linux 6.12",
+   "relative": "mm/util.c",
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/mm/util.c",
+   "file": "src/mm_util.c",
+   "sha256": "e3957dcdbdb19a587ae484f7a6317ea014fe6d64847d70675b5a6c18b3a7071f",
+   "bytes": 32530
+  },
+  {
+   "kind": "linux",
+   "release": "Linux 6.12",
+   "relative": "Documentation/mm/overcommit-accounting.rst",
+   "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/Documentation/mm/overcommit-accounting.rst",
+   "file": "src/Documentation_mm_overcommit-accounting.rst",
+   "sha256": "767ab88153c4494e54fcf2db4e5bd01921d6bd8350f1596ada508cb5e4b4927f",
+   "bytes": 2647
+  }
+ ]
+}
