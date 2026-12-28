@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import resource
 import subprocess
 import sys
 import textwrap
@@ -10,6 +11,7 @@ import textwrap
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SANDBOX = ROOT / "sandbox"
 RESULTS = ROOT / "results"
+DATA_LIMIT = 2 * 1024 * 1024 * 1024
 
 BEFORE_LAST = ("numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.00 GiB for "
                "an array with shape (16384, 16384) and data type float64")
@@ -29,14 +31,19 @@ def test_snippets_differ_from_line_5_only():
     assert meta["after_diff_lines"] == [5]
 
 
+def _limit_data():
+    """Give the child the article's 2 GiB RLIMIT_DATA, whatever the runner's default."""
+    resource.setrlimit(resource.RLIMIT_DATA, (DATA_LIMIT, DATA_LIMIT))
+
+
 def test_snippets_run_as_scripts():
     before = subprocess.run([sys.executable, "snippet_before.py"], capture_output=True,
-                            text=True, timeout=60, cwd=SANDBOX)
+                            text=True, timeout=60, cwd=SANDBOX, preexec_fn=_limit_data)
     assert before.returncode == 1
     assert before.stdout.strip() == ""
     assert before.stderr.strip().splitlines()[-1] == BEFORE_LAST
     after = subprocess.run([sys.executable, "snippet_after.py"], capture_output=True,
-                           text=True, timeout=60, cwd=SANDBOX)
+                           text=True, timeout=60, cwd=SANDBOX, preexec_fn=_limit_data)
     assert after.returncode == 0 and after.stderr == ""
     assert after.stdout.strip() == AFTER
 

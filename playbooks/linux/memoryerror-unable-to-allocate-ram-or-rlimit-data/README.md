@@ -61,7 +61,9 @@ Linux x86-64 with `/proc`, CPython 3.12 and numpy 2.5.4; `requirements.txt` pins
 and pytest 8.3.4. The 32 checks are 30 replay tests and 2 live tests. Replay reads the 14 JSON
 records under `results/`, verifies the 32 quotations in `sources/` (17 documentation passages
 and 15 source line ranges, `downloads.json` carries their SHA-256), runs `memscope.py` and its
-CLI in child interpreters, runs the two quick-fix scripts and `block_total.py`. Live
+CLI in child interpreters, runs the two quick-fix scripts (in a child whose RLIMIT_DATA is set to
+2 GiB, the article host's limit, so the before script fails on a runner whose limit is unlimited)
+and `block_total.py`. Live
 (`tests/test_live.py`) re-searches three ceiling cells in fresh child processes (bytearray under
 RLIMIT_DATA 512 MiB, `np.zeros` under the same limit with `OPENBLAS_NUM_THREADS=1`, mmap
 `MAP_PRIVATE` under RLIMIT_AS 512 MiB) and re-runs four boundary cells in forked children (mmap
