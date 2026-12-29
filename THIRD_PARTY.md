@@ -69,6 +69,15 @@ represented there are:
   verbatim copies of installed CPython 3.12.16 source files `Python/ceval.c`,
   `Python/import.c`, `Objects/moduleobject.c`, `Lib/importlib/_bootstrap.py` and
   `Lib/typing.py` (PSF-2.0).
+- ENOENT errno 2 sources
+  (`playbooks/linux/enoent-errno-2-no-such-file-or-directory-which-name-is-missing/sources/`):
+  the Python 3.12 documentation pages for exceptions, errno, os.path, os, functions, pathlib,
+  shutil, subprocess and Using Python on Unix, plus the Python 3.13 exceptions page (PSF-2.0);
+  and verbatim copies of CPython 3.12.16 source files `Objects/exceptions.c`,
+  `Modules/_io/fileio.c`, `Python/fileutils.c`, `Lib/genericpath.py`, `Lib/posixpath.py`,
+  `Lib/os.py`, `Modules/posixmodule.c` and `Lib/subprocess.py` (PSF-2.0), CPython 3.13
+  `Objects/exceptions.c` (PSF-2.0) and Linux v6.12 `fs/binfmt_script.c`, `fs/binfmt_elf.c` and
+  `fs/exec.c` (GPL-2.0).
 - 431 header limit sources
   (`playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/sources/`):
   the RFC 9110 and RFC 6585 texts (IETF Trust); the Gunicorn settings page (Gunicorn's MIT

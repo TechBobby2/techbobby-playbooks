@@ -1,8 +1,8 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 29/29 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 30/30 playbooks)
 
-Twenty-nine reproductions of operational errors. Each playbook has a probe that records its
+Thirty reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
@@ -11,8 +11,8 @@ that compare the record with the verdict.
   CLOSE_WAIT, ModuleNotFoundError, 431 header-limit, JSONDecodeError, SQLite readonly
   database, recursion limit, executor shutdown, 413 body-limit, asyncpg connection,
   PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError,
-  MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop-limit and ImportError cannot
-  import name playbooks; loopback
+  MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop-limit, ImportError cannot
+  import name and ENOENT errno 2 playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception,
   asyncio CancelledError, thread limit and MemoryError playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -73,6 +73,7 @@ the READMEs keep the recorded precision.
 | `CLOSE_WAIT` rows piling up in `/proc/net/tcp`, one side never calling `close()`, `FIN_WAIT2` or `TIME_WAIT` mistaken for the leak | [CLOSE_WAIT sockets](playbooks/linux/too-many-close-wait-sockets-the-side-that-never-called-close/) | The state sits on the side that has not called `close()`: held rows carry a non-zero inode and an open fd, unaccepted backlog rows print inode 0 beside a LISTEN row. Without `SO_KEEPALIVE` no sysctl expires an idle CLOSE_WAIT socket; close in `finally` and run `find_owners()` as root. |
 | `ModuleNotFoundError: No module named 'app'` from a script path while `python -m app.main` works from the root | [ModuleNotFoundError script root](playbooks/python/modulenotfounderror-script-folder-is-not-the-project-root/) | A script launch prepends the script's folder at sys.path[0], not the project root; run `python -m app.main` from the root, put the root on `PYTHONPATH`, or insert it at the top of the script. `-P` and `PYTHONSAFEPATH` drop entry 0; `-I` ignores `PYTHONPATH` too. |
 | `ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import)`, `AttributeError: partially initialized module ...`, or a local `random.py` / `email.py` shadow with no hint | [ImportError cannot import name](playbooks/python/importerror-cannot-import-name-partial-module-cycle-or-shadow/) | The name in the line is the module loaded first inside a cycle: move the import on the side that uses it only inside a function (exit 0 under all three entry orders), and remember the deferred fix removes that name from the module's exports. A no-hint ImportError with a path inside your folder is a stdlib shadow (`err.name in sys.stdlib_module_names` plus `err.path` in folder); a `ModuleNotFoundError` ending `is not a package` is a local `email.py` (test `err.name.partition('.')[0]`). `importcycle.py` classifies the line and finds a top-level cycle. |
+| `[Errno 2] No such file or directory`, `FileNotFoundError`, a broken symlink that `ls` still lists, a missing `#!` interpreter, a CRLF shebang, a missing ELF loader (`PT_INTERP`), or `env: 'python3\r': No such file or directory` | [ENOENT errno 2](playbooks/linux/enoent-errno-2-no-such-file-or-directory-which-name-is-missing/) | The path in the error is the name the call was given, not always the missing file: 4 of 15 fixtures name a path that `lexists()`, and a deleted working directory names nothing. Resolve a file beside the script against `__file__`, compare Unicode names in NFC over `os.listdir()`, and read `errno` and `filename` from the exception; `enoent.py` names one of 17 verdicts. |
 | `431 Request Header Fields Too Large`, `414 URI Too Long`, or `400` from uvicorn or aiohttp on a large header | [431 header limits](playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/) | gunicorn stops a field line at 8,188 bytes and 100 fields (414/431), aiohttp answers 400 at 8,203 line / 8,198 field / 128 headers, http.server allows 65,534 and 99 fields, and uvicorn httptools stops the line at 65,548 while a plain pip install picks h11 (16,384-byte buffer). gunicorn's `--limit-request-field_size 0` does nothing. |
 | `JSONDecodeError: Expecting value: line 1 column 1 (char 0)`, `Unexpected UTF-8 BOM (decode using utf-8-sig)`, or a 422 `json_invalid` / 500 on a bad JSON body | [JSONDecodeError Expecting value](playbooks/http/jsondecodeerror-expecting-value-line-1-column-1-char-0/) | The message names where parsing stopped, not why: empty bodies, HTML pages, plain text and gzip bytes all say char 0. `json.loads(bytes)` strips a UTF-8 BOM that `json.loads(str)` refuses, and httpx parses `content` while requests parses `text`, so they disagree on the BOM, latin-1 and UTF-16 responses. FastAPI answers 422 `json_invalid` for a model and 500 for a raw `request.json()`; Flask answers 400 HTML. `pos` counts characters, not bytes: add the codec and the BOM for the raw offset. |
 | `SQLITE_READONLY` (8), `SQLITE_READONLY_DIRECTORY` (1544), `SQLITE_READONLY_DBMOVED` (1032), `SQLITE_READONLY_ROLLBACK` (776), or `sqlite3.OperationalError: attempt to write a readonly database` | [SQLite readonly database](playbooks/data/sqlite3-operationalerror-attempt-to-write-a-readonly-database/) | One sentence hides four read-only codes and a directory code. Read `exc.sqlite_errorcode`: 8 is a file mode, `mode=ro` or `query_only`; 1544 a 0555 folder (WAL fails the `SELECT`); 1032 an unlinked file; 776 a synced hot journal. Fix, then open a new connection; `busy_timeout` never waits on it. `sqlguard.py` names the owner, the mount flag and the fix in one line. |
@@ -97,7 +98,7 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2 |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database |
 | pytest | 8.3.4 | all |
 | numpy | 2.5.4 (OpenBLAS wheel, default 4 threads on 4 CPUs) | MemoryError RAM or RLIMIT_DATA |
@@ -170,7 +171,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [MemoryError RAM or RLIMIT_DATA](playbooks/linux/memoryerror-unable-to-allocate-ram-or-rlimit-data/) | 30 | 2 | 32 |
 | [ERR_TOO_MANY_REDIRECTS hop limit](playbooks/http/err-too-many-redirects-10-20-30-50-hops-which-client-stops/) | 75 | 6 | 81 |
 | [ImportError cannot import name](playbooks/python/importerror-cannot-import-name-partial-module-cycle-or-shadow/) | 95 | 7 | 102 |
-| **Total** | **1360** | **193** | **1553** |
+| [ENOENT errno 2](playbooks/linux/enoent-errno-2-no-such-file-or-directory-which-name-is-missing/) | 68 | 6 | 74 |
+| **Total** | **1428** | **199** | **1627** |
 
 What the live tests start:
 
@@ -245,22 +247,28 @@ What the live tests start:
   the `random.py` shadow has no hint, the `email.py` shadow gives `email.parser` with no path,
   the deferred fix prints `A->B`, `bottom_fix` passes under `import a` and fails as
   `python a.py`, and the `TYPE_CHECKING` and `__getattr__` fixes print `A` and `2 1`).
+- ENOENT errno 2: 6 tests write fresh fixtures in temporary folders and re-run the recorded
+  rules with the runner's CPython 3.12 (a missing file and a broken symlink raise errno 2
+  with the name on the exception, the quick-fix snippet switches from exit 1 to exit 0, the
+  Unicode helper opens an NFD entry and raises `FileNotFoundError` with errno 2 and the full
+  path, a CRLF env shebang exits 127, and `diagnose()` and the CLI answer for the string
+  cases).
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 29 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 30 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
 ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting value, SQLite
 readonly database, RecursionError C limit, executor shutdown, 413 Request Entity Too Large,
 asyncpg: another operation in progress, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER,
-asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit and
-ImportError cannot import name) on Python 3.12. A new
-playbook with a `tests/` folder joins the matrix without editing the workflow. The same 29 run
+asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit,
+ImportError cannot import name and ENOENT errno 2) on Python 3.12. A new
+playbook with a `tests/` folder joins the matrix without editing the workflow. The same 30 run
 locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 29 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 30 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -332,11 +340,15 @@ Chromium 159 for the browser cache cells. The ImportError cannot import name pla
 pytest and runs on the standard library: its 102 checks are 95 replay tests and 7 live tests
 that write recorded layouts to fresh temporary folders and re-run them with the runner's
 CPython 3.12; its probes, not run in CI, need Linux x86-64 with CPython 3.12.16 and the saved
-sources under `sources/docs/` and `sources/src/`.
+sources under `sources/docs/` and `sources/src/`. The ENOENT errno 2 playbook needs only
+pytest and runs on the standard library: its 74 checks are 68 replay checks and 6 live tests
+that write fresh fixtures in temporary folders and re-run the recorded rules with the
+runner's CPython 3.12; its probes, not run in CI, need Linux x86-64 with CPython 3.12.16,
+`/usr/bin/env`, GNU ls and the saved sources under `sources/docs/` and `sources/src/`.
 
 ## Layout
 
-    run_all.sh          run all 29 playbooks
+    run_all.sh          run all 30 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
