@@ -61,6 +61,14 @@ represented there are:
   (its own notice); and verbatim copies of installed CPython 3.12.16 stdlib files `site.py`,
   `runpy.py`, `py_compile.py`, `importlib/_bootstrap.py` and `importlib/_bootstrap_external.py`
   (PSF-2.0).
+- ImportError cannot import name sources
+  (`playbooks/python/importerror-cannot-import-name-partial-module-cycle-or-shadow/sources/`):
+  the Python 3.12 documentation pages for the import system, the import statement, the
+  exceptions, typing, sys, importlib, builtins, functions, the modules FAQ and the tutorial
+  modules section, plus the PEP 562 text (PSF-2.0; the PEP carries its own notice); and
+  verbatim copies of installed CPython 3.12.16 source files `Python/ceval.c`,
+  `Python/import.c`, `Objects/moduleobject.c`, `Lib/importlib/_bootstrap.py` and
+  `Lib/typing.py` (PSF-2.0).
 - 431 header limit sources
   (`playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/sources/`):
   the RFC 9110 and RFC 6585 texts (IETF Trust); the Gunicorn settings page (Gunicorn's MIT
