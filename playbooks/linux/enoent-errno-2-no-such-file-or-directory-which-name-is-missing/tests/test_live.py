@@ -100,7 +100,9 @@ def test_live_env_shebang_with_crlf_exits_127(tmp_path, monkeypatch):
     done = subprocess.run(["./envcrlf.py"], capture_output=True, text=True, timeout=30,
                           env={**os.environ, "LC_ALL": "C"})
     assert done.returncode == 127
-    assert done.stderr.splitlines()[0] == "env: 'python3\\r': No such file or directory"
+    first = done.stderr.splitlines()[0]
+    assert first.startswith("env: ") and "python3\\r" in first
+    assert first.endswith(": No such file or directory")
     assert enoent._read_shebang(str(script)) == "/usr/bin/env"
     assert enoent.diagnose(2, "./envcrlf.py", call="subprocess")["kind"] == "crlf-shebang"
 

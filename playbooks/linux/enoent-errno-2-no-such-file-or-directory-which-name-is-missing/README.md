@@ -85,6 +85,9 @@ the dictionary. Without `--filename` the CLI exits 2 unless `--call getcwd`.
   only.
 - macOS-style NFD names were simulated by writing an NFD file name on Linux; the write path
   was not measured. `open_by_nfc_name()` reads one folder and does not recurse.
+- GNU env's quoting of the CRLF argument differs between coreutils releases (`env: 'python3\r'`
+  on coreutils 9.7 here, `env: $'python3\r'` on newer builds); the exit code 127 and the
+  argument are the same. The two live tests accept either quoting.
 - Five identical runs are five runs, not a guarantee.
 
 The repository's own code is MIT (see the repository `LICENSE`). The documentation pages and
