@@ -29,7 +29,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all twenty-nine playbooks.
+runs all thirty playbooks.
 
 ## What a measurement looks like
 
