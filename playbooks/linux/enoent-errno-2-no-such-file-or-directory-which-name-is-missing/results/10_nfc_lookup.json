@@ -1,0 +1,256 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "nfc_name": "한글.txt",
+  "nfd_name": "한글.txt"
+ },
+ "first": {
+  "nfc_bytes": 10,
+  "nfd_bytes": 22,
+  "nfc_is_nfd_input": true,
+  "disk_nfd": {
+   "wanted_repr": "'한글.txt'",
+   "listdir_repr": [
+    "'한글.txt'"
+   ],
+   "direct": "raised",
+   "direct_exc": "FileNotFoundError",
+   "direct_errno": 2,
+   "direct_filename_repr": "'nfd/한글.txt'",
+   "rebuilt_repr": "'한글.txt'",
+   "rebuilt": "raised",
+   "rebuilt_exc": "FileNotFoundError",
+   "rebuilt_errno": 2,
+   "matches": 1,
+   "entry_repr": "'한글.txt'",
+   "entry_equals_wanted": false,
+   "entry_is_nfd": true,
+   "read_back": "payload\n",
+   "helper_read_back": "payload\n",
+   "read_ok": true
+  },
+  "disk_nfc": {
+   "wanted_repr": "'한글.txt'",
+   "direct": "raised",
+   "direct_exc": "FileNotFoundError",
+   "direct_errno": 2,
+   "rebuilt_read": "payload\n",
+   "rebuilt": "opened",
+   "matches": 1,
+   "entry_equals_nfc": true,
+   "helper_ok": true
+  },
+  "identical_runs": 5
+ },
+ "runs": [
+  {
+   "nfc_bytes": 10,
+   "nfd_bytes": 22,
+   "nfc_is_nfd_input": true,
+   "disk_nfd": {
+    "wanted_repr": "'한글.txt'",
+    "listdir_repr": [
+     "'한글.txt'"
+    ],
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "direct_filename_repr": "'nfd/한글.txt'",
+    "rebuilt_repr": "'한글.txt'",
+    "rebuilt": "raised",
+    "rebuilt_exc": "FileNotFoundError",
+    "rebuilt_errno": 2,
+    "matches": 1,
+    "entry_repr": "'한글.txt'",
+    "entry_equals_wanted": false,
+    "entry_is_nfd": true,
+    "read_back": "payload\n",
+    "helper_read_back": "payload\n",
+    "read_ok": true
+   },
+   "disk_nfc": {
+    "wanted_repr": "'한글.txt'",
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "rebuilt_read": "payload\n",
+    "rebuilt": "opened",
+    "matches": 1,
+    "entry_equals_nfc": true,
+    "helper_ok": true
+   }
+  },
+  {
+   "nfc_bytes": 10,
+   "nfd_bytes": 22,
+   "nfc_is_nfd_input": true,
+   "disk_nfd": {
+    "wanted_repr": "'한글.txt'",
+    "listdir_repr": [
+     "'한글.txt'"
+    ],
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "direct_filename_repr": "'nfd/한글.txt'",
+    "rebuilt_repr": "'한글.txt'",
+    "rebuilt": "raised",
+    "rebuilt_exc": "FileNotFoundError",
+    "rebuilt_errno": 2,
+    "matches": 1,
+    "entry_repr": "'한글.txt'",
+    "entry_equals_wanted": false,
+    "entry_is_nfd": true,
+    "read_back": "payload\n",
+    "helper_read_back": "payload\n",
+    "read_ok": true
+   },
+   "disk_nfc": {
+    "wanted_repr": "'한글.txt'",
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "rebuilt_read": "payload\n",
+    "rebuilt": "opened",
+    "matches": 1,
+    "entry_equals_nfc": true,
+    "helper_ok": true
+   }
+  },
+  {
+   "nfc_bytes": 10,
+   "nfd_bytes": 22,
+   "nfc_is_nfd_input": true,
+   "disk_nfd": {
+    "wanted_repr": "'한글.txt'",
+    "listdir_repr": [
+     "'한글.txt'"
+    ],
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "direct_filename_repr": "'nfd/한글.txt'",
+    "rebuilt_repr": "'한글.txt'",
+    "rebuilt": "raised",
+    "rebuilt_exc": "FileNotFoundError",
+    "rebuilt_errno": 2,
+    "matches": 1,
+    "entry_repr": "'한글.txt'",
+    "entry_equals_wanted": false,
+    "entry_is_nfd": true,
+    "read_back": "payload\n",
+    "helper_read_back": "payload\n",
+    "read_ok": true
+   },
+   "disk_nfc": {
+    "wanted_repr": "'한글.txt'",
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "rebuilt_read": "payload\n",
+    "rebuilt": "opened",
+    "matches": 1,
+    "entry_equals_nfc": true,
+    "helper_ok": true
+   }
+  },
+  {
+   "nfc_bytes": 10,
+   "nfd_bytes": 22,
+   "nfc_is_nfd_input": true,
+   "disk_nfd": {
+    "wanted_repr": "'한글.txt'",
+    "listdir_repr": [
+     "'한글.txt'"
+    ],
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "direct_filename_repr": "'nfd/한글.txt'",
+    "rebuilt_repr": "'한글.txt'",
+    "rebuilt": "raised",
+    "rebuilt_exc": "FileNotFoundError",
+    "rebuilt_errno": 2,
+    "matches": 1,
+    "entry_repr": "'한글.txt'",
+    "entry_equals_wanted": false,
+    "entry_is_nfd": true,
+    "read_back": "payload\n",
+    "helper_read_back": "payload\n",
+    "read_ok": true
+   },
+   "disk_nfc": {
+    "wanted_repr": "'한글.txt'",
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "rebuilt_read": "payload\n",
+    "rebuilt": "opened",
+    "matches": 1,
+    "entry_equals_nfc": true,
+    "helper_ok": true
+   }
+  },
+  {
+   "nfc_bytes": 10,
+   "nfd_bytes": 22,
+   "nfc_is_nfd_input": true,
+   "disk_nfd": {
+    "wanted_repr": "'한글.txt'",
+    "listdir_repr": [
+     "'한글.txt'"
+    ],
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "direct_filename_repr": "'nfd/한글.txt'",
+    "rebuilt_repr": "'한글.txt'",
+    "rebuilt": "raised",
+    "rebuilt_exc": "FileNotFoundError",
+    "rebuilt_errno": 2,
+    "matches": 1,
+    "entry_repr": "'한글.txt'",
+    "entry_equals_wanted": false,
+    "entry_is_nfd": true,
+    "read_back": "payload\n",
+    "helper_read_back": "payload\n",
+    "read_ok": true
+   },
+   "disk_nfc": {
+    "wanted_repr": "'한글.txt'",
+    "direct": "raised",
+    "direct_exc": "FileNotFoundError",
+    "direct_errno": 2,
+    "rebuilt_read": "payload\n",
+    "rebuilt": "opened",
+    "matches": 1,
+    "entry_equals_nfc": true,
+    "helper_ok": true
+   }
+  }
+ ],
+ "summary": {
+  "runs": 5,
+  "identical": 5,
+  "nfc_bytes": 10,
+  "nfd_bytes": 22,
+  "disk_nfd": {
+   "direct_errno": 2,
+   "direct_exc": "FileNotFoundError",
+   "rebuilt_errno": 2,
+   "rebuilt_exc": "FileNotFoundError",
+   "matches": 1,
+   "entry_is_nfd": true,
+   "entry_equals_wanted": false,
+   "read_ok": true
+  },
+  "disk_nfc": {
+   "direct_errno": 2,
+   "rebuilt": "opened",
+   "matches": 1,
+   "entry_equals_nfc": true,
+   "helper_ok": true
+  }
+ }
+}

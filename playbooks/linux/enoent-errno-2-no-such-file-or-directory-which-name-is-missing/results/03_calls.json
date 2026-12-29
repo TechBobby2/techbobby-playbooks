@@ -1,0 +1,376 @@
+{
+ "meta": {
+  "triggers": 11,
+  "runs_each": 5,
+  "total_runs": 55,
+  "python": "3.12.16",
+  "summary": {
+   "triggers": 11,
+   "runs_each": 5,
+   "total_runs": 55,
+   "identical_all": 11,
+   "same_as_filename": 9,
+   "filename_none": 2,
+   "named_file_exists": 5,
+   "audited_events": [
+    "open",
+    "os.chdir",
+    "os.exec",
+    "subprocess.Popen"
+   ]
+  }
+ },
+ "order": [
+  "open_missing",
+  "open_broken_link",
+  "chdir_missing",
+  "subprocess_cwd_missing",
+  "subprocess_string",
+  "subprocess_shebang",
+  "subprocess_crlf",
+  "subprocess_loader",
+  "execve_shebang",
+  "execv_shebang",
+  "getcwd_deleted"
+ ],
+ "calls": {
+  "open_missing": {
+   "trigger": "open_missing",
+   "event": "open",
+   "arg_source": "path",
+   "really_missing": "missing.txt",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "missing.txt",
+   "filename_repr": "'missing.txt'",
+   "message": "[Errno 2] No such file or directory: 'missing.txt'",
+   "lexists": false,
+   "events": [
+    {
+     "event": "open",
+     "args": [
+      "missing.txt",
+      "r",
+      524288
+     ]
+    }
+   ],
+   "event_arg": "missing.txt",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "open_broken_link": {
+   "trigger": "open_broken_link",
+   "event": "open",
+   "arg_source": "path",
+   "really_missing": "target-nope",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "link.txt",
+   "filename_repr": "'link.txt'",
+   "message": "[Errno 2] No such file or directory: 'link.txt'",
+   "lexists": true,
+   "events": [
+    {
+     "event": "open",
+     "args": [
+      "link.txt",
+      "r",
+      524288
+     ]
+    }
+   ],
+   "event_arg": "link.txt",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "chdir_missing": {
+   "trigger": "chdir_missing",
+   "event": "os.chdir",
+   "arg_source": "path",
+   "really_missing": "nodir",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "nodir",
+   "filename_repr": "'nodir'",
+   "message": "[Errno 2] No such file or directory: 'nodir'",
+   "lexists": false,
+   "events": [
+    {
+     "event": "os.chdir",
+     "args": [
+      "nodir"
+     ]
+    }
+   ],
+   "event_arg": "nodir",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "subprocess_cwd_missing": {
+   "trigger": "subprocess_cwd_missing",
+   "event": "subprocess.Popen",
+   "arg_source": "cwd",
+   "really_missing": "nodir",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "nodir",
+   "filename_repr": "'nodir'",
+   "message": "[Errno 2] No such file or directory: 'nodir'",
+   "lexists": false,
+   "events": [
+    {
+     "event": "subprocess.Popen",
+     "args": [
+      "/bin/true",
+      [
+       "/bin/true"
+      ],
+      "nodir",
+      null
+     ]
+    }
+   ],
+   "event_arg": "nodir",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "subprocess_string": {
+   "trigger": "subprocess_string",
+   "event": "subprocess.Popen",
+   "arg_source": "path",
+   "really_missing": "ls -l on PATH",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "ls -l",
+   "filename_repr": "'ls -l'",
+   "message": "[Errno 2] No such file or directory: 'ls -l'",
+   "lexists": false,
+   "events": [
+    {
+     "event": "subprocess.Popen",
+     "args": [
+      "ls -l",
+      [
+       "ls -l"
+      ],
+      null,
+      null
+     ]
+    }
+   ],
+   "event_arg": "ls -l",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "subprocess_shebang": {
+   "trigger": "subprocess_shebang",
+   "event": "subprocess.Popen",
+   "arg_source": "path",
+   "really_missing": "/no/such/python3",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "./s1.sh",
+   "filename_repr": "'./s1.sh'",
+   "message": "[Errno 2] No such file or directory: './s1.sh'",
+   "lexists": true,
+   "events": [
+    {
+     "event": "subprocess.Popen",
+     "args": [
+      "./s1.sh",
+      [
+       "./s1.sh"
+      ],
+      null,
+      null
+     ]
+    }
+   ],
+   "event_arg": "./s1.sh",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "subprocess_crlf": {
+   "trigger": "subprocess_crlf",
+   "event": "subprocess.Popen",
+   "arg_source": "path",
+   "really_missing": "/bin/sh\\r",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "./crlf.sh",
+   "filename_repr": "'./crlf.sh'",
+   "message": "[Errno 2] No such file or directory: './crlf.sh'",
+   "lexists": true,
+   "events": [
+    {
+     "event": "subprocess.Popen",
+     "args": [
+      "./crlf.sh",
+      [
+       "./crlf.sh"
+      ],
+      null,
+      null
+     ]
+    }
+   ],
+   "event_arg": "./crlf.sh",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "subprocess_loader": {
+   "trigger": "subprocess_loader",
+   "event": "subprocess.Popen",
+   "arg_source": "path",
+   "really_missing": "/lib64/xd-linux-x86-64.so.2",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "./patched",
+   "filename_repr": "'./patched'",
+   "message": "[Errno 2] No such file or directory: './patched'",
+   "lexists": true,
+   "events": [
+    {
+     "event": "subprocess.Popen",
+     "args": [
+      "./patched",
+      [
+       "./patched"
+      ],
+      null,
+      null
+     ]
+    }
+   ],
+   "event_arg": "./patched",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "execve_shebang": {
+   "trigger": "execve_shebang",
+   "event": "os.exec",
+   "arg_source": "path",
+   "really_missing": "/no/such/python3",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "./s1.sh",
+   "filename_repr": "'./s1.sh'",
+   "message": "[Errno 2] No such file or directory: './s1.sh'",
+   "lexists": true,
+   "events": [
+    {
+     "event": "os.exec",
+     "args": [
+      "./s1.sh",
+      [
+       "./s1.sh"
+      ],
+      "{}"
+     ]
+    }
+   ],
+   "event_arg": "./s1.sh",
+   "same_as_filename": true,
+   "identical_runs": 5
+  },
+  "execv_shebang": {
+   "trigger": "execv_shebang",
+   "event": "os.exec",
+   "arg_source": "path",
+   "really_missing": "/no/such/python3",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": null,
+   "filename_repr": "None",
+   "message": "[Errno 2] No such file or directory",
+   "lexists": null,
+   "events": [
+    {
+     "event": "os.exec",
+     "args": [
+      "./s1.sh",
+      [
+       "./s1.sh"
+      ],
+      null
+     ]
+    }
+   ],
+   "event_arg": "./s1.sh",
+   "same_as_filename": false,
+   "identical_runs": 5
+  },
+  "getcwd_deleted": {
+   "trigger": "getcwd_deleted",
+   "event": "",
+   "arg_source": "",
+   "really_missing": "the deleted working directory",
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": null,
+   "filename_repr": "None",
+   "message": "[Errno 2] No such file or directory",
+   "lexists": null,
+   "events": [
+    {
+     "event": "os.chdir",
+     "args": [
+      "gone"
+     ]
+    }
+   ],
+   "event_arg": null,
+   "same_as_filename": false,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "triggers": 11,
+  "runs_each": 5,
+  "total_runs": 55,
+  "identical_all": 11,
+  "same_as_filename": 9,
+  "filename_none": 2,
+  "named_file_exists": 5,
+  "audited_events": [
+   "open",
+   "os.chdir",
+   "os.exec",
+   "subprocess.Popen"
+  ]
+ },
+ "syscall_trace": {
+  "binary": "strace",
+  "exists": true,
+  "ran": true,
+  "ptrace_blocked": true,
+  "stderr_head": [
+   "strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted",
+   "strace: ptrace(PTRACE_TRACEME, ...): Operation not permitted",
+   "strace: PTRACE_SETOPTIONS: Operation not permitted",
+   "strace: cleanup: waitpid(-1, __WALL): No child processes"
+  ],
+  "version": "6.13",
+  "seccomp_mode": "2",
+  "returncode": 1,
+  "stderr_head_display": [
+   "strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted",
+   "strace: ptrace(PTRACE_TRACEME, ...): Operation not permitted",
+   "strace: PTRACE_SETOPTIONS: Operation not permitted",
+   "strace: cleanup: waitpid(-1, __WALL): No child processes"
+  ],
+  "display_note": "the binary's install path is shortened to 'strace'"
+ }
+}

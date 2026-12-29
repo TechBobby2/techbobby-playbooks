@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "cases": 6,
+  "runs_each": 5,
+  "total_runs": 30,
+  "python": "3.12.16",
+  "euid": 1000,
+  "summary": {
+   "cases": 6,
+   "runs_each": 5,
+   "total_runs": 30,
+   "identical_all": 6,
+   "euid": 1000,
+   "root": false,
+   "exists_false": 4,
+   "exists_false_open_enoent": 3,
+   "exists_false_open_eacces": 1,
+   "lexists_true": 3,
+   "exists_true_open_eacces": 1,
+   "open_ok": 1
+  }
+ },
+ "order": [
+  "normal_file",
+  "missing_file",
+  "broken_symlink",
+  "locked_parent",
+  "missing_parent",
+  "unreadable_file"
+ ],
+ "cases": {
+  "normal_file": {
+   "case": "normal_file",
+   "target": "data.txt",
+   "uid": 1000,
+   "euid": 1000,
+   "exists": true,
+   "lexists": true,
+   "access_f_ok": true,
+   "open_ok": true,
+   "open_errno": null,
+   "open_exc": null,
+   "identical_runs": 5
+  },
+  "missing_file": {
+   "case": "missing_file",
+   "target": "data.txt",
+   "uid": 1000,
+   "euid": 1000,
+   "exists": false,
+   "lexists": false,
+   "access_f_ok": false,
+   "open_ok": false,
+   "open_errno": 2,
+   "open_exc": "FileNotFoundError",
+   "identical_runs": 5
+  },
+  "broken_symlink": {
+   "case": "broken_symlink",
+   "target": "data.txt",
+   "uid": 1000,
+   "euid": 1000,
+   "exists": false,
+   "lexists": true,
+   "access_f_ok": false,
+   "open_ok": false,
+   "open_errno": 2,
+   "open_exc": "FileNotFoundError",
+   "identical_runs": 5
+  },
+  "locked_parent": {
+   "case": "locked_parent",
+   "target": "locked/data.txt",
+   "uid": 1000,
+   "euid": 1000,
+   "exists": false,
+   "lexists": false,
+   "access_f_ok": false,
+   "open_ok": false,
+   "open_errno": 13,
+   "open_exc": "PermissionError",
+   "identical_runs": 5
+  },
+  "missing_parent": {
+   "case": "missing_parent",
+   "target": "out/a.txt",
+   "uid": 1000,
+   "euid": 1000,
+   "exists": false,
+   "lexists": false,
+   "access_f_ok": false,
+   "open_ok": false,
+   "open_errno": 2,
+   "open_exc": "FileNotFoundError",
+   "identical_runs": 5
+  },
+  "unreadable_file": {
+   "case": "unreadable_file",
+   "target": "data.txt",
+   "uid": 1000,
+   "euid": 1000,
+   "exists": true,
+   "lexists": true,
+   "access_f_ok": true,
+   "open_ok": false,
+   "open_errno": 13,
+   "open_exc": "PermissionError",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 6,
+  "runs_each": 5,
+  "total_runs": 30,
+  "identical_all": 6,
+  "euid": 1000,
+  "root": false,
+  "exists_false": 4,
+  "exists_false_open_enoent": 3,
+  "exists_false_open_eacces": 1,
+  "lexists_true": 3,
+  "exists_true_open_eacces": 1,
+  "open_ok": 1
+ }
+}

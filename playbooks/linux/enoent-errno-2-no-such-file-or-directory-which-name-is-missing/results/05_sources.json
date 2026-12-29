@@ -1,0 +1,446 @@
+{
+ "total": 26,
+ "verified": 26,
+ "docs_total": 11,
+ "source_total": 15,
+ "missing": [],
+ "quotes": [
+  {
+   "key": "exceptions_fnf",
+   "page": "Python 3.12 Library Reference, FileNotFoundError",
+   "file": "library_exceptions.html",
+   "must": "Raised when a file or directory is requested but doesn’t exist. Corresponds to errno ENOENT.",
+   "quote": "Raised when a file or directory is requested but doesn’t exist. Corresponds to errno ENOENT.",
+   "found": true
+  },
+  {
+   "key": "errno_enoent",
+   "page": "Python 3.12 Library Reference, errno.ENOENT",
+   "file": "library_errno.html",
+   "must": "No such file or directory. This error is mapped to the exception FileNotFoundError.",
+   "quote": "No such file or directory. This error is mapped to the exception FileNotFoundError.",
+   "found": true
+  },
+  {
+   "key": "exists_doc",
+   "page": "Python 3.12 Library Reference, os.path.exists",
+   "file": "library_os_path.html",
+   "must": "Return True if path refers to an existing path or an open file descriptor. Returns False for broken symbolic links. On some platforms, this function may return False if permission is not granted to execute os.stat() on the requested file, even if the path physically exists.",
+   "quote": "Return True if path refers to an existing path or an open file descriptor. Returns False for broken symbolic links. On some platforms, this function may return False if permission is not granted to execute os.stat() on the requested file, even if the path physically exists.",
+   "found": true
+  },
+  {
+   "key": "lexists_doc",
+   "page": "Python 3.12 Library Reference, os.path.lexists",
+   "file": "library_os_path.html",
+   "must": "Return True if path refers to an existing path, including broken symbolic links.",
+   "quote": "Return True if path refers to an existing path, including broken symbolic links.",
+   "found": true
+  },
+  {
+   "key": "chdir_doc",
+   "page": "Python 3.12 Library Reference, os.chdir",
+   "file": "library_os.html",
+   "must": "Change the current working directory to path.",
+   "quote": "Change the current working directory to path.",
+   "found": true
+  },
+  {
+   "key": "exec_family_doc",
+   "page": "Python 3.12 Library Reference, os.execv",
+   "file": "library_os.html",
+   "must": "These functions all execute a new program, replacing the current process; they do not return.",
+   "quote": "These functions all execute a new program, replacing the current process; they do not return.",
+   "found": true
+  },
+  {
+   "key": "subprocess_cwd_doc",
+   "page": "Python 3.12 Library Reference, subprocess",
+   "file": "library_subprocess.html",
+   "must": "If cwd is not None, the function changes the working directory to cwd before executing the child. cwd can be a string, bytes or path-like object.",
+   "quote": "If cwd is not None, the function changes the working directory to cwd before executing the child. cwd can be a string, bytes or path-like object.",
+   "found": true
+  },
+  {
+   "key": "shebang_doc",
+   "page": "Python 3.12 Using Python on Unix, shebang line",
+   "file": "using_unix.html",
+   "must": "A good choice is usually #!/usr/bin/env python3 which searches for the Python interpreter in the whole PATH.",
+   "quote": "A good choice is usually #!/usr/bin/env python3 which searches for the Python interpreter in the whole PATH.",
+   "found": true
+  },
+  {
+   "key": "open_doc",
+   "page": "Python 3.12 Library Reference, open()",
+   "file": "library_functions.html",
+   "must": "file is a path-like object giving the pathname (absolute or relative to the current working directory) of the file to be opened or an integer file descriptor of the file to be wrapped.",
+   "quote": "file is a path-like object giving the pathname (absolute or relative to the current working directory) of the file to be opened or an integer file descriptor of the file to be wrapped.",
+   "found": true
+  },
+  {
+   "key": "access_doc",
+   "page": "Python 3.12 Library Reference, os.access",
+   "file": "library_os.html",
+   "must": "mode should be F_OK to test the existence of path, or it can be the inclusive OR of one or more of R_OK, W_OK, and X_OK to test permissions.",
+   "quote": "mode should be F_OK to test the existence of path, or it can be the inclusive OR of one or more of R_OK, W_OK, and X_OK to test permissions.",
+   "found": true
+  },
+  {
+   "key": "pathlib_exists_doc",
+   "page": "Python 3.12 Library Reference, Path.exists",
+   "file": "library_pathlib.html",
+   "must": "Return True if the path points to an existing file or directory.",
+   "quote": "Return True if the path points to an existing file or directory.",
+   "found": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "exceptions_errnomap",
+   "page": "CPython 3.12.16 Objects/exceptions.c",
+   "file": "Objects_exceptions.c",
+   "start": 3754,
+   "end": 3772,
+   "must": "ADD_ERRNO(FileNotFoundError, ENOENT);",
+   "lines": [
+    "    ADD_ERRNO(BlockingIOError, EAGAIN);",
+    "    ADD_ERRNO(BlockingIOError, EALREADY);",
+    "    ADD_ERRNO(BlockingIOError, EINPROGRESS);",
+    "    ADD_ERRNO(BlockingIOError, EWOULDBLOCK);",
+    "    ADD_ERRNO(BrokenPipeError, EPIPE);",
+    "#ifdef ESHUTDOWN",
+    "    ADD_ERRNO(BrokenPipeError, ESHUTDOWN);",
+    "#endif",
+    "    ADD_ERRNO(ChildProcessError, ECHILD);",
+    "    ADD_ERRNO(ConnectionAbortedError, ECONNABORTED);",
+    "    ADD_ERRNO(ConnectionRefusedError, ECONNREFUSED);",
+    "    ADD_ERRNO(ConnectionResetError, ECONNRESET);",
+    "    ADD_ERRNO(FileExistsError, EEXIST);",
+    "    ADD_ERRNO(FileNotFoundError, ENOENT);",
+    "    ADD_ERRNO(IsADirectoryError, EISDIR);",
+    "    ADD_ERRNO(NotADirectoryError, ENOTDIR);",
+    "    ADD_ERRNO(InterruptedError, EINTR);",
+    "    ADD_ERRNO(PermissionError, EACCES);",
+    "    ADD_ERRNO(PermissionError, EPERM);"
+   ],
+   "found": true
+  },
+  {
+   "key": "exceptions_oserror_str",
+   "page": "CPython 3.12.16 Objects/exceptions.c",
+   "file": "Objects_exceptions.c",
+   "start": 2016,
+   "end": 2032,
+   "must": "[Errno %S] %S: %R",
+   "lines": [
+    "    if (self->filename) {",
+    "        if (self->filename2) {",
+    "            return PyUnicode_FromFormat(\"[Errno %S] %S: %R -> %R\",",
+    "                                        OR_NONE(self->myerrno),",
+    "                                        OR_NONE(self->strerror),",
+    "                                        self->filename,",
+    "                                        self->filename2);",
+    "        } else {",
+    "            return PyUnicode_FromFormat(\"[Errno %S] %S: %R\",",
+    "                                        OR_NONE(self->myerrno),",
+    "                                        OR_NONE(self->strerror),",
+    "                                        self->filename);",
+    "        }",
+    "    }",
+    "    if (self->myerrno && self->strerror)",
+    "        return PyUnicode_FromFormat(\"[Errno %S] %S\",",
+    "                                    self->myerrno, self->strerror);"
+   ],
+   "found": true
+  },
+  {
+   "key": "fileio_open",
+   "page": "CPython 3.12.16 Modules/_io/fileio.c",
+   "file": "Modules__io_fileio.c",
+   "start": 383,
+   "end": 401,
+   "must": "PyErr_SetFromErrnoWithFilenameObject(PyExc_OSError, nameobj);",
+   "lines": [
+    "        if (opener == Py_None) {",
+    "            do {",
+    "                Py_BEGIN_ALLOW_THREADS",
+    "#ifdef MS_WINDOWS",
+    "                self->fd = _wopen(widename, flags, 0666);",
+    "#else",
+    "                self->fd = open(name, flags, 0666);",
+    "#endif",
+    "                Py_END_ALLOW_THREADS",
+    "            } while (self->fd < 0 && errno == EINTR &&",
+    "                     !(async_err = PyErr_CheckSignals()));",
+    "",
+    "            if (async_err)",
+    "                goto error;",
+    "",
+    "            if (self->fd < 0) {",
+    "                PyErr_SetFromErrnoWithFilenameObject(PyExc_OSError, nameobj);",
+    "                goto error;",
+    "            }"
+   ],
+   "found": true
+  },
+  {
+   "key": "fileutils_open",
+   "page": "CPython 3.12.16 Python/fileutils.c",
+   "file": "Python_fileutils.c",
+   "start": 1642,
+   "end": 1653,
+   "must": "fd = open(pathname, flags);",
+   "lines": [
+    "        do {",
+    "            Py_BEGIN_ALLOW_THREADS",
+    "            fd = open(pathname, flags);",
+    "            Py_END_ALLOW_THREADS",
+    "        } while (fd < 0",
+    "                 && errno == EINTR && !(async_err = PyErr_CheckSignals()));",
+    "        if (async_err) {",
+    "            Py_DECREF(pathname_obj);",
+    "            return -1;",
+    "        }",
+    "        if (fd < 0) {",
+    "            PyErr_SetFromErrnoWithFilenameObjects(PyExc_OSError, pathname_obj, NULL);"
+   ],
+   "found": true
+  },
+  {
+   "key": "genericpath_exists",
+   "page": "CPython 3.12.16 Lib/genericpath.py",
+   "file": "Lib_genericpath.py",
+   "start": 16,
+   "end": 22,
+   "must": "except (OSError, ValueError):",
+   "lines": [
+    "def exists(path):",
+    "    \"\"\"Test whether a path exists.  Returns False for broken symbolic links\"\"\"",
+    "    try:",
+    "        os.stat(path)",
+    "    except (OSError, ValueError):",
+    "        return False",
+    "    return True"
+   ],
+   "found": true
+  },
+  {
+   "key": "posixpath_lexists",
+   "page": "CPython 3.12.16 Lib/posixpath.py",
+   "file": "Lib_posixpath.py",
+   "start": 201,
+   "end": 207,
+   "must": "os.lstat(path)",
+   "lines": [
+    "def lexists(path):",
+    "    \"\"\"Test whether a path exists.  Returns True for broken symbolic links\"\"\"",
+    "    try:",
+    "        os.lstat(path)",
+    "    except (OSError, ValueError):",
+    "        return False",
+    "    return True"
+   ],
+   "found": true
+  },
+  {
+   "key": "posix_chdir",
+   "page": "CPython 3.12.16 Modules/posixmodule.c",
+   "file": "Modules_posixmodule.c",
+   "start": 3316,
+   "end": 3340,
+   "must": "return path_error(path);",
+   "lines": [
+    "os_chdir_impl(PyObject *module, path_t *path)",
+    "/*[clinic end generated code: output=3be6400eee26eaae input=1a4a15b4d12cb15d]*/",
+    "{",
+    "    int result;",
+    "",
+    "    if (PySys_Audit(\"os.chdir\", \"(O)\", path->object) < 0) {",
+    "        return NULL;",
+    "    }",
+    "",
+    "    Py_BEGIN_ALLOW_THREADS",
+    "#ifdef MS_WINDOWS",
+    "    /* on unix, success = 0, on windows, success = !0 */",
+    "    result = !win32_wchdir(path->wide);",
+    "#else",
+    "#ifdef HAVE_FCHDIR",
+    "    if (path->fd != -1)",
+    "        result = fchdir(path->fd);",
+    "    else",
+    "#endif",
+    "        result = chdir(path->narrow);",
+    "#endif",
+    "    Py_END_ALLOW_THREADS",
+    "",
+    "    if (result) {",
+    "        return path_error(path);"
+   ],
+   "found": true
+  },
+  {
+   "key": "posix_execv",
+   "page": "CPython 3.12.16 Modules/posixmodule.c",
+   "file": "Modules_posixmodule.c",
+   "start": 6662,
+   "end": 6678,
+   "must": "posix_error();",
+   "lines": [
+    "    if (PySys_Audit(\"os.exec\", \"OOO\", path->object, argv, Py_None) < 0) {",
+    "        free_string_array(argvlist, argc);",
+    "        return NULL;",
+    "    }",
+    "",
+    "    _Py_BEGIN_SUPPRESS_IPH",
+    "#ifdef HAVE_WEXECV",
+    "    _wexecv(path->wide, argvlist);",
+    "#else",
+    "    execv(path->narrow, argvlist);",
+    "#endif",
+    "    _Py_END_SUPPRESS_IPH",
+    "",
+    "    /* If we get here it's definitely an error */",
+    "",
+    "    posix_error();",
+    "    free_string_array(argvlist, argc);"
+   ],
+   "found": true
+  },
+  {
+   "key": "posix_execve",
+   "page": "CPython 3.12.16 Modules/posixmodule.c",
+   "file": "Modules_posixmodule.c",
+   "start": 6756,
+   "end": 6765,
+   "must": "posix_path_error(path);",
+   "lines": [
+    "#ifdef HAVE_WEXECV",
+    "        _wexecve(path->wide, argvlist, envlist);",
+    "#else",
+    "        execve(path->narrow, argvlist, envlist);",
+    "#endif",
+    "    _Py_END_SUPPRESS_IPH",
+    "",
+    "    /* If we get here it's definitely an error */",
+    "",
+    "    posix_path_error(path);"
+   ],
+   "found": true
+  },
+  {
+   "key": "posix_error",
+   "page": "CPython 3.12.16 Modules/posixmodule.c",
+   "file": "Modules_posixmodule.c",
+   "start": 1672,
+   "end": 1676,
+   "must": "return PyErr_SetFromErrno(PyExc_OSError);",
+   "lines": [
+    "static PyObject *",
+    "posix_error(void)",
+    "{",
+    "    return PyErr_SetFromErrno(PyExc_OSError);",
+    "}"
+   ],
+   "found": true
+  },
+  {
+   "key": "posix_path_error",
+   "page": "CPython 3.12.16 Modules/posixmodule.c",
+   "file": "Modules_posixmodule.c",
+   "start": 1750,
+   "end": 1754,
+   "must": "posix_path_object_error(path->object)",
+   "lines": [
+    "static PyObject *",
+    "posix_path_error(path_t *path)",
+    "{",
+    "    return posix_path_object_error(path->object);",
+    "}"
+   ],
+   "found": true
+  },
+  {
+   "key": "subprocess_filename",
+   "page": "CPython 3.12.16 Lib/subprocess.py",
+   "file": "Lib_subprocess.py",
+   "start": 1941,
+   "end": 1957,
+   "must": "err_filename = cwd",
+   "lines": [
+    "                if issubclass(child_exception_type, OSError) and hex_errno:",
+    "                    errno_num = int(hex_errno, 16)",
+    "                    if err_msg == \"noexec:chdir\":",
+    "                        err_msg = \"\"",
+    "                        # The error must be from chdir(cwd).",
+    "                        err_filename = cwd",
+    "                    elif err_msg == \"noexec\":",
+    "                        err_msg = \"\"",
+    "                        err_filename = None",
+    "                    else:",
+    "                        err_filename = orig_executable",
+    "                    if errno_num != 0:",
+    "                        err_msg = os.strerror(errno_num)",
+    "                    if err_filename is not None:",
+    "                        raise child_exception_type(errno_num, err_msg, err_filename)",
+    "                    else:",
+    "                        raise child_exception_type(errno_num, err_msg)"
+   ],
+   "found": true
+  },
+  {
+   "key": "subprocess_audit",
+   "page": "CPython 3.12.16 Lib/subprocess.py",
+   "file": "Lib_subprocess.py",
+   "start": 1820,
+   "end": 1823,
+   "must": "sys.audit(\"subprocess.Popen\", executable, args, cwd, env)",
+   "lines": [
+    "            if executable is None:",
+    "                executable = args[0]",
+    "",
+    "            sys.audit(\"subprocess.Popen\", executable, args, cwd, env)"
+   ],
+   "found": true
+  },
+  {
+   "key": "binfmt_script",
+   "page": "Linux v6.12 fs/binfmt_script.c",
+   "file": "fs_binfmt_script.c",
+   "start": 125,
+   "end": 137,
+   "must": "file = open_exec(i_name);",
+   "lines": [
+    "\tretval = bprm_change_interp(i_name, bprm);",
+    "\tif (retval < 0)",
+    "\t\treturn retval;",
+    "",
+    "\t/*",
+    "\t * OK, now restart the process with the interpreter's dentry.",
+    "\t */",
+    "\tfile = open_exec(i_name);",
+    "\tif (IS_ERR(file))",
+    "\t\treturn PTR_ERR(file);",
+    "",
+    "\tbprm->interpreter = file;",
+    "\treturn 0;"
+   ],
+   "found": true
+  },
+  {
+   "key": "binfmt_elf",
+   "page": "Linux v6.12 fs/binfmt_elf.c",
+   "file": "fs_binfmt_elf.c",
+   "start": 893,
+   "end": 897,
+   "must": "interpreter = open_exec(elf_interpreter);",
+   "lines": [
+    "\t\tinterpreter = open_exec(elf_interpreter);",
+    "\t\tkfree(elf_interpreter);",
+    "\t\tretval = PTR_ERR(interpreter);",
+    "\t\tif (IS_ERR(interpreter))",
+    "\t\t\tgoto out_free_ph;"
+   ],
+   "found": true
+  }
+ ]
+}

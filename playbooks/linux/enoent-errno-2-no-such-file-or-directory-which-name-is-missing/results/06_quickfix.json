@@ -1,0 +1,258 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "modes": 8,
+  "total_lines": 3,
+  "diff_lines": [
+   3
+  ],
+  "content": "file next to the script",
+  "uid": 1000,
+  "euid": 1000,
+  "before_sha256": "ac973d757450293e13f346f61952f304befd6e20996d04307ab950750a516279",
+  "after_sha256": "61214f813e307f4975d4244c0280d85d8ead3a846441922350aae345b24d1f15",
+  "noresolve_sha256": "55d9392304cc771506c7cded1115239fe31b8bef9d3be3ec322378eb46856ca6",
+  "compare": {
+   "before": "project/read.py",
+   "after": "project/read.py"
+  },
+  "summary": {
+   "modes": 8,
+   "runs_each": 5,
+   "total_runs": 80,
+   "before_ok": 2,
+   "after_ok": 8,
+   "identical_all": 16
+  }
+ },
+ "files": {
+  "before": {
+   "source": "snippet_before.py",
+   "lines": [
+    "from pathlib import Path",
+    "",
+    "print(Path(\"data.txt\").read_text(encoding=\"utf-8\"), end=\"\")"
+   ]
+  },
+  "after": {
+   "source": "snippet_after.py",
+   "lines": [
+    "from pathlib import Path",
+    "",
+    "print((Path(__file__).resolve().parent / \"data.txt\").read_text(encoding=\"utf-8\"), end=\"\")"
+   ]
+  },
+  "after_noresolve": {
+   "source": "snippet_after_noresolve.py",
+   "lines": [
+    "from pathlib import Path",
+    "",
+    "print((Path(__file__).parent / \"data.txt\").read_text(encoding=\"utf-8\"), end=\"\")"
+   ]
+  }
+ },
+ "modes": {
+  "script_in_project": {
+   "cwd": "project/",
+   "argv": [
+    "read.py"
+   ],
+   "links": false
+  },
+  "script_from_parent": {
+   "cwd": "the folder holding project/",
+   "argv": [
+    "project/read.py"
+   ],
+   "links": false
+  },
+  "import_from_project": {
+   "cwd": "project/",
+   "argv": [
+    "-c",
+    "import read"
+   ],
+   "links": false
+  },
+  "import_from_parent": {
+   "cwd": "the folder holding project/",
+   "argv": [
+    "-c",
+    "import project.read"
+   ],
+   "links": false
+  },
+  "module_from_parent": {
+   "cwd": "the folder holding project/",
+   "argv": [
+    "-m",
+    "project.read"
+   ],
+   "links": false
+  },
+  "absolute_from_tmp": {
+   "cwd": "/tmp",
+   "argv": [
+    "{base}/project/read.py"
+   ],
+   "links": false
+  },
+  "symlink_in_links": {
+   "cwd": "links/",
+   "argv": [
+    "read.py"
+   ],
+   "links": true
+  },
+  "symlink_from_base": {
+   "cwd": "the folder holding project/",
+   "argv": [
+    "links/read.py"
+   ],
+   "links": true
+  }
+ },
+ "rows": {
+  "before": {
+   "script_in_project": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 read.py",
+    "cwd": "project/"
+   },
+   "script_from_parent": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "FileNotFoundError: [Errno 2] No such file or directory: 'data.txt'",
+    "identical_runs": 5,
+    "argv": "python3 project/read.py",
+    "cwd": "the folder holding project/"
+   },
+   "import_from_project": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 -c import read",
+    "cwd": "project/"
+   },
+   "import_from_parent": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "FileNotFoundError: [Errno 2] No such file or directory: 'data.txt'",
+    "identical_runs": 5,
+    "argv": "python3 -c import project.read",
+    "cwd": "the folder holding project/"
+   },
+   "module_from_parent": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "FileNotFoundError: [Errno 2] No such file or directory: 'data.txt'",
+    "identical_runs": 5,
+    "argv": "python3 -m project.read",
+    "cwd": "the folder holding project/"
+   },
+   "absolute_from_tmp": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "FileNotFoundError: [Errno 2] No such file or directory: 'data.txt'",
+    "identical_runs": 5,
+    "argv": "python3 <temp>/project/read.py",
+    "cwd": "/tmp"
+   },
+   "symlink_in_links": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "FileNotFoundError: [Errno 2] No such file or directory: 'data.txt'",
+    "identical_runs": 5,
+    "argv": "python3 read.py",
+    "cwd": "links/"
+   },
+   "symlink_from_base": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "FileNotFoundError: [Errno 2] No such file or directory: 'data.txt'",
+    "identical_runs": 5,
+    "argv": "python3 links/read.py",
+    "cwd": "the folder holding project/"
+   }
+  },
+  "after": {
+   "script_in_project": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 read.py",
+    "cwd": "project/"
+   },
+   "script_from_parent": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 project/read.py",
+    "cwd": "the folder holding project/"
+   },
+   "import_from_project": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 -c import read",
+    "cwd": "project/"
+   },
+   "import_from_parent": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 -c import project.read",
+    "cwd": "the folder holding project/"
+   },
+   "module_from_parent": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 -m project.read",
+    "cwd": "the folder holding project/"
+   },
+   "absolute_from_tmp": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 <temp>/project/read.py",
+    "cwd": "/tmp"
+   },
+   "symlink_in_links": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 read.py",
+    "cwd": "links/"
+   },
+   "symlink_from_base": {
+    "returncode": 0,
+    "stdout": "file next to the script\n",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "argv": "python3 links/read.py",
+    "cwd": "the folder holding project/"
+   }
+  }
+ },
+ "summary": {
+  "modes": 8,
+  "runs_each": 5,
+  "total_runs": 80,
+  "before_ok": 2,
+  "after_ok": 8,
+  "identical_all": 16
+ }
+}

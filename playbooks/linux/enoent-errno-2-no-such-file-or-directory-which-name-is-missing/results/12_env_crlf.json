@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "locale": "C (LC_ALL=C)",
+  "env_version": "env (GNU coreutils) 9.7",
+  "uid": 1000,
+  "euid": 1000
+ },
+ "first": {
+  "crlf": {
+   "raised": null,
+   "returncode": 127,
+   "stdout": "",
+   "stderr_lines": [
+    "env: 'python3\\r': No such file or directory",
+    "env: use -[v]S to pass options in shebang lines"
+   ],
+   "stderr_first": "env: 'python3\\r': No such file or directory",
+   "shebang_token": "/usr/bin/env",
+   "shebang_line_repr": "'/usr/bin/env python3\\r'",
+   "verdict": "crlf-shebang",
+   "detail": "The shebang line ends with CRLF; the kernel runs '/usr/bin/env' and passes it the argument 'python3\\r', so the carriage return stays in the argument and the interpreter exits 127 without raising a Python exception.",
+   "suggestion": "Convert the script to LF line endings (dos2unix script, or sed -i 's/\\r$//' script); neither the interpreter nor its argument may end in a carriage return."
+  },
+  "lf": {
+   "raised": null,
+   "returncode": 0,
+   "stdout": "hi\n",
+   "stderr_lines": [],
+   "stderr_first": "",
+   "shebang_token": "/usr/bin/env"
+  },
+  "identical_runs": 5
+ },
+ "runs": [
+  {
+   "crlf": {
+    "raised": null,
+    "returncode": 127,
+    "stdout": "",
+    "stderr_lines": [
+     "env: 'python3\\r': No such file or directory",
+     "env: use -[v]S to pass options in shebang lines"
+    ],
+    "stderr_first": "env: 'python3\\r': No such file or directory",
+    "shebang_token": "/usr/bin/env",
+    "shebang_line_repr": "'/usr/bin/env python3\\r'",
+    "verdict": "crlf-shebang",
+    "detail": "The shebang line ends with CRLF; the kernel runs '/usr/bin/env' and passes it the argument 'python3\\r', so the carriage return stays in the argument and the interpreter exits 127 without raising a Python exception.",
+    "suggestion": "Convert the script to LF line endings (dos2unix script, or sed -i 's/\\r$//' script); neither the interpreter nor its argument may end in a carriage return."
+   },
+   "lf": {
+    "raised": null,
+    "returncode": 0,
+    "stdout": "hi\n",
+    "stderr_lines": [],
+    "stderr_first": "",
+    "shebang_token": "/usr/bin/env"
+   }
+  },
+  {
+   "crlf": {
+    "raised": null,
+    "returncode": 127,
+    "stdout": "",
+    "stderr_lines": [
+     "env: 'python3\\r': No such file or directory",
+     "env: use -[v]S to pass options in shebang lines"
+    ],
+    "stderr_first": "env: 'python3\\r': No such file or directory",
+    "shebang_token": "/usr/bin/env",
+    "shebang_line_repr": "'/usr/bin/env python3\\r'",
+    "verdict": "crlf-shebang",
+    "detail": "The shebang line ends with CRLF; the kernel runs '/usr/bin/env' and passes it the argument 'python3\\r', so the carriage return stays in the argument and the interpreter exits 127 without raising a Python exception.",
+    "suggestion": "Convert the script to LF line endings (dos2unix script, or sed -i 's/\\r$//' script); neither the interpreter nor its argument may end in a carriage return."
+   },
+   "lf": {
+    "raised": null,
+    "returncode": 0,
+    "stdout": "hi\n",
+    "stderr_lines": [],
+    "stderr_first": "",
+    "shebang_token": "/usr/bin/env"
+   }
+  },
+  {
+   "crlf": {
+    "raised": null,
+    "returncode": 127,
+    "stdout": "",
+    "stderr_lines": [
+     "env: 'python3\\r': No such file or directory",
+     "env: use -[v]S to pass options in shebang lines"
+    ],
+    "stderr_first": "env: 'python3\\r': No such file or directory",
+    "shebang_token": "/usr/bin/env",
+    "shebang_line_repr": "'/usr/bin/env python3\\r'",
+    "verdict": "crlf-shebang",
+    "detail": "The shebang line ends with CRLF; the kernel runs '/usr/bin/env' and passes it the argument 'python3\\r', so the carriage return stays in the argument and the interpreter exits 127 without raising a Python exception.",
+    "suggestion": "Convert the script to LF line endings (dos2unix script, or sed -i 's/\\r$//' script); neither the interpreter nor its argument may end in a carriage return."
+   },
+   "lf": {
+    "raised": null,
+    "returncode": 0,
+    "stdout": "hi\n",
+    "stderr_lines": [],
+    "stderr_first": "",
+    "shebang_token": "/usr/bin/env"
+   }
+  },
+  {
+   "crlf": {
+    "raised": null,
+    "returncode": 127,
+    "stdout": "",
+    "stderr_lines": [
+     "env: 'python3\\r': No such file or directory",
+     "env: use -[v]S to pass options in shebang lines"
+    ],
+    "stderr_first": "env: 'python3\\r': No such file or directory",
+    "shebang_token": "/usr/bin/env",
+    "shebang_line_repr": "'/usr/bin/env python3\\r'",
+    "verdict": "crlf-shebang",
+    "detail": "The shebang line ends with CRLF; the kernel runs '/usr/bin/env' and passes it the argument 'python3\\r', so the carriage return stays in the argument and the interpreter exits 127 without raising a Python exception.",
+    "suggestion": "Convert the script to LF line endings (dos2unix script, or sed -i 's/\\r$//' script); neither the interpreter nor its argument may end in a carriage return."
+   },
+   "lf": {
+    "raised": null,
+    "returncode": 0,
+    "stdout": "hi\n",
+    "stderr_lines": [],
+    "stderr_first": "",
+    "shebang_token": "/usr/bin/env"
+   }
+  },
+  {
+   "crlf": {
+    "raised": null,
+    "returncode": 127,
+    "stdout": "",
+    "stderr_lines": [
+     "env: 'python3\\r': No such file or directory",
+     "env: use -[v]S to pass options in shebang lines"
+    ],
+    "stderr_first": "env: 'python3\\r': No such file or directory",
+    "shebang_token": "/usr/bin/env",
+    "shebang_line_repr": "'/usr/bin/env python3\\r'",
+    "verdict": "crlf-shebang",
+    "detail": "The shebang line ends with CRLF; the kernel runs '/usr/bin/env' and passes it the argument 'python3\\r', so the carriage return stays in the argument and the interpreter exits 127 without raising a Python exception.",
+    "suggestion": "Convert the script to LF line endings (dos2unix script, or sed -i 's/\\r$//' script); neither the interpreter nor its argument may end in a carriage return."
+   },
+   "lf": {
+    "raised": null,
+    "returncode": 0,
+    "stdout": "hi\n",
+    "stderr_lines": [],
+    "stderr_first": "",
+    "shebang_token": "/usr/bin/env"
+   }
+  }
+ ],
+ "summary": {
+  "runs": 5,
+  "identical": 5,
+  "crlf_raised": null,
+  "crlf_returncode": 127,
+  "crlf_stderr_first": "env: 'python3\\r': No such file or directory",
+  "crlf_stderr_lines": [
+   "env: 'python3\\r': No such file or directory",
+   "env: use -[v]S to pass options in shebang lines"
+  ],
+  "crlf_shebang_token": "/usr/bin/env",
+  "crlf_verdict": "crlf-shebang",
+  "lf_returncode": 0,
+  "lf_stdout": "hi\n",
+  "lf_shebang_token": "/usr/bin/env"
+ }
+}

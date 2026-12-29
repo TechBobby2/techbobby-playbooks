@@ -1,0 +1,456 @@
+{
+ "meta": {
+  "cases": 15,
+  "runs_each": 5,
+  "total_runs": 75,
+  "python": "3.12.16",
+  "summary": {
+   "cases": 15,
+   "runs_each": 5,
+   "total_runs": 75,
+   "identical_all": 15,
+   "enoent": 14,
+   "enotdir": 1,
+   "named_lexists": 4,
+   "named_exists": 3,
+   "filename_none": 1,
+   "filename_empty": 1,
+   "kinds": 15
+  }
+ },
+ "order": [
+  "missing_file",
+  "missing_parent",
+  "broken_symlink",
+  "tilde_path",
+  "trailing_newline",
+  "nfd_filename",
+  "other_cwd",
+  "argv_string",
+  "missing_cwd",
+  "missing_interpreter",
+  "crlf_shebang",
+  "missing_loader",
+  "empty_path",
+  "deleted_cwd",
+  "enotdir_control"
+ ],
+ "cases": {
+  "missing_file": {
+   "case": "missing_file",
+   "extra": {},
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "missing.txt",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: 'missing.txt'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "missing.txt",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "missing-file",
+    "detail": "No directory entry named 'missing.txt' in the working directory.",
+    "suggestion": "Check the spelling and the working directory; print os.getcwd() and os.listdir() next to the open() call."
+   },
+   "kind": "missing-file",
+   "filename_repr": "'missing.txt'",
+   "identical_runs": 5
+  },
+  "missing_parent": {
+   "case": "missing_parent",
+   "extra": {
+    "parent": "out"
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "out/a.txt",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: 'out/a.txt'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "out/a.txt",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "missing-parent",
+    "detail": "The parent directory 'out' does not exist.",
+    "suggestion": "Create the parent first (os.makedirs(parent, exist_ok=True) or Path(parent).mkdir(parents=True)); open(..., 'w') creates only the last component."
+   },
+   "kind": "missing-parent",
+   "filename_repr": "'out/a.txt'",
+   "identical_runs": 5
+  },
+  "broken_symlink": {
+   "case": "broken_symlink",
+   "extra": {
+    "link_target": "target-nope"
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "link.txt",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: 'link.txt'",
+   "lexists": true,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "link.txt",
+    "call": "open",
+    "lexists": true,
+    "exists": false,
+    "kind": "broken-symlink",
+    "detail": "'link.txt' exists and is a symbolic link to 'target-nope', which does not exist.",
+    "suggestion": "Create the link target or point the link at a file that exists; os.path.lexists() is True for this name."
+   },
+   "kind": "broken-symlink",
+   "filename_repr": "'link.txt'",
+   "identical_runs": 5
+  },
+  "tilde_path": {
+   "case": "tilde_path",
+   "extra": {},
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "~/data.txt",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: '~/data.txt'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "~/data.txt",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "tilde-not-expanded",
+    "detail": "The path starts with a literal '~'; open() does not expand it.",
+    "suggestion": "Call os.path.expanduser(filename) or build the path from pathlib.Path.home()."
+   },
+   "kind": "tilde-not-expanded",
+   "filename_repr": "'~/data.txt'",
+   "identical_runs": 5
+  },
+  "trailing_newline": {
+   "case": "trailing_newline",
+   "extra": {
+    "stripped_exists": true
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "data.txt\n",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: 'data.txt\\n'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "data.txt\n",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "trailing-whitespace",
+    "detail": "The name ends with whitespace ('\\n'). The name without it ('data.txt') exists.",
+    "suggestion": "Strip the value or remove the stray newline; print(repr(filename)) shows it — the newline is in the string, not in the directory entry."
+   },
+   "kind": "trailing-whitespace",
+   "filename_repr": "'data.txt\\n'",
+   "identical_runs": 5
+  },
+  "nfd_filename": {
+   "case": "nfd_filename",
+   "extra": {
+    "nfc_exists": true,
+    "nfc_bytes": 10,
+    "nfd_bytes": 22
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "한글.txt",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: '한글.txt'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "한글.txt",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "unicode-normalization",
+    "detail": "The name is not in the form stored on disk; the NFC name '한글.txt' exists.",
+    "suggestion": "Compare unicodedata.normalize('NFC', entry) with your name over os.listdir(), then open the entry as stored on disk (the NFC name here), not the string you rebuilt."
+   },
+   "kind": "unicode-normalization",
+   "filename_repr": "'한글.txt'",
+   "identical_runs": 5
+  },
+  "other_cwd": {
+   "case": "other_cwd",
+   "extra": {
+    "script_relative_exists": true
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "data.txt",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: 'data.txt'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "data.txt",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "relative-to-script",
+    "detail": "'data.txt' is not in the working directory but exists beside the script (project/read.py).",
+    "suggestion": "Resolve relative data paths against __file__ (Path(__file__).resolve().parent / name) or change the working directory."
+   },
+   "kind": "relative-to-script",
+   "filename_repr": "'data.txt'",
+   "identical_runs": 5
+  },
+  "argv_string": {
+   "case": "argv_string",
+   "extra": {
+    "first_token": "ls",
+    "shell": false
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "ls -l",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: 'ls -l'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "ls -l",
+    "call": "subprocess",
+    "lexists": false,
+    "exists": false,
+    "kind": "argv-string-command",
+    "detail": "The error names the whole command line 'ls -l' as one program name; 'ls' is a program on PATH (/usr/bin/ls).",
+    "suggestion": "Pass a sequence (['ls', '-l']) with shell=False, or set shell=True when you mean a shell command line."
+   },
+   "kind": "argv-string-command",
+   "filename_repr": "'ls -l'",
+   "identical_runs": 5
+  },
+  "missing_cwd": {
+   "case": "missing_cwd",
+   "extra": {
+    "cwd": "nodir"
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "nodir",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: 'nodir'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "nodir",
+    "call": "subprocess",
+    "lexists": false,
+    "exists": false,
+    "kind": "missing-cwd",
+    "detail": "subprocess could not enter cwd 'nodir'; the directory does not exist.",
+    "suggestion": "Create the working directory before Popen, or pass cwd=None."
+   },
+   "kind": "missing-cwd",
+   "filename_repr": "'nodir'",
+   "identical_runs": 5
+  },
+  "missing_interpreter": {
+   "case": "missing_interpreter",
+   "extra": {
+    "interpreter": "/no/such/python3"
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "./s1.sh",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: './s1.sh'",
+   "lexists": true,
+   "exists": true,
+   "diag": {
+    "errno": 2,
+    "filename": "./s1.sh",
+    "call": "subprocess",
+    "lexists": true,
+    "exists": true,
+    "kind": "missing-shebang-interpreter",
+    "detail": "'./s1.sh' exists; its first line names '/no/such/python3', which does not exist.",
+    "suggestion": "Install the interpreter or fix the shebang line; the kernel reports ENOENT for the script, not for the interpreter."
+   },
+   "kind": "missing-shebang-interpreter",
+   "filename_repr": "'./s1.sh'",
+   "identical_runs": 5
+  },
+  "crlf_shebang": {
+   "case": "crlf_shebang",
+   "extra": {
+    "interpreter_as_read": "/bin/sh\r"
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "./crlf.sh",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: './crlf.sh'",
+   "lexists": true,
+   "exists": true,
+   "diag": {
+    "errno": 2,
+    "filename": "./crlf.sh",
+    "call": "subprocess",
+    "lexists": true,
+    "exists": true,
+    "kind": "crlf-shebang",
+    "detail": "The shebang line ends with CRLF; the kernel keeps the carriage return and looks for '/bin/sh\\r'.",
+    "suggestion": "Convert the script to LF line endings (the interpreter path must be '/bin/sh', not '/bin/sh\\r')."
+   },
+   "kind": "crlf-shebang",
+   "filename_repr": "'./crlf.sh'",
+   "identical_runs": 5
+  },
+  "missing_loader": {
+   "case": "missing_loader",
+   "extra": {
+    "loader": "/lib64/xd-linux-x86-64.so.2",
+    "original_loader": "/lib64/ld-linux-x86-64.so.2"
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "./patched",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: './patched'",
+   "lexists": true,
+   "exists": true,
+   "diag": {
+    "errno": 2,
+    "filename": "./patched",
+    "call": "subprocess",
+    "lexists": true,
+    "exists": true,
+    "kind": "missing-elf-interpreter",
+    "detail": "'./patched' exists; its ELF PT_INTERP names '/lib64/xd-linux-x86-64.so.2', which does not exist.",
+    "suggestion": "Match the loader to the binary (base image or libc); the program file itself is present."
+   },
+   "kind": "missing-elf-interpreter",
+   "filename_repr": "'./patched'",
+   "identical_runs": 5
+  },
+  "empty_path": {
+   "case": "empty_path",
+   "extra": {},
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": "",
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory: ''",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 2,
+    "filename": "",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "empty-path",
+    "detail": "The path is the empty string.",
+    "suggestion": "Guard against an empty configuration value or argv element before opening; an empty string is not a directory entry."
+   },
+   "kind": "empty-path",
+   "filename_repr": "''",
+   "identical_runs": 5
+  },
+  "deleted_cwd": {
+   "case": "deleted_cwd",
+   "extra": {
+    "removed": "gone"
+   },
+   "raised": true,
+   "exc": "FileNotFoundError",
+   "errno": 2,
+   "filename": null,
+   "strerror": "No such file or directory",
+   "message": "[Errno 2] No such file or directory",
+   "lexists": null,
+   "exists": null,
+   "diag": {
+    "errno": 2,
+    "filename": null,
+    "call": "getcwd",
+    "lexists": null,
+    "exists": null,
+    "kind": "deleted-cwd",
+    "detail": "No filename on the error and os.getcwd() also fails: the working directory was removed.",
+    "suggestion": "chdir to a directory that still exists before calling getcwd() or resolving relative paths."
+   },
+   "kind": "deleted-cwd",
+   "filename_repr": "None",
+   "identical_runs": 5
+  },
+  "enotdir_control": {
+   "case": "enotdir_control",
+   "extra": {
+    "component": "data.txt"
+   },
+   "raised": true,
+   "exc": "NotADirectoryError",
+   "errno": 20,
+   "filename": "data.txt/x",
+   "strerror": "Not a directory",
+   "message": "[Errno 20] Not a directory: 'data.txt/x'",
+   "lexists": false,
+   "exists": false,
+   "diag": {
+    "errno": 20,
+    "filename": "data.txt/x",
+    "call": "open",
+    "lexists": false,
+    "exists": false,
+    "kind": "not-enoent",
+    "detail": "errno 20 is ENOTDIR: a path component exists but is not a directory.",
+    "suggestion": "Inspect the first non-directory component of the path instead of looking for a missing file."
+   },
+   "kind": "not-enoent",
+   "filename_repr": "'data.txt/x'",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 15,
+  "runs_each": 5,
+  "total_runs": 75,
+  "identical_all": 15,
+  "enoent": 14,
+  "enotdir": 1,
+  "named_lexists": 4,
+  "named_exists": 3,
+  "filename_none": 1,
+  "filename_empty": 1,
+  "kinds": 15
+ }
+}

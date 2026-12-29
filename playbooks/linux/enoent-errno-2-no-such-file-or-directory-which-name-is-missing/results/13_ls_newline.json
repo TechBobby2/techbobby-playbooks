@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "ls_version": "ls (GNU coreutils) 9.7",
+  "name": "nl.txt + newline"
+ },
+ "first": {
+  "listdir": [
+   "'data.txt'",
+   "'nl.txt\\n'"
+  ],
+  "tty_ls": " data.txt  'nl.txt'$'\\n'\r\n",
+  "pipe_ls": "data.txt\nnl.txt\n\n",
+  "ls_b": "data.txt\nnl.txt\\n\n",
+  "shell_escape": "data.txt\n'nl.txt'$'\\n'\n",
+  "wanted_repr": "'data.txt\\n'",
+  "data_txt_exists": true,
+  "open_newline": "errno 2 FileNotFoundError",
+  "identical_runs": 5
+ },
+ "runs": [
+  {
+   "listdir": [
+    "'data.txt'",
+    "'nl.txt\\n'"
+   ],
+   "tty_ls": " data.txt  'nl.txt'$'\\n'\r\n",
+   "pipe_ls": "data.txt\nnl.txt\n\n",
+   "ls_b": "data.txt\nnl.txt\\n\n",
+   "shell_escape": "data.txt\n'nl.txt'$'\\n'\n",
+   "wanted_repr": "'data.txt\\n'",
+   "data_txt_exists": true,
+   "open_newline": "errno 2 FileNotFoundError"
+  },
+  {
+   "listdir": [
+    "'data.txt'",
+    "'nl.txt\\n'"
+   ],
+   "tty_ls": " data.txt  'nl.txt'$'\\n'\r\n",
+   "pipe_ls": "data.txt\nnl.txt\n\n",
+   "ls_b": "data.txt\nnl.txt\\n\n",
+   "shell_escape": "data.txt\n'nl.txt'$'\\n'\n",
+   "wanted_repr": "'data.txt\\n'",
+   "data_txt_exists": true,
+   "open_newline": "errno 2 FileNotFoundError"
+  },
+  {
+   "listdir": [
+    "'data.txt'",
+    "'nl.txt\\n'"
+   ],
+   "tty_ls": " data.txt  'nl.txt'$'\\n'\r\n",
+   "pipe_ls": "data.txt\nnl.txt\n\n",
+   "ls_b": "data.txt\nnl.txt\\n\n",
+   "shell_escape": "data.txt\n'nl.txt'$'\\n'\n",
+   "wanted_repr": "'data.txt\\n'",
+   "data_txt_exists": true,
+   "open_newline": "errno 2 FileNotFoundError"
+  },
+  {
+   "listdir": [
+    "'data.txt'",
+    "'nl.txt\\n'"
+   ],
+   "tty_ls": " data.txt  'nl.txt'$'\\n'\r\n",
+   "pipe_ls": "data.txt\nnl.txt\n\n",
+   "ls_b": "data.txt\nnl.txt\\n\n",
+   "shell_escape": "data.txt\n'nl.txt'$'\\n'\n",
+   "wanted_repr": "'data.txt\\n'",
+   "data_txt_exists": true,
+   "open_newline": "errno 2 FileNotFoundError"
+  },
+  {
+   "listdir": [
+    "'data.txt'",
+    "'nl.txt\\n'"
+   ],
+   "tty_ls": " data.txt  'nl.txt'$'\\n'\r\n",
+   "pipe_ls": "data.txt\nnl.txt\n\n",
+   "ls_b": "data.txt\nnl.txt\\n\n",
+   "shell_escape": "data.txt\n'nl.txt'$'\\n'\n",
+   "wanted_repr": "'data.txt\\n'",
+   "data_txt_exists": true,
+   "open_newline": "errno 2 FileNotFoundError"
+  }
+ ],
+ "summary": {
+  "runs": 5,
+  "identical": 5,
+  "ls_version": "ls (GNU coreutils) 9.7",
+  "tty_ls": " data.txt  'nl.txt'$'\\n'\r\n",
+  "pipe_ls": "data.txt\nnl.txt\n\n",
+  "ls_b": "data.txt\nnl.txt\\n\n",
+  "shell_escape": "data.txt\n'nl.txt'$'\\n'\n",
+  "open_newline": "errno 2 FileNotFoundError"
+ }
+}

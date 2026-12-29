@@ -1,0 +1,354 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "cases": 15,
+  "correct": 15,
+  "kinds_used": 15,
+  "kinds_total": 17,
+  "cli_rows": 10,
+  "cli_ok": 8,
+  "cli_kinds": [
+   "argv-string-command",
+   "broken-symlink",
+   "missing-cwd",
+   "missing-file",
+   "missing-parent",
+   "missing-shebang-interpreter",
+   "not-enoent",
+   "trailing-whitespace"
+  ]
+ },
+ "constants": {
+  "kinds": 17,
+  "calls": 5,
+  "kinds_list": [
+   "not-enoent",
+   "deleted-cwd",
+   "empty-path",
+   "argv-string-command",
+   "missing-cwd",
+   "missing-program",
+   "broken-symlink",
+   "missing-shebang-interpreter",
+   "crlf-shebang",
+   "missing-elf-interpreter",
+   "tilde-not-expanded",
+   "trailing-whitespace",
+   "unicode-normalization",
+   "relative-to-script",
+   "missing-parent",
+   "missing-file",
+   "unclassified"
+  ]
+ },
+ "verdicts": {
+  "missing_file": {
+   "expected": "missing-file",
+   "kind": "missing-file",
+   "detail": "No directory entry named 'missing.txt' in the working directory.",
+   "suggestion": "Check the spelling and the working directory; print os.getcwd() and os.listdir() next to the open() call.",
+   "correct": true
+  },
+  "missing_parent": {
+   "expected": "missing-parent",
+   "kind": "missing-parent",
+   "detail": "The parent directory 'out' does not exist.",
+   "suggestion": "Create the parent first (os.makedirs(parent, exist_ok=True) or Path(parent).mkdir(parents=True)); open(..., 'w') creates only the last component.",
+   "correct": true
+  },
+  "broken_symlink": {
+   "expected": "broken-symlink",
+   "kind": "broken-symlink",
+   "detail": "'link.txt' exists and is a symbolic link to 'target-nope', which does not exist.",
+   "suggestion": "Create the link target or point the link at a file that exists; os.path.lexists() is True for this name.",
+   "correct": true
+  },
+  "tilde_path": {
+   "expected": "tilde-not-expanded",
+   "kind": "tilde-not-expanded",
+   "detail": "The path starts with a literal '~'; open() does not expand it.",
+   "suggestion": "Call os.path.expanduser(filename) or build the path from pathlib.Path.home().",
+   "correct": true
+  },
+  "trailing_newline": {
+   "expected": "trailing-whitespace",
+   "kind": "trailing-whitespace",
+   "detail": "The name ends with whitespace ('\\n'). The name without it ('data.txt') exists.",
+   "suggestion": "Strip the value or remove the stray newline; print(repr(filename)) shows it — the newline is in the string, not in the directory entry.",
+   "correct": true
+  },
+  "nfd_filename": {
+   "expected": "unicode-normalization",
+   "kind": "unicode-normalization",
+   "detail": "The name is not in the form stored on disk; the NFC name '한글.txt' exists.",
+   "suggestion": "Compare unicodedata.normalize('NFC', entry) with your name over os.listdir(), then open the entry as stored on disk (the NFC name here), not the string you rebuilt.",
+   "correct": true
+  },
+  "other_cwd": {
+   "expected": "relative-to-script",
+   "kind": "relative-to-script",
+   "detail": "'data.txt' is not in the working directory but exists beside the script (project/read.py).",
+   "suggestion": "Resolve relative data paths against __file__ (Path(__file__).resolve().parent / name) or change the working directory.",
+   "correct": true
+  },
+  "argv_string": {
+   "expected": "argv-string-command",
+   "kind": "argv-string-command",
+   "detail": "The error names the whole command line 'ls -l' as one program name; 'ls' is a program on PATH (/usr/bin/ls).",
+   "suggestion": "Pass a sequence (['ls', '-l']) with shell=False, or set shell=True when you mean a shell command line.",
+   "correct": true
+  },
+  "missing_cwd": {
+   "expected": "missing-cwd",
+   "kind": "missing-cwd",
+   "detail": "subprocess could not enter cwd 'nodir'; the directory does not exist.",
+   "suggestion": "Create the working directory before Popen, or pass cwd=None.",
+   "correct": true
+  },
+  "missing_interpreter": {
+   "expected": "missing-shebang-interpreter",
+   "kind": "missing-shebang-interpreter",
+   "detail": "'./s1.sh' exists; its first line names '/no/such/python3', which does not exist.",
+   "suggestion": "Install the interpreter or fix the shebang line; the kernel reports ENOENT for the script, not for the interpreter.",
+   "correct": true
+  },
+  "crlf_shebang": {
+   "expected": "crlf-shebang",
+   "kind": "crlf-shebang",
+   "detail": "The shebang line ends with CRLF; the kernel keeps the carriage return and looks for '/bin/sh\\r'.",
+   "suggestion": "Convert the script to LF line endings (the interpreter path must be '/bin/sh', not '/bin/sh\\r').",
+   "correct": true
+  },
+  "missing_loader": {
+   "expected": "missing-elf-interpreter",
+   "kind": "missing-elf-interpreter",
+   "detail": "'./patched' exists; its ELF PT_INTERP names '/lib64/xd-linux-x86-64.so.2', which does not exist.",
+   "suggestion": "Match the loader to the binary (base image or libc); the program file itself is present.",
+   "correct": true
+  },
+  "empty_path": {
+   "expected": "empty-path",
+   "kind": "empty-path",
+   "detail": "The path is the empty string.",
+   "suggestion": "Guard against an empty configuration value or argv element before opening; an empty string is not a directory entry.",
+   "correct": true
+  },
+  "deleted_cwd": {
+   "expected": "deleted-cwd",
+   "kind": "deleted-cwd",
+   "detail": "No filename on the error and os.getcwd() also fails: the working directory was removed.",
+   "suggestion": "chdir to a directory that still exists before calling getcwd() or resolving relative paths.",
+   "correct": true
+  },
+  "enotdir_control": {
+   "expected": "not-enoent",
+   "kind": "not-enoent",
+   "detail": "errno 20 is ENOTDIR: a path component exists but is not a directory.",
+   "suggestion": "Inspect the first non-directory component of the path instead of looking for a missing file.",
+   "correct": true
+  }
+ },
+ "cli_order": [
+  "missing_parent",
+  "broken_symlink",
+  "trailing_newline",
+  "subprocess_string",
+  "exec_shebang",
+  "chdir_missing",
+  "enotdir",
+  "json_output",
+  "bad_call",
+  "no_arguments"
+ ],
+ "cli": {
+  "missing_parent": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "out/a.txt"
+   ],
+   "returncode": 0,
+   "stdout": "missing-parent\t'out/a.txt'\tCreate the parent first (os.makedirs(parent, exist_ok=True) or Path(parent).mkdir(parents=True)); open(..., 'w') creates only the last component.",
+   "stdout_first": "missing-parent\t'out/a.txt'\tCreate the parent first (os.makedirs(parent, exist_ok=True) or Path(parent).mkdir(parents=True)); open(..., 'w') creates only the last component.",
+   "kind": "missing-parent",
+   "stderr_head": ""
+  },
+  "broken_symlink": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "link.txt"
+   ],
+   "returncode": 0,
+   "stdout": "broken-symlink\t'link.txt'\tCreate the link target or point the link at a file that exists; os.path.lexists() is True for this name.",
+   "stdout_first": "broken-symlink\t'link.txt'\tCreate the link target or point the link at a file that exists; os.path.lexists() is True for this name.",
+   "kind": "broken-symlink",
+   "stderr_head": ""
+  },
+  "trailing_newline": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "data.txt\n"
+   ],
+   "returncode": 0,
+   "stdout": "trailing-whitespace\t'data.txt\\n'\tStrip the value or remove the stray newline; print(repr(filename)) shows it — the newline is in the string, not in the directory entry.",
+   "stdout_first": "trailing-whitespace\t'data.txt\\n'\tStrip the value or remove the stray newline; print(repr(filename)) shows it — the newline is in the string, not in the directory entry.",
+   "kind": "trailing-whitespace",
+   "stderr_head": ""
+  },
+  "subprocess_string": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "ls -l",
+    "--call",
+    "subprocess"
+   ],
+   "returncode": 0,
+   "stdout": "argv-string-command\t'ls -l'\tPass a sequence (['ls', '-l']) with shell=False, or set shell=True when you mean a shell command line.",
+   "stdout_first": "argv-string-command\t'ls -l'\tPass a sequence (['ls', '-l']) with shell=False, or set shell=True when you mean a shell command line.",
+   "kind": "argv-string-command",
+   "stderr_head": ""
+  },
+  "exec_shebang": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "./s1.sh",
+    "--call",
+    "exec"
+   ],
+   "returncode": 0,
+   "stdout": "missing-shebang-interpreter\t'./s1.sh'\tInstall the interpreter or fix the shebang line; the kernel reports ENOENT for the script, not for the interpreter.",
+   "stdout_first": "missing-shebang-interpreter\t'./s1.sh'\tInstall the interpreter or fix the shebang line; the kernel reports ENOENT for the script, not for the interpreter.",
+   "kind": "missing-shebang-interpreter",
+   "stderr_head": ""
+  },
+  "chdir_missing": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "nodir",
+    "--call",
+    "chdir"
+   ],
+   "returncode": 0,
+   "stdout": "missing-cwd\t'nodir'\tCreate the directory first or fix the path passed as the working directory.",
+   "stdout_first": "missing-cwd\t'nodir'\tCreate the directory first or fix the path passed as the working directory.",
+   "kind": "missing-cwd",
+   "stderr_head": ""
+  },
+  "enotdir": {
+   "args": [
+    "--errno",
+    "20",
+    "--filename",
+    "data.txt/x"
+   ],
+   "returncode": 0,
+   "stdout": "not-enoent\t'data.txt/x'\tInspect the first non-directory component of the path instead of looking for a missing file.",
+   "stdout_first": "not-enoent\t'data.txt/x'\tInspect the first non-directory component of the path instead of looking for a missing file.",
+   "kind": "not-enoent",
+   "stderr_head": ""
+  },
+  "json_output": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "missing.txt",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"errno\": 2, \"filename\": \"missing.txt\", \"call\": \"open\", \"lexists\": false, \"exists\": false, \"kind\": \"missing-file\", \"detail\": \"No directory entry named 'missing.txt' in the working directory.\", \"suggestion\": \"Check the spelling and the working directory; print os.getcwd() and os.listdir() next to the open() call.\"}",
+   "stdout_first": "{\"errno\": 2, \"filename\": \"missing.txt\", \"call\": \"open\", \"lexists\": false, \"exists\": false, \"kind\": \"missing-file\", \"detail\": \"No directory entry named 'missing.txt' in the working directory.\", \"suggestion\": \"Check the spelling and the working directory; print os.getcwd() and os.listdir() next to the open() call.\"}",
+   "kind": "missing-file",
+   "stderr_head": ""
+  },
+  "bad_call": {
+   "args": [
+    "--errno",
+    "2",
+    "--filename",
+    "x",
+    "--call",
+    "stat"
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stdout_first": "",
+   "kind": "",
+   "stderr_head": "usage: enoent.py [-h] [--errno ERRNO] [--filename FILENAME]"
+  },
+  "no_arguments": {
+   "args": [],
+   "returncode": 2,
+   "stdout": "",
+   "stdout_first": "",
+   "kind": "",
+   "stderr_head": "usage: enoent.py [-h] [--errno ERRNO] [--filename FILENAME]"
+  }
+ },
+ "edge_cases": {
+  "enotdir": {
+   "kind": "not-enoent",
+   "detail": "errno 20 is ENOTDIR: a path component exists but is not a directory.",
+   "suggestion": "Inspect the first non-directory component of the path instead of looking for a missing file."
+  },
+  "other_errno": {
+   "kind": "not-enoent",
+   "detail": "errno 13 is EACCES: permission denied.",
+   "suggestion": "Check the file and directory permission bits; this is not a missing file."
+  },
+  "deleted_cwd_name": {
+   "kind": "unclassified",
+   "detail": "No filename on the error, and the working directory (<cwd>) exists.",
+   "suggestion": "Print the traceback frame that raised; the name was not attached."
+  },
+  "trailing_tab": {
+   "kind": "trailing-whitespace",
+   "detail": "The name ends with whitespace ('\\t').",
+   "suggestion": "Strip the value or remove the stray newline; print(repr(filename)) shows it — the newline is in the string, not in the directory entry."
+  },
+  "tilde_alone": {
+   "kind": "tilde-not-expanded",
+   "detail": "The path starts with a literal '~'; open() does not expand it. The expanded path '<home>' exists.",
+   "suggestion": "Call os.path.expanduser(filename) or build the path from pathlib.Path.home()."
+  },
+  "empty": {
+   "kind": "empty-path",
+   "detail": "The path is the empty string.",
+   "suggestion": "Guard against an empty configuration value or argv element before opening; an empty string is not a directory entry."
+  },
+  "nfd_but_missing": {
+   "kind": "missing-file",
+   "detail": "No directory entry named '한글.txt' in the working directory.",
+   "suggestion": "Check the spelling and the working directory; print os.getcwd() and os.listdir() next to the open() call."
+  }
+ },
+ "summary": {
+  "cases": 15,
+  "correct": 15,
+  "kinds_used": 15,
+  "kinds_total": 17,
+  "cli_rows": 10,
+  "cli_ok": 8,
+  "cli_kinds": [
+   "argv-string-command",
+   "broken-symlink",
+   "missing-cwd",
+   "missing-file",
+   "missing-parent",
+   "missing-shebang-interpreter",
+   "not-enoent",
+   "trailing-whitespace"
+  ]
+ }
+}
