@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": 2,
+  "entries": 6
+ },
+ "rows": {
+  "chain_from_a": {
+   "run_main": {
+    "name": "chain_from_a",
+    "entry": "run_main",
+    "argv": [
+     "main.py"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-first-chain_from_a-mtn3og24/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-first-chain_from_a-mtn3og24/a.py",
+    "hint": true
+   },
+   "import_x": {
+    "name": "chain_from_a",
+    "entry": "import_x",
+    "argv": [
+     "-c",
+     "import x"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-first-chain_from_a-mtn3og24/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-first-chain_from_a-mtn3og24/a.py",
+    "hint": true
+   },
+   "import_a": {
+    "name": "chain_from_a",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-first-chain_from_a-mtn3og24/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-first-chain_from_a-mtn3og24/a.py",
+    "hint": true
+   }
+  },
+  "chain_from_b": {
+   "run_main": {
+    "name": "chain_from_b",
+    "entry": "run_main",
+    "argv": [
+     "main.py"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-first-chain_from_b-sbo_i_f5/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "path": "/tmp/ic99-first-chain_from_b-sbo_i_f5/b.py",
+    "hint": true
+   },
+   "import_x": {
+    "name": "chain_from_b",
+    "entry": "import_x",
+    "argv": [
+     "-c",
+     "import x"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-first-chain_from_b-sbo_i_f5/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "path": "/tmp/ic99-first-chain_from_b-sbo_i_f5/b.py",
+    "hint": true
+   },
+   "import_b": {
+    "name": "chain_from_b",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-first-chain_from_b-sbo_i_f5/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "path": "/tmp/ic99-first-chain_from_b-sbo_i_f5/b.py",
+    "hint": true
+   }
+  }
+ },
+ "summary": {
+  "layouts": 2,
+  "rows": 6,
+  "all_identical": 6,
+  "all_failed": 6
+ }
+}

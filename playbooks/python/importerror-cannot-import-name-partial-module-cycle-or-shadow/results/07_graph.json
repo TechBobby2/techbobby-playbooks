@@ -1,0 +1,347 @@
+{
+ "summary": {
+  "cases": 26,
+  "failed": 16,
+  "circular": 9,
+  "graph_cycles": 15,
+  "failed_and_cycle": 8,
+  "failed_no_cycle": 8,
+  "ok_and_cycle": 7,
+  "ok_no_cycle": 3
+ },
+ "rows": [
+  {
+   "name": "from_cycle_a",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "from_cycle_b",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "attr_cycle",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "plain_import_cycle",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "pkg_init_from",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "pkg -> pkg.sub -> pkg"
+  },
+  {
+   "name": "relative_from",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 4,
+   "graph_cycle": true,
+   "cycle": "pkg.a -> pkg.b -> pkg.a"
+  },
+  {
+   "name": "relative_import_ok",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 4,
+   "graph_cycle": true,
+   "cycle": "pkg.a -> pkg.b -> pkg.a"
+  },
+  {
+   "name": "shadow_random",
+   "failed": true,
+   "kind": "missing-name",
+   "circular": false,
+   "edges": 0,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "shadow_typing",
+   "failed": true,
+   "kind": "missing-name",
+   "circular": false,
+   "edges": 0,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "shadow_json",
+   "failed": true,
+   "kind": "missing-name",
+   "circular": false,
+   "edges": 1,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "shadow_email",
+   "failed": true,
+   "kind": "missing-module",
+   "circular": false,
+   "edges": 0,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "missing_name",
+   "failed": true,
+   "kind": "missing-name",
+   "circular": false,
+   "edges": 0,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "missing_module",
+   "failed": true,
+   "kind": "missing-module",
+   "circular": false,
+   "edges": 0,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "missing_submodule",
+   "failed": true,
+   "kind": "missing-module",
+   "circular": false,
+   "edges": 0,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "star_cycle",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 4,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "star_all_cycle",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "main_reexec",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "importlib_cycle",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 1,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "class_body_cycle",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "type_checking_else_cycle",
+   "failed": true,
+   "kind": "circular-import",
+   "circular": true,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "try_swallow",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "deferred_fix",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 1,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "bottom_fix",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "a -> b -> a"
+  },
+  {
+   "name": "typing_fix",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 1,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "third_module_fix",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 2,
+   "graph_cycle": false,
+   "cycle": ""
+  },
+  {
+   "name": "getattr_fix",
+   "failed": false,
+   "kind": "none",
+   "circular": false,
+   "edges": 2,
+   "graph_cycle": true,
+   "cycle": "pkg -> pkg.sub -> pkg"
+  }
+ ],
+ "synthetic": {
+  "function_import_skipped": {
+   "graph": {
+    "a": [],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [],
+   "has_cycle": false
+  },
+  "main_guard_skipped": {
+   "graph": {
+    "a": [],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [],
+   "has_cycle": false
+  },
+  "type_checking_skipped": {
+   "graph": {
+    "a": [],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [],
+   "has_cycle": false
+  },
+  "try_block_counted": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ],
+   "has_cycle": true
+  },
+  "class_body_counted": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ],
+   "has_cycle": true
+  },
+  "type_checking_else_counted": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ],
+   "has_cycle": true
+  },
+  "relative_package_cycle": {
+   "graph": {
+    "pkg": [],
+    "pkg.a": [
+     "pkg",
+     "pkg.b"
+    ],
+    "pkg.b": [
+     "pkg",
+     "pkg.a"
+    ]
+   },
+   "cycle": [
+    "pkg.a",
+    "pkg.b",
+    "pkg.a"
+   ],
+   "has_cycle": true
+  }
+ }
+}

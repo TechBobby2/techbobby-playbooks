@@ -1,0 +1,2 @@
+def C():
+    return "C"

@@ -1,0 +1,133 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "python": "3.12.16",
+  "threads": 2,
+  "barrier_timeout_s": 10
+ },
+ "summary": {
+  "runs": 5,
+  "both_import_error": 5,
+  "exactly_one_hinted": 5,
+  "hint_on_a": 5,
+  "hint_on_b": 0,
+  "timeouts": 0
+ },
+ "runs": [
+  {
+   "run": 1,
+   "returncode": 0,
+   "timed_out": false,
+   "threads": {
+    "a": {
+     "class": "ImportError",
+     "message": "cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-ko38uxm7/b.py)",
+     "line": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-ko38uxm7/b.py)",
+     "partial": true,
+     "kind": "circular-import",
+     "hint": true
+    },
+    "b": {
+     "class": "ImportError",
+     "message": "cannot import name 'A' from 'a' (/tmp/ic99-threads-ko38uxm7/a.py)",
+     "line": "ImportError: cannot import name 'A' from 'a' (/tmp/ic99-threads-ko38uxm7/a.py)",
+     "partial": false,
+     "kind": "missing-name",
+     "hint": false
+    }
+   }
+  },
+  {
+   "run": 2,
+   "returncode": 0,
+   "timed_out": false,
+   "threads": {
+    "a": {
+     "class": "ImportError",
+     "message": "cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-9zx1ykaq/b.py)",
+     "line": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-9zx1ykaq/b.py)",
+     "partial": true,
+     "kind": "circular-import",
+     "hint": true
+    },
+    "b": {
+     "class": "ImportError",
+     "message": "cannot import name 'A' from 'a' (/tmp/ic99-threads-9zx1ykaq/a.py)",
+     "line": "ImportError: cannot import name 'A' from 'a' (/tmp/ic99-threads-9zx1ykaq/a.py)",
+     "partial": false,
+     "kind": "missing-name",
+     "hint": false
+    }
+   }
+  },
+  {
+   "run": 3,
+   "returncode": 0,
+   "timed_out": false,
+   "threads": {
+    "a": {
+     "class": "ImportError",
+     "message": "cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-1ga7cw66/b.py)",
+     "line": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-1ga7cw66/b.py)",
+     "partial": true,
+     "kind": "circular-import",
+     "hint": true
+    },
+    "b": {
+     "class": "ImportError",
+     "message": "cannot import name 'A' from 'a' (/tmp/ic99-threads-1ga7cw66/a.py)",
+     "line": "ImportError: cannot import name 'A' from 'a' (/tmp/ic99-threads-1ga7cw66/a.py)",
+     "partial": false,
+     "kind": "missing-name",
+     "hint": false
+    }
+   }
+  },
+  {
+   "run": 4,
+   "returncode": 0,
+   "timed_out": false,
+   "threads": {
+    "a": {
+     "class": "ImportError",
+     "message": "cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-pusajl7p/b.py)",
+     "line": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-pusajl7p/b.py)",
+     "partial": true,
+     "kind": "circular-import",
+     "hint": true
+    },
+    "b": {
+     "class": "ImportError",
+     "message": "cannot import name 'A' from 'a' (/tmp/ic99-threads-pusajl7p/a.py)",
+     "line": "ImportError: cannot import name 'A' from 'a' (/tmp/ic99-threads-pusajl7p/a.py)",
+     "partial": false,
+     "kind": "missing-name",
+     "hint": false
+    }
+   }
+  },
+  {
+   "run": 5,
+   "returncode": 0,
+   "timed_out": false,
+   "threads": {
+    "a": {
+     "class": "ImportError",
+     "message": "cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-bmim8hy5/b.py)",
+     "line": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-threads-bmim8hy5/b.py)",
+     "partial": true,
+     "kind": "circular-import",
+     "hint": true
+    },
+    "b": {
+     "class": "ImportError",
+     "message": "cannot import name 'A' from 'a' (/tmp/ic99-threads-bmim8hy5/a.py)",
+     "line": "ImportError: cannot import name 'A' from 'a' (/tmp/ic99-threads-bmim8hy5/a.py)",
+     "partial": false,
+     "kind": "missing-name",
+     "hint": false
+    }
+   }
+  }
+ ]
+}

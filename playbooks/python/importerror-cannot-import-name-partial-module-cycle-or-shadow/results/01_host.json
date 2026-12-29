@@ -1,0 +1,34 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "python_implementation": "CPython",
+ "python_compiler": "GCC 14.2.0",
+ "python_build": "main Dec 19 2026 03:02:40",
+ "libc": "glibc 2.41",
+ "cpus": 4,
+ "uid": 1000,
+ "euid": 1000,
+ "mem": {
+  "MemTotal": 3929,
+  "SwapTotal": 0
+ },
+ "filesystem_encoding": "utf-8",
+ "dont_write_bytecode": false,
+ "executable": "/usr/local/bin/python3",
+ "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+ "rlimits": {
+  "RLIMIT_NOFILE": {
+   "soft": 1024,
+   "hard": 4096
+  },
+  "RLIMIT_NPROC": {
+   "soft": 512,
+   "hard": 512
+  },
+  "RLIMIT_AS": {
+   "soft": -1,
+   "hard": -1
+  }
+ }
+}

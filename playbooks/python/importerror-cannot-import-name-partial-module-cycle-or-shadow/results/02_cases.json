@@ -1,0 +1,630 @@
+{
+ "meta": {
+  "cases": 26,
+  "runs_each": 5,
+  "python": "3.12.16",
+  "total_runs": 130
+ },
+ "cases": {
+  "from_cycle_a": {
+   "name": "from_cycle_a",
+   "argv": [
+    "-c",
+    "import a"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-2i0_bk5d/a.py)",
+   "stderr_lines": 7,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "circular-import",
+   "attr_name": "A",
+   "module": "a",
+   "partial": true,
+   "hint": true,
+   "path": "/tmp/ic99-2i0_bk5d/a.py",
+   "identical_runs": 5
+  },
+  "from_cycle_b": {
+   "name": "from_cycle_b",
+   "argv": [
+    "-c",
+    "import b"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-r4ohikwb/b.py)",
+   "stderr_lines": 7,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "circular-import",
+   "attr_name": "B",
+   "module": "b",
+   "partial": true,
+   "hint": true,
+   "path": "/tmp/ic99-r4ohikwb/b.py",
+   "identical_runs": 5
+  },
+  "attr_cycle": {
+   "name": "attr_cycle",
+   "argv": [
+    "-c",
+    "import a"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "AttributeError: partially initialized module 'a' has no attribute 'A' (most likely due to a circular import)",
+   "stderr_lines": 8,
+   "failed": true,
+   "error_class": "AttributeError",
+   "kind": "circular-import",
+   "attr_name": "A",
+   "module": "a",
+   "partial": true,
+   "hint": true,
+   "path": null,
+   "identical_runs": 5
+  },
+  "plain_import_cycle": {
+   "name": "plain_import_cycle",
+   "argv": [
+    "-c",
+    "import a; print(a.A(), a.b.B())"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 0,
+   "stdout": "A B",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "pkg_init_from": {
+   "name": "pkg_init_from",
+   "argv": [
+    "-c",
+    "import pkg"
+   ],
+   "files": [
+    "pkg/__init__.py",
+    "pkg/sub.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'other' from partially initialized module 'pkg' (most likely due to a circular import) (/tmp/ic99-jmh438ac/pkg/__init__.py)",
+   "stderr_lines": 7,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "circular-import",
+   "attr_name": "other",
+   "module": "pkg",
+   "partial": true,
+   "hint": true,
+   "path": "/tmp/ic99-jmh438ac/pkg/__init__.py",
+   "identical_runs": 5
+  },
+  "relative_from": {
+   "name": "relative_from",
+   "argv": [
+    "-c",
+    "import pkg.a"
+   ],
+   "files": [
+    "pkg/__init__.py",
+    "pkg/a.py",
+    "pkg/b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'pkg.a' (most likely due to a circular import) (/tmp/ic99-2sy9s7m3/pkg/a.py)",
+   "stderr_lines": 7,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "circular-import",
+   "attr_name": "A",
+   "module": "pkg.a",
+   "partial": true,
+   "hint": true,
+   "path": "/tmp/ic99-2sy9s7m3/pkg/a.py",
+   "identical_runs": 5
+  },
+  "relative_import_ok": {
+   "name": "relative_import_ok",
+   "argv": [
+    "-c",
+    "import pkg.a; from pkg import b; print(pkg.a.A(), b.B())"
+   ],
+   "files": [
+    "pkg/__init__.py",
+    "pkg/a.py",
+    "pkg/b.py"
+   ],
+   "returncode": 0,
+   "stdout": "A B",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "shadow_random": {
+   "name": "shadow_random",
+   "argv": [
+    "main.py"
+   ],
+   "files": [
+    "main.py",
+    "random.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'SystemRandom' from 'random' (/tmp/ic99-ewoacf1h/random.py)",
+   "stderr_lines": 6,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "missing-name",
+   "attr_name": "SystemRandom",
+   "module": "random",
+   "partial": false,
+   "hint": false,
+   "path": "/tmp/ic99-ewoacf1h/random.py",
+   "identical_runs": 5
+  },
+  "shadow_typing": {
+   "name": "shadow_typing",
+   "argv": [
+    "main.py"
+   ],
+   "files": [
+    "main.py",
+    "typing.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'final' from 'typing' (/tmp/ic99-f0m2xd93/typing.py)",
+   "stderr_lines": 14,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "missing-name",
+   "attr_name": "final",
+   "module": "typing",
+   "partial": false,
+   "hint": false,
+   "path": "/tmp/ic99-f0m2xd93/typing.py",
+   "identical_runs": 5
+  },
+  "shadow_json": {
+   "name": "shadow_json",
+   "argv": [
+    "main.py"
+   ],
+   "files": [
+    "json.py",
+    "main.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'loads' from 'json' (/tmp/ic99-wjam_r38/json.py)",
+   "stderr_lines": 4,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "missing-name",
+   "attr_name": "loads",
+   "module": "json",
+   "partial": false,
+   "hint": false,
+   "path": "/tmp/ic99-wjam_r38/json.py",
+   "identical_runs": 5
+  },
+  "shadow_email": {
+   "name": "shadow_email",
+   "argv": [
+    "main.py"
+   ],
+   "files": [
+    "email.py",
+    "main.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ModuleNotFoundError: No module named 'email.parser'; 'email' is not a package",
+   "stderr_lines": 6,
+   "failed": true,
+   "error_class": "ModuleNotFoundError",
+   "kind": "missing-module",
+   "attr_name": null,
+   "module": "email.parser",
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "missing_name": {
+   "name": "missing_name",
+   "argv": [
+    "-c",
+    "from a import Nope"
+   ],
+   "files": [
+    "a.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'Nope' from 'a' (/tmp/ic99-7malxvxr/a.py)",
+   "stderr_lines": 3,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "missing-name",
+   "attr_name": "Nope",
+   "module": "a",
+   "partial": false,
+   "hint": false,
+   "path": "/tmp/ic99-7malxvxr/a.py",
+   "identical_runs": 5
+  },
+  "missing_module": {
+   "name": "missing_module",
+   "argv": [
+    "-c",
+    "import nope"
+   ],
+   "files": [
+    "a.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ModuleNotFoundError: No module named 'nope'",
+   "stderr_lines": 3,
+   "failed": true,
+   "error_class": "ModuleNotFoundError",
+   "kind": "missing-module",
+   "attr_name": null,
+   "module": "nope",
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "missing_submodule": {
+   "name": "missing_submodule",
+   "argv": [
+    "-c",
+    "import pkg.nope"
+   ],
+   "files": [
+    "pkg/__init__.py",
+    "pkg/a.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ModuleNotFoundError: No module named 'pkg.nope'",
+   "stderr_lines": 3,
+   "failed": true,
+   "error_class": "ModuleNotFoundError",
+   "kind": "missing-module",
+   "attr_name": null,
+   "module": "pkg.nope",
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "star_cycle": {
+   "name": "star_cycle",
+   "argv": [
+    "main.py"
+   ],
+   "files": [
+    "a.py",
+    "b.py",
+    "main.py"
+   ],
+   "returncode": 0,
+   "stdout": "['A', 'B']\n['B']",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "star_all_cycle": {
+   "name": "star_all_cycle",
+   "argv": [
+    "-c",
+    "import a"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "AttributeError: partially initialized module 'a' has no attribute 'A' (most likely due to a circular import)",
+   "stderr_lines": 7,
+   "failed": true,
+   "error_class": "AttributeError",
+   "kind": "circular-import",
+   "attr_name": "A",
+   "module": "a",
+   "partial": true,
+   "hint": true,
+   "path": null,
+   "identical_runs": 5
+  },
+  "main_reexec": {
+   "name": "main_reexec",
+   "argv": [
+    "a.py"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 0,
+   "stdout": "a __main__\nb b\na a",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "importlib_cycle": {
+   "name": "importlib_cycle",
+   "argv": [
+    "-c",
+    "import a"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-wph3j1ht/a.py)",
+   "stderr_lines": 11,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "circular-import",
+   "attr_name": "A",
+   "module": "a",
+   "partial": true,
+   "hint": true,
+   "path": "/tmp/ic99-wph3j1ht/a.py",
+   "identical_runs": 5
+  },
+  "class_body_cycle": {
+   "name": "class_body_cycle",
+   "argv": [
+    "-c",
+    "import a"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'Holder' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-foc7y_kk/a.py)",
+   "stderr_lines": 9,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "circular-import",
+   "attr_name": "Holder",
+   "module": "a",
+   "partial": true,
+   "hint": true,
+   "path": "/tmp/ic99-foc7y_kk/a.py",
+   "identical_runs": 5
+  },
+  "type_checking_else_cycle": {
+   "name": "type_checking_else_cycle",
+   "argv": [
+    "-c",
+    "import a"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-j6_e_djs/a.py)",
+   "stderr_lines": 7,
+   "failed": true,
+   "error_class": "ImportError",
+   "kind": "circular-import",
+   "attr_name": "A",
+   "module": "a",
+   "partial": true,
+   "hint": true,
+   "path": "/tmp/ic99-j6_e_djs/a.py",
+   "identical_runs": 5
+  },
+  "try_swallow": {
+   "name": "try_swallow",
+   "argv": [
+    "-c",
+    "import a; print(a.A(), a.B())"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 0,
+   "stdout": "A B",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "deferred_fix": {
+   "name": "deferred_fix",
+   "argv": [
+    "-c",
+    "import a; print(a.get_b())"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 0,
+   "stdout": "A->B",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "bottom_fix": {
+   "name": "bottom_fix",
+   "argv": [
+    "-c",
+    "import a; print(a.A(), a.B())"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 0,
+   "stdout": "A B",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "typing_fix": {
+   "name": "typing_fix",
+   "argv": [
+    "-c",
+    "import b; print(b.B())"
+   ],
+   "files": [
+    "a.py",
+    "b.py"
+   ],
+   "returncode": 0,
+   "stdout": "A",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "third_module_fix": {
+   "name": "third_module_fix",
+   "argv": [
+    "-c",
+    "import b; print(b.B())"
+   ],
+   "files": [
+    "a.py",
+    "b.py",
+    "c.py"
+   ],
+   "returncode": 0,
+   "stdout": "C",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  },
+  "getattr_fix": {
+   "name": "getattr_fix",
+   "argv": [
+    "-c",
+    "import pkg; print(pkg.value, pkg.sub.other)"
+   ],
+   "files": [
+    "pkg/__init__.py",
+    "pkg/sub.py"
+   ],
+   "returncode": 0,
+   "stdout": "2 1",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "failed": false,
+   "error_class": "",
+   "kind": "none",
+   "attr_name": null,
+   "module": null,
+   "partial": false,
+   "hint": false,
+   "path": null,
+   "identical_runs": 5
+  }
+ }
+}

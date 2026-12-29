@@ -1,0 +1,440 @@
+{
+ "total": 29,
+ "verified": 29,
+ "docs_total": 15,
+ "source_total": 14,
+ "missing": [],
+ "quotes": [
+  {
+   "key": "import_two_ops",
+   "page": "Python 3.12 Language Reference, The import system",
+   "file": "reference_import.html",
+   "must": "The import statement combines two operations; it searches for the named module, then it binds the results of that search to a name in the local scope.",
+   "quote": "The import statement combines two operations; it searches for the named module, then it binds the results of that search to a name in the local scope.",
+   "found": true
+  },
+  {
+   "key": "sysmodules_before",
+   "page": "Python 3.12 Language Reference, Loading",
+   "file": "reference_import.html",
+   "must": "The module will exist in sys.modules before the loader executes the module code. This is crucial because the module code may (directly or indirectly) import itself; adding it to sys.modules beforehand prevents unbounded recursion in the worst case and multiple loading in the best.",
+   "quote": "The module will exist in sys.modules before the loader executes the module code. This is crucial because the module code may (directly or indirectly) import itself; adding it to sys.modules beforehand prevents unbounded recursion in the worst case and multiple loading in the best.",
+   "found": true
+  },
+  {
+   "key": "failing_removed",
+   "page": "Python 3.12 Language Reference, Loading",
+   "file": "reference_import.html",
+   "must": "If loading fails, the failing module – and only the failing module – gets removed from sys.modules . Any module already in the sys.modules cache, and any module that was successfully loaded as a side-effect, must remain in the cache.",
+   "quote": "If loading fails, the failing module – and only the failing module – gets removed from sys.modules. Any module already in the sys.modules cache, and any module that was successfully loaded as a side-effect, must remain in the cache.",
+   "found": true
+  },
+  {
+   "key": "submodule_binding",
+   "page": "Python 3.12 Language Reference, Submodules",
+   "file": "reference_import.html",
+   "must": "When a submodule is loaded using any mechanism (e.g. importlib APIs, the import or import-from statements, or built-in __import__() ) a binding is placed in the parent module’s namespace to the submodule object.",
+   "quote": "When a submodule is loaded using any mechanism (e.g. importlib APIs, the import or import-from statements, or built-in __import__()) a binding is placed in the parent module’s namespace to the submodule object.",
+   "found": true
+  },
+  {
+   "key": "package_init",
+   "page": "Python 3.12 Language Reference, Regular packages",
+   "file": "reference_import.html",
+   "must": "When a regular package is imported, this __init__.py file is implicitly executed, and the objects it defines are bound to names in the package’s namespace.",
+   "quote": "When a regular package is imported, this __init__.py file is implicitly executed, and the objects it defines are bound to names in the package’s namespace.",
+   "found": true
+  },
+  {
+   "key": "from_form",
+   "page": "Python 3.12 Language Reference, The import statement",
+   "file": "reference_simple_stmts.html",
+   "must": "The from form uses a slightly more complex process: find the module specified in the from clause, loading and initializing it if necessary; for each of the identifiers specified in the import clauses: check if the imported module has an attribute by that name if not, attempt to import a submodule with that name and then check the imported module again for that attribute if the attribute is not found, ImportError is raised.",
+   "quote": "The from form uses a slightly more complex process: find the module specified in the from clause, loading and initializing it if necessary; for each of the identifiers specified in the import clauses: check if the imported module has an attribute by that name if not, attempt to import a submodule with that name and then check the imported module again for that attribute if the attribute is not found, ImportError is raised.",
+   "found": true
+  },
+  {
+   "key": "import_steps",
+   "page": "Python 3.12 Language Reference, The import statement",
+   "file": "reference_simple_stmts.html",
+   "must": "The basic import statement (no from clause) is executed in two steps: find a module, loading and initializing it if necessary define a name or names in the local namespace for the scope where the import statement occurs.",
+   "quote": "The basic import statement (no from clause) is executed in two steps: find a module, loading and initializing it if necessary define a name or names in the local namespace for the scope where the import statement occurs.",
+   "found": true
+  },
+  {
+   "key": "exceptions_import",
+   "page": "Python 3.12 Library Reference, ImportError",
+   "file": "library_exceptions.html",
+   "must": "Raised when the import statement has troubles trying to load a module. Also raised when the “from list” in from ... import has a name that cannot be found.",
+   "quote": "Raised when the import statement has troubles trying to load a module. Also raised when the “from list” in from ... import has a name that cannot be found.",
+   "found": true
+  },
+  {
+   "key": "exceptions_module",
+   "page": "Python 3.12 Library Reference, ModuleNotFoundError",
+   "file": "library_exceptions.html",
+   "must": "A subclass of ImportError which is raised by import when a module could not be located. It is also raised when None is found in sys.modules .",
+   "quote": "A subclass of ImportError which is raised by import when a module could not be located. It is also raised when None is found in sys.modules.",
+   "found": true
+  },
+  {
+   "key": "typing_tc",
+   "page": "Python 3.12 Library Reference, typing.TYPE_CHECKING",
+   "file": "library_typing.html",
+   "must": "A special constant that is assumed to be True by 3rd party static type checkers. It is False at runtime.",
+   "quote": "A special constant that is assumed to be True by 3rd party static type checkers. It is False at runtime.",
+   "found": true
+  },
+  {
+   "key": "pep562_getattr",
+   "page": "PEP 562, Specification",
+   "file": "pep0562.html",
+   "must": "If an attribute is not found on a module object through the normal lookup (i.e. object.__getattribute__ ), then __getattr__ is searched in the module __dict__ before raising an AttributeError .",
+   "quote": "If an attribute is not found on a module object through the normal lookup (i.e. object.__getattribute__), then __getattr__ is searched in the module __dict__ before raising an AttributeError.",
+   "found": true
+  },
+  {
+   "key": "importlib_wrapper",
+   "page": "Python 3.12 Library Reference, importlib.import_module",
+   "file": "library_importlib.html",
+   "must": "The import_module() function acts as a simplifying wrapper around importlib.__import__() . This means all semantics of the function are derived from importlib.__import__() . The most important difference between these two functions is that import_module() returns the specified package or module (e.g. pkg.mod ), while __import__() returns the top-level package or module (e.g. pkg ).",
+   "quote": "The import_module() function acts as a simplifying wrapper around importlib.__import__(). This means all semantics of the function are derived from importlib.__import__(). The most important difference between these two functions is that import_module() returns the specified package or module (e.g. pkg.mod), while __import__() returns the top-level package or module (e.g. pkg).",
+   "found": true
+  },
+  {
+   "key": "tutorial_init",
+   "page": "Python 3.12 Tutorial, Packages",
+   "file": "tutorial_modules.html",
+   "must": "The __init__.py files are required to make Python treat directories containing the file as packages (unless using a namespace package , a relatively advanced feature).",
+   "quote": "The __init__.py files are required to make Python treat directories containing the file as packages (unless using a namespace package, a relatively advanced feature).",
+   "found": true
+  },
+  {
+   "key": "tutorial_relative",
+   "page": "Python 3.12 Tutorial, Intra-package References",
+   "file": "tutorial_modules.html",
+   "must": "Note that relative imports are based on the name of the current module. Since the name of the main module is always \"__main__\" , modules intended for use as the main module of a Python application must always use absolute imports.",
+   "quote": "Note that relative imports are based on the name of the current module. Since the name of the main module is always \"__main__\", modules intended for use as the main module of a Python application must always use absolute imports.",
+   "found": true
+  },
+  {
+   "key": "sys_modules",
+   "page": "Python 3.12 Library Reference, sys.modules",
+   "file": "library_sys.html",
+   "must": "This is a dictionary that maps module names to modules which have already been loaded.",
+   "quote": "This is a dictionary that maps module names to modules which have already been loaded.",
+   "found": true
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "ceval_lookup",
+   "page": "CPython 3.12.16 Python/ceval.c",
+   "file": "Python_ceval.c",
+   "start": 2534,
+   "end": 2540,
+   "must": "if (_PyObject_LookupAttr(v, name, &x) != 0) {",
+   "lines": [
+    "",
+    "    if (_PyObject_LookupAttr(v, name, &x) != 0) {",
+    "        return x;",
+    "    }",
+    "    /* Issue #17636: in case this failed because of a circular relative",
+    "       import, try to fallback on reading the module directly from",
+    "       sys.modules. */"
+   ],
+   "found": true
+  },
+  {
+   "key": "ceval_unknown",
+   "page": "CPython 3.12.16 Python/ceval.c",
+   "file": "Python_ceval.c",
+   "start": 2573,
+   "end": 2578,
+   "must": "cannot import name %R from %R (unknown location)",
+   "lines": [
+    "    if (pkgpath == NULL || !PyUnicode_Check(pkgpath)) {",
+    "        _PyErr_Clear(tstate);",
+    "        errmsg = PyUnicode_FromFormat(",
+    "            \"cannot import name %R from %R (unknown location)\",",
+    "            name, pkgname_or_unknown",
+    "        );"
+   ],
+   "found": true
+  },
+  {
+   "key": "ceval_fmt",
+   "page": "CPython 3.12.16 Python/ceval.c",
+   "file": "Python_ceval.c",
+   "start": 2583,
+   "end": 2589,
+   "must": "cannot import name %R from partially initialized module %R ",
+   "lines": [
+    "        PyObject *spec = PyObject_GetAttr(v, &_Py_ID(__spec__));",
+    "        const char *fmt =",
+    "            _PyModuleSpec_IsInitializing(spec) ?",
+    "            \"cannot import name %R from partially initialized module %R \"",
+    "            \"(most likely due to a circular import) (%S)\" :",
+    "            \"cannot import name %R from %R (%S)\";",
+    "        Py_XDECREF(spec);"
+   ],
+   "found": true
+  },
+  {
+   "key": "module_partial",
+   "page": "CPython 3.12.16 Objects/moduleobject.c",
+   "file": "Objects_moduleobject.c",
+   "start": 825,
+   "end": 833,
+   "must": "partially initialized ",
+   "lines": [
+    "        if (suppress != 1) {",
+    "            Py_XINCREF(spec);",
+    "            if (_PyModuleSpec_IsInitializing(spec)) {",
+    "                PyErr_Format(PyExc_AttributeError,",
+    "                                \"partially initialized \"",
+    "                                \"module '%U' has no attribute '%U' \"",
+    "                                \"(most likely due to a circular import)\",",
+    "                                mod_name, name);",
+    "            }"
+   ],
+   "found": true
+  },
+  {
+   "key": "module_submodule",
+   "page": "CPython 3.12.16 Objects/moduleobject.c",
+   "file": "Objects_moduleobject.c",
+   "start": 834,
+   "end": 839,
+   "must": "cannot access submodule '%U' of module '%U' ",
+   "lines": [
+    "            else if (_PyModuleSpec_IsUninitializedSubmodule(spec, name)) {",
+    "                PyErr_Format(PyExc_AttributeError,",
+    "                                \"cannot access submodule '%U' of module '%U' \"",
+    "                                \"(most likely due to a circular import)\",",
+    "                                name, mod_name);",
+    "            }"
+   ],
+   "found": true
+  },
+  {
+   "key": "module_plain",
+   "page": "CPython 3.12.16 Objects/moduleobject.c",
+   "file": "Objects_moduleobject.c",
+   "start": 840,
+   "end": 844,
+   "must": "module '%U' has no attribute '%U'",
+   "lines": [
+    "            else {",
+    "                PyErr_Format(PyExc_AttributeError,",
+    "                                \"module '%U' has no attribute '%U'\",",
+    "                                mod_name, name);",
+    "            }"
+   ],
+   "found": true
+  },
+  {
+   "key": "module_getattr",
+   "page": "CPython 3.12.16 Objects/moduleobject.c",
+   "file": "Objects_moduleobject.c",
+   "start": 804,
+   "end": 811,
+   "must": "getattr = PyDict_GetItemWithError(m->md_dict, &_Py_ID(__getattr__))",
+   "lines": [
+    "    assert(m->md_dict != NULL);",
+    "    getattr = PyDict_GetItemWithError(m->md_dict, &_Py_ID(__getattr__));",
+    "    if (getattr) {",
+    "        PyObject *result = PyObject_CallOneArg(getattr, name);",
+    "        if (result == NULL && suppress == 1 && PyErr_ExceptionMatches(PyExc_AttributeError)) {",
+    "            // suppress AttributeError",
+    "            PyErr_Clear();",
+    "        }"
+   ],
+   "found": true
+  },
+  {
+   "key": "module_isspec",
+   "page": "CPython 3.12.16 Objects/moduleobject.c",
+   "file": "Objects_moduleobject.c",
+   "start": 738,
+   "end": 756,
+   "must": "int initializing = PyObject_IsTrue(value);",
+   "lines": [
+    "int",
+    "_PyModuleSpec_IsInitializing(PyObject *spec)",
+    "{",
+    "    if (spec != NULL) {",
+    "        PyObject *value;",
+    "        int ok = _PyObject_LookupAttr(spec, &_Py_ID(_initializing), &value);",
+    "        if (ok == 0) {",
+    "            return 0;",
+    "        }",
+    "        if (value != NULL) {",
+    "            int initializing = PyObject_IsTrue(value);",
+    "            Py_DECREF(value);",
+    "            if (initializing >= 0) {",
+    "                return initializing;",
+    "            }",
+    "        }",
+    "    }",
+    "    PyErr_Clear();",
+    "    return 0;"
+   ],
+   "found": true
+  },
+  {
+   "key": "bootstrap_init",
+   "page": "CPython 3.12.16 Lib/importlib/_bootstrap.py",
+   "file": "Lib_importlib__bootstrap.py",
+   "start": 923,
+   "end": 939,
+   "must": "spec._initializing = True",
+   "lines": [
+    "    # This must be done before putting the module in sys.modules",
+    "    # (otherwise an optimization shortcut in import.c becomes",
+    "    # wrong).",
+    "    spec._initializing = True",
+    "    try:",
+    "        sys.modules[spec.name] = module",
+    "        try:",
+    "            if spec.loader is None:",
+    "                if spec.submodule_search_locations is None:",
+    "                    raise ImportError('missing loader', name=spec.name)",
+    "                # A namespace package so do nothing.",
+    "            else:",
+    "                spec.loader.exec_module(module)",
+    "        except:",
+    "            try:",
+    "                del sys.modules[spec.name]",
+    "            except KeyError:"
+   ],
+   "found": true
+  },
+  {
+   "key": "bootstrap_parent",
+   "page": "CPython 3.12.16 Lib/importlib/_bootstrap.py",
+   "file": "Lib_importlib__bootstrap.py",
+   "start": 1304,
+   "end": 1323,
+   "must": "# Crazy side-effects!",
+   "lines": [
+    "def _find_and_load_unlocked(name, import_):",
+    "    path = None",
+    "    parent = name.rpartition('.')[0]",
+    "    parent_spec = None",
+    "    if parent:",
+    "        if parent not in sys.modules:",
+    "            _call_with_frames_removed(import_, parent)",
+    "        # Crazy side-effects!",
+    "        if name in sys.modules:",
+    "            return sys.modules[name]",
+    "        parent_module = sys.modules[parent]",
+    "        try:",
+    "            path = parent_module.__path__",
+    "        except AttributeError:",
+    "            msg = f'{_ERR_MSG_PREFIX}{name!r}; {parent!r} is not a package'",
+    "            raise ModuleNotFoundError(msg, name=name) from None",
+    "        parent_spec = parent_module.__spec__",
+    "        child = name.rpartition('.')[2]",
+    "    spec = _find_spec(name, path)",
+    "    if spec is None:"
+   ],
+   "found": true
+  },
+  {
+   "key": "bootstrap_none",
+   "page": "CPython 3.12.16 Lib/importlib/_bootstrap.py",
+   "file": "Lib_importlib__bootstrap.py",
+   "start": 1368,
+   "end": 1371,
+   "must": "halted; None in sys.modules",
+   "lines": [
+    "    if module is None:",
+    "        message = f'import of {name} halted; None in sys.modules'",
+    "        raise ModuleNotFoundError(message, name=name)",
+    ""
+   ],
+   "found": true
+  },
+  {
+   "key": "bootstrap_fromlist",
+   "page": "CPython 3.12.16 Lib/importlib/_bootstrap.py",
+   "file": "Lib_importlib__bootstrap.py",
+   "start": 1408,
+   "end": 1427,
+   "must": "elif x == '*':",
+   "lines": [
+    "        elif x == '*':",
+    "            if not recursive and hasattr(module, '__all__'):",
+    "                _handle_fromlist(module, module.__all__, import_,",
+    "                                 recursive=True)",
+    "        elif not hasattr(module, x):",
+    "            from_name = f'{module.__name__}.{x}'",
+    "            try:",
+    "                _call_with_frames_removed(import_, from_name)",
+    "            except ModuleNotFoundError as exc:",
+    "                # Backwards-compatibility dictates we ignore failed",
+    "                # imports triggered by fromlist for modules that don't",
+    "                # exist.",
+    "                if (exc.name == from_name and",
+    "                    sys.modules.get(from_name, _NEEDS_LOADING) is not None):",
+    "                    continue",
+    "                raise",
+    "    return module",
+    "",
+    "",
+    "def _calc___package__(globals):"
+   ],
+   "found": true
+  },
+  {
+   "key": "import_ensure",
+   "page": "CPython 3.12.16 Python/import.c",
+   "file": "Python_import.c",
+   "start": 267,
+   "end": 291,
+   "must": "int busy = _PyModuleSpec_IsInitializing(spec);",
+   "lines": [
+    "static int",
+    "import_ensure_initialized(PyInterpreterState *interp, PyObject *mod, PyObject *name)",
+    "{",
+    "    PyObject *spec;",
+    "",
+    "    /* Optimization: only call _bootstrap._lock_unlock_module() if",
+    "       __spec__._initializing is true.",
+    "       NOTE: because of this, initializing must be set *before*",
+    "       stuffing the new module in sys.modules.",
+    "    */",
+    "    spec = PyObject_GetAttr(mod, &_Py_ID(__spec__));",
+    "    int busy = _PyModuleSpec_IsInitializing(spec);",
+    "    Py_XDECREF(spec);",
+    "    if (busy) {",
+    "        /* Wait until module is done importing. */",
+    "        PyObject *value = _PyObject_CallMethodOneArg(",
+    "            IMPORTLIB(interp), &_Py_ID(_lock_unlock_module), name);",
+    "        if (value == NULL) {",
+    "            return -1;",
+    "        }",
+    "        Py_DECREF(value);",
+    "    }",
+    "    return 0;",
+    "}",
+    ""
+   ],
+   "found": true
+  },
+  {
+   "key": "typing_false",
+   "page": "CPython 3.12.16 Lib/typing.py",
+   "file": "Lib_typing.py",
+   "start": 3159,
+   "end": 3160,
+   "must": "TYPE_CHECKING = False",
+   "lines": [
+    "# Constant that's True when type checking, but False here.",
+    "TYPE_CHECKING = False"
+   ],
+   "found": true
+  }
+ ]
+}

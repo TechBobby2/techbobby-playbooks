@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "python": "3.12.16"
+ },
+ "observe": {
+  "returncode": 1,
+  "stdout_lines": [
+   "initializing True",
+   "attrs -"
+  ],
+  "fields": {
+   "initializing": "True",
+   "attrs": "-"
+  },
+  "identical_runs": 5,
+  "initializing": "True",
+  "attrs": "-"
+ },
+ "after_failure": {
+  "returncode": 0,
+  "stdout_lines": [
+   "class ImportError",
+   "message cannot import name 'A' from partially initialized module 'a'",
+   "a_in False",
+   "b_in False",
+   "again ImportError",
+   "same_message True",
+   "still_a_in False"
+  ],
+  "fields": {
+   "class": "ImportError",
+   "message": "cannot import name 'A' from partially initialized module 'a'",
+   "a_in": "False",
+   "b_in": "False",
+   "again": "ImportError",
+   "same_message": "True",
+   "still_a_in": "False"
+  },
+  "identical_runs": 5,
+  "a_in_sysmodules": "False",
+  "b_in_sysmodules": "False",
+  "same_message": "True"
+ },
+ "after_success": {
+  "returncode": 0,
+  "stdout_lines": [
+   "a_initializing False",
+   "b_initializing False",
+   "a_in True"
+  ],
+  "fields": {
+   "a_initializing": "False",
+   "b_initializing": "False",
+   "a_in": "True"
+  },
+  "identical_runs": 5,
+  "a_initializing": "False",
+  "b_initializing": "False"
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": 2,
+  "entries": 5
+ },
+ "entries": {
+  "import_a": [
+   "-c",
+   "import a"
+  ],
+  "from_a_import_B": [
+   "-c",
+   "from a import B"
+  ],
+  "from_a_import_A": [
+   "-c",
+   "from a import A"
+  ],
+  "from_a_import_get_b": [
+   "-c",
+   "from a import get_b; print(callable(get_b))"
+  ],
+  "call_get_b": [
+   "-c",
+   "import a; print(a.get_b())"
+  ]
+ },
+ "rows": {
+  "before": {
+   "import_a": {
+    "name": "before",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-external-before-24sprerl/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-external-before-24sprerl/a.py",
+    "partial": true,
+    "hint": true
+   },
+   "from_a_import_B": {
+    "name": "before",
+    "entry": "from_a_import_B",
+    "argv": [
+     "-c",
+     "from a import B"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-external-before-24sprerl/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-external-before-24sprerl/a.py",
+    "partial": true,
+    "hint": true
+   },
+   "from_a_import_A": {
+    "name": "before",
+    "entry": "from_a_import_A",
+    "argv": [
+     "-c",
+     "from a import A"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-external-before-24sprerl/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-external-before-24sprerl/a.py",
+    "partial": true,
+    "hint": true
+   },
+   "from_a_import_get_b": {
+    "name": "before",
+    "entry": "from_a_import_get_b",
+    "argv": [
+     "-c",
+     "from a import get_b; print(callable(get_b))"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-external-before-24sprerl/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-external-before-24sprerl/a.py",
+    "partial": true,
+    "hint": true
+   },
+   "call_get_b": {
+    "name": "before",
+    "entry": "call_get_b",
+    "argv": [
+     "-c",
+     "import a; print(a.get_b())"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-external-before-24sprerl/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "path": "/tmp/ic99-external-before-24sprerl/a.py",
+    "partial": true,
+    "hint": true
+   }
+  },
+  "after": {
+   "import_a": {
+    "name": "after",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "path": null,
+    "partial": false,
+    "hint": false
+   },
+   "from_a_import_B": {
+    "name": "after",
+    "entry": "from_a_import_B",
+    "argv": [
+     "-c",
+     "from a import B"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from 'a' (/tmp/ic99-external-after-gkltyt2z/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "missing-name",
+    "attr_name": "B",
+    "module": "a",
+    "path": "/tmp/ic99-external-after-gkltyt2z/a.py",
+    "partial": false,
+    "hint": false
+   },
+   "from_a_import_A": {
+    "name": "after",
+    "entry": "from_a_import_A",
+    "argv": [
+     "-c",
+     "from a import A"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "path": null,
+    "partial": false,
+    "hint": false
+   },
+   "from_a_import_get_b": {
+    "name": "after",
+    "entry": "from_a_import_get_b",
+    "argv": [
+     "-c",
+     "from a import get_b; print(callable(get_b))"
+    ],
+    "returncode": 0,
+    "stdout": "True",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "path": null,
+    "partial": false,
+    "hint": false
+   },
+   "call_get_b": {
+    "name": "after",
+    "entry": "call_get_b",
+    "argv": [
+     "-c",
+     "import a; print(a.get_b())"
+    ],
+    "returncode": 0,
+    "stdout": "B",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "path": null,
+    "partial": false,
+    "hint": false
+   }
+  }
+ },
+ "summary": {
+  "layouts": 2,
+  "entries": 5,
+  "runs_each": 5,
+  "total_runs": 50,
+  "all_identical": 10,
+  "before_external_B_rc": 1,
+  "after_external_B_rc": 1,
+  "after_external_B_kind": "missing-name",
+  "after_external_B_hint": false,
+  "after_import_a_rc": 0,
+  "after_external_get_b_rc": 0,
+  "after_call_get_b_rc": 0
+ }
+}

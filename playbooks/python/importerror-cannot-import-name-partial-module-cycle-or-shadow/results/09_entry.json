@@ -1,0 +1,422 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": 7,
+  "entries": 3
+ },
+ "entries": {
+  "import_a": [
+   "-c",
+   "import a"
+  ],
+  "run_a": [
+   "a.py"
+  ],
+  "import_b": [
+   "-c",
+   "import b"
+  ]
+ },
+ "rows": {
+  "before": {
+   "import_a": {
+    "name": "before",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-before-msf7_y7x/a.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "A",
+    "module": "a",
+    "hint": true
+   },
+   "run_a": {
+    "name": "before",
+    "entry": "run_a",
+    "argv": [
+     "a.py"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-before-msf7_y7x/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   },
+   "import_b": {
+    "name": "before",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-before-msf7_y7x/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   }
+  },
+  "deferred": {
+   "import_a": {
+    "name": "deferred",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "run_a": {
+    "name": "deferred",
+    "entry": "run_a",
+    "argv": [
+     "a.py"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "import_b": {
+    "name": "deferred",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   }
+  },
+  "bottom": {
+   "import_a": {
+    "name": "bottom",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "run_a": {
+    "name": "bottom",
+    "entry": "run_a",
+    "argv": [
+     "a.py"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-bottom-6qfsj5gr/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   },
+   "import_b": {
+    "name": "bottom",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-bottom-6qfsj5gr/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   }
+  },
+  "subclass_bottom": {
+   "import_a": {
+    "name": "subclass_bottom",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "run_a": {
+    "name": "subclass_bottom",
+    "entry": "run_a",
+    "argv": [
+     "a.py"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-subclass_bottom-i0b_4gh3/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   },
+   "import_b": {
+    "name": "subclass_bottom",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-subclass_bottom-i0b_4gh3/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   }
+  },
+  "subclass_deferred": {
+   "import_a": {
+    "name": "subclass_deferred",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "run_a": {
+    "name": "subclass_deferred",
+    "entry": "run_a",
+    "argv": [
+     "a.py"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "import_b": {
+    "name": "subclass_deferred",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   }
+  },
+  "decorator_bottom": {
+   "import_a": {
+    "name": "decorator_bottom",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "run_a": {
+    "name": "decorator_bottom",
+    "entry": "run_a",
+    "argv": [
+     "a.py"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-decorator_bottom-cgo64stn/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   },
+   "import_b": {
+    "name": "decorator_bottom",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "ImportError: cannot import name 'B' from partially initialized module 'b' (most likely due to a circular import) (/tmp/ic99-decorator_bottom-cgo64stn/b.py)",
+    "identical_runs": 5,
+    "failed": true,
+    "error_class": "ImportError",
+    "kind": "circular-import",
+    "attr_name": "B",
+    "module": "b",
+    "hint": true
+   }
+  },
+  "decorator_deferred": {
+   "import_a": {
+    "name": "decorator_deferred",
+    "entry": "import_a",
+    "argv": [
+     "-c",
+     "import a"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "run_a": {
+    "name": "decorator_deferred",
+    "entry": "run_a",
+    "argv": [
+     "a.py"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   },
+   "import_b": {
+    "name": "decorator_deferred",
+    "entry": "import_b",
+    "argv": [
+     "-c",
+     "import b"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr_last": "",
+    "identical_runs": 5,
+    "failed": false,
+    "error_class": "",
+    "kind": "none",
+    "attr_name": null,
+    "module": null,
+    "hint": false
+   }
+  }
+ },
+ "summary": {
+  "layouts": 7,
+  "entries": 3,
+  "runs_each": 5,
+  "total_runs": 105,
+  "all_identical": 21,
+  "before_failed": 3,
+  "deferred_passed": 3,
+  "bottom_passed": 1,
+  "subclass_bottom_passed": 1,
+  "subclass_deferred_passed": 3,
+  "decorator_bottom_passed": 1,
+  "decorator_deferred_passed": 3
+ }
+}

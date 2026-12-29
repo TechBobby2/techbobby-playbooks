@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "files": 2,
+  "runs_each": 5,
+  "total_lines": 28,
+  "before_lines": 28,
+  "after_lines": 28,
+  "diff_lines": [
+   8
+  ],
+  "compare": {
+   "before": "A_SOURCE = \"from b import B\\n\\ndef A():\\n    return 'A'\\n\"",
+   "after": "A_SOURCE = \"def A():\\n    return 'A'\\n\\ndef get_b():\\n    from b import B\\n    return B()\\n\""
+  }
+ },
+ "files": {
+  "before": {
+   "returncode": 1,
+   "stdout": "ImportError: cannot import name 'A' from partially initialized module 'a'",
+   "stdout_lines": [
+    "ImportError: cannot import name 'A' from partially initialized module 'a'"
+   ],
+   "stdout_lines_count": 1,
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "A B",
+   "stdout_lines": [
+    "A B"
+   ],
+   "stdout_lines_count": 1,
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5
+  }
+ }
+}

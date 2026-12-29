@@ -1,0 +1,12 @@
+slug: importerror-cannot-import-name-partial-module-cycle-or-shadow
+category: python
+article_url: https://techbobby.com/importerror-cannot-import-name-partial-module-cycle-or-shadow/
+date: 2026-12-29
+python: "3.12"
+tests_count: 102
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4

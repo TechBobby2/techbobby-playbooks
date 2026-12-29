@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "commands": 5,
+  "runs_each": 5
+ },
+ "commands": [
+  {
+   "index": 1,
+   "args": [
+    "python3",
+    "-c",
+    "import typing; print(typing.TYPE_CHECKING)"
+   ],
+   "returncode": 0,
+   "stdout": "False",
+   "stderr_last": "",
+   "output_first_line": "False",
+   "identical_runs": 5
+  },
+  {
+   "index": 2,
+   "args": [
+    "python3",
+    "importcycle.py",
+    "--text",
+    "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/app/a.py)",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"action\": \"move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import\", \"cycle\": [], \"exc\": \"ImportError\", \"kind\": \"circular-import\", \"module\": \"a\", \"name\": \"A\", \"partial\": true, \"path\": \"/app/a.py\"}",
+   "stderr_last": "",
+   "output_first_line": "{\"action\": \"move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import\", \"cycle\": [], \"exc\": \"ImportError\", \"kind\": \"circular-import\", \"module\": \"a\", \"name\": \"A\", \"partial\": true, \"path\": \"/app/a.py\"}",
+   "identical_runs": 5
+  },
+  {
+   "index": 3,
+   "args": [
+    "python3",
+    "importcycle.py",
+    "--graph",
+    "demo/cycle"
+   ],
+   "returncode": 0,
+   "stdout": "cycle: a -> b -> a",
+   "stderr_last": "",
+   "output_first_line": "cycle: a -> b -> a",
+   "identical_runs": 5
+  },
+  {
+   "index": 4,
+   "args": [
+    "python3",
+    "importcycle.py",
+    "--graph",
+    "demo/chain"
+   ],
+   "returncode": 0,
+   "stdout": "no cycle",
+   "stderr_last": "",
+   "output_first_line": "no cycle",
+   "identical_runs": 5
+  },
+  {
+   "index": 5,
+   "args": [
+    "python3",
+    "-c",
+    "import importcycle; print(importcycle.classify(\"AttributeError: partially initialized module 'a' has no attribute 'A' (most likely due to a circular import)\"))"
+   ],
+   "returncode": 0,
+   "stdout": "circular-import",
+   "stderr_last": "",
+   "output_first_line": "circular-import",
+   "identical_runs": 5
+  }
+ ]
+}

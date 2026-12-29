@@ -1,0 +1,871 @@
+{
+ "constants": {
+  "kinds": 4,
+  "samples": 4,
+  "actions": 4
+ },
+ "classify": {
+  "from_cycle_a": "circular-import",
+  "from_cycle_b": "circular-import",
+  "attr_cycle": "circular-import",
+  "pkg_init_from": "circular-import",
+  "relative_from": "circular-import",
+  "shadow_random": "missing-name",
+  "shadow_typing": "missing-name",
+  "shadow_json": "missing-name",
+  "shadow_email": "missing-module",
+  "missing_name": "missing-name",
+  "missing_module": "missing-module",
+  "missing_submodule": "missing-module",
+  "star_all_cycle": "circular-import",
+  "importlib_cycle": "circular-import",
+  "class_body_cycle": "circular-import",
+  "type_checking_else_cycle": "circular-import",
+  "not_an_error": "unknown"
+ },
+ "parsed": {
+  "from_cycle_a": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-2i0_bk5d/a.py"
+  },
+  "from_cycle_b": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "B",
+   "module": "b",
+   "partial": true,
+   "path": "/tmp/ic99-r4ohikwb/b.py"
+  },
+  "attr_cycle": {
+   "kind": "circular-import",
+   "exc": "AttributeError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": null
+  },
+  "pkg_init_from": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "other",
+   "module": "pkg",
+   "partial": true,
+   "path": "/tmp/ic99-jmh438ac/pkg/__init__.py"
+  },
+  "relative_from": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "pkg.a",
+   "partial": true,
+   "path": "/tmp/ic99-2sy9s7m3/pkg/a.py"
+  },
+  "shadow_random": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "SystemRandom",
+   "module": "random",
+   "partial": false,
+   "path": "/tmp/ic99-ewoacf1h/random.py"
+  },
+  "shadow_typing": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "final",
+   "module": "typing",
+   "partial": false,
+   "path": "/tmp/ic99-f0m2xd93/typing.py"
+  },
+  "shadow_json": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "loads",
+   "module": "json",
+   "partial": false,
+   "path": "/tmp/ic99-wjam_r38/json.py"
+  },
+  "shadow_email": {
+   "kind": "missing-module",
+   "exc": "ModuleNotFoundError",
+   "name": null,
+   "module": "email.parser",
+   "partial": false,
+   "path": null
+  },
+  "missing_name": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "Nope",
+   "module": "a",
+   "partial": false,
+   "path": "/tmp/ic99-7malxvxr/a.py"
+  },
+  "missing_module": {
+   "kind": "missing-module",
+   "exc": "ModuleNotFoundError",
+   "name": null,
+   "module": "nope",
+   "partial": false,
+   "path": null
+  },
+  "missing_submodule": {
+   "kind": "missing-module",
+   "exc": "ModuleNotFoundError",
+   "name": null,
+   "module": "pkg.nope",
+   "partial": false,
+   "path": null
+  },
+  "star_all_cycle": {
+   "kind": "circular-import",
+   "exc": "AttributeError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": null
+  },
+  "importlib_cycle": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-wph3j1ht/a.py"
+  },
+  "class_body_cycle": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "Holder",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-foc7y_kk/a.py"
+  },
+  "type_checking_else_cycle": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-j6_e_djs/a.py"
+  }
+ },
+ "top_level": {
+  "from_cycle_a:a.py": [
+   {
+    "module": "b",
+    "names": [
+     "B"
+    ],
+    "form": "from",
+    "lineno": 1
+   }
+  ],
+  "from_cycle_a:b.py": [
+   {
+    "module": "a",
+    "names": [
+     "A"
+    ],
+    "form": "from",
+    "lineno": 1
+   }
+  ],
+  "typing_fix:a.py": [
+   {
+    "module": "__future__",
+    "names": [
+     "annotations"
+    ],
+    "form": "from",
+    "lineno": 1
+   },
+   {
+    "module": "typing",
+    "names": [
+     "TYPE_CHECKING"
+    ],
+    "form": "from",
+    "lineno": 2
+   }
+  ],
+  "deferred_fix:a.py": [],
+  "try_swallow:a.py": [
+   {
+    "module": "b",
+    "names": [
+     "B"
+    ],
+    "form": "from",
+    "lineno": 6
+   }
+  ],
+  "relative_from:pkg/a.py": [
+   {
+    "module": "pkg.b",
+    "names": [
+     "B"
+    ],
+    "form": "from",
+    "lineno": 1
+   }
+  ],
+  "relative_from:pkg/b.py": [
+   {
+    "module": "pkg.a",
+    "names": [
+     "A"
+    ],
+    "form": "from",
+    "lineno": 1
+   }
+  ],
+  "class_body_cycle:a.py": [
+   {
+    "module": "b",
+    "names": [
+     "B"
+    ],
+    "form": "from",
+    "lineno": 2
+   }
+  ],
+  "type_checking_else_cycle:a.py": [
+   {
+    "module": "typing",
+    "names": [
+     "TYPE_CHECKING"
+    ],
+    "form": "from",
+    "lineno": 1
+   },
+   {
+    "module": "b",
+    "names": [
+     "B"
+    ],
+    "form": "from",
+    "lineno": 6
+   }
+  ]
+ },
+ "graphs": {
+  "from_cycle_a": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "from_cycle_b": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "attr_cycle": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "plain_import_cycle": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "pkg_init_from": {
+   "graph": {
+    "pkg": [
+     "pkg.sub"
+    ],
+    "pkg.sub": [
+     "pkg"
+    ]
+   },
+   "cycle": [
+    "pkg",
+    "pkg.sub",
+    "pkg"
+   ]
+  },
+  "relative_from": {
+   "graph": {
+    "pkg": [],
+    "pkg.a": [
+     "pkg",
+     "pkg.b"
+    ],
+    "pkg.b": [
+     "pkg",
+     "pkg.a"
+    ]
+   },
+   "cycle": [
+    "pkg.a",
+    "pkg.b",
+    "pkg.a"
+   ]
+  },
+  "relative_import_ok": {
+   "graph": {
+    "pkg": [],
+    "pkg.a": [
+     "pkg",
+     "pkg.b"
+    ],
+    "pkg.b": [
+     "pkg",
+     "pkg.a"
+    ]
+   },
+   "cycle": [
+    "pkg.a",
+    "pkg.b",
+    "pkg.a"
+   ]
+  },
+  "shadow_random": {
+   "graph": {
+    "main": [],
+    "random": []
+   },
+   "cycle": []
+  },
+  "shadow_typing": {
+   "graph": {
+    "main": [],
+    "typing": []
+   },
+   "cycle": []
+  },
+  "shadow_json": {
+   "graph": {
+    "json": [],
+    "main": [
+     "json"
+    ]
+   },
+   "cycle": []
+  },
+  "shadow_email": {
+   "graph": {
+    "email": [],
+    "main": []
+   },
+   "cycle": []
+  },
+  "missing_name": {
+   "graph": {
+    "a": []
+   },
+   "cycle": []
+  },
+  "missing_module": {
+   "graph": {
+    "a": []
+   },
+   "cycle": []
+  },
+  "missing_submodule": {
+   "graph": {
+    "pkg": [],
+    "pkg.a": []
+   },
+   "cycle": []
+  },
+  "star_cycle": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ],
+    "main": [
+     "a",
+     "b"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "star_all_cycle": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "main_reexec": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "importlib_cycle": {
+   "graph": {
+    "a": [],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": []
+  },
+  "class_body_cycle": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "type_checking_else_cycle": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "try_swallow": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "deferred_fix": {
+   "graph": {
+    "a": [],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": []
+  },
+  "bottom_fix": {
+   "graph": {
+    "a": [
+     "b"
+    ],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ]
+  },
+  "typing_fix": {
+   "graph": {
+    "a": [],
+    "b": [
+     "a"
+    ]
+   },
+   "cycle": []
+  },
+  "third_module_fix": {
+   "graph": {
+    "a": [
+     "c"
+    ],
+    "b": [
+     "a"
+    ],
+    "c": []
+   },
+   "cycle": []
+  },
+  "getattr_fix": {
+   "graph": {
+    "pkg": [
+     "pkg.sub"
+    ],
+    "pkg.sub": [
+     "pkg"
+    ]
+   },
+   "cycle": [
+    "pkg",
+    "pkg.sub",
+    "pkg"
+   ]
+  }
+ },
+ "explains": {
+  "from_cycle_a": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-2i0_bk5d/a.py",
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ],
+   "action": "move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import"
+  },
+  "attr_cycle": {
+   "kind": "circular-import",
+   "exc": "AttributeError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": null,
+   "cycle": [
+    "a",
+    "b",
+    "a"
+   ],
+   "action": "move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import"
+  },
+  "pkg_init_from": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "other",
+   "module": "pkg",
+   "partial": true,
+   "path": "/tmp/ic99-jmh438ac/pkg/__init__.py",
+   "cycle": [
+    "pkg",
+    "pkg.sub",
+    "pkg"
+   ],
+   "action": "move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import"
+  },
+  "relative_from": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "pkg.a",
+   "partial": true,
+   "path": "/tmp/ic99-2sy9s7m3/pkg/a.py",
+   "cycle": [
+    "pkg.a",
+    "pkg.b",
+    "pkg.a"
+   ],
+   "action": "move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import"
+  },
+  "shadow_random": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "SystemRandom",
+   "module": "random",
+   "partial": false,
+   "path": "/tmp/ic99-ewoacf1h/random.py",
+   "cycle": [],
+   "action": "the module loaded but does not define that name: check the spelling, the __all__, or a local file shadowing the standard library module it came from"
+  },
+  "shadow_json": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "loads",
+   "module": "json",
+   "partial": false,
+   "path": "/tmp/ic99-wjam_r38/json.py",
+   "cycle": [],
+   "action": "the module loaded but does not define that name: check the spelling, the __all__, or a local file shadowing the standard library module it came from"
+  },
+  "shadow_email": {
+   "kind": "missing-module",
+   "exc": "ModuleNotFoundError",
+   "name": null,
+   "module": "email.parser",
+   "partial": false,
+   "path": null,
+   "cycle": [],
+   "action": "no module of that name was found: check the spelling, sys.path and the working directory, install the distribution that provides it, or rename a local .py file that shadows the package (the is-not-a-package suffix names it)"
+  },
+  "missing_name": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "Nope",
+   "module": "a",
+   "partial": false,
+   "path": "/tmp/ic99-7malxvxr/a.py",
+   "cycle": [],
+   "action": "the module loaded but does not define that name: check the spelling, the __all__, or a local file shadowing the standard library module it came from"
+  },
+  "missing_module": {
+   "kind": "missing-module",
+   "exc": "ModuleNotFoundError",
+   "name": null,
+   "module": "nope",
+   "partial": false,
+   "path": null,
+   "cycle": [],
+   "action": "no module of that name was found: check the spelling, sys.path and the working directory, install the distribution that provides it, or rename a local .py file that shadows the package (the is-not-a-package suffix names it)"
+  },
+  "importlib_cycle": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-wph3j1ht/a.py",
+   "cycle": [],
+   "action": "move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import"
+  }
+ },
+ "cli": {
+  "no_args": {
+   "args": [],
+   "returncode": 0,
+   "stdout": "circular-import\ta\tA\ncircular-import\ta\tA\nmissing-name\trandom\tSystemRandom\nmissing-module\tnope\t-",
+   "stderr": "",
+   "first": "circular-import\ta\tA"
+  },
+  "text_json": {
+   "args": [
+    "--text",
+    "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-2i0_bk5d/a.py)",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"action\": \"move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import\", \"cycle\": [], \"exc\": \"ImportError\", \"kind\": \"circular-import\", \"module\": \"a\", \"name\": \"A\", \"partial\": true, \"path\": \"/tmp/ic99-2i0_bk5d/a.py\"}",
+   "stderr": "",
+   "first": "{\"action\": \"move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import\", \"cycle\": [], \"exc\": \"ImportError\", \"kind\": \"circular-import\", \"module\": \"a\", \"name\": \"A\", \"partial\": true, \"path\": \"/tmp/ic99-2i0_bk5d/a.py\"}"
+  },
+  "text_plain": {
+   "args": [
+    "--text",
+    "AttributeError: partially initialized module 'a' has no attribute 'A' (most likely due to a circular import)"
+   ],
+   "returncode": 0,
+   "stdout": "circular-import: AttributeError name=A module=a partial=True\naction: move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import",
+   "stderr": "",
+   "first": "circular-import: AttributeError name=A module=a partial=True"
+  },
+  "graph_cycle": {
+   "args": [
+    "--graph",
+    "demo/cycle"
+   ],
+   "returncode": 0,
+   "stdout": "cycle: a -> b -> a",
+   "stderr": "",
+   "first": "cycle: a -> b -> a"
+  },
+  "graph_chain": {
+   "args": [
+    "--graph",
+    "demo/chain"
+   ],
+   "returncode": 0,
+   "stdout": "no cycle",
+   "stderr": "",
+   "first": "no cycle"
+  },
+  "graph_plain": {
+   "args": [
+    "--graph",
+    "demo/plain"
+   ],
+   "returncode": 0,
+   "stdout": "cycle: a -> b -> a",
+   "stderr": "",
+   "first": "cycle: a -> b -> a"
+  },
+  "graph_json": {
+   "args": [
+    "--graph",
+    "demo/cycle",
+    "--json"
+   ],
+   "returncode": 0,
+   "stdout": "{\"cycle\": [\"a\", \"b\", \"a\"], \"graph\": {\"a\": [\"b\"], \"b\": [\"a\"]}}",
+   "stderr": "",
+   "first": "{\"cycle\": [\"a\", \"b\", \"a\"], \"graph\": {\"a\": [\"b\"], \"b\": [\"a\"]}}"
+  },
+  "bad_text": {
+   "args": [
+    "--text",
+    "boom"
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stderr": "error: not an import error line",
+   "first": ""
+  },
+  "missing_dir": {
+   "args": [
+    "--graph",
+    "no-such-folder"
+   ],
+   "returncode": 2,
+   "stdout": "",
+   "stderr": "error: not a directory: no-such-folder",
+   "first": ""
+  },
+  "text_and_graph": {
+   "args": [
+    "--text",
+    "ImportError: cannot import name 'A' from partially initialized module 'a' (most likely due to a circular import) (/tmp/ic99-2i0_bk5d/a.py)",
+    "--graph",
+    "demo/cycle"
+   ],
+   "returncode": 0,
+   "stdout": "circular-import: ImportError name=A module=a partial=True\ncycle: a -> b -> a\naction: move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import",
+   "stderr": "",
+   "first": "circular-import: ImportError name=A module=a partial=True"
+  }
+ },
+ "edge_cases": {
+  "multiline": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-2i0_bk5d/a.py"
+  },
+  "unknown_location": {
+   "kind": "missing-name",
+   "exc": "ImportError",
+   "name": "X",
+   "module": "M",
+   "partial": false,
+   "path": "unknown location"
+  },
+  "submodule_attr": {
+   "kind": "circular-import",
+   "exc": "AttributeError",
+   "name": "sub",
+   "module": "pkg",
+   "partial": true,
+   "path": null
+  },
+  "plain_attr": {
+   "kind": "missing-attribute",
+   "exc": "AttributeError",
+   "name": "X",
+   "module": "a",
+   "partial": false,
+   "path": null
+  },
+  "classify_unknown": "unknown",
+  "empty_text": "unknown",
+  "parenthesized_path": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/job (1)/a.py"
+  },
+  "package_shadow": {
+   "kind": "missing-module",
+   "exc": "ModuleNotFoundError",
+   "name": null,
+   "module": "email.parser",
+   "partial": false,
+   "path": null
+  },
+  "mixed_errors": {
+   "kind": "missing-module",
+   "exc": "ModuleNotFoundError",
+   "name": null,
+   "module": "nope",
+   "partial": false,
+   "path": null
+  },
+  "explain_no_graph": {
+   "kind": "circular-import",
+   "exc": "ImportError",
+   "name": "A",
+   "module": "a",
+   "partial": true,
+   "path": "/tmp/ic99-2i0_bk5d/a.py",
+   "cycle": [],
+   "action": "move the import inside the function that calls it, or below the definition it needs, or move the shared name to a third module both sides import"
+  }
+ }
+}
