@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "python": "3.12.16",
+  "sqlite": "3.46.1",
+  "timezones": [
+   "UTC",
+   "Asia/Seoul",
+   "America/New_York"
+  ],
+  "total_runs": 35
+ },
+ "order": [
+  "aware_us0",
+  "aware_us5",
+  "aware_kst",
+  "naive_refused"
+ ],
+ "cases": {
+  "aware_us0": {
+   "case": "aware_us0",
+   "value_iso": "2026-12-30T12:00:00+00:00",
+   "input_tzinfo": "UTC",
+   "read_outcome": "stored",
+   "stored_text": "2026-12-30T12:00:00+00:00",
+   "insert_warnings": [],
+   "read_value_iso": "2026-12-30T12:00:00+00:00",
+   "read_tzinfo": "UTC",
+   "read_is_naive": false,
+   "read_warnings": [],
+   "tz": "UTC",
+   "identical_runs": 5
+  },
+  "aware_us5": {
+   "case": "aware_us5",
+   "value_iso": "2026-12-30T12:00:00.000005+00:00",
+   "input_tzinfo": "UTC",
+   "read_outcome": "stored",
+   "stored_text": "2026-12-30T12:00:00.000005+00:00",
+   "insert_warnings": [],
+   "read_value_iso": "2026-12-30T12:00:00.000005+00:00",
+   "read_tzinfo": "UTC",
+   "read_is_naive": false,
+   "read_warnings": [],
+   "tz": "UTC",
+   "identical_runs": 5
+  },
+  "aware_kst": {
+   "case": "aware_kst",
+   "value_iso": "2026-12-30T21:00:00+09:00",
+   "input_tzinfo": "UTC+09:00",
+   "read_outcome": "stored",
+   "stored_text": "2026-12-30T12:00:00+00:00",
+   "insert_warnings": [],
+   "read_value_iso": "2026-12-30T12:00:00+00:00",
+   "read_tzinfo": "UTC",
+   "read_is_naive": false,
+   "read_warnings": [],
+   "tz": "UTC",
+   "identical_runs": 5
+  },
+  "naive_refused": {
+   "case": "naive_refused",
+   "value_iso": "2026-12-30T12:00:00",
+   "input_tzinfo": "None",
+   "read_outcome": "ValueError",
+   "error": "refusing to store a naive datetime",
+   "insert_warnings": [],
+   "tz": "UTC",
+   "identical_runs": 5
+  }
+ },
+ "epoch_order": [
+  "UTC",
+  "Asia/Seoul",
+  "America/New_York"
+ ],
+ "epoch": {
+  "UTC": {
+   "case": "epoch",
+   "epoch": 1798632000,
+   "stored_text": "1798632000",
+   "read_outcome": "returned",
+   "read_value_iso": "2026-12-30T12:00:00+00:00",
+   "read_tzinfo": "UTC",
+   "read_is_naive": false,
+   "warnings": [],
+   "tz": "UTC",
+   "identical_runs": 5
+  },
+  "Asia/Seoul": {
+   "case": "epoch",
+   "epoch": 1798632000,
+   "stored_text": "1798632000",
+   "read_outcome": "returned",
+   "read_value_iso": "2026-12-30T12:00:00+00:00",
+   "read_tzinfo": "UTC",
+   "read_is_naive": false,
+   "warnings": [],
+   "tz": "Asia/Seoul",
+   "identical_runs": 5
+  },
+  "America/New_York": {
+   "case": "epoch",
+   "epoch": 1798632000,
+   "stored_text": "1798632000",
+   "read_outcome": "returned",
+   "read_value_iso": "2026-12-30T12:00:00+00:00",
+   "read_tzinfo": "UTC",
+   "read_is_naive": false,
+   "warnings": [],
+   "tz": "America/New_York",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "adapter_cases": 4,
+  "runs_each": 5,
+  "adapter_runs": 20,
+  "epoch_timezones": 3,
+  "epoch_runs": 15,
+  "total_runs": 35,
+  "identical_all": 7,
+  "adapter_warnings": 0,
+  "aware_us0_read": "2026-12-30T12:00:00+00:00",
+  "aware_us5_read": "2026-12-30T12:00:00.000005+00:00",
+  "aware_kst_stored": "2026-12-30T12:00:00+00:00",
+  "aware_kst_read": "2026-12-30T12:00:00+00:00",
+  "naive_error": "ValueError: refusing to store a naive datetime",
+  "epoch_value": 1798632000,
+  "epoch_read": "2026-12-30T12:00:00+00:00",
+  "checks": {
+   "aware_us0_aware": true,
+   "aware_us5_aware": true,
+   "aware_kst_normalised": true,
+   "naive_refused": true,
+   "epoch_same_in_three_tz": true,
+   "no_deprecation_warnings": true
+  },
+  "checks_ok": 6
+ }
+}

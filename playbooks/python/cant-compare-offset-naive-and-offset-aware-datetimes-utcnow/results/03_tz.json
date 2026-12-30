@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "timezones": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "python": "3.12.16"
+ },
+ "order": [
+  "UTC",
+  "Europe/London",
+  "Asia/Seoul",
+  "America/New_York",
+  "Asia/Kolkata"
+ ],
+ "tz": {
+  "UTC": {
+   "tz": "UTC",
+   "error_s": 0,
+   "error_raw": 0.0,
+   "tzname": [
+    "UTC",
+    "UTC"
+   ],
+   "timezone": 0,
+   "altzone": 0,
+   "daylight": 0,
+   "winter_error_s": 0,
+   "summer_error_s": 0,
+   "identical_runs": 5
+  },
+  "Europe/London": {
+   "tz": "Europe/London",
+   "error_s": 0,
+   "error_raw": 0.0,
+   "tzname": [
+    "GMT",
+    "BST"
+   ],
+   "timezone": 0,
+   "altzone": -3600,
+   "daylight": 1,
+   "winter_error_s": 0,
+   "summer_error_s": -3600,
+   "identical_runs": 5
+  },
+  "Asia/Seoul": {
+   "tz": "Asia/Seoul",
+   "error_s": -32400,
+   "error_raw": -32400.0,
+   "tzname": [
+    "KST",
+    "KST"
+   ],
+   "timezone": -32400,
+   "altzone": -32400,
+   "daylight": 0,
+   "winter_error_s": -32400,
+   "summer_error_s": -32400,
+   "identical_runs": 5
+  },
+  "America/New_York": {
+   "tz": "America/New_York",
+   "error_s": 18000,
+   "error_raw": 18000.0,
+   "tzname": [
+    "EST",
+    "EDT"
+   ],
+   "timezone": 18000,
+   "altzone": 14400,
+   "daylight": 1,
+   "winter_error_s": 18000,
+   "summer_error_s": 14400,
+   "identical_runs": 5
+  },
+  "Asia/Kolkata": {
+   "tz": "Asia/Kolkata",
+   "error_s": -19800,
+   "error_raw": -19800.0,
+   "tzname": [
+    "IST",
+    "IST"
+   ],
+   "timezone": -19800,
+   "altzone": -19800,
+   "daylight": 0,
+   "winter_error_s": -19800,
+   "summer_error_s": -19800,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "timezones": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "identical_all": 5,
+  "utc_error": 0,
+  "london_error": 0,
+  "seoul_error": -32400,
+  "newyork_error": 18000,
+  "kolkata_error": -19800,
+  "london_summer": -3600,
+  "newyork_summer": 14400,
+  "seoul_summer": -32400,
+  "max_abs": 32400
+ }
+}

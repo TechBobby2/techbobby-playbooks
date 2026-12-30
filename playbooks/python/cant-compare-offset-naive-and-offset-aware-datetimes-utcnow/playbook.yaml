@@ -1,0 +1,12 @@
+slug: cant-compare-offset-naive-and-offset-aware-datetimes-utcnow
+category: python
+article_url: https://techbobby.com/cant-compare-offset-naive-and-offset-aware-datetimes-utcnow/
+date: 2026-12-30
+python: "3.12"
+tests_count: 67
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4

@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "cases": 3,
+  "runs_each": 5,
+  "total_runs": 15,
+  "python": "3.12.16",
+  "sqlite": "3.46.1"
+ },
+ "order": [
+  "naive",
+  "aware_us0",
+  "aware_us5"
+ ],
+ "cases": {
+  "naive": {
+   "case": "naive",
+   "value_iso": "2026-12-30T12:00:00",
+   "input_tzinfo": "None",
+   "insert_warnings": [
+    "DeprecationWarning"
+   ],
+   "insert_warning_text": "The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes",
+   "stored_text": "2026-12-30 12:00:00",
+   "read_outcome": "returned",
+   "read_value_iso": "2026-12-30T12:00:00",
+   "read_tzinfo": "None",
+   "read_is_naive": true,
+   "read_warnings": [
+    "DeprecationWarning"
+   ],
+   "read_warning_text": "The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes",
+   "identical_runs": 5
+  },
+  "aware_us0": {
+   "case": "aware_us0",
+   "value_iso": "2026-12-30T12:00:00+00:00",
+   "input_tzinfo": "UTC",
+   "insert_warnings": [
+    "DeprecationWarning"
+   ],
+   "insert_warning_text": "The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes",
+   "stored_text": "2026-12-30 12:00:00+00:00",
+   "read_outcome": "ValueError",
+   "read_message": "invalid literal for int() with base 10: b'00+00'",
+   "read_warnings": [
+    "DeprecationWarning"
+   ],
+   "read_warning_text": "The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes",
+   "identical_runs": 5
+  },
+  "aware_us5": {
+   "case": "aware_us5",
+   "value_iso": "2026-12-30T12:00:00.000005+00:00",
+   "input_tzinfo": "UTC",
+   "insert_warnings": [
+    "DeprecationWarning"
+   ],
+   "insert_warning_text": "The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes",
+   "stored_text": "2026-12-30 12:00:00.000005+00:00",
+   "read_outcome": "returned",
+   "read_value_iso": "2026-12-30T12:00:00.000005",
+   "read_tzinfo": "None",
+   "read_is_naive": true,
+   "read_warnings": [
+    "DeprecationWarning"
+   ],
+   "read_warning_text": "The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 3,
+  "runs_each": 5,
+  "total_runs": 15,
+  "identical_all": 3,
+  "naive_read_naive": true,
+  "aware_us0_read_error": "ValueError",
+  "aware_us5_read_naive": true,
+  "adapter_deprecation": "DeprecationWarning",
+  "converter_deprecation": "DeprecationWarning",
+  "value_dropped": "2026-12-30T12:00:00.000005"
+ }
+}

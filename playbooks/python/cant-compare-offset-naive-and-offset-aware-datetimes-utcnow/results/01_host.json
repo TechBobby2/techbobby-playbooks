@@ -1,0 +1,30 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "python_implementation": "CPython",
+ "python_compiler": "GCC 14.2.0",
+ "python_build": "main Dec 19 2026 03:02:40",
+ "libc": "glibc 2.41",
+ "cpus": 4,
+ "uid": 1000,
+ "euid": 1000,
+ "mem": {
+  "MemTotal": 3929,
+  "SwapTotal": 0
+ },
+ "filesystem_encoding": "utf-8",
+ "dont_write_bytecode": false,
+ "executable": "/usr/local/bin/python3",
+ "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+ "default_tz": "Asia/Seoul",
+ "tzname": [
+  "KST",
+  "KST"
+ ],
+ "sqlite": "3.46.1",
+ "python313_installed": false,
+ "python313_path": "not found",
+ "python_binaries": "python3, python3.12",
+ "recorded_at": "2026-12-30T12:33:25+0900"
+}

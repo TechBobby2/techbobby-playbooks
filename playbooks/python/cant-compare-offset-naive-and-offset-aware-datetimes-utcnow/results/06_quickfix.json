@@ -1,0 +1,291 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "python": "3.12.16",
+  "timezones": [
+   "UTC",
+   "Asia/Seoul",
+   "America/New_York"
+  ],
+  "layouts": {
+   "before": "    now = datetime.datetime.utcnow()",
+   "after": "    now = datetime.datetime.now(datetime.timezone.utc)",
+   "replace": "    now = datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc)",
+   "astimezone": "    now = datetime.datetime.utcnow().astimezone(datetime.timezone.utc)"
+  },
+  "total_lines": 13,
+  "changed_lines": [
+   8
+  ],
+  "diff": [
+   "-    now = datetime.datetime.utcnow()",
+   "+    now = datetime.datetime.now(datetime.timezone.utc)"
+  ],
+  "before": [
+   "\"\"\"Expiry check: utcnow() is naive; the parsed expiry carries +00:00.\"\"\"",
+   "import datetime",
+   "",
+   "EXPIRES_AT = datetime.datetime.fromisoformat(\"2099-12-31T23:59:59+00:00\")",
+   "",
+   "",
+   "def is_expired():",
+   "    now = datetime.datetime.utcnow()",
+   "    return now >= EXPIRES_AT",
+   "",
+   "",
+   "if __name__ == \"__main__\":",
+   "    print(\"expired:\", is_expired())"
+  ],
+  "after": [
+   "\"\"\"Expiry check: utcnow() is naive; the parsed expiry carries +00:00.\"\"\"",
+   "import datetime",
+   "",
+   "EXPIRES_AT = datetime.datetime.fromisoformat(\"2099-12-31T23:59:59+00:00\")",
+   "",
+   "",
+   "def is_expired():",
+   "    now = datetime.datetime.now(datetime.timezone.utc)",
+   "    return now >= EXPIRES_AT",
+   "",
+   "",
+   "if __name__ == \"__main__\":",
+   "    print(\"expired:\", is_expired())"
+  ]
+ },
+ "direct": {
+  "UTC": {
+   "before": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   },
+   "after": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "replace": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "  now = datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc)",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   },
+   "astimezone": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "  now = datetime.datetime.utcnow().astimezone(datetime.timezone.utc)",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   }
+  },
+  "Asia/Seoul": {
+   "before": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   },
+   "after": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "replace": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "  now = datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc)",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   },
+   "astimezone": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "  now = datetime.datetime.utcnow().astimezone(datetime.timezone.utc)",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   }
+  },
+  "America/New_York": {
+   "before": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   },
+   "after": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "replace": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "  now = datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc)",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   },
+   "astimezone": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "  now = datetime.datetime.utcnow().astimezone(datetime.timezone.utc)",
+    "deprecation_warnings": 1,
+    "identical_runs": 5
+   }
+  }
+ },
+ "imported": {
+  "UTC": {
+   "before": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "after": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "replace": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "astimezone": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   }
+  },
+  "Asia/Seoul": {
+   "before": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "after": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "replace": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "astimezone": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   }
+  },
+  "America/New_York": {
+   "before": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "after": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "replace": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   },
+   "astimezone": {
+    "returncode": 0,
+    "stdout": "expired: False",
+    "stderr_last": "",
+    "deprecation_warnings": 0,
+    "identical_runs": 5
+   }
+  }
+ },
+ "shift": {
+  "UTC": {
+   "diff_s": 0,
+   "identical_runs": 5
+  },
+  "Asia/Seoul": {
+   "diff_s": -32400,
+   "identical_runs": 5
+  },
+  "America/New_York": {
+   "diff_s": 18000,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "runs_each": 5,
+  "layouts": 4,
+  "timezones": 3,
+  "direct_runs": 60,
+  "import_runs": 60,
+  "shift_runs": 15,
+  "before_rc": 1,
+  "after_rc": 0,
+  "replace_rc": 0,
+  "astimezone_rc": 0,
+  "before_identical": 5,
+  "after_identical": 5,
+  "replace_identical": 5,
+  "astimezone_identical": 5,
+  "before_warnings": 1,
+  "after_warnings": 0,
+  "replace_warnings": 1,
+  "astimezone_warnings": 1,
+  "before_stdout": "",
+  "before_stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+  "after_stdout": "expired: False",
+  "replace_stdout": "expired: False",
+  "astimezone_stdout": "expired: False",
+  "direct_identical_all": 12,
+  "import_identical_all": 12,
+  "import_before_rc": 1,
+  "import_before_stderr_last": "TypeError: can't compare offset-naive and offset-aware datetimes",
+  "import_after_rc": 0,
+  "import_after_stdout": "expired: False",
+  "import_replace_rc": 0,
+  "import_astimezone_rc": 0,
+  "shift_utc": 0,
+  "shift_seoul": -32400,
+  "shift_newyork": 18000,
+  "shift_identical_all": 3,
+  "total_runs": 135
+ }
+}

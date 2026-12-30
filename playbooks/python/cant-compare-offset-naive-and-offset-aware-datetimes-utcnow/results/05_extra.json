@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "python": "3.12.16"
+ },
+ "astimezone": {
+  "UTC": {
+   "tz": "UTC",
+   "astimezone": "2026-12-30T12:00:00+00:00",
+   "replace": "2026-12-30T12:00:00+00:00",
+   "diff_s": 0,
+   "identical_runs": 5
+  },
+  "Asia/Seoul": {
+   "tz": "Asia/Seoul",
+   "astimezone": "2026-12-30T03:00:00+00:00",
+   "replace": "2026-12-30T12:00:00+00:00",
+   "diff_s": -32400,
+   "identical_runs": 5
+  },
+  "America/New_York": {
+   "tz": "America/New_York",
+   "astimezone": "2026-12-30T17:00:00+00:00",
+   "replace": "2026-12-30T12:00:00+00:00",
+   "diff_s": 18000,
+   "identical_runs": 5
+  }
+ },
+ "warnings": {
+  "direct": {
+   "warnings": 1,
+   "identical_runs": 5,
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  },
+  "import": {
+   "warnings": 0,
+   "identical_runs": 5,
+   "message": ""
+  },
+  "import_always": {
+   "warnings": 1,
+   "identical_runs": 5,
+   "message": "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  }
+ },
+ "strptime": {
+  "text": "2026-12-30T12:00:00Z",
+  "literal_z": "2026-12-30T12:00:00",
+  "literal_z_tzinfo": "None",
+  "percent_z": "2026-12-30T12:00:00+00:00",
+  "percent_z_tzinfo": "UTC",
+  "fromisoformat": "2026-12-30T12:00:00+00:00",
+  "fromisoformat_tzinfo": "UTC",
+  "offset_input": "2026-12-30T12:00:00+09:00",
+  "offset_tzinfo": "UTC+09:00",
+  "identical_runs": 5
+ },
+ "summary": {
+  "tz_count": 3,
+  "runs_each": 5,
+  "astimezone_seoul_diff": -32400,
+  "astimezone_newyork_diff": 18000,
+  "astimezone_utc_diff": 0,
+  "warn_direct": 1,
+  "warn_import": 0,
+  "warn_import_always": 1,
+  "literal_z_tzinfo": "None",
+  "percent_z_tzinfo": "UTC",
+  "fromisoformat_tzinfo": "UTC"
+ }
+}

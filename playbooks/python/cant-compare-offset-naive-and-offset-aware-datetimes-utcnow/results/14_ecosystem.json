@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "runs": 5,
+  "python": "3.12.16"
+ },
+ "row": {
+  "pandas": "3.1.1",
+  "naive_tzinfo": "None",
+  "localized_repr": "Timestamp('2026-12-30 12:00:00+0000', tz='UTC')",
+  "localized_iso": "2026-12-30T12:00:00+00:00",
+  "converted_repr": "Timestamp('2026-12-30 21:00:00+0900', tz='Asia/Seoul')",
+  "converted_iso": "2026-12-30T21:00:00+09:00",
+  "lt_outcome": "TypeError",
+  "lt_message": "Cannot compare tz-naive and tz-aware timestamps",
+  "eq_outcome": "False",
+  "identical_runs": 5
+ },
+ "summary": {
+  "runs": 5,
+  "identical_all": 1,
+  "pandas_version": "3.1.1",
+  "lt_typeerror": 1,
+  "lt_message": "Cannot compare tz-naive and tz-aware timestamps",
+  "eq_outcome": "False",
+  "installed": {
+   "django": false,
+   "boto3": false,
+   "botocore": false,
+   "psycopg": false,
+   "psycopg2": false,
+   "pandas": true
+  }
+ }
+}

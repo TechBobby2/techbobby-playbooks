@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "runs": 5,
+  "python": "3.12.16"
+ },
+ "row": {
+  "naive_repr": "datetime.datetime(2026, 12, 30, 12, 0)",
+  "aware_repr": "datetime.datetime(2026, 12, 30, 12, 0, tzinfo=datetime.timezone.utc)",
+  "naive_str": "2026-12-30 12:00:00",
+  "aware_str": "2026-12-30 12:00:00+00:00",
+  "naive_repr_has_tzinfo": false,
+  "aware_repr_has_tzinfo": true,
+  "aware_repr_has_offset_text": false,
+  "aware_str_has_offset_text": true,
+  "hash_equal": false,
+  "hash_aware_kst_equal": true,
+  "dict_miss": "KeyError",
+  "dict_miss_message": "datetime.datetime(2026, 12, 30, 12, 0)",
+  "identical_runs": 5
+ },
+ "summary": {
+  "runs": 5,
+  "identical_all": 1,
+  "hash_equal_count": 0,
+  "hash_aware_kst_equal_count": 5,
+  "naive_repr_has_tzinfo_count": 0,
+  "aware_repr_has_offset_text_count": 0
+ }
+}

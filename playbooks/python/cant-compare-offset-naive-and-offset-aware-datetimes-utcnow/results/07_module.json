@@ -1,0 +1,329 @@
+{
+ "meta": {
+  "python": "3.12.16"
+ },
+ "cli_order": [
+  "both_aware",
+  "mixed_z",
+  "mixed_offset",
+  "assume_naive",
+  "assume_mixed",
+  "json_pair",
+  "single_aware",
+  "single_naive",
+  "both_naive",
+  "bad_input",
+  "assume_half_hour",
+  "assume_out_of_range",
+  "assume_not_number",
+  "no_arguments"
+ ],
+ "cli": {
+  "both_aware": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00+00:00",
+    "--b",
+    "2026-12-30T12:00:00+09:00"
+   ],
+   "returncode": 0,
+   "expected": 0,
+   "ok": true,
+   "stdout_first": "both-aware: a - b = 32400 s",
+   "stderr_head": ""
+  },
+  "mixed_z": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T12:00:00Z"
+   ],
+   "returncode": 2,
+   "expected": 2,
+   "ok": true,
+   "stdout_first": "mixed: < raises TypeError, == returns False, - raises TypeError",
+   "stderr_head": ""
+  },
+  "mixed_offset": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T12:00:00+00:00"
+   ],
+   "returncode": 2,
+   "expected": 2,
+   "ok": true,
+   "stdout_first": "mixed: < raises TypeError, == returns False, - raises TypeError",
+   "stderr_head": ""
+  },
+  "assume_naive": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T12:00:00",
+    "--assume-hours",
+    "9"
+   ],
+   "returncode": 0,
+   "expected": 0,
+   "ok": true,
+   "stdout_first": "assumed: a - b = 0 s after applying assume",
+   "stderr_head": ""
+  },
+  "assume_mixed": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T12:00:00Z",
+    "--assume-hours",
+    "9"
+   ],
+   "returncode": 0,
+   "expected": 0,
+   "ok": true,
+   "stdout_first": "assumed: a - b = -32400 s after applying assume",
+   "stderr_head": ""
+  },
+  "json_pair": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00Z",
+    "--b",
+    "2026-12-30T12:00:00Z",
+    "--json"
+   ],
+   "returncode": 0,
+   "expected": 0,
+   "ok": true,
+   "stdout_first": "{\"a\": {\"awareness\": \"aware\", \"iso\": \"2026-12-30T12:00:00+00:00\", \"offset_seconds\": 0, \"tzinfo\": \"UTC\"}, \"b\": {\"awareness\": \"aware\", \"iso\": \"2026-12-30T12:00:00+00:00\", \"offset_seconds\": 0, \"tzinfo\": \"UTC\"}, \"delta_seconds\": 0.0, \"message\": \"a - b = 0 s\", \"verdict\": \"both-aware\"}",
+   "stderr_head": ""
+  },
+  "single_aware": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00Z"
+   ],
+   "returncode": 0,
+   "expected": 0,
+   "ok": true,
+   "stdout_first": "a: aware 2026-12-30T12:00:00+00:00",
+   "stderr_head": ""
+  },
+  "single_naive": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00"
+   ],
+   "returncode": 3,
+   "expected": 3,
+   "ok": true,
+   "stdout_first": "a: naive 2026-12-30T12:00:00",
+   "stderr_head": ""
+  },
+  "both_naive": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T13:00:00"
+   ],
+   "returncode": 3,
+   "expected": 3,
+   "ok": true,
+   "stdout_first": "both-naive: the comparison runs on wall clock only",
+   "stderr_head": ""
+  },
+  "bad_input": {
+   "args": [
+    "--a",
+    "not-a-date"
+   ],
+   "returncode": 1,
+   "expected": 1,
+   "ok": true,
+   "stdout_first": "",
+   "stderr_head": "input: Invalid isoformat string: 'not-a-date'"
+  },
+  "assume_half_hour": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T07:00:00Z",
+    "--assume-hours",
+    "5.5"
+   ],
+   "returncode": 0,
+   "expected": 0,
+   "ok": true,
+   "stdout_first": "assumed: a - b = -1800 s after applying assume",
+   "stderr_head": ""
+  },
+  "assume_out_of_range": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T12:00:00",
+    "--assume-hours",
+    "30"
+   ],
+   "returncode": 1,
+   "expected": 1,
+   "ok": true,
+   "stdout_first": "",
+   "stderr_head": "input: --assume-hours must be between -24 and 24 hours"
+  },
+  "assume_not_number": {
+   "args": [
+    "--a",
+    "2026-12-30T12:00:00",
+    "--b",
+    "2026-12-30T12:00:00",
+    "--assume-hours",
+    "nine"
+   ],
+   "returncode": 1,
+   "expected": 1,
+   "ok": true,
+   "stdout_first": "",
+   "stderr_head": "tzguard.py: error: argument --assume-hours: invalid float value: 'nine'"
+  },
+  "no_arguments": {
+   "args": [],
+   "returncode": 1,
+   "expected": 1,
+   "ok": true,
+   "stdout_first": "",
+   "stderr_head": "tzguard.py: error: the following arguments are required: --a"
+  }
+ },
+ "checks": {
+  "awareness_naive": {
+   "got": "naive",
+   "wanted": "naive",
+   "ok": true
+  },
+  "awareness_aware": {
+   "got": "aware",
+   "wanted": "aware",
+   "ok": true
+  },
+  "require_aware_raises": {
+   "got": "value is naive: attach a timezone before comparing or subtracting",
+   "wanted": "value is naive: attach a timezone before comparing or subtracting",
+   "ok": true
+  },
+  "require_aware_passes": {
+   "got": true,
+   "wanted": true,
+   "ok": true
+  },
+  "to_utc_naive_raises": {
+   "got": "naive datetime with no assume=: refusing to guess a timezone",
+   "wanted": "naive datetime with no assume=: refusing to guess a timezone",
+   "ok": true
+  },
+  "to_utc_assume": {
+   "got": "2026-12-30T03:00:00+00:00",
+   "wanted": "2026-12-30T03:00:00+00:00",
+   "ok": true
+  },
+  "to_utc_aware": {
+   "got": "2026-12-30T12:00:00+00:00",
+   "wanted": "2026-12-30T12:00:00+00:00",
+   "ok": true
+  },
+  "timestamp_same_instant": {
+   "got": 0.0,
+   "wanted": 0.0,
+   "ok": true
+  },
+  "timestamp_utc_value": {
+   "got": 1798632000.0,
+   "wanted": 1798632000.0,
+   "ok": true
+  },
+  "compare_equal": {
+   "got": 0,
+   "wanted": 0,
+   "ok": true
+  },
+  "compare_naive_assumed": {
+   "got": 0,
+   "wanted": 0,
+   "ok": true
+  },
+  "parse_utc_z": {
+   "got": "2026-12-30T12:00:00+00:00",
+   "wanted": "2026-12-30T12:00:00+00:00",
+   "ok": true
+  },
+  "parse_utc_naive_raises": {
+   "got": "text is naive: attach a timezone before comparing or subtracting",
+   "wanted": "text is naive: attach a timezone before comparing or subtracting",
+   "ok": true
+  },
+  "diagnose_mixed": {
+   "got": "mixed",
+   "wanted": "mixed",
+   "ok": true
+  },
+  "diagnose_both": {
+   "got": "both-aware",
+   "wanted": "both-aware",
+   "ok": true
+  },
+  "diagnose_naive": {
+   "got": "both-naive",
+   "wanted": "both-naive",
+   "ok": true
+  },
+  "describe_naive": {
+   "got": "None",
+   "wanted": "None",
+   "ok": true
+  },
+  "describe_naive_offset": {
+   "got": null,
+   "wanted": null,
+   "ok": true
+  },
+  "describe_kst": {
+   "got": 32400,
+   "wanted": 32400,
+   "ok": true
+  },
+  "parse_utc_fraction": {
+   "got": "2026-12-30T12:00:00.123456+00:00",
+   "wanted": "2026-12-30T12:00:00.123456+00:00",
+   "ok": true
+  },
+  "parse_utc_offset_seconds": {
+   "got": "2026-12-30T02:59:30+00:00",
+   "wanted": "2026-12-30T02:59:30+00:00",
+   "ok": true
+  }
+ },
+ "summary": {
+  "cli_rows": 14,
+  "cli_ok": 14,
+  "checks": 21,
+  "checks_ok": 21,
+  "exit_mixed": 2,
+  "exit_naive": 3,
+  "exit_both_naive": 3,
+  "exit_usage": 1,
+  "epoch_value": 1798632000
+ },
+ "constants": {
+  "exit_ok": 0,
+  "exit_mixed": 2,
+  "exit_naive": 3,
+  "exit_input": 1
+ }
+}

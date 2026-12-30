@@ -1,0 +1,169 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "python": "3.12.16"
+ },
+ "order": [
+  "fold_raw",
+  "fold_tzguard",
+  "date_object",
+  "none_tzinfo",
+  "parse_fraction",
+  "parse_offsets",
+  "parse_rejects",
+  "assume_string",
+  "zoneinfo_fold_assume",
+  "describe_naive"
+ ],
+ "cases": {
+  "fold_raw": {
+   "eq": true,
+   "offset0_s": -14400,
+   "offset1_s": -18000,
+   "subtract_s": 0.0,
+   "utc0": "2026-11-01T05:30:00+00:00",
+   "utc1": "2026-11-01T06:30:00+00:00",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "fold_tzguard": {
+   "compare": -1,
+   "delta_seconds": -3600.0,
+   "message": "a - b = -3600 s",
+   "utc0": "2026-11-01T05:30:00+00:00",
+   "utc1": "2026-11-01T06:30:00+00:00",
+   "verdict": "both-aware",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "date_object": {
+   "awareness": "TypeError: expected datetime, got date",
+   "is_aware": "TypeError: expected datetime, got date",
+   "to_utc": "TypeError: expected datetime, got date",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "none_tzinfo": {
+   "awareness": "naive",
+   "diagnose_mixed": "mixed",
+   "is_aware": false,
+   "require_aware": "ValueError: value is naive: attach a timezone before comparing or subtracting",
+   "to_utc_with_utc": "2026-12-30T12:00:00+00:00",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "parse_fraction": {
+   "half": "2026-12-30T12:00:00.500000+00:00",
+   "long": "2026-12-30T12:00:00.123456+00:00",
+   "microsecond": 123456,
+   "identical_runs": 5,
+   "ok": true
+  },
+  "parse_offsets": {
+   "compact": "2026-12-30T03:00:00+00:00",
+   "negative_zero": "2026-12-30T12:00:00+00:00",
+   "offset_seconds": "2026-12-30T02:59:30+00:00",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "parse_rejects": {
+   "bare_date": "ValueError: text is naive: attach a timezone before comparing or subtracting",
+   "lowercase_z": "ValueError: Invalid isoformat string: '2026-12-30T12:00:00z'",
+   "naive": "ValueError: text is naive: attach a timezone before comparing or subtracting",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "assume_string": {
+   "error": "TypeError: assume must be a tzinfo, got str",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "zoneinfo_fold_assume": {
+   "fold0": "2026-11-01T05:30:00+00:00",
+   "fold1": "2026-11-01T06:30:00+00:00",
+   "identical_runs": 5,
+   "ok": true
+  },
+  "describe_naive": {
+   "keys": [
+    "awareness",
+    "iso",
+    "offset_seconds",
+    "tzinfo"
+   ],
+   "offset_seconds": null,
+   "tzinfo": "None",
+   "identical_runs": 5,
+   "ok": true
+  }
+ },
+ "expected": {
+  "fold_raw": {
+   "subtract_s": 0.0,
+   "eq": true,
+   "offset0_s": -14400,
+   "offset1_s": -18000,
+   "utc0": "2026-11-01T05:30:00+00:00",
+   "utc1": "2026-11-01T06:30:00+00:00"
+  },
+  "fold_tzguard": {
+   "verdict": "both-aware",
+   "delta_seconds": -3600.0,
+   "message": "a - b = -3600 s",
+   "compare": -1,
+   "utc0": "2026-11-01T05:30:00+00:00",
+   "utc1": "2026-11-01T06:30:00+00:00"
+  },
+  "date_object": {
+   "is_aware": "TypeError: expected datetime, got date",
+   "awareness": "TypeError: expected datetime, got date",
+   "to_utc": "TypeError: expected datetime, got date"
+  },
+  "none_tzinfo": {
+   "is_aware": false,
+   "awareness": "naive",
+   "diagnose_mixed": "mixed",
+   "to_utc_with_utc": "2026-12-30T12:00:00+00:00",
+   "require_aware": "ValueError: value is naive: attach a timezone before comparing or subtracting"
+  },
+  "parse_fraction": {
+   "half": "2026-12-30T12:00:00.500000+00:00",
+   "long": "2026-12-30T12:00:00.123456+00:00",
+   "microsecond": 123456
+  },
+  "parse_offsets": {
+   "offset_seconds": "2026-12-30T02:59:30+00:00",
+   "negative_zero": "2026-12-30T12:00:00+00:00",
+   "compact": "2026-12-30T03:00:00+00:00"
+  },
+  "parse_rejects": {
+   "lowercase_z": "ValueError: Invalid isoformat string: '2026-12-30T12:00:00z'",
+   "bare_date": "ValueError: text is naive: attach a timezone before comparing or subtracting",
+   "naive": "ValueError: text is naive: attach a timezone before comparing or subtracting"
+  },
+  "assume_string": {
+   "error": "TypeError: assume must be a tzinfo, got str"
+  },
+  "zoneinfo_fold_assume": {
+   "fold0": "2026-11-01T05:30:00+00:00",
+   "fold1": "2026-11-01T06:30:00+00:00"
+  },
+  "describe_naive": {
+   "tzinfo": "None",
+   "offset_seconds": null,
+   "keys": [
+    "awareness",
+    "iso",
+    "offset_seconds",
+    "tzinfo"
+   ]
+  }
+ },
+ "summary": {
+  "cases": 10,
+  "ok": 10,
+  "runs_each": 5,
+  "total_runs": 50,
+  "identical_all": 10
+ }
+}
