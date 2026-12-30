@@ -1,0 +1,626 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "python": "3.12.16"
+ },
+ "order": [
+  "empty_container",
+  "empty_locked",
+  "nested_snapshot",
+  "defaultdict_read",
+  "defaultdict_mutate",
+  "ordereddict_order",
+  "userdict_order",
+  "mapping_proxy",
+  "predicate_raises",
+  "rewrite_identity",
+  "rewrite_mixed",
+  "rewrite_adds_key",
+  "locked_falsy_mapping",
+  "locked_defaults",
+  "locked_snapshot_shape",
+  "locked_from_collections",
+  "keys_items_fresh_lists"
+ ],
+ "cases": {
+  "empty_container": {
+   "after": {},
+   "drop": [],
+   "items": [],
+   "keys": [],
+   "pop": [],
+   "rewrite": 0,
+   "ok": true,
+   "identical_runs": 5
+  },
+  "empty_locked": {
+   "bool": false,
+   "get_default": "fallback",
+   "get_missing": null,
+   "keys": [],
+   "len": 0,
+   "snapshot": {},
+   "ok": true,
+   "identical_runs": 5
+  },
+  "nested_snapshot": {
+   "key_list": [
+    "a",
+    "b"
+   ],
+   "new_key_in_snapshot": false,
+   "pair_list": [
+    [
+     "a",
+     {
+      "x": 99
+     }
+    ],
+    [
+     "b",
+     {
+      "y": 2
+     }
+    ]
+   ],
+   "shallow_shared": true,
+   "snapshot_len": 2,
+   "ok": true,
+   "identical_runs": 5
+  },
+  "defaultdict_read": {
+   "factory_is_list": true,
+   "keys": [
+    "a",
+    "b"
+   ],
+   "len_after_reads": 2,
+   "missing_not_inserted": true,
+   "pairs": [
+    [
+     "a",
+     [
+      1
+     ]
+    ],
+    [
+     "b",
+     [
+      2
+     ]
+    ]
+   ],
+   "ok": true,
+   "identical_runs": 5
+  },
+  "defaultdict_mutate": {
+   "changed": 1,
+   "factory_is_int": true,
+   "items": [
+    [
+     "y",
+     2
+    ],
+    [
+     "z",
+     30
+    ]
+   ],
+   "removed": [
+    "x"
+   ],
+   "ok": true,
+   "identical_runs": 5
+  },
+  "ordereddict_order": {
+   "after_rewrite": [
+    [
+     "a",
+     11
+    ],
+    [
+     "c",
+     3
+    ]
+   ],
+   "changed": 1,
+   "drained": [
+    [
+     "c",
+     3
+    ],
+    [
+     "a",
+     11
+    ]
+   ],
+   "keys": [
+    "b",
+    "a",
+    "c"
+   ],
+   "left": [],
+   "removed": [
+    "b"
+   ],
+   "ok": true,
+   "identical_runs": 5
+  },
+  "userdict_order": {
+   "after_rewrite": [
+    [
+     "b",
+     2
+    ],
+    [
+     "c",
+     30
+    ]
+   ],
+   "changed": 1,
+   "drained": [
+    [
+     "b",
+     2
+    ],
+    [
+     "c",
+     30
+    ]
+   ],
+   "items": [
+    [
+     "a",
+     1
+    ],
+    [
+     "b",
+     2
+    ],
+    [
+     "c",
+     3
+    ]
+   ],
+   "keys": [
+    "a",
+    "b",
+    "c"
+   ],
+   "left": [],
+   "removed": [
+    "a"
+   ],
+   "ok": true,
+   "identical_runs": 5
+  },
+  "mapping_proxy": {
+   "drop_error": "TypeError: 'mappingproxy' object does not support item deletion",
+   "items": [
+    [
+     "a",
+     1
+    ],
+    [
+     "b",
+     2
+    ]
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rewrite_error": "TypeError: 'mappingproxy' object does not support item assignment",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "predicate_raises": {
+   "after": {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "error": "ValueError: boom",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "rewrite_identity": {
+   "after": {
+    "a": 1,
+    "b": 2
+   },
+   "changed": 0,
+   "same_values": true,
+   "ok": true,
+   "identical_runs": 5
+  },
+  "rewrite_mixed": {
+   "after": {
+    "a": 2,
+    "b": 2,
+    "c": 3
+   },
+   "changed": 1,
+   "ok": true,
+   "identical_runs": 5
+  },
+  "rewrite_adds_key": {
+   "after": {
+    "a": 2,
+    "b": 3,
+    "new_a": 1,
+    "new_b": 2
+   },
+   "changed": 2,
+   "error": "none",
+   "keys": [
+    "a",
+    "b",
+    "new_a",
+    "new_b"
+   ],
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_falsy_mapping": {
+   "get_a": 1,
+   "len": 2,
+   "mapping_len": 2,
+   "mapping_truthy": false,
+   "snapshot": {
+    "a": 1,
+    "b": 2
+   },
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_defaults": {
+   "b": 5,
+   "get_missing_default": "fallback",
+   "get_missing_none": null,
+   "get_none_value": null,
+   "len_after_set_delete": 1,
+   "missing_delete": "KeyError: 'missing'",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_snapshot_shape": {
+   "nested_is_shared": true,
+   "nested_shared": [
+    1,
+    9
+   ],
+   "snapshot_keys": [
+    "a",
+    "b",
+    "c"
+   ],
+   "snapshot_type": "dict",
+   "store_keys": [
+    "a",
+    "b"
+   ],
+   "store_type": "list",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_from_collections": {
+   "dd_snapshot": {
+    "x": 1
+   },
+   "dd_type": "dict",
+   "od_snapshot": {
+    "x": 1,
+    "y": 2
+   },
+   "od_type": "dict",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "keys_items_fresh_lists": {
+   "dict_keys_after": [
+    "a",
+    "b"
+   ],
+   "keys_type": "list",
+   "pair_types": [
+    "tuple"
+   ],
+   "pairs_type": "list",
+   "returned_keys": [
+    "a",
+    "b",
+    "c"
+   ],
+   "ok": true,
+   "identical_runs": 5
+  }
+ },
+ "expected": {
+  "empty_container": {
+   "after": {},
+   "drop": [],
+   "items": [],
+   "keys": [],
+   "pop": [],
+   "rewrite": 0
+  },
+  "empty_locked": {
+   "bool": false,
+   "get_default": "fallback",
+   "get_missing": null,
+   "keys": [],
+   "len": 0,
+   "snapshot": {}
+  },
+  "nested_snapshot": {
+   "key_list": [
+    "a",
+    "b"
+   ],
+   "new_key_in_snapshot": false,
+   "pair_list": [
+    [
+     "a",
+     {
+      "x": 99
+     }
+    ],
+    [
+     "b",
+     {
+      "y": 2
+     }
+    ]
+   ],
+   "shallow_shared": true,
+   "snapshot_len": 2
+  },
+  "defaultdict_read": {
+   "factory_is_list": true,
+   "keys": [
+    "a",
+    "b"
+   ],
+   "len_after_reads": 2,
+   "missing_not_inserted": true,
+   "pairs": [
+    [
+     "a",
+     [
+      1
+     ]
+    ],
+    [
+     "b",
+     [
+      2
+     ]
+    ]
+   ]
+  },
+  "defaultdict_mutate": {
+   "changed": 1,
+   "factory_is_int": true,
+   "items": [
+    [
+     "y",
+     2
+    ],
+    [
+     "z",
+     30
+    ]
+   ],
+   "removed": [
+    "x"
+   ]
+  },
+  "ordereddict_order": {
+   "after_rewrite": [
+    [
+     "a",
+     11
+    ],
+    [
+     "c",
+     3
+    ]
+   ],
+   "changed": 1,
+   "drained": [
+    [
+     "c",
+     3
+    ],
+    [
+     "a",
+     11
+    ]
+   ],
+   "keys": [
+    "b",
+    "a",
+    "c"
+   ],
+   "left": [],
+   "removed": [
+    "b"
+   ]
+  },
+  "userdict_order": {
+   "after_rewrite": [
+    [
+     "b",
+     2
+    ],
+    [
+     "c",
+     30
+    ]
+   ],
+   "changed": 1,
+   "drained": [
+    [
+     "b",
+     2
+    ],
+    [
+     "c",
+     30
+    ]
+   ],
+   "items": [
+    [
+     "a",
+     1
+    ],
+    [
+     "b",
+     2
+    ],
+    [
+     "c",
+     3
+    ]
+   ],
+   "keys": [
+    "a",
+    "b",
+    "c"
+   ],
+   "left": [],
+   "removed": [
+    "a"
+   ]
+  },
+  "mapping_proxy": {
+   "drop_error": "TypeError: 'mappingproxy' object does not support item deletion",
+   "items": [
+    [
+     "a",
+     1
+    ],
+    [
+     "b",
+     2
+    ]
+   ],
+   "keys": [
+    "a",
+    "b"
+   ],
+   "rewrite_error": "TypeError: 'mappingproxy' object does not support item assignment"
+  },
+  "predicate_raises": {
+   "after": {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "error": "ValueError: boom"
+  },
+  "rewrite_identity": {
+   "after": {
+    "a": 1,
+    "b": 2
+   },
+   "changed": 0,
+   "same_values": true
+  },
+  "rewrite_mixed": {
+   "after": {
+    "a": 2,
+    "b": 2,
+    "c": 3
+   },
+   "changed": 1
+  },
+  "rewrite_adds_key": {
+   "after": {
+    "a": 2,
+    "b": 3,
+    "new_a": 1,
+    "new_b": 2
+   },
+   "changed": 2,
+   "error": "none",
+   "keys": [
+    "a",
+    "b",
+    "new_a",
+    "new_b"
+   ]
+  },
+  "locked_falsy_mapping": {
+   "get_a": 1,
+   "len": 2,
+   "mapping_len": 2,
+   "mapping_truthy": false,
+   "snapshot": {
+    "a": 1,
+    "b": 2
+   }
+  },
+  "locked_defaults": {
+   "b": 5,
+   "get_missing_default": "fallback",
+   "get_missing_none": null,
+   "get_none_value": null,
+   "len_after_set_delete": 1,
+   "missing_delete": "KeyError: 'missing'"
+  },
+  "locked_snapshot_shape": {
+   "nested_is_shared": true,
+   "nested_shared": [
+    1,
+    9
+   ],
+   "snapshot_keys": [
+    "a",
+    "b",
+    "c"
+   ],
+   "snapshot_type": "dict",
+   "store_keys": [
+    "a",
+    "b"
+   ],
+   "store_type": "list"
+  },
+  "locked_from_collections": {
+   "dd_snapshot": {
+    "x": 1
+   },
+   "dd_type": "dict",
+   "od_snapshot": {
+    "x": 1,
+    "y": 2
+   },
+   "od_type": "dict"
+  },
+  "keys_items_fresh_lists": {
+   "dict_keys_after": [
+    "a",
+    "b"
+   ],
+   "keys_type": "list",
+   "pair_types": [
+    "tuple"
+   ],
+   "pairs_type": "list",
+   "returned_keys": [
+    "a",
+    "b",
+    "c"
+   ]
+  }
+ },
+ "summary": {
+  "cases": 17,
+  "ok": 17,
+  "runs_each": 5,
+  "total_runs": 85,
+  "identical_all": 17
+ }
+}

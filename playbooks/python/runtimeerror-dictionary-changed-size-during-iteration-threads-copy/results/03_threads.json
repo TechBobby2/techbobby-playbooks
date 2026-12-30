@@ -1,0 +1,470 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "keys": 2000,
+  "duration_s": 0.4,
+  "runs_each": 5,
+  "intervals": [
+   0.005,
+   1e-05
+  ],
+  "methods": [
+   "for_loop",
+   "list",
+   "copy",
+   "sorted",
+   "json_dumps",
+   "json_dumps_indent1"
+  ]
+ },
+ "order": [
+  "for_loop@0.005",
+  "for_loop@1e-05",
+  "list@0.005",
+  "list@1e-05",
+  "copy@0.005",
+  "copy@1e-05",
+  "sorted@0.005",
+  "sorted@1e-05",
+  "json_dumps@0.005",
+  "json_dumps@1e-05",
+  "json_dumps_indent1@0.005",
+  "json_dumps_indent1@1e-05"
+ ],
+ "cells": {
+  "for_loop@0.005": {
+   "method": "for_loop",
+   "interval": 0.005,
+   "attempts": [
+    5678,
+    5738,
+    5992,
+    6128,
+    5963
+   ],
+   "failures": [
+    29,
+    29,
+    27,
+    25,
+    27
+   ],
+   "attempts_min": 5678,
+   "attempts_max": 6128,
+   "failures_min": 25,
+   "failures_max": 29,
+   "failures_total": 137,
+   "attempts_total": 29499,
+   "messages": {
+    "RuntimeError: dictionary keys changed during iteration": 108,
+    "RuntimeError: dictionary changed size during iteration": 29
+   },
+   "size_min": 104,
+   "size_max": 2000,
+   "short_total": 2581,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "for_loop@1e-05": {
+   "method": "for_loop",
+   "interval": 1e-05,
+   "attempts": [
+    2866,
+    2922,
+    2301,
+    2161,
+    2551
+   ],
+   "failures": [
+    2658,
+    2683,
+    2482,
+    2493,
+    2488
+   ],
+   "attempts_min": 2161,
+   "attempts_max": 2922,
+   "failures_min": 2482,
+   "failures_max": 2683,
+   "failures_total": 12804,
+   "attempts_total": 12801,
+   "messages": {
+    "RuntimeError: dictionary keys changed during iteration": 9928,
+    "RuntimeError: dictionary changed size during iteration": 2876
+   },
+   "size_min": 1,
+   "size_max": 2000,
+   "short_total": 2406,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "list@0.005": {
+   "method": "list",
+   "interval": 0.005,
+   "attempts": [
+    28513,
+    28257,
+    27559,
+    28012,
+    28168
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 27559,
+   "attempts_max": 28513,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 140509,
+   "messages": {},
+   "size_min": 1999,
+   "size_max": 2000,
+   "short_total": 13004,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "list@1e-05": {
+   "method": "list",
+   "interval": 1e-05,
+   "attempts": [
+    22936,
+    22837,
+    23122,
+    21822,
+    21856
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 21822,
+   "attempts_max": 23122,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 112573,
+   "messages": {},
+   "size_min": 1999,
+   "size_max": 2000,
+   "short_total": 15987,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "copy@0.005": {
+   "method": "copy",
+   "interval": 0.005,
+   "attempts": [
+    17662,
+    19594,
+    20378,
+    16527,
+    18530
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 16527,
+   "attempts_max": 20378,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 92691,
+   "messages": {},
+   "size_min": 1999,
+   "size_max": 2000,
+   "short_total": 9025,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "copy@1e-05": {
+   "method": "copy",
+   "interval": 1e-05,
+   "attempts": [
+    10343,
+    11271,
+    10394,
+    12203,
+    12277
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 10343,
+   "attempts_max": 12277,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 56488,
+   "messages": {},
+   "size_min": 1999,
+   "size_max": 2000,
+   "short_total": 9240,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "sorted@0.005": {
+   "method": "sorted",
+   "interval": 0.005,
+   "attempts": [
+    15419,
+    14526,
+    14922,
+    14691,
+    15092
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 14526,
+   "attempts_max": 15419,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 74650,
+   "messages": {},
+   "size_min": 1999,
+   "size_max": 2000,
+   "short_total": 7818,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "sorted@1e-05": {
+   "method": "sorted",
+   "interval": 1e-05,
+   "attempts": [
+    13072,
+    12584,
+    13009,
+    11326,
+    12836
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 11326,
+   "attempts_max": 13072,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 62827,
+   "messages": {},
+   "size_min": 1999,
+   "size_max": 2000,
+   "short_total": 8121,
+   "json_valid": 0,
+   "json_invalid": 0,
+   "json_keys_min": null,
+   "json_keys_max": null,
+   "final_len": 2000
+  },
+  "json_dumps@0.005": {
+   "method": "json_dumps",
+   "interval": 0.005,
+   "attempts": [
+    558,
+    555,
+    555,
+    575,
+    585
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 555,
+   "attempts_max": 585,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 2828,
+   "messages": {},
+   "size_min": 37981,
+   "size_max": 40000,
+   "short_total": 0,
+   "json_valid": 2828,
+   "json_invalid": 0,
+   "json_keys_min": 1999,
+   "json_keys_max": 2000,
+   "final_len": 2000
+  },
+  "json_dumps@1e-05": {
+   "method": "json_dumps",
+   "interval": 1e-05,
+   "attempts": [
+    730,
+    702,
+    719,
+    713,
+    689
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 689,
+   "attempts_max": 730,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 3553,
+   "messages": {},
+   "size_min": 31166,
+   "size_max": 40000,
+   "short_total": 0,
+   "json_valid": 3553,
+   "json_invalid": 0,
+   "json_keys_min": 1999,
+   "json_keys_max": 2000,
+   "final_len": 2000
+  },
+  "json_dumps_indent1@0.005": {
+   "method": "json_dumps_indent1",
+   "interval": 0.005,
+   "attempts": [
+    251,
+    262,
+    254,
+    260,
+    256
+   ],
+   "failures": [
+    19,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attempts_min": 251,
+   "attempts_max": 262,
+   "failures_min": 16,
+   "failures_max": 19,
+   "failures_total": 89,
+   "attempts_total": 1283,
+   "messages": {
+    "RuntimeError: dictionary keys changed during iteration": 63,
+    "RuntimeError: dictionary changed size during iteration": 26
+   },
+   "size_min": 443,
+   "size_max": 42002,
+   "short_total": 0,
+   "json_valid": 1283,
+   "json_invalid": 0,
+   "json_keys_min": 21,
+   "json_keys_max": 2000,
+   "final_len": 2000
+  },
+  "json_dumps_indent1@1e-05": {
+   "method": "json_dumps_indent1",
+   "interval": 1e-05,
+   "attempts": [
+    130,
+    118,
+    89,
+    140,
+    140
+   ],
+   "failures": [
+    675,
+    845,
+    885,
+    725,
+    745
+   ],
+   "attempts_min": 89,
+   "attempts_max": 140,
+   "failures_min": 675,
+   "failures_max": 885,
+   "failures_total": 3875,
+   "attempts_total": 617,
+   "messages": {
+    "RuntimeError: dictionary keys changed during iteration": 377,
+    "RuntimeError: dictionary changed size during iteration": 3498
+   },
+   "size_min": 22,
+   "size_max": 41687,
+   "short_total": 0,
+   "json_valid": 617,
+   "json_invalid": 0,
+   "json_keys_min": 1,
+   "json_keys_max": 1985,
+   "final_len": 2000
+  }
+ },
+ "summary": {
+  "methods": 6,
+  "intervals": 2,
+  "runs_each": 5,
+  "total_runs": 60,
+  "for_005_fail": 137,
+  "for_1e5_fail": 12804,
+  "indent_005_fail": 89,
+  "indent_1e5_fail": 3875,
+  "cjson_total_fail": 0,
+  "cjson_total_attempts": 6381,
+  "cjson_invalid": 0,
+  "list_1e5_fail": 0,
+  "list_1e5_short": 15987,
+  "copy_1e5_short": 9240,
+  "sorted_1e5_short": 8121,
+  "list_005_short": 13004,
+  "copy_005_short": 9025,
+  "sorted_005_short": 7818,
+  "no_failure_methods": [
+   "copy",
+   "json_dumps",
+   "list",
+   "sorted"
+  ]
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "keys": 2000,
+  "duration_s": 0.4,
+  "runs_each": 5,
+  "intervals": [
+   1e-05,
+   0.005
+  ]
+ },
+ "cells": {
+  "1e-05": {
+   "interval": 1e-05,
+   "returns_total": 6557,
+   "returns_min": 1178,
+   "returns_max": 1419,
+   "failures_total": 11460,
+   "messages": {
+    "RuntimeError: dictionary keys changed during iteration": 8986,
+    "RuntimeError: dictionary changed size during iteration": 2474
+   },
+   "min_count": 1,
+   "zero_count": 0,
+   "small_returns_le_10": 15,
+   "kinds": {
+    "other": 529,
+    "at_the_end": 5420,
+    "past_the_end": 608
+   },
+   "small_kinds": {
+    "past_the_end": 15
+   },
+   "cursor_min": 2000,
+   "cursor_max": 5461,
+   "nentries_min": 0,
+   "nentries_max": 5461,
+   "examples": [
+    {
+     "count": 1,
+     "di_pos": 3364,
+     "nentries": 2072,
+     "ma_used": 2000,
+     "usable": 3389,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 5,
+     "di_pos": 3296,
+     "nentries": 2000,
+     "ma_used": 2000,
+     "usable": 3461,
+     "len_field": 1995,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3360,
+     "nentries": 2036,
+     "ma_used": 2000,
+     "usable": 3425,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3246,
+     "nentries": 2042,
+     "ma_used": 2000,
+     "usable": 3419,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3295,
+     "nentries": 2014,
+     "ma_used": 2000,
+     "usable": 3447,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3272,
+     "nentries": 2000,
+     "ma_used": 2000,
+     "usable": 3461,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3406,
+     "nentries": 2109,
+     "ma_used": 2000,
+     "usable": 3352,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3429,
+     "nentries": 2149,
+     "ma_used": 2000,
+     "usable": 3312,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 10,
+     "di_pos": 3434,
+     "nentries": 2102,
+     "ma_used": 2000,
+     "usable": 3359,
+     "len_field": 1990,
+     "di_used": 2000
+    },
+    {
+     "count": 2,
+     "di_pos": 3370,
+     "nentries": 2024,
+     "ma_used": 2000,
+     "usable": 3437,
+     "len_field": 1998,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3335,
+     "nentries": 2045,
+     "ma_used": 2000,
+     "usable": 3416,
+     "len_field": 1999,
+     "di_used": 2000
+    },
+    {
+     "count": 1,
+     "di_pos": 3419,
+     "nentries": 2124,
+     "ma_used": 2000,
+     "usable": 3337,
+     "len_field": 1999,
+     "di_used": 2000
+    }
+   ]
+  },
+  "0.005": {
+   "interval": 0.005,
+   "returns_total": 19536,
+   "returns_min": 3793,
+   "returns_max": 3966,
+   "failures_total": 83,
+   "messages": {
+    "RuntimeError: dictionary keys changed during iteration": 61,
+    "RuntimeError: dictionary changed size during iteration": 22
+   },
+   "min_count": null,
+   "zero_count": 0,
+   "small_returns_le_10": 0,
+   "kinds": {
+    "at_the_end": 19467,
+    "past_the_end": 65,
+    "other": 4
+   },
+   "small_kinds": {},
+   "cursor_min": 2070,
+   "cursor_max": 5408,
+   "nentries_min": 0,
+   "nentries_max": 5408,
+   "examples": []
+  }
+ },
+ "summary": {
+  "runs_each": 5,
+  "intervals": [
+   1e-05,
+   0.005
+  ],
+  "total_runs": 10,
+  "keys": 2000,
+  "duration_s": 0.4,
+  "tiny_returns": 6557,
+  "tiny_failures": 11460,
+  "tiny_min_count": 1,
+  "tiny_zero_count": 0,
+  "tiny_small_returns": 15,
+  "tiny_past_the_end": 608,
+  "tiny_small_past_the_end": 15,
+  "tiny_cursor_min": 2000,
+  "tiny_cursor_max": 5461,
+  "tiny_nentries_min": 0,
+  "tiny_nentries_max": 5461,
+  "default_min_count": null,
+  "default_small_returns": 0
+ }
+}

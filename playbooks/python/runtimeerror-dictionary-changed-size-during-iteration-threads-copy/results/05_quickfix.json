@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": [
+   "before",
+   "before_clean",
+   "after",
+   "copy",
+   "collect"
+  ],
+  "changed_lines": [
+   15
+  ],
+  "total_lines": 19
+ },
+ "order": [
+  "before",
+  "before_clean",
+  "after",
+  "copy",
+  "collect"
+ ],
+ "rows": {
+  "before": {
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "RuntimeError: dictionary changed size during iteration",
+   "stderr_lines": 5,
+   "identical_runs": 5,
+   "file": "snippet_before.py",
+   "lines": 19
+  },
+  "before_clean": {
+   "returncode": 0,
+   "stdout": "sessions left: ['a1', 'b2', 'c3', 'd4']",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_before_clean.py",
+   "lines": 19
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "sessions left: ['a1', 'c3']",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_after.py",
+   "lines": 19
+  },
+  "copy": {
+   "returncode": 0,
+   "stdout": "sessions left: ['a1', 'c3']",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_copy.py",
+   "lines": 19
+  },
+  "collect": {
+   "returncode": 0,
+   "stdout": "sessions left: ['a1', 'c3']",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_collect.py",
+   "lines": 18
+  }
+ },
+ "summary": {
+  "layouts": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "before_rc": 1,
+  "before_identical": 5,
+  "before_clean_rc": 0,
+  "after_rc": 0,
+  "after_identical": 5,
+  "copy_rc": 0,
+  "collect_rc": 0,
+  "changed_lines": [
+   15
+  ],
+  "changed_line": 15,
+  "total_lines": 19,
+  "before_error": "RuntimeError: dictionary changed size during iteration",
+  "after_stdout": "sessions left: ['a1', 'c3']",
+  "identical_all": 5
+ }
+}

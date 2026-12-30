@@ -1,0 +1,103 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "keys": 2000,
+  "duration_s": 0.4,
+  "runs_each": 5,
+  "intervals": [
+   0.005,
+   1e-05
+  ],
+  "method": "json_dumps_default"
+ },
+ "order": [
+  "json_dumps_default@0.005",
+  "json_dumps_default@1e-05"
+ ],
+ "cells": {
+  "json_dumps_default@0.005": {
+   "method": "json_dumps_default",
+   "interval": 0.005,
+   "attempts": [
+    489,
+    516,
+    500,
+    500,
+    494
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 489,
+   "attempts_max": 516,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 2499,
+   "messages": {},
+   "size_min": 37981,
+   "size_max": 40000,
+   "short_total": 0,
+   "json_valid": 2499,
+   "json_invalid": 0,
+   "json_keys_min": 1999,
+   "json_keys_max": 2000,
+   "final_len": 2000
+  },
+  "json_dumps_default@1e-05": {
+   "method": "json_dumps_default",
+   "interval": 1e-05,
+   "attempts": [
+    613,
+    647,
+    605,
+    614,
+    611
+   ],
+   "failures": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "attempts_min": 605,
+   "attempts_max": 647,
+   "failures_min": 0,
+   "failures_max": 0,
+   "failures_total": 0,
+   "attempts_total": 3090,
+   "messages": {},
+   "size_min": 28771,
+   "size_max": 41054,
+   "short_total": 0,
+   "json_valid": 3090,
+   "json_invalid": 0,
+   "json_keys_min": 1810,
+   "json_keys_max": 2461,
+   "final_len": 2000
+  }
+ },
+ "summary": {
+  "method": "json_dumps_default",
+  "runs_each": 5,
+  "intervals": 2,
+  "total_runs": 10,
+  "failures_total": 0,
+  "attempts_total": 3090,
+  "failures_005": 0,
+  "attempts_005": 2499,
+  "failures_1e5": 0,
+  "attempts_1e5": 3090,
+  "keys_min_1e5": 1810,
+  "keys_max_1e5": 2461,
+  "keys_min_005": 1999,
+  "keys_max_005": 2000,
+  "invalid_json": 0,
+  "valid_json": 5589
+ }
+}

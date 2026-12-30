@@ -1,0 +1,368 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "reps": 5,
+  "sizes": [
+   1000,
+   100000,
+   1000000
+  ],
+  "methods": [
+   "items_loop",
+   "list_keys_lookup",
+   "list_items",
+   "copy_items",
+   "lock_items",
+   "lock_copy_iter"
+  ]
+ },
+ "order": [
+  "1000",
+  "100000",
+  "1000000"
+ ],
+ "rows": {
+  "1000": {
+   "items_loop": {
+    "times_ms": [
+     0.023,
+     0.022,
+     0.021,
+     0.022,
+     0.021
+    ],
+    "median_ms": 0.022,
+    "min_ms": 0.021,
+    "max_ms": 0.023,
+    "totals": [
+     499500
+    ],
+    "identical_totals": true,
+    "total": 499500
+   },
+   "list_keys_lookup": {
+    "times_ms": [
+     0.031,
+     0.031,
+     0.03,
+     0.03,
+     0.03
+    ],
+    "median_ms": 0.03,
+    "min_ms": 0.03,
+    "max_ms": 0.031,
+    "totals": [
+     499500
+    ],
+    "identical_totals": true,
+    "total": 499500
+   },
+   "list_items": {
+    "times_ms": [
+     0.035,
+     0.034,
+     0.034,
+     0.034,
+     0.034
+    ],
+    "median_ms": 0.034,
+    "min_ms": 0.034,
+    "max_ms": 0.035,
+    "totals": [
+     499500
+    ],
+    "identical_totals": true,
+    "total": 499500
+   },
+   "copy_items": {
+    "times_ms": [
+     0.027,
+     0.024,
+     0.025,
+     0.025,
+     0.025
+    ],
+    "median_ms": 0.025,
+    "min_ms": 0.024,
+    "max_ms": 0.027,
+    "totals": [
+     499500
+    ],
+    "identical_totals": true,
+    "total": 499500
+   },
+   "lock_items": {
+    "times_ms": [
+     0.022,
+     0.022,
+     0.022,
+     0.022,
+     0.022
+    ],
+    "median_ms": 0.022,
+    "min_ms": 0.022,
+    "max_ms": 0.022,
+    "totals": [
+     499500
+    ],
+    "identical_totals": true,
+    "total": 499500
+   },
+   "lock_copy_iter": {
+    "times_ms": [
+     0.025,
+     0.024,
+     0.024,
+     0.024,
+     0.024
+    ],
+    "median_ms": 0.024,
+    "min_ms": 0.024,
+    "max_ms": 0.025,
+    "totals": [
+     499500
+    ],
+    "identical_totals": true,
+    "total": 499500
+   }
+  },
+  "100000": {
+   "items_loop": {
+    "times_ms": [
+     2.379,
+     2.329,
+     2.362,
+     2.32,
+     2.464
+    ],
+    "median_ms": 2.362,
+    "min_ms": 2.32,
+    "max_ms": 2.464,
+    "totals": [
+     4999950000
+    ],
+    "identical_totals": true,
+    "total": 4999950000
+   },
+   "list_keys_lookup": {
+    "times_ms": [
+     4.306,
+     7.856,
+     5.378,
+     4.435,
+     6.874
+    ],
+    "median_ms": 5.378,
+    "min_ms": 4.306,
+    "max_ms": 7.856,
+    "totals": [
+     4999950000
+    ],
+    "identical_totals": true,
+    "total": 4999950000
+   },
+   "list_items": {
+    "times_ms": [
+     10.028,
+     8.362,
+     9.395,
+     7.534,
+     7.481
+    ],
+    "median_ms": 8.362,
+    "min_ms": 7.481,
+    "max_ms": 10.028,
+    "totals": [
+     4999950000
+    ],
+    "identical_totals": true,
+    "total": 4999950000
+   },
+   "copy_items": {
+    "times_ms": [
+     3.605,
+     2.883,
+     2.863,
+     2.828,
+     2.966
+    ],
+    "median_ms": 2.883,
+    "min_ms": 2.828,
+    "max_ms": 3.605,
+    "totals": [
+     4999950000
+    ],
+    "identical_totals": true,
+    "total": 4999950000
+   },
+   "lock_items": {
+    "times_ms": [
+     2.557,
+     2.533,
+     2.629,
+     2.622,
+     2.566
+    ],
+    "median_ms": 2.566,
+    "min_ms": 2.533,
+    "max_ms": 2.629,
+    "totals": [
+     4999950000
+    ],
+    "identical_totals": true,
+    "total": 4999950000
+   },
+   "lock_copy_iter": {
+    "times_ms": [
+     3.815,
+     3.372,
+     2.986,
+     2.942,
+     2.981
+    ],
+    "median_ms": 2.986,
+    "min_ms": 2.942,
+    "max_ms": 3.815,
+    "totals": [
+     4999950000
+    ],
+    "identical_totals": true,
+    "total": 4999950000
+   }
+  },
+  "1000000": {
+   "items_loop": {
+    "times_ms": [
+     24.225,
+     24.136,
+     24.258,
+     24.911,
+     24.783
+    ],
+    "median_ms": 24.258,
+    "min_ms": 24.136,
+    "max_ms": 24.911,
+    "totals": [
+     499999500000
+    ],
+    "identical_totals": true,
+    "total": 499999500000
+   },
+   "list_keys_lookup": {
+    "times_ms": [
+     267.491,
+     244.677,
+     264.319,
+     250.575,
+     242.392
+    ],
+    "median_ms": 250.575,
+    "min_ms": 242.392,
+    "max_ms": 267.491,
+    "totals": [
+     499999500000
+    ],
+    "identical_totals": true,
+    "total": 499999500000
+   },
+   "list_items": {
+    "times_ms": [
+     106.26,
+     100.68,
+     100.014,
+     99.801,
+     103.502
+    ],
+    "median_ms": 100.68,
+    "min_ms": 99.801,
+    "max_ms": 106.26,
+    "totals": [
+     499999500000
+    ],
+    "identical_totals": true,
+    "total": 499999500000
+   },
+   "copy_items": {
+    "times_ms": [
+     41.635,
+     36.119,
+     36.1,
+     35.991,
+     36.022
+    ],
+    "median_ms": 36.1,
+    "min_ms": 35.991,
+    "max_ms": 41.635,
+    "totals": [
+     499999500000
+    ],
+    "identical_totals": true,
+    "total": 499999500000
+   },
+   "lock_items": {
+    "times_ms": [
+     26.461,
+     24.854,
+     24.338,
+     24.369,
+     24.218
+    ],
+    "median_ms": 24.369,
+    "min_ms": 24.218,
+    "max_ms": 26.461,
+    "totals": [
+     499999500000
+    ],
+    "identical_totals": true,
+    "total": 499999500000
+   },
+   "lock_copy_iter": {
+    "times_ms": [
+     36.263,
+     35.411,
+     35.305,
+     35.787,
+     36.089
+    ],
+    "median_ms": 35.787,
+    "min_ms": 35.305,
+    "max_ms": 36.263,
+    "totals": [
+     499999500000
+    ],
+    "identical_totals": true,
+    "total": 499999500000
+   }
+  }
+ },
+ "summary": {
+  "sizes": 3,
+  "methods": 6,
+  "reps": 5,
+  "total_runs": 90,
+  "n_1000_median": {
+   "items_loop": 0.022,
+   "list_keys_lookup": 0.03,
+   "list_items": 0.034,
+   "copy_items": 0.025,
+   "lock_items": 0.022,
+   "lock_copy_iter": 0.024
+  },
+  "n_100000_median": {
+   "items_loop": 2.362,
+   "list_keys_lookup": 5.378,
+   "list_items": 8.362,
+   "copy_items": 2.883,
+   "lock_items": 2.566,
+   "lock_copy_iter": 2.986
+  },
+  "n_1000000_median": {
+   "items_loop": 24.258,
+   "list_keys_lookup": 250.575,
+   "list_items": 100.68,
+   "copy_items": 36.1,
+   "lock_items": 24.369,
+   "lock_copy_iter": 35.787
+  }
+ }
+}

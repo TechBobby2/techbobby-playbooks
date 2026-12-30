@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5
+ },
+ "checks": {
+  "keys_is_a_list_copy": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "items_is_a_list_of_pairs": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "drop_where_removes_matching": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "drop_where_returns_removed_in_order": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "drop_where_empty_returns_empty": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "drop_where_can_empty_the_dict": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "rewrite_where_changes_values": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "rewrite_where_counts_changes": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "rewrite_where_keeps_size": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "drop_where_accepts_defaultdict": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "pop_all_is_lifo": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "pop_all_empties_the_dict": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_set_len": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_get_default": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_delete": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_snapshot_is_independent": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_missing_raises_keyerror": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_swap_returns_old_value": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_swap_keeps_the_key_count": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_swap_missing_raises_keyerror": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_swap_missing_inserts_nothing": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_mutate_returns_the_result": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_mutate_applies_the_batch": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_stress_no_error": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_stress_final_len": {
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_stress_reader_sizes_valid": {
+   "ok": true,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "checks": 26,
+  "checks_ok": 26,
+  "checks_identical": 26,
+  "runs_each": 5,
+  "stress_writers": 2,
+  "stress_writes_each": 1000,
+  "stress_final_len": 2000,
+  "stress_snapshots": 431008,
+  "stress_snapshots_5": [
+   431008,
+   465504,
+   477665,
+   467697,
+   490886
+  ],
+  "stress_reader_min": 0,
+  "stress_reader_max": 2000,
+  "stress_reader_min_5": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "stress_reader_max_5": [
+   2000,
+   2000,
+   2000,
+   2000,
+   2000
+  ]
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "swap": {
+  "visits_min": 7,
+  "visits_max": 11,
+  "visits": [
+   11,
+   11,
+   7,
+   7,
+   8
+  ],
+  "outcomes": [
+   "returned",
+   "returned",
+   "returned",
+   "returned",
+   "returned"
+  ],
+  "runs": 5
+ },
+ "delete": {
+  "visits_min": 1,
+  "visits_max": 1,
+  "visits": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "outcomes": [
+   "RuntimeError",
+   "RuntimeError",
+   "RuntimeError",
+   "RuntimeError",
+   "RuntimeError"
+  ],
+  "runs": 5
+ },
+ "pop_last": {
+  "visits_min": 1,
+  "visits_max": 1,
+  "visits": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "outcomes": [
+   "RuntimeError",
+   "RuntimeError",
+   "RuntimeError",
+   "RuntimeError",
+   "RuntimeError"
+  ],
+  "runs": 5
+ }
+}

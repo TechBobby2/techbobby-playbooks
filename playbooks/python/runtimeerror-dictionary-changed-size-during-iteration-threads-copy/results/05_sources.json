@@ -1,0 +1,349 @@
+{
+ "docs_total": 12,
+ "source_total": 12,
+ "total": 24,
+ "verified": 24,
+ "missing": [],
+ "quotes": [
+  {
+   "key": "view_mutation",
+   "file": "library_stdtypes.html",
+   "page": "Python 3.12 docs, Built-in Types (dictionary view objects)",
+   "url": "https://docs.python.org/3.12/library/stdtypes.html#dict-views",
+   "quote": "Iterating views while adding or deleting entries in the dictionary may raise a RuntimeError or fail to iterate over all entries.",
+   "must": "Iterating views while adding or deleting entries in the dictionary may raise a RuntimeError or fail to iterate over all entries.",
+   "chars": 128,
+   "found": true,
+   "context": " the same list is pairs = [(v, k) for (k, v) in d.items()]. Iterating views while adding or deleting entries in the dictionary may raise a RuntimeError or fail to iterate over all entries. Changed in version 3.7: Dictionary order is guaranteed to b"
+  },
+  {
+   "key": "dict_order",
+   "file": "library_stdtypes.html",
+   "page": "Python 3.12 docs, Built-in Types (dict)",
+   "url": "https://docs.python.org/3.12/library/stdtypes.html#dict",
+   "quote": "Dictionaries preserve insertion order.",
+   "must": "Dictionaries preserve insertion order.",
+   "chars": 38,
+   "found": true,
+   "context": ". Order comparisons ('<', '<=', '>=', '>') raise TypeError. Dictionaries preserve insertion order. Note that updating a key does not affect the order. Keys ad"
+  },
+  {
+   "key": "dict_iter",
+   "file": "library_stdtypes.html",
+   "page": "Python 3.12 docs, Built-in Types (dict)",
+   "url": "https://docs.python.org/3.12/library/stdtypes.html#dict",
+   "quote": "Return an iterator over the keys of the dictionary.",
+   "must": "Return an iterator over the keys of the dictionary.",
+   "chars": 51,
+   "found": true,
+   "context": "lse False. key not in d Equivalent to not key in d. iter(d) Return an iterator over the keys of the dictionary. This is a shortcut for iter(d.keys()). clear ( ) ¶ Remove a"
+  },
+  {
+   "key": "dict_copy",
+   "file": "library_stdtypes.html",
+   "page": "Python 3.12 docs, Built-in Types (dict)",
+   "url": "https://docs.python.org/3.12/library/stdtypes.html#dict.copy",
+   "quote": "Return a shallow copy of the dictionary.",
+   "must": "Return a shallow copy of the dictionary.",
+   "chars": 40,
+   "found": true,
+   "context": "lear ( ) ¶ Remove all items from the dictionary. copy ( ) ¶ Return a shallow copy of the dictionary. classmethod fromkeys ( iterable, value = None, / ) ¶ Create"
+  },
+  {
+   "key": "set_pop",
+   "file": "library_stdtypes.html",
+   "page": "Python 3.12 docs, Built-in Types (set)",
+   "url": "https://docs.python.org/3.12/library/stdtypes.html#frozenset.pop",
+   "quote": "Remove and return an arbitrary element from the set.",
+   "must": "Remove and return an arbitrary element from the set.",
+   "chars": 52,
+   "found": true,
+   "context": "emove element elem from the set if it is present. pop ( ) ¶ Remove and return an arbitrary element from the set. Raises KeyError if the set is empty. clear ( ) ¶ Remove all"
+  },
+  {
+   "key": "set_copy",
+   "file": "library_stdtypes.html",
+   "page": "Python 3.12 docs, Built-in Types (set)",
+   "url": "https://docs.python.org/3.12/library/stdtypes.html#frozenset.copy",
+   "quote": "Return a shallow copy of the set.",
+   "must": "Return a shallow copy of the set.",
+   "chars": 33,
+   "found": true,
+   "context": "lements in either the set or other but not both. copy ( ) ¶ Return a shallow copy of the set. Note, the non-operator versions of union(), intersection(),"
+  },
+  {
+   "key": "runtimeerror",
+   "file": "library_exceptions.html",
+   "page": "Python 3.12 docs, Built-in Exceptions",
+   "url": "https://docs.python.org/3.12/library/exceptions.html#RuntimeError",
+   "quote": "Raised when an error is detected that doesn't fall in any of the other categories.",
+   "must": "Raised when an error is detected that doesn’t fall in any of the other categories.",
+   "chars": 82,
+   "found": true,
+   "context": "eferences, see the weakref module. exception RuntimeError ¶ Raised when an error is detected that doesn't fall in any of the other categories. The associated value is a string indicating what precisely "
+  },
+  {
+   "key": "list_loop",
+   "file": "tutorial_datastructures.html",
+   "page": "Python 3.12 tutorial, Data Structures",
+   "url": "https://docs.python.org/3.12/tutorial/datastructures.html#looping-techniques",
+   "quote": "It is sometimes tempting to change a list while you are looping over it; however, it is often simpler and safer to create a new list instead.",
+   "must": "It is sometimes tempting to change a list while you are looping over it; however, it is often simpler and safer to create a new list instead.",
+   "chars": 141,
+   "found": true,
+   "context": "set ( basket )):... print ( f )... apple banana orange pear It is sometimes tempting to change a list while you are looping over it; however, it is often simpler and safer to create a new list instead. >>> import math >>> raw_data = [ 56.2, float ( 'NaN' ), 51."
+  },
+  {
+   "key": "switch_interval",
+   "file": "library_sys.html",
+   "page": "Python 3.12 docs, sys.setswitchinterval",
+   "url": "https://docs.python.org/3.12/library/sys.html#sys.setswitchinterval",
+   "quote": "This floating-point value determines the ideal duration of the \"timeslices\" allocated to concurrently running Python threads.",
+   "must": "This floating-point value determines the ideal duration of the “timeslices” allocated to concurrently running Python threads.",
+   "chars": 125,
+   "found": true,
+   "context": " Set the interpreter's thread switch interval (in seconds). This floating-point value determines the ideal duration of the \"timeslices\" allocated to concurrently running Python threads. Please note that the actual value can be higher, especially"
+  },
+  {
+   "key": "gil",
+   "file": "library_threading.html",
+   "page": "Python 3.12 docs, threading",
+   "url": "https://docs.python.org/3.12/library/threading.html#threading-thread-based-parallelism",
+   "quote": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once",
+   "must": "In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once",
+   "chars": 95,
+   "found": true,
+   "context": "y with Python 2.5 and lower. CPython implementation detail: In CPython, due to the Global Interpreter Lock, only one thread can execute Python code at once (even though certain performance-oriented libraries might o"
+  },
+  {
+   "key": "json_indent",
+   "file": "library_json.html",
+   "page": "Python 3.12 docs, json",
+   "url": "https://docs.python.org/3.12/library/json.html#json.dumps",
+   "quote": "If indent is a non-negative integer or string, then JSON array elements and object members will be pretty-printed with that indent level.",
+   "must": "If indent is a non-negative integer or string, then JSON array elements and object members will be pretty-printed with that indent level.",
+   "chars": 137,
+   "found": true,
+   "context": " JSON serializations can be compared on a day-to-day basis. If indent is a non-negative integer or string, then JSON array elements and object members will be pretty-printed with that indent level. An indent level of 0, negative, or \"\" will only insert newl"
+  },
+  {
+   "key": "deque_threadsafe",
+   "file": "library_collections.html",
+   "page": "Python 3.12 docs, collections.deque",
+   "url": "https://docs.python.org/3.12/library/collections.html#collections.deque",
+   "quote": "Deques support thread-safe, memory efficient appends and pops from either side of the deque",
+   "must": "Deques support thread-safe, memory efficient appends and pops from either side of the deque",
+   "chars": 91,
+   "found": true,
+   "context": "s pronounced \"deck\" and is short for \"double-ended queue\"). Deques support thread-safe, memory efficient appends and pops from either side of the deque with approximately the same O (1) performance in either dir"
+  }
+ ],
+ "source_quotes": [
+  {
+   "key": "dictiter_check",
+   "file": "Objects__dictobject.c",
+   "start": 4056,
+   "end": 4061,
+   "lines": [
+    "    if (di->di_used != d->ma_used) {",
+    "        PyErr_SetString(PyExc_RuntimeError,",
+    "                        \"dictionary changed size during iteration\");",
+    "        di->di_used = -1; /* Make this state sticky */",
+    "        return NULL;",
+    "    }"
+   ],
+   "must": "dictionary changed size during iteration",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Objects/dictobject.c#L4056-L4061"
+  },
+  {
+   "key": "dict_keys_changed",
+   "file": "Objects__dictobject.c",
+   "start": 4096,
+   "end": 4101,
+   "lines": [
+    "    // We found an element (key), but did not expect it",
+    "    if (di->len == 0) {",
+    "        PyErr_SetString(PyExc_RuntimeError,",
+    "                        \"dictionary keys changed during iteration\");",
+    "        goto fail;",
+    "    }"
+   ],
+   "must": "dictionary keys changed during iteration",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Objects/dictobject.c#L4096-L4101"
+  },
+  {
+   "key": "dictiter_scan",
+   "file": "Objects__dictobject.c",
+   "start": 4074,
+   "end": 4082,
+   "lines": [
+    "        Py_ssize_t n = k->dk_nentries;",
+    "        if (DK_IS_UNICODE(k)) {",
+    "            PyDictUnicodeEntry *entry_ptr = &DK_UNICODE_ENTRIES(k)[i];",
+    "            while (i < n && entry_ptr->me_value == NULL) {",
+    "                entry_ptr++;",
+    "                i++;",
+    "            }",
+    "            if (i >= n)",
+    "                goto fail;"
+   ],
+   "must": "if (i >= n)",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Objects/dictobject.c#L4074-L4082"
+  },
+  {
+   "key": "dict_copy",
+   "file": "Objects__dictobject.c",
+   "start": 3007,
+   "end": 3010,
+   "lines": [
+    "dict_copy(PyDictObject *mp, PyObject *Py_UNUSED(ignored))",
+    "{",
+    "    return PyDict_Copy((PyObject*)mp);",
+    "}"
+   ],
+   "must": "return PyDict_Copy((PyObject*)mp);",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Objects/dictobject.c#L3007-L3010"
+  },
+  {
+   "key": "setiter_check",
+   "file": "Objects__setobject.c",
+   "start": 804,
+   "end": 809,
+   "lines": [
+    "    if (si->si_used != so->used) {",
+    "        PyErr_SetString(PyExc_RuntimeError,",
+    "                        \"Set changed size during iteration\");",
+    "        si->si_used = -1; /* Make this state sticky */",
+    "        return NULL;",
+    "    }"
+   ],
+   "must": "Set changed size during iteration",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Objects/setobject.c#L804-L809"
+  },
+  {
+   "key": "listiter_next",
+   "file": "Objects__listobject.c",
+   "start": 3272,
+   "end": 3276,
+   "lines": [
+    "    if (it->it_index < PyList_GET_SIZE(seq)) {",
+    "        item = PyList_GET_ITEM(seq, it->it_index);",
+    "        ++it->it_index;",
+    "        return Py_NewRef(item);",
+    "    }"
+   ],
+   "must": "if (it->it_index < PyList_GET_SIZE(seq)) {",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Objects/listobject.c#L3272-L3276"
+  },
+  {
+   "key": "dequeiter_check",
+   "file": "Modules___collectionsmodule.c",
+   "start": 1742,
+   "end": 1747,
+   "lines": [
+    "    if (it->deque->state != it->state) {",
+    "        it->counter = 0;",
+    "        PyErr_SetString(PyExc_RuntimeError,",
+    "                        \"deque mutated during iteration\");",
+    "        return NULL;",
+    "    }"
+   ],
+   "must": "deque mutated during iteration",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_collectionsmodule.c#L1742-L1747"
+  },
+  {
+   "key": "odictiter_check",
+   "file": "Objects__odictobject.c",
+   "start": 1656,
+   "end": 1661,
+   "lines": [
+    "    /* Check for unsupported changes. */",
+    "    if (di->di_odict->od_state != di->di_state) {",
+    "        PyErr_SetString(PyExc_RuntimeError,",
+    "                        \"OrderedDict mutated during iteration\");",
+    "        goto done;",
+    "    }"
+   ],
+   "must": "OrderedDict mutated during iteration",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Objects/odictobject.c#L1656-L1661"
+  },
+  {
+   "key": "json_encoder_choose",
+   "file": "Lib_json_encoder.py",
+   "start": 247,
+   "end": 258,
+   "lines": [
+    "        if (_one_shot and c_make_encoder is not None",
+    "                and self.indent is None):",
+    "            _iterencode = c_make_encoder(",
+    "                markers, self.default, _encoder, self.indent,",
+    "                self.key_separator, self.item_separator, self.sort_keys,",
+    "                self.skipkeys, self.allow_nan)",
+    "        else:",
+    "            _iterencode = _make_iterencode(",
+    "                markers, self.default, _encoder, self.indent, floatstr,",
+    "                self.key_separator, self.item_separator, self.sort_keys,",
+    "                self.skipkeys, _one_shot)",
+    "        return _iterencode(o, 0)"
+   ],
+   "must": "and self.indent is None):",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/json/encoder.py#L247-L258"
+  },
+  {
+   "key": "json_iterencode_items",
+   "file": "Lib_json_encoder.py",
+   "start": 354,
+   "end": 357,
+   "lines": [
+    "            items = sorted(dct.items())",
+    "        else:",
+    "            items = dct.items()",
+    "        for key, value in items:"
+   ],
+   "must": "items = dct.items()",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/json/encoder.py#L354-L357"
+  },
+  {
+   "key": "json_c_encoder_loop",
+   "file": "Modules__json.c",
+   "start": 1595,
+   "end": 1599,
+   "lines": [
+    "        Py_ssize_t pos = 0;",
+    "        while (PyDict_Next(dct, &pos, &key, &value)) {",
+    "            if (encoder_encode_key_value(s, writer, &first, key, value, indent_level) < 0)",
+    "                goto bail;",
+    "        }"
+   ],
+   "must": "while (PyDict_Next(dct, &pos, &key, &value)) {",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_json.c#L1595-L1599"
+  },
+  {
+   "key": "json_encoder_313_indent",
+   "file": "Lib_json_encoder_313.py",
+   "start": 249,
+   "end": 253,
+   "lines": [
+    "        if self.indent is None or isinstance(self.indent, str):",
+    "            indent = self.indent",
+    "        else:",
+    "            indent = ' ' * self.indent",
+    "        if _one_shot and c_make_encoder is not None:"
+   ],
+   "must": "if self.indent is None or isinstance(self.indent, str):",
+   "found": true,
+   "url": "https://github.com/python/cpython/blob/3.13/Lib/json/encoder.py#L249-L253"
+  }
+ ]
+}
