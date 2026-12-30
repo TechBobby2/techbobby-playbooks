@@ -84,6 +84,15 @@ represented there are:
   exceptions, plus the What's New in Python 3.12 page (PSF-2.0); and verbatim copies of
   CPython 3.12.16 source files `Modules/_datetimemodule.c`, `Modules/_sqlite/connection.c`,
   `Lib/_pydatetime.py`, `Lib/_strptime.py` and `Lib/sqlite3/dbapi2.py` (PSF-2.0).
+- dictionary changed size during iteration sources
+  (`playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/sources/`):
+  the Python 3.12 documentation pages for built-in types (dict views, dict, set), built-in
+  exceptions, sys, threading, json and collections, the tutorial chapter on data structures
+  and the language reference on compound statements (PSF-2.0); and verbatim copies of
+  CPython 3.12.16 source files `Objects/dictobject.c`, `Objects/setobject.c`,
+  `Objects/listobject.c`, `Objects/odictobject.c`, `Modules/_collectionsmodule.c`,
+  `Modules/_json.c`, `Lib/json/encoder.py` and `Lib/collections/__init__.py`, plus the
+  Python 3.13 `Lib/json/encoder.py` branch (PSF-2.0).
 - 431 header limit sources
   (`playbooks/http/431-request-header-fields-too-large-gunicorn-uvicorn-aiohttp/sources/`):
   the RFC 9110 and RFC 6585 texts (IETF Trust); the Gunicorn settings page (Gunicorn's MIT
