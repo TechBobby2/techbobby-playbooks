@@ -121,6 +121,11 @@ represented there are:
   support, CREATE TRIGGER and PRAGMA (SQLite is in the public domain); CPython 3.12.16
   sqlite3 documentation (PSF-2.0); and verbatim copies of CPython 3.12.16
   `Modules/_sqlite/util.c`, `cursor.c` and `connection.c` (PSF-2.0).
+- ssl.SSLWantReadError sources
+  (`playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/sources/`):
+  the Python 3.12 documentation pages for ssl, socket, select and selectors (PSF-2.0) and the
+  OpenSSL 3.5 `SSL_get_error(3)` manual page (OpenSSL / Apache-2.0); and verbatim copies of
+  CPython 3.12.16 source lines (`Modules/_ssl.c`, `Lib/ssl.py`, `Lib/selectors.py`; PSF-2.0).
 - RecursionError C limit sources
   (`playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/sources/`):
   the Python 3.12 documentation pages for sys, exceptions, threading, faulthandler, resource,
