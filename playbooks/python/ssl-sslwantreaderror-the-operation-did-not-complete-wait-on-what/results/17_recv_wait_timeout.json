@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "deadline",
+   "reset"
+  ]
+ },
+ "order": [
+  "deadline",
+  "reset"
+ ],
+ "cells": {
+  "deadline": {
+   "case": "deadline",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "drip_ms": 50,
+   "timeout_s": 0.3,
+   "outcome": "TimeoutError",
+   "bytes_returned": 0,
+   "elapsed_ms": 300.2,
+   "result": "deadline: TimeoutError returned=0 elapsed_ms=300.2",
+   "identical_runs": 5,
+   "elapsed_ms_runs": [
+    300.2,
+    300.2,
+    300.2,
+    300.2,
+    300.2
+   ],
+   "elapsed_ms_median": 300.2,
+   "ok_runs": 5
+  },
+  "reset": {
+   "case": "reset",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "drip_ms": 50,
+   "timeout_s": 0.3,
+   "outcome": "returned",
+   "bytes_returned": 64,
+   "elapsed_ms": 6424.4,
+   "result": "reset: returned returned=64 elapsed_ms=6424.4",
+   "identical_runs": 5,
+   "elapsed_ms_runs": [
+    6424.4,
+    6424.5,
+    6425.3,
+    6425.4,
+    6427.5
+   ],
+   "elapsed_ms_median": 6425.3,
+   "ok_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 2,
+  "runs_each": 5,
+  "total_runs": 10,
+  "identical": 2,
+  "ok_runs": 2,
+  "record_bytes": 129,
+  "payload": 100,
+  "drip_ms": 50,
+  "timeout_ms": 300,
+  "deadline_outcome": "TimeoutError",
+  "deadline_elapsed_ms_median": 300.2,
+  "deadline_elapsed_ms_min": 300.2,
+  "deadline_elapsed_ms_max": 300.2,
+  "reset_outcome": "returned",
+  "reset_bytes_returned": 64,
+  "reset_elapsed_ms_median": 6425.3,
+  "reset_elapsed_ms_min": 6424.4,
+  "reset_elapsed_ms_max": 6427.5
+ }
+}

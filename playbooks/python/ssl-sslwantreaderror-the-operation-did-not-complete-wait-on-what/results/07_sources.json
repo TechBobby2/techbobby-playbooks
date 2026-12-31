@@ -1,0 +1,296 @@
+{
+ "total": 25,
+ "verified": 25,
+ "docs_total": 17,
+ "source_total": 8,
+ "quotes": [
+  {
+   "key": "want_read_class",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#ssl.SSLWantReadError",
+   "quote": "A subclass of SSLError raised by a non-blocking SSL socket when trying to read or write data, but more data needs to be received on the underlying TCP transport before the request can be fulfilled.",
+   "verified": true
+  },
+  {
+   "key": "want_write_class",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#ssl.SSLWantWriteError",
+   "quote": "A subclass of SSLError raised by a non-blocking SSL socket when trying to read or write data, but more data needs to be sent on the underlying TCP transport before the request can be fulfilled.",
+   "verified": true
+  },
+  {
+   "key": "nonblocking_blockingio",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#notes-on-non-blocking-sockets",
+   "quote": "Most SSLSocket methods will raise either SSLWantWriteError or SSLWantReadError instead of BlockingIOError if an I/O operation would block.",
+   "verified": true
+  },
+  {
+   "key": "nonblocking_directions",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#notes-on-non-blocking-sockets",
+   "quote": "SSLWantReadError will be raised if a read operation on the underlying socket is necessary, and SSLWantWriteError for a write operation on the underlying socket. Note that attempts to write to an SSL socket may require reading from the underlying socket first, and attempts to read from the SSL socket may require a prior write to the underlying socket.",
+   "verified": true
+  },
+  {
+   "key": "nonblocking_select",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#notes-on-non-blocking-sockets",
+   "quote": "Calling select() tells you that the OS-level socket can be read from (or written to), but it does not imply that there is sufficient data at the upper SSL layer. For example, only part of an SSL frame might have arrived.",
+   "verified": true
+  },
+  {
+   "key": "nonblocking_drain",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#notes-on-non-blocking-sockets",
+   "quote": "Conversely, since the SSL layer has its own framing, a SSL socket may still have data available for reading without select() being aware of it. Therefore, you should first call SSLSocket.recv() to drain any potentially available data, and then only block on a select() call if still necessary.",
+   "verified": true
+  },
+  {
+   "key": "nonblocking_handshake",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#notes-on-non-blocking-sockets",
+   "quote": "The SSL handshake itself will be non-blocking: the SSLSocket.do_handshake() method has to be retried until it returns successfully.",
+   "verified": true
+  },
+  {
+   "key": "read_raise",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#ssl.SSLSocket.read",
+   "quote": "Raise SSLWantReadError or SSLWantWriteError if the socket is non-blocking and the read would block. As at any time a re-negotiation is possible, a call to read() can also cause write operations.",
+   "verified": true
+  },
+  {
+   "key": "write_raise",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#ssl.SSLSocket.write",
+   "quote": "Raise SSLWantReadError or SSLWantWriteError if the socket is non-blocking and the write would block.",
+   "verified": true
+  },
+  {
+   "key": "pending_doc",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#ssl.SSLSocket.pending",
+   "quote": "Returns the number of already decrypted bytes available for read, pending on the connection.",
+   "verified": true
+  },
+  {
+   "key": "ragged_eof",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#ssl.SSLContext.wrap_socket",
+   "quote": "If specified as True (the default), it returns a normal EOF (an empty bytes object) in response to unexpected EOF errors raised from the underlying socket; if False, it will raise the exceptions back to the caller.",
+   "verified": true
+  },
+  {
+   "key": "handshake_param",
+   "kind": "doc",
+   "page": "ssl.html",
+   "url": "https://docs.python.org/3.12/library/ssl.html#ssl.SSLContext.wrap_socket",
+   "quote": "The parameter do_handshake_on_connect specifies whether to do the SSL handshake automatically after doing a socket.connect(), or whether the application program will call it explicitly, by invoking the SSLSocket.do_handshake() method.",
+   "verified": true
+  },
+  {
+   "key": "setblocking_doc",
+   "kind": "doc",
+   "page": "socket.html",
+   "url": "https://docs.python.org/3.12/library/socket.html#socket.socket.setblocking",
+   "quote": "sock.setblocking(False) is equivalent to sock.settimeout(0.0)",
+   "verified": true
+  },
+  {
+   "key": "settimeout_doc",
+   "kind": "doc",
+   "page": "socket.html",
+   "url": "https://docs.python.org/3.12/library/socket.html#socket.socket.settimeout",
+   "quote": "If a non-zero value is given, subsequent socket operations will raise a timeout exception if the timeout period value has elapsed before the operation has completed. If zero is given, the socket is put in non-blocking mode.",
+   "verified": true
+  },
+  {
+   "key": "openssl_want_read",
+   "kind": "doc",
+   "page": "ssl_get_error.html",
+   "url": "https://docs.openssl.org/3.5/man3/SSL_get_error/",
+   "quote": "SSL_ERROR_WANT_READ is returned when the last operation was a read operation from a nonblocking BIO. It means that not enough data was available at this time to complete the operation.",
+   "verified": true
+  },
+  {
+   "key": "openssl_want_write",
+   "kind": "doc",
+   "page": "ssl_get_error.html",
+   "url": "https://docs.openssl.org/3.5/man3/SSL_get_error/",
+   "quote": "SSL_ERROR_WANT_WRITE is returned when the last operation was a write to a nonblocking BIO and it was unable to send all data to the BIO. When the BIO is writable again, the same function can be called again.",
+   "verified": true
+  },
+  {
+   "key": "openssl_retry_flip",
+   "kind": "doc",
+   "page": "ssl_get_error.html",
+   "url": "https://docs.openssl.org/3.5/man3/SSL_get_error/",
+   "quote": "Note that the retry may again lead to an SSL_ERROR_WANT_READ or SSL_ERROR_WANT_WRITE condition.",
+   "verified": true
+  },
+  {
+   "key": "ssl_c_mapping",
+   "kind": "source",
+   "file": "Modules/_ssl.c",
+   "start": 602,
+   "end": 611,
+   "lines": [
+    "        case SSL_ERROR_WANT_READ:",
+    "            errstr = \"The operation did not complete (read)\";",
+    "            type = state->PySSLWantReadErrorObject;",
+    "            p = PY_SSL_ERROR_WANT_READ;",
+    "            break;",
+    "        case SSL_ERROR_WANT_WRITE:",
+    "            p = PY_SSL_ERROR_WANT_WRITE;",
+    "            type = state->PySSLWantWriteErrorObject;",
+    "            errstr = \"The operation did not complete (write)\";",
+    "            break;"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_ssl.c#L602-L611",
+   "verified": true
+  },
+  {
+   "key": "ssl_c_handshake",
+   "kind": "source",
+   "file": "Modules/_ssl.c",
+   "start": 1004,
+   "end": 1011,
+   "lines": [
+    "        } else if (sockstate == SOCKET_IS_NONBLOCKING) {",
+    "            break;",
+    "        }",
+    "    } while (err.ssl == SSL_ERROR_WANT_READ ||",
+    "             err.ssl == SSL_ERROR_WANT_WRITE);",
+    "    Py_XDECREF(sock);",
+    "    if (ret < 1)",
+    "        return PySSL_SetError(self, ret, __FILE__, __LINE__);"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_ssl.c#L1004-L1011",
+   "verified": true
+  },
+  {
+   "key": "ssl_c_write_direction",
+   "kind": "source",
+   "file": "Modules/_ssl.c",
+   "start": 2404,
+   "end": 2410,
+   "lines": [
+    "        if (err.ssl == SSL_ERROR_WANT_READ) {",
+    "            sockstate = PySSL_select(sock, 0, timeout);",
+    "        } else if (err.ssl == SSL_ERROR_WANT_WRITE) {",
+    "            sockstate = PySSL_select(sock, 1, timeout);",
+    "        } else {",
+    "            sockstate = SOCKET_OPERATION_OK;",
+    "        }"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_ssl.c#L2404-L2410",
+   "verified": true
+  },
+  {
+   "key": "ssl_c_read_nonblocking",
+   "kind": "source",
+   "file": "Modules/_ssl.c",
+   "start": 2570,
+   "end": 2582,
+   "lines": [
+    "        if (sockstate == SOCKET_HAS_TIMED_OUT) {",
+    "            PyErr_SetString(PyExc_TimeoutError,",
+    "                            \"The read operation timed out\");",
+    "            goto error;",
+    "        } else if (sockstate == SOCKET_IS_NONBLOCKING) {",
+    "            break;",
+    "        }",
+    "    } while (err.ssl == SSL_ERROR_WANT_READ ||",
+    "             err.ssl == SSL_ERROR_WANT_WRITE);",
+    "",
+    "    if (retval == 0) {",
+    "        PySSL_SetError(self, retval, __FILE__, __LINE__);",
+    "        goto error;"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_ssl.c#L2570-L2582",
+   "verified": true
+  },
+  {
+   "key": "ssl_c_unwrap",
+   "kind": "source",
+   "file": "Modules/_ssl.c",
+   "start": 2705,
+   "end": 2709,
+   "lines": [
+    "    if (ret < 0) {",
+    "        Py_XDECREF(sock);",
+    "        PySSL_SetError(self, ret, __FILE__, __LINE__);",
+    "        return NULL;",
+    "    }"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_ssl.c#L2705-L2709",
+   "verified": true
+  },
+  {
+   "key": "ssl_py_ragged",
+   "kind": "source",
+   "file": "Lib/ssl.py",
+   "start": 1119,
+   "end": 1126,
+   "lines": [
+    "        except SSLError as x:",
+    "            if x.args[0] == SSL_ERROR_EOF and self.suppress_ragged_eofs:",
+    "                if buffer is not None:",
+    "                    return 0",
+    "                else:",
+    "                    return b''",
+    "            else:",
+    "                raise"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/ssl.py#L1119-L1126",
+   "verified": true
+  },
+  {
+   "key": "ssl_py_handshake_flag",
+   "kind": "source",
+   "file": "Lib/ssl.py",
+   "start": 1049,
+   "end": 1054,
+   "lines": [
+    "                if do_handshake_on_connect:",
+    "                    timeout = self.gettimeout()",
+    "                    if timeout == 0.0:",
+    "                        # non-blocking",
+    "                        raise ValueError(\"do_handshake_on_connect should not be specified for non-blocking sockets\")",
+    "                    self.do_handshake()"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/ssl.py#L1049-L1054",
+   "verified": true
+  },
+  {
+   "key": "ssl_py_pending",
+   "kind": "source",
+   "file": "Lib/ssl.py",
+   "start": 1292,
+   "end": 1298,
+   "lines": [
+    "    @_sslcopydoc",
+    "    def pending(self):",
+    "        self._checkClosed()",
+    "        if self._sslobj is not None:",
+    "            return self._sslobj.pending()",
+    "        else:",
+    "            return 0"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Lib/ssl.py#L1292-L1298",
+   "verified": true
+  }
+ ]
+}

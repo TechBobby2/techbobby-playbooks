@@ -1,0 +1,13 @@
+slug: ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what
+category: python
+article_url: https://techbobby.com/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/
+date: 2026-12-31
+python: "3.12"
+tests_count: 48
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  openssl: "3.5.10"

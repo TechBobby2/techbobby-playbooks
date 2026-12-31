@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "reps": 5,
+  "methods": [
+   "busy_recv",
+   "select_select",
+   "PollSelector"
+  ],
+  "wait_s": 0.5
+ },
+ "order": [
+  "busy_recv",
+  "select_select",
+  "PollSelector"
+ ],
+ "rows": {
+  "busy_recv": {
+   "calls_median": 265357,
+   "calls_min": 255787,
+   "calls_max": 271390,
+   "exceptions_median": 265357,
+   "wall_ms_median": 500.0,
+   "wall_ms_min": 500.0,
+   "wall_ms_max": 500.0,
+   "cpu_ms_median": 499.422,
+   "cpu_ms_min": 498.764,
+   "cpu_ms_max": 499.532,
+   "readable_any": false,
+   "tickets_drained_median": 2,
+   "wall_ms_runs": [
+    500.003,
+    500.002,
+    500.001,
+    500.003,
+    500.003
+   ],
+   "cpu_ms_runs": [
+    499.274,
+    499.498,
+    499.422,
+    499.532,
+    498.764
+   ],
+   "calls_runs": [
+    265357,
+    267822,
+    271390,
+    261862,
+    255787
+   ]
+  },
+  "select_select": {
+   "calls_median": 1,
+   "calls_min": 1,
+   "calls_max": 1,
+   "exceptions_median": 0,
+   "wall_ms_median": 500.6,
+   "wall_ms_min": 500.6,
+   "wall_ms_max": 500.6,
+   "cpu_ms_median": 0.085,
+   "cpu_ms_min": 0.083,
+   "cpu_ms_max": 0.098,
+   "readable_any": false,
+   "tickets_drained_median": 2,
+   "wall_ms_runs": [
+    500.617,
+    500.573,
+    500.604,
+    500.608,
+    500.562
+   ],
+   "cpu_ms_runs": [
+    0.084,
+    0.098,
+    0.083,
+    0.09,
+    0.085
+   ],
+   "calls_runs": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "PollSelector": {
+   "calls_median": 1,
+   "calls_min": 1,
+   "calls_max": 1,
+   "exceptions_median": 0,
+   "wall_ms_median": 500.6,
+   "wall_ms_min": 500.6,
+   "wall_ms_max": 500.6,
+   "cpu_ms_median": 0.146,
+   "cpu_ms_min": 0.099,
+   "cpu_ms_max": 0.154,
+   "readable_any": false,
+   "tickets_drained_median": 2,
+   "wall_ms_runs": [
+    500.609,
+    500.605,
+    500.602,
+    500.617,
+    500.622
+   ],
+   "cpu_ms_runs": [
+    0.145,
+    0.099,
+    0.15,
+    0.154,
+    0.146
+   ],
+   "calls_runs": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "summary": {
+  "methods": 3,
+  "reps": 5,
+  "total_runs": 15,
+  "wait_ms": 500,
+  "busy_recv_calls_median": 265357,
+  "busy_recv_cpu_ms_median": 499.422,
+  "busy_recv_cpu_ms_min": 498.764,
+  "busy_recv_cpu_ms_max": 499.532,
+  "select_select_cpu_ms_median": 0.085,
+  "select_select_cpu_ms_min": 0.083,
+  "select_select_cpu_ms_max": 0.098,
+  "poll_cpu_ms_median": 0.146,
+  "poll_cpu_ms_min": 0.099,
+  "poll_cpu_ms_max": 0.154,
+  "all_readable_false": true
+ }
+}

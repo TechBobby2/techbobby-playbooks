@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": [
+   "before",
+   "before_ready",
+   "after",
+   "select_loop",
+   "poll_loop"
+  ],
+  "changed_lines": [
+   52
+  ],
+  "total_lines": 57
+ },
+ "order": [
+  "before",
+  "before_ready",
+  "after",
+  "select_loop",
+  "poll_loop"
+ ],
+ "rows": {
+  "before": {
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "ssl.SSLWantReadError: The operation did not complete (read) (_ssl.c:2581)",
+   "stderr_lines": 13,
+   "identical_runs": 5,
+   "file": "snippet_before.py",
+   "lines": 57
+  },
+  "before_ready": {
+   "returncode": 0,
+   "stdout": "reply: pong:hello",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_before_ready.py",
+   "lines": 58
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "reply: pong:hello",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_after.py",
+   "lines": 57
+  },
+  "select_loop": {
+   "returncode": 0,
+   "stdout": "reply: pong:hello",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_select.py",
+   "lines": 72
+  },
+  "poll_loop": {
+   "returncode": 0,
+   "stdout": "reply: pong:hello",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_poll.py",
+   "lines": 65
+  }
+ },
+ "summary": {
+  "layouts": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "before_rc": 1,
+  "before_identical": 5,
+  "before_ready_rc": 0,
+  "after_rc": 0,
+  "after_identical": 5,
+  "select_rc": 0,
+  "poll_rc": 0,
+  "changed_lines": [
+   52
+  ],
+  "changed_line": 52,
+  "total_lines": 57,
+  "before_error": "ssl.SSLWantReadError: The operation did not complete (read) (_ssl.c:2581)",
+  "after_stdout": "reply: pong:hello",
+  "identical_all": 5
+ }
+}

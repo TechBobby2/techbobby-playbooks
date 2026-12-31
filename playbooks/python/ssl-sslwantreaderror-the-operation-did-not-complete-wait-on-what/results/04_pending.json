@@ -1,0 +1,217 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "rec_100",
+   "rec_400",
+   "rec_1000",
+   "rec_100x2",
+   "wrong_wait"
+  ]
+ },
+ "order": [
+  "rec_100",
+  "rec_400",
+  "rec_1000",
+  "rec_100x2",
+  "wrong_wait"
+ ],
+ "cells": {
+  "rec_100": {
+   "case": "rec_100",
+   "payload": 100,
+   "records": 1,
+   "sent_bytes": 100,
+   "first_len": 1,
+   "pending_after_first": 99,
+   "select_ready_now": false,
+   "select_ready_after_wait": false,
+   "select_wait_ms": 50.1,
+   "next_recv_sizes": [
+    99
+   ],
+   "next_recv_calls": 1,
+   "next_first": 99,
+   "next_second": 0,
+   "rest_bytes": 99,
+   "total_received": 100,
+   "pending_after_rest": 0,
+   "select_ready_after_rest": false,
+   "identical_runs": 5,
+   "select_wait_ms_runs": [
+    50.1,
+    50.1,
+    50.1,
+    50.1,
+    50.2
+   ],
+   "select_wait_ms_median": 50.1,
+   "select_wait_ms_min": 50.1,
+   "select_wait_ms_max": 50.2
+  },
+  "rec_400": {
+   "case": "rec_400",
+   "payload": 400,
+   "records": 1,
+   "sent_bytes": 400,
+   "first_len": 1,
+   "pending_after_first": 399,
+   "select_ready_now": false,
+   "select_ready_after_wait": false,
+   "select_wait_ms": 50.1,
+   "next_recv_sizes": [
+    399
+   ],
+   "next_recv_calls": 1,
+   "next_first": 399,
+   "next_second": 0,
+   "rest_bytes": 399,
+   "total_received": 400,
+   "pending_after_rest": 0,
+   "select_ready_after_rest": false,
+   "identical_runs": 5,
+   "select_wait_ms_runs": [
+    50.1,
+    50.1,
+    50.1,
+    50.2,
+    50.1
+   ],
+   "select_wait_ms_median": 50.1,
+   "select_wait_ms_min": 50.1,
+   "select_wait_ms_max": 50.2
+  },
+  "rec_1000": {
+   "case": "rec_1000",
+   "payload": 1000,
+   "records": 1,
+   "sent_bytes": 1000,
+   "first_len": 1,
+   "pending_after_first": 999,
+   "select_ready_now": false,
+   "select_ready_after_wait": false,
+   "select_wait_ms": 50.1,
+   "next_recv_sizes": [
+    999
+   ],
+   "next_recv_calls": 1,
+   "next_first": 999,
+   "next_second": 0,
+   "rest_bytes": 999,
+   "total_received": 1000,
+   "pending_after_rest": 0,
+   "select_ready_after_rest": false,
+   "identical_runs": 5,
+   "select_wait_ms_runs": [
+    50.1,
+    50.1,
+    50.1,
+    50.2,
+    50.2
+   ],
+   "select_wait_ms_median": 50.1,
+   "select_wait_ms_min": 50.1,
+   "select_wait_ms_max": 50.2
+  },
+  "rec_100x2": {
+   "case": "rec_100x2",
+   "payload": 100,
+   "records": 2,
+   "sent_bytes": 200,
+   "first_len": 1,
+   "pending_after_first": 99,
+   "select_ready_now": true,
+   "select_ready_after_wait": true,
+   "select_wait_ms": 0.0,
+   "next_recv_sizes": [
+    99,
+    100
+   ],
+   "next_recv_calls": 2,
+   "next_first": 99,
+   "next_second": 100,
+   "rest_bytes": 199,
+   "total_received": 200,
+   "pending_after_rest": 0,
+   "select_ready_after_rest": false,
+   "identical_runs": 5,
+   "select_wait_ms_runs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "select_wait_ms_median": 0.0,
+   "select_wait_ms_min": 0.0,
+   "select_wait_ms_max": 0.0
+  },
+  "wrong_wait": {
+   "case": "wrong_wait",
+   "fill_bytes": 2605056,
+   "fill_calls": 159,
+   "want_write_errno": 3,
+   "want_write_message": "The operation did not complete (write) (_ssl.c:2428)",
+   "read_ready_now": false,
+   "read_ready": false,
+   "read_wait_ms": 250.3,
+   "write_ready": true,
+   "resumed_bytes": 16384,
+   "drained_bytes": 2621440,
+   "identical_runs": 5,
+   "read_wait_ms_runs": [
+    250.3,
+    250.3,
+    250.3,
+    250.3,
+    250.3
+   ],
+   "read_wait_ms_median": 250.3,
+   "read_wait_ms_min": 250.3,
+   "read_wait_ms_max": 250.3,
+   "fill_bytes_runs": [
+    2605056,
+    2605056,
+    2605056,
+    2605056,
+    2605056
+   ],
+   "fill_bytes_median": 2605056,
+   "fill_bytes_min": 2605056,
+   "fill_bytes_max": 2605056,
+   "fill_calls_runs": [
+    159,
+    159,
+    159,
+    159,
+    159
+   ],
+   "fill_calls_median": 159,
+   "fill_calls_min": 159,
+   "fill_calls_max": 159
+  }
+ },
+ "summary": {
+  "cases": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "identical_cells": 5,
+  "single_record_cases": 3,
+  "single_record_select_ready": 0,
+  "two_record_select_ready": true,
+  "pending_99": 99,
+  "pending_399": 399,
+  "pending_999": 999,
+  "wait_median_ms": 50.1,
+  "two_record_rest": 199,
+  "two_record_next_first": 99,
+  "two_record_next_second": 100,
+  "two_record_next_calls": 2,
+  "single_next_calls": 1,
+  "wrong_wait_fill_min": 2605056,
+  "wrong_wait_fill_max": 2605056,
+  "wrong_wait_fill_median": 2605056,
+  "wrong_wait_read_wait_ms": 250.3,
+  "wrong_wait_resumed": 16384
+ }
+}

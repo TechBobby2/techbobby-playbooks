@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "hierarchy",
+   "errno_codes",
+   "handshake_message",
+   "recv_message",
+   "send_message",
+   "unwrap_message",
+   "wrap_true_nonblocking",
+   "caught_as_ssl_error",
+   "not_blocking_io",
+   "timeout_zero_wantread",
+   "timeout_50ms_timeout",
+   "write_timeout_50ms",
+   "handshake_timeout_50ms",
+   "ragged_eof_default",
+   "ragged_eof_strict",
+   "close_notify_twice",
+   "recv_into_wantread",
+   "pending_after_recv1",
+   "unwrap_after_close_notify",
+   "different_length_retry"
+  ]
+ },
+ "order": [
+  "hierarchy",
+  "errno_codes",
+  "handshake_message",
+  "recv_message",
+  "send_message",
+  "unwrap_message",
+  "wrap_true_nonblocking",
+  "caught_as_ssl_error",
+  "not_blocking_io",
+  "timeout_zero_wantread",
+  "timeout_50ms_timeout",
+  "write_timeout_50ms",
+  "handshake_timeout_50ms",
+  "ragged_eof_default",
+  "ragged_eof_strict",
+  "close_notify_twice",
+  "recv_into_wantread",
+  "pending_after_recv1",
+  "unwrap_after_close_notify",
+  "different_length_retry"
+ ],
+ "cells": {
+  "hierarchy": {
+   "result": "read_SSLError=True read_OSError=True read_BlockingIOError=False write_SSLError=True",
+   "identical_runs": 5
+  },
+  "errno_codes": {
+   "result": "read_errno=2 write_errno=3",
+   "identical_runs": 5
+  },
+  "handshake_message": {
+   "result": "SSLWantReadError errno=2 The operation did not complete (read) (_ssl.c:1011)",
+   "identical_runs": 5
+  },
+  "recv_message": {
+   "result": "SSLWantReadError errno=2 The operation did not complete (read) (_ssl.c:2581)",
+   "identical_runs": 5
+  },
+  "send_message": {
+   "result": "SSLWantWriteError errno=3 The operation did not complete (write) (_ssl.c:2428)",
+   "identical_runs": 5
+  },
+  "unwrap_message": {
+   "result": "SSLWantReadError errno=2 The operation did not complete (read) (_ssl.c:2707)",
+   "identical_runs": 5
+  },
+  "wrap_true_nonblocking": {
+   "result": "ValueError: do_handshake_on_connect should not be specified for non-blocking sockets",
+   "identical_runs": 5
+  },
+  "caught_as_ssl_error": {
+   "result": "caught_as=SSLError type=SSLWantReadError",
+   "identical_runs": 5
+  },
+  "not_blocking_io": {
+   "result": "BlockingIOError=False SSLError=True type=SSLWantReadError",
+   "identical_runs": 5
+  },
+  "timeout_zero_wantread": {
+   "result": "SSLWantReadError errno=2 The operation did not complete (read) (_ssl.c:2581)",
+   "identical_runs": 5
+  },
+  "timeout_50ms_timeout": {
+   "result": "TimeoutError: The read operation timed out",
+   "identical_runs": 5,
+   "elapsed_ms_median": 51.0,
+   "elapsed_ms_min": 50.3,
+   "elapsed_ms_max": 51.1
+  },
+  "write_timeout_50ms": {
+   "result": "TimeoutError: The write operation timed out",
+   "identical_runs": 5,
+   "elapsed_ms_median": 50.1,
+   "elapsed_ms_min": 50.1,
+   "elapsed_ms_max": 50.1
+  },
+  "handshake_timeout_50ms": {
+   "result": "TimeoutError: _ssl.c:994: The handshake operation timed out",
+   "identical_runs": 5,
+   "elapsed_ms_median": 50.3,
+   "elapsed_ms_min": 50.3,
+   "elapsed_ms_max": 50.3
+  },
+  "ragged_eof_default": {
+   "result": "returned=0 bytes eof=True",
+   "identical_runs": 5
+  },
+  "ragged_eof_strict": {
+   "result": "SSLEOFError errno=8 [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:2581)",
+   "identical_runs": 5
+  },
+  "close_notify_twice": {
+   "result": "first=2 after=0 second=0",
+   "identical_runs": 5
+  },
+  "recv_into_wantread": {
+   "result": "SSLWantReadError errno=2 The operation did not complete (read) (_ssl.c:2581)",
+   "identical_runs": 5
+  },
+  "pending_after_recv1": {
+   "result": "first=1 pending=99",
+   "identical_runs": 5
+  },
+  "unwrap_after_close_notify": {
+   "result": "first=SSLWantReadError after=SSLSocket server=SSLSocket",
+   "identical_runs": 5
+  },
+  "different_length_retry": {
+   "result": "first=SSLWantWriteError second=SSLError errno=1 [SSL: BAD_LENGTH] bad length (_ssl.c:2428)",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 20,
+  "runs_each": 5,
+  "total_runs": 100,
+  "identical": 20,
+  "timeout_median_ms": 51.0
+ }
+}

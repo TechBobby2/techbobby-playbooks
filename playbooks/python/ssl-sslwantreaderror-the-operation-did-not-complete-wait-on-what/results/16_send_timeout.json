@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "full_length",
+   "pending_length"
+  ]
+ },
+ "order": [
+  "full_length",
+  "pending_length"
+ ],
+ "cells": {
+  "full_length": {
+   "case": "full_length",
+   "capacity_bytes": 2621440,
+   "fill_calls": 160,
+   "payload_bytes": 2637824,
+   "timeout_s": 0.1,
+   "raised": "TimeoutError",
+   "message": "ssl wait timed out",
+   "elapsed_ms": 102.3,
+   "before_retry_bytes": 2621440,
+   "before_retry_q": 2621440,
+   "pending_bytes": 16384,
+   "retry_length": 2637824,
+   "retry_return": 2637824,
+   "retry_raised": null,
+   "retry_errno": null,
+   "retry_message": "",
+   "after_retry_bytes": 16384,
+   "old_q_bytes": 16384,
+   "new_r_bytes": 0,
+   "result": "full_length: raised=TimeoutError pending=16384 retry=2637824 old_q=16384 new_r=0",
+   "identical_runs": 5,
+   "elapsed_ms_runs": [
+    102.3,
+    102.4,
+    101.8,
+    101.9,
+    101.8
+   ]
+  },
+  "pending_length": {
+   "case": "pending_length",
+   "capacity_bytes": 2621440,
+   "fill_calls": 160,
+   "payload_bytes": 2637824,
+   "timeout_s": 0.1,
+   "raised": "TimeoutError",
+   "message": "ssl wait timed out",
+   "elapsed_ms": 102.1,
+   "before_retry_bytes": 2621440,
+   "before_retry_q": 2621440,
+   "pending_bytes": 16384,
+   "retry_length": 16384,
+   "retry_return": null,
+   "retry_raised": "SSLError",
+   "retry_errno": 1,
+   "retry_message": "[SSL: BAD_LENGTH] bad length (_ssl.c:2428)",
+   "after_retry_bytes": 0,
+   "old_q_bytes": 0,
+   "new_r_bytes": 0,
+   "result": "pending_length: raised=TimeoutError pending=16384 retry=SSLError old_q=0 new_r=0",
+   "identical_runs": 5,
+   "elapsed_ms_runs": [
+    102.1,
+    101.8,
+    101.2,
+    101.9,
+    101.8
+   ]
+  }
+ },
+ "summary": {
+  "cases": 2,
+  "runs_each": 5,
+  "total_runs": 10,
+  "identical": 2,
+  "capacity_bytes": 2621440,
+  "fill_calls": 160,
+  "payload_bytes": 2637824,
+  "timeout_ms": 100,
+  "timeout_median_ms": 101.9,
+  "raised": "TimeoutError",
+  "message": "ssl wait timed out",
+  "before_retry_bytes": 2621440,
+  "pending_bytes": 16384,
+  "full_length": 2637824,
+  "full_return": 2637824,
+  "full_old_q": 16384,
+  "full_new_r": 0,
+  "pending_length": 16384,
+  "pending_raised": "SSLError",
+  "pending_errno": 1,
+  "pending_message": "[SSL: BAD_LENGTH] bad length (_ssl.c:2428)",
+  "pending_old_q": 0,
+  "pending_new_r": 0
+ }
+}

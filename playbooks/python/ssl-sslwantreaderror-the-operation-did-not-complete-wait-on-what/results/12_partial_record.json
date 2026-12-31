@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "case": "partial_record"
+ },
+ "cells": {
+  "partial_record": {
+   "case": "partial_record",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "header_bytes": 124,
+   "held_bytes": 5,
+   "rest_bytes": 124,
+   "select_ready": true,
+   "first": "SSLWantReadError",
+   "after_bytes": 100,
+   "result": "ready=True held=5 of 129 first=SSLWantReadError after=100",
+   "identical_runs": 5,
+   "runs_ok": 5
+  }
+ },
+ "runs": [
+  {
+   "case": "partial_record",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "header_bytes": 124,
+   "held_bytes": 5,
+   "rest_bytes": 124,
+   "select_ready": true,
+   "first": "SSLWantReadError",
+   "after_bytes": 100,
+   "result": "ready=True held=5 of 129 first=SSLWantReadError after=100"
+  },
+  {
+   "case": "partial_record",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "header_bytes": 124,
+   "held_bytes": 5,
+   "rest_bytes": 124,
+   "select_ready": true,
+   "first": "SSLWantReadError",
+   "after_bytes": 100,
+   "result": "ready=True held=5 of 129 first=SSLWantReadError after=100"
+  },
+  {
+   "case": "partial_record",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "header_bytes": 124,
+   "held_bytes": 5,
+   "rest_bytes": 124,
+   "select_ready": true,
+   "first": "SSLWantReadError",
+   "after_bytes": 100,
+   "result": "ready=True held=5 of 129 first=SSLWantReadError after=100"
+  },
+  {
+   "case": "partial_record",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "header_bytes": 124,
+   "held_bytes": 5,
+   "rest_bytes": 124,
+   "select_ready": true,
+   "first": "SSLWantReadError",
+   "after_bytes": 100,
+   "result": "ready=True held=5 of 129 first=SSLWantReadError after=100"
+  },
+  {
+   "case": "partial_record",
+   "protocol": "TLSv1.2",
+   "payload": 100,
+   "record_bytes": 129,
+   "header_bytes": 124,
+   "held_bytes": 5,
+   "rest_bytes": 124,
+   "select_ready": true,
+   "first": "SSLWantReadError",
+   "after_bytes": 100,
+   "result": "ready=True held=5 of 129 first=SSLWantReadError after=100"
+  }
+ ],
+ "summary": {
+  "runs_each": 5,
+  "total_runs": 5,
+  "identical": 5,
+  "ok_runs": 5,
+  "record_bytes": 129,
+  "held_bytes": 5,
+  "rest_bytes": 124,
+  "payload": 100,
+  "select_ready": true,
+  "first": "SSLWantReadError",
+  "after_bytes": 100,
+  "result": "ready=True held=5 of 129 first=SSLWantReadError after=100"
+ }
+}

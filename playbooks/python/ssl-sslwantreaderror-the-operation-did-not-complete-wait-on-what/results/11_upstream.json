@@ -1,0 +1,67 @@
+{
+ "fetched_at": "2026-12-31T21:58:54+0900",
+ "files": {
+  "src/_ssl.c": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/_ssl.c",
+   "bytes": 193640,
+   "sha256_live": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd",
+   "sha256_saved": "bafa2635d275be90b9540f26742cbbc450ddadd062f65c52ddc8b43b53fe3afd",
+   "identical": true
+  },
+  "src/ssl.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/ssl.py",
+   "bytes": 51536,
+   "sha256_live": "0061d6ef21088283498491064b79605b5c26c35dff527ac850a417994d580ad3",
+   "sha256_saved": "0061d6ef21088283498491064b79605b5c26c35dff527ac850a417994d580ad3",
+   "identical": true
+  },
+  "docs/ssl.html": {
+   "url": "https://docs.python.org/3.12/library/ssl.html",
+   "bytes": 325968,
+   "sha256_live": "5d3d2e59387e8b42ecb8441c400922081b3e3ca82d5e5e1a9160f8d01f3d0bc6",
+   "sha256_saved": "5d3d2e59387e8b42ecb8441c400922081b3e3ca82d5e5e1a9160f8d01f3d0bc6",
+   "identical": true
+  },
+  "docs/socket.html": {
+   "url": "https://docs.python.org/3.12/library/socket.html",
+   "bytes": 294770,
+   "sha256_live": "2c4740235eccd187e6222ded7dcf4b5992f4165c0d48bb364f53377774c99e14",
+   "sha256_saved": "2c4740235eccd187e6222ded7dcf4b5992f4165c0d48bb364f53377774c99e14",
+   "identical": true
+  },
+  "docs/ssl_get_error.html": {
+   "url": "https://docs.openssl.org/3.5/man3/SSL_get_error/",
+   "bytes": 1084701,
+   "sha256_live": "1484f5ae91d4851f3896caaa56210b3e7f8efdd1f56bf84ce9f721f004ae0c0e",
+   "sha256_saved": "1484f5ae91d4851f3896caaa56210b3e7f8efdd1f56bf84ce9f721f004ae0c0e",
+   "identical": true
+  }
+ },
+ "files_identical": 5,
+ "files_total": 5,
+ "quotes_total": 25,
+ "quotes_verified_live": 25,
+ "message_lines": {
+  "do_handshake": {
+   "line": 1011,
+   "text": "return PySSL_SetError(self, ret, __FILE__, __LINE__);",
+   "is_set_error_call": true
+  },
+  "send": {
+   "line": 2428,
+   "text": "return PySSL_SetError(self, retval, __FILE__, __LINE__);",
+   "is_set_error_call": true
+  },
+  "recv": {
+   "line": 2581,
+   "text": "PySSL_SetError(self, retval, __FILE__, __LINE__);",
+   "is_set_error_call": true
+  },
+  "unwrap": {
+   "line": 2707,
+   "text": "PySSL_SetError(self, ret, __FILE__, __LINE__);",
+   "is_set_error_call": true
+  }
+ },
+ "message_lines_ok": true
+}

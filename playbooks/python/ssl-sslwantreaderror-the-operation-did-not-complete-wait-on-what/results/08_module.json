@@ -1,0 +1,291 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "stress_runs": 5,
+  "checks": [
+   "classify_want_read",
+   "classify_want_write",
+   "classify_eof",
+   "classify_timeout",
+   "classify_ssl_error",
+   "classify_os_error",
+   "classify_other",
+   "is_want_read",
+   "is_want_write",
+   "wait_direction_read",
+   "wait_direction_write",
+   "wait_direction_rejects",
+   "pending_after_recv1",
+   "readable_with_pending",
+   "wait_for_read_timeout",
+   "wait_for_read_ready",
+   "handshake_completes",
+   "wrap_nonblocking",
+   "handshake_timeout",
+   "recv_some_timeout",
+   "recv_exact_reads_n",
+   "recv_exact_eof",
+   "recv_exact_zero_timeout",
+   "unwrap_retries",
+   "send_all_large",
+   "send_all_timeout"
+  ]
+ },
+ "order": [
+  "classify_want_read",
+  "classify_want_write",
+  "classify_eof",
+  "classify_timeout",
+  "classify_ssl_error",
+  "classify_os_error",
+  "classify_other",
+  "is_want_read",
+  "is_want_write",
+  "wait_direction_read",
+  "wait_direction_write",
+  "wait_direction_rejects",
+  "pending_after_recv1",
+  "readable_with_pending",
+  "wait_for_read_timeout",
+  "wait_for_read_ready",
+  "handshake_completes",
+  "wrap_nonblocking",
+  "handshake_timeout",
+  "recv_some_timeout",
+  "recv_exact_reads_n",
+  "recv_exact_eof",
+  "recv_exact_zero_timeout",
+  "unwrap_retries",
+  "send_all_large",
+  "send_all_timeout"
+ ],
+ "cells": {
+  "classify_want_read": {
+   "ok": true,
+   "result": "classify=want_read",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "classify_want_write": {
+   "ok": true,
+   "result": "classify=want_write",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "classify_eof": {
+   "ok": true,
+   "result": "classify=eof",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "classify_timeout": {
+   "ok": true,
+   "result": "classify=timeout",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "classify_ssl_error": {
+   "ok": true,
+   "result": "classify=ssl_error",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "classify_os_error": {
+   "ok": true,
+   "result": "classify=os_error",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "classify_other": {
+   "ok": true,
+   "result": "classify=other",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "is_want_read": {
+   "ok": true,
+   "result": "read=True write=False ok=True",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "is_want_write": {
+   "ok": true,
+   "result": "write=True read=False ok=True",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "wait_direction_read": {
+   "ok": true,
+   "result": "kind=want_read ready=False ms=20.2",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "wait_direction_write": {
+   "ok": true,
+   "result": "ready=True",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "wait_direction_rejects": {
+   "ok": true,
+   "result": "ValueError=not a want-read or want-write exception: ValueError",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "pending_after_recv1": {
+   "ok": true,
+   "result": "first=1 pending=99",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "readable_with_pending": {
+   "ok": true,
+   "result": "pending=99 raw_ready=False readable=True rest=99 ms=0.0",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "wait_for_read_timeout": {
+   "ok": true,
+   "result": "ready=False ms=20.1",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "wait_for_read_ready": {
+   "ok": true,
+   "result": "ready=True data=b'hi'",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "handshake_completes": {
+   "ok": true,
+   "result": "client=TLSv1.3 server=TLSv1.3",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "wrap_nonblocking": {
+   "ok": true,
+   "result": "type=SSLSocket blocking=False version=TLSv1.3",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "handshake_timeout": {
+   "ok": true,
+   "result": "TimeoutError=ssl wait timed out ms=50.4",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "recv_some_timeout": {
+   "ok": true,
+   "result": "TimeoutError=ssl wait timed out ms=51.5",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "recv_exact_reads_n": {
+   "ok": true,
+   "result": "len=300 equal=True",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "recv_exact_eof": {
+   "ok": true,
+   "result": "EOFError=closed after 50 of 100 bytes",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "recv_exact_zero_timeout": {
+   "ok": true,
+   "result": "len=9 equal=True",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "unwrap_retries": {
+   "ok": true,
+   "result": "type=SSLSocket plain=True",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "send_all_large": {
+   "ok": true,
+   "result": "sent=1048576 back=1048576 equal=True ms=3.3",
+   "identical_runs": 5,
+   "runs_ok": 5
+  },
+  "send_all_timeout": {
+   "ok": true,
+   "result": "TimeoutError=ssl wait timed out ms=100.8",
+   "identical_runs": 5,
+   "runs_ok": 5
+  }
+ },
+ "stress_runs": [
+  {
+   "trips": 200,
+   "size": 512,
+   "bytes": 102400,
+   "errors": 0,
+   "ms": 47.6,
+   "echoed": 102400
+  },
+  {
+   "trips": 200,
+   "size": 512,
+   "bytes": 102400,
+   "errors": 0,
+   "ms": 50.0,
+   "echoed": 102400
+  },
+  {
+   "trips": 200,
+   "size": 512,
+   "bytes": 102400,
+   "errors": 0,
+   "ms": 49.5,
+   "echoed": 102400
+  },
+  {
+   "trips": 200,
+   "size": 512,
+   "bytes": 102400,
+   "errors": 0,
+   "ms": 47.3,
+   "echoed": 102400
+  },
+  {
+   "trips": 200,
+   "size": 512,
+   "bytes": 102400,
+   "errors": 0,
+   "ms": 46.2,
+   "echoed": 102400
+  }
+ ],
+ "summary": {
+  "checks": 26,
+  "checks_runs_each": 5,
+  "total_check_runs": 130,
+  "checks_ok": 26,
+  "checks_identical": 26,
+  "stress_runs": 5,
+  "stress_errors": 0,
+  "stress_trips": 200,
+  "stress_size": 512,
+  "stress_bytes": 102400,
+  "stress_ms_median": 47.6,
+  "stress_ms_min": 46.2,
+  "stress_ms_max": 50.0,
+  "stress_ms_runs": [
+   47.6,
+   50.0,
+   49.5,
+   47.3,
+   46.2
+  ],
+  "stress_echoed": [
+   102400,
+   102400,
+   102400,
+   102400,
+   102400
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "python_implementation": "CPython",
+ "python_compiler": "GCC 14.2.0",
+ "python_build": "main Dec 19 2026 03:02:40",
+ "libc": "glibc 2.41",
+ "cpus": 4,
+ "mem": {
+  "MemTotal": 3929,
+  "SwapTotal": 0
+ },
+ "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+ "openssl_info": [
+  3,
+  5,
+  0,
+  10,
+  0
+ ],
+ "openssl_cli": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+ "has_tls13": true,
+ "default_verify": "CERT_REQUIRED",
+ "select_epoll": true,
+ "select_poll": true,
+ "select_kqueue": false,
+ "select_devpoll": false,
+ "default_selector": "EpollSelector",
+ "rlimit_nofile_soft": 1024,
+ "rlimit_nofile_hard": 4096,
+ "tmpdir": "/tmp",
+ "tmp_fstype": "tmpfs",
+ "gil_enabled": true,
+ "switch_interval": 0.005,
+ "python_binaries": "python3, python3.12",
+ "recorded_at": "2026-12-31T21:19:22+0900"
+}

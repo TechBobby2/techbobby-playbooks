@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "immediate",
+   "after_50ms"
+  ]
+ },
+ "order": [
+  "immediate",
+  "after_50ms"
+ ],
+ "cells": {
+  "immediate": {
+   "case": "immediate",
+   "delay_ms": 0,
+   "version": "TLSv1.3",
+   "server_num_tickets": 2,
+   "readable_now": true,
+   "events": [
+    "want_read",
+    "want_read"
+   ],
+   "ticket_events": 2,
+   "idle_wait_ms": 150.3,
+   "direct_recv": "SSLWantReadError",
+   "app_data": "hi",
+   "app_data_ok": true,
+   "result": "immediate: delay_ms=0 readable_now=True ticket_events=2 direct=SSLWantReadError app=hi",
+   "identical_runs": 5,
+   "idle_wait_ms_runs": [
+    150.3,
+    150.2,
+    150.2,
+    150.2,
+    150.2
+   ],
+   "ok_runs": 5
+  },
+  "after_50ms": {
+   "case": "after_50ms",
+   "delay_ms": 50,
+   "version": "TLSv1.3",
+   "server_num_tickets": 2,
+   "readable_now": true,
+   "events": [
+    "want_read"
+   ],
+   "ticket_events": 1,
+   "idle_wait_ms": 150.2,
+   "direct_recv": "SSLWantReadError",
+   "app_data": "hi",
+   "app_data_ok": true,
+   "result": "after_50ms: delay_ms=50 readable_now=True ticket_events=1 direct=SSLWantReadError app=hi",
+   "identical_runs": 5,
+   "idle_wait_ms_runs": [
+    150.2,
+    150.2,
+    150.2,
+    150.2,
+    150.2
+   ],
+   "ok_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 2,
+  "runs_each": 5,
+  "total_runs": 10,
+  "identical": 2,
+  "ok_runs": 2,
+  "immediate_delay_ms": 0,
+  "immediate_ticket_events": 2,
+  "immediate_readable_now": true,
+  "after_50ms_delay_ms": 50,
+  "after_50ms_ticket_events": 1,
+  "after_50ms_readable_now": true,
+  "server_num_tickets": 2,
+  "idle_wait_ms": 150.3
+ }
+}

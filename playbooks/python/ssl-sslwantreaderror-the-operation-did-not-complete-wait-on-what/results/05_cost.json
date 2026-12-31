@@ -1,0 +1,120 @@
+{
+ "meta": {
+  "reps": 5,
+  "methods": [
+   "want_read",
+   "select_select",
+   "SelectSelector",
+   "PollSelector",
+   "EpollSelector"
+  ]
+ },
+ "order": [
+  "want_read",
+  "select_select",
+  "SelectSelector",
+  "PollSelector",
+  "EpollSelector"
+ ],
+ "rows": {
+  "want_read": {
+   "calls": 100000,
+   "exceptions": 100000,
+   "runs_ms": [
+    185.202,
+    187.588,
+    187.963,
+    189.068,
+    194.166
+   ],
+   "median_ms": 187.963,
+   "min_ms": 185.202,
+   "max_ms": 194.166,
+   "median_us_each": 1.88,
+   "min_us_each": 1.852,
+   "max_us_each": 1.942
+  },
+  "select_select": {
+   "calls": 20000,
+   "exceptions": 0,
+   "runs_ms": [
+    15.47,
+    15.022,
+    16.073,
+    14.95,
+    15.337
+   ],
+   "median_ms": 15.337,
+   "min_ms": 14.95,
+   "max_ms": 16.073,
+   "median_us_each": 0.767,
+   "min_us_each": 0.748,
+   "max_us_each": 0.804
+  },
+  "SelectSelector": {
+   "calls": 20000,
+   "exceptions": 0,
+   "runs_ms": [
+    25.506,
+    25.229,
+    26.072,
+    24.944,
+    25.801
+   ],
+   "median_ms": 25.506,
+   "min_ms": 24.944,
+   "max_ms": 26.072,
+   "median_us_each": 1.275,
+   "min_us_each": 1.247,
+   "max_us_each": 1.304
+  },
+  "PollSelector": {
+   "calls": 20000,
+   "exceptions": 0,
+   "runs_ms": [
+    11.461,
+    12.019,
+    11.886,
+    11.455,
+    11.515
+   ],
+   "median_ms": 11.515,
+   "min_ms": 11.455,
+   "max_ms": 12.019,
+   "median_us_each": 0.576,
+   "min_us_each": 0.573,
+   "max_us_each": 0.601
+  },
+  "EpollSelector": {
+   "calls": 20000,
+   "exceptions": 0,
+   "runs_ms": [
+    12.806,
+    12.329,
+    12.562,
+    13.13,
+    12.96
+   ],
+   "median_ms": 12.806,
+   "min_ms": 12.329,
+   "max_ms": 13.13,
+   "median_us_each": 0.64,
+   "min_us_each": 0.616,
+   "max_us_each": 0.656
+  }
+ },
+ "summary": {
+  "methods": 5,
+  "reps": 5,
+  "total_runs": 25,
+  "want_read_calls": 100000,
+  "want_read_exceptions": 100000,
+  "want_read_median_ms": 187.963,
+  "want_read_us_each": 1.88,
+  "select_us_each": 0.767,
+  "select_selector_us_each": 1.275,
+  "poll_us_each": 0.576,
+  "epoll_us_each": 0.64,
+  "select_calls": 20000
+ }
+}

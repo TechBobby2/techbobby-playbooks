@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "recv_no_data",
+   "recv_timeout_zero",
+   "recv_timeout_50ms",
+   "send_fill",
+   "recv_close_notify",
+   "recv_abrupt_eof",
+   "recv_abrupt_eof_strict",
+   "unwrap_no_close_notify"
+  ]
+ },
+ "order": [
+  "recv_no_data",
+  "recv_timeout_zero",
+  "recv_timeout_50ms",
+  "send_fill",
+  "recv_close_notify",
+  "recv_abrupt_eof",
+  "recv_abrupt_eof_strict",
+  "unwrap_no_close_notify"
+ ],
+ "cells": {
+  "recv_no_data": {
+   "raised": "SSLWantReadError",
+   "errno": 2,
+   "message": "The operation did not complete (read) (_ssl.c:2581)",
+   "is_ssl_error": true,
+   "is_blocking_io": false,
+   "identical_runs": 5
+  },
+  "recv_timeout_zero": {
+   "raised": "SSLWantReadError",
+   "errno": 2,
+   "message": "The operation did not complete (read) (_ssl.c:2581)",
+   "is_ssl_error": true,
+   "is_blocking_io": false,
+   "identical_runs": 5
+  },
+  "recv_timeout_50ms": {
+   "raised": "TimeoutError",
+   "errno": null,
+   "message": "The read operation timed out",
+   "is_ssl_error": false,
+   "is_blocking_io": false,
+   "elapsed_ms": 50.6,
+   "identical_runs": 5,
+   "elapsed_ms_runs": [
+    50.6,
+    50.2,
+    50.5,
+    50.7,
+    50.4
+   ],
+   "elapsed_ms_median": 50.5,
+   "elapsed_ms_min": 50.2,
+   "elapsed_ms_max": 50.7
+  },
+  "send_fill": {
+   "raised": "SSLWantWriteError",
+   "errno": 3,
+   "message": "The operation did not complete (write) (_ssl.c:2428)",
+   "is_ssl_error": true,
+   "is_blocking_io": false,
+   "bytes_sent": 2621440,
+   "calls": 160,
+   "sndbuf": 2626560,
+   "identical_runs": 5,
+   "bytes_sent_runs": [
+    2621440,
+    2621440,
+    2621440,
+    2621440,
+    2621440
+   ],
+   "bytes_sent_median": 2621440,
+   "bytes_sent_min": 2621440,
+   "bytes_sent_max": 2621440,
+   "calls_runs": [
+    160,
+    160,
+    160,
+    160,
+    160
+   ],
+   "calls_median": 160,
+   "calls_min": 160,
+   "calls_max": 160
+  },
+  "recv_close_notify": {
+   "first": "hi",
+   "after_close_notify": "",
+   "second": "",
+   "eof": true,
+   "server_error": null,
+   "identical_runs": 5
+  },
+  "recv_abrupt_eof": {
+   "raised": null,
+   "returned_bytes": 0,
+   "eof": true,
+   "identical_runs": 5
+  },
+  "recv_abrupt_eof_strict": {
+   "raised": "SSLEOFError",
+   "errno": 8,
+   "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:2581)",
+   "is_ssl_error": true,
+   "is_blocking_io": false,
+   "identical_runs": 5
+  },
+  "unwrap_no_close_notify": {
+   "first": {
+    "raised": "SSLWantReadError",
+    "errno": 2,
+    "message": "The operation did not complete (read) (_ssl.c:2707)",
+    "is_ssl_error": true,
+    "is_blocking_io": false
+   },
+   "after_close_notify": {
+    "returned": "SSLSocket"
+   },
+   "server": "SSLSocket",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 8,
+  "runs_each": 5,
+  "total_runs": 40,
+  "identical_cells": 8,
+  "raised_cases": 6,
+  "want_read_cases": 3,
+  "want_write_cases": 1,
+  "timeout_cases": 1,
+  "eof_raised_cases": 1,
+  "returned_cases": 2,
+  "eof_cases": 2,
+  "send_fill_median": 2621440,
+  "send_fill_min": 2621440,
+  "send_fill_max": 2621440,
+  "timeout_50ms_median": 50.5
+ }
+}

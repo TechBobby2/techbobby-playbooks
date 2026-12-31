@@ -1,0 +1,201 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "tls13",
+   "tls12",
+   "blocking_tls13",
+   "blocking_tls12"
+  ]
+ },
+ "order": [
+  "tls13",
+  "tls12",
+  "blocking_tls13",
+  "blocking_tls12"
+ ],
+ "cells": {
+  "tls13": {
+   "client": {
+    "steps": [
+     "want_read",
+     "done"
+    ],
+    "want_read": 1,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "ms": 1.283
+   },
+   "server": {
+    "steps": [
+     "want_read",
+     "want_read",
+     "done"
+    ],
+    "want_read": 2,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "ms": 2.658
+   },
+   "identical_runs": 5,
+   "ms_runs": [
+    1.283,
+    2.658,
+    0.923,
+    1.818,
+    1.226,
+    2.283,
+    0.966,
+    1.897,
+    0.876,
+    1.733
+   ],
+   "ms_median": 1.508,
+   "ms_min": 0.876,
+   "ms_max": 2.658
+  },
+  "tls12": {
+   "client": {
+    "steps": [
+     "want_read",
+     "want_read",
+     "done"
+    ],
+    "want_read": 2,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.2",
+    "cipher": "ECDHE-ECDSA-AES256-GCM-SHA384",
+    "ms": 1.128
+   },
+   "server": {
+    "steps": [
+     "want_read",
+     "want_read",
+     "done"
+    ],
+    "want_read": 2,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.2",
+    "cipher": "ECDHE-ECDSA-AES256-GCM-SHA384",
+    "ms": 2.018
+   },
+   "identical_runs": 5,
+   "ms_runs": [
+    1.128,
+    2.018,
+    0.796,
+    1.626,
+    0.815,
+    1.688,
+    0.8,
+    1.636,
+    0.769,
+    1.794
+   ],
+   "ms_median": 1.377,
+   "ms_min": 0.769,
+   "ms_max": 2.018
+  },
+  "blocking_tls13": {
+   "client": {
+    "steps": [
+     "done"
+    ],
+    "want_read": 0,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "ms": 2.521
+   },
+   "server": {
+    "steps": [
+     "done"
+    ],
+    "want_read": 0,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "ms": 2.681
+   },
+   "identical_runs": 5,
+   "ms_runs": [
+    2.521,
+    2.681,
+    1.983,
+    2.08,
+    2.404,
+    2.6,
+    2.746,
+    2.924,
+    1.871,
+    1.966
+   ],
+   "ms_median": 2.462,
+   "ms_min": 1.871,
+   "ms_max": 2.924
+  },
+  "blocking_tls12": {
+   "client": {
+    "steps": [
+     "done"
+    ],
+    "want_read": 0,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.2",
+    "cipher": "ECDHE-ECDSA-AES256-GCM-SHA384",
+    "ms": 1.929
+   },
+   "server": {
+    "steps": [
+     "done"
+    ],
+    "want_read": 0,
+    "want_write": 0,
+    "done": 1,
+    "version": "TLSv1.2",
+    "cipher": "ECDHE-ECDSA-AES256-GCM-SHA384",
+    "ms": 1.947
+   },
+   "identical_runs": 5,
+   "ms_runs": [
+    1.929,
+    1.947,
+    2.001,
+    2.078,
+    1.63,
+    1.646,
+    1.901,
+    1.915,
+    2.016,
+    2.045
+   ],
+   "ms_median": 1.938,
+   "ms_min": 1.63,
+   "ms_max": 2.078
+  }
+ },
+ "summary": {
+  "cases": 4,
+  "runs_each": 5,
+  "total_runs": 20,
+  "identical_cells": 4,
+  "tls13_client_want_read": 1,
+  "tls13_client_want_write": 0,
+  "tls13_server_want_read": 2,
+  "tls13_server_want_write": 0,
+  "tls12_client_want_read": 2,
+  "tls12_client_want_write": 0,
+  "tls12_server_want_read": 2,
+  "tls12_server_want_write": 0,
+  "blocking_want_read_total": 0
+ }
+}
