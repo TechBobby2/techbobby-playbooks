@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 # the probes write theirs; sources/fetch.sh writes nginx-src/ and docs/
-# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError, 431 header-limit, SQLite readonly database, RecursionError C limit, executor shutdown, 413 body-limit, asyncpg connection, errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, the offset-naive/aware datetime and the dictionary changed size during iteration playbooks ship their recorded JSON because a test reads it
+# the truncation, websocket, PostgreSQL, Linux, Python, Redis, TLS, curl, thread limit, content-encoding, ModuleNotFoundError, 431 header-limit, SQLite readonly database, RecursionError C limit, executor shutdown, 413 body-limit, asyncpg connection, errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, the offset-naive/aware datetime, the dictionary changed size during iteration and the sqlite3 UNIQUE constraint playbooks ship their recorded JSON because a test reads it
 playbooks/*/*/results/*.json
 !playbooks/http/incompleteread-vs-chunkedencodingerror-four-names-for-one-cut-body/results/*.json
 !playbooks/http/websocket-close-code-1006-endings-not-a-close-frame/results/*.json
@@ -36,6 +36,7 @@ playbooks/*/*/results/*.json
 !playbooks/linux/enoent-errno-2-no-such-file-or-directory-which-name-is-missing/results/*.json
 !playbooks/python/cant-compare-offset-naive-and-offset-aware-datetimes-utcnow/results/*.json
 !playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/results/*.json
+!playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/results/*.json
 nginx-src/
 docs/
 !playbooks/python/importerror-cannot-import-name-partial-module-cycle-or-shadow/sources/docs/
@@ -46,3 +47,5 @@ docs/
 !playbooks/python/cant-compare-offset-naive-and-offset-aware-datetimes-utcnow/sources/docs/*
 !playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/sources/docs/
 !playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/sources/docs/*
+!playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/sources/docs/
+!playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/sources/docs/*

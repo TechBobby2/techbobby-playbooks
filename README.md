@@ -1,8 +1,8 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 32/32 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 33/33 playbooks)
 
-Thirty-two reproductions of operational errors. Each playbook has a probe that records its
+Thirty-three reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
@@ -12,8 +12,8 @@ that compare the record with the verdict.
   database, recursion limit, executor shutdown, 413 body-limit, asyncpg connection,
   PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError,
   MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop-limit, ImportError cannot
-  import name, ENOENT errno 2, the offset-naive/aware datetime and the dictionary changed
-  size during iteration playbooks; loopback
+  import name, ENOENT errno 2, the offset-naive/aware datetime, the dictionary changed
+  size during iteration and the sqlite3 UNIQUE constraint playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception,
   asyncio CancelledError, thread limit and MemoryError playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -30,7 +30,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all thirty-two playbooks.
+runs all thirty-three playbooks.
 
 ## What a measurement looks like
 
@@ -89,6 +89,7 @@ the READMEs keep the recorded precision.
 | `ERR_TOO_MANY_REDIRECTS`, `TooManyRedirects: Exceeded 30 redirects.`, `Exceeded maximum allowed redirects.`, `Maximum (50) redirects followed` (curl exit 47), `HTTPError 302 ... would lead to an infinite loop` | [ERR_TOO_MANY_REDIRECTS hop limit](playbooks/http/err-too-many-redirects-10-20-30-50-hops-which-client-stops/) | The same chain ends at six hop counts: urllib 10, requests 30, httpx 20, aiohttp 9, curl 50, Chromium 19 for a documented 20; only curl's message names the number, and urllib's loop detector fires at 9 requests on a two-URL loop. 301/302/303 turn POST into GET, 307/308 keep it (urllib refuses POST on 307/308); every client but urllib strips Authorization on another port; Chromium caches a 301 or 308 and asks again after a 302. `hopscope.py` names the client from one error line, gates a hop count (limit 0 accepted) and suggests one action. |
 | `TypeError: can't compare offset-naive and offset-aware datetimes`, `can't subtract offset-naive and offset-aware datetimes`, `==` silently False, `dict` `KeyError` on a datetime key | [offset-naive and offset-aware datetimes](playbooks/python/cant-compare-offset-naive-and-offset-aware-datetimes-utcnow/) | Four of seven operations on a naive/aware pair raise TypeError, `==` and `in` return False and a dict lookup raises KeyError. Change the producer to `datetime.now(timezone.utc)`; a naive `.timestamp()` and `astimezone()` read host local time (Seoul -32,400 s, London 0 s in December and -3,600 s in July). `tzguard.py` names the pair and its CLI exits 0 aware, 1 input, 2 mixed, 3 naive. |
 | `RuntimeError: dictionary changed size during iteration`, `dictionary keys changed during iteration`, `Set changed size during iteration`, `OrderedDict mutated during iteration`, `deque mutated during iteration`, or a loop that ends without an error after one key | [dictionary changed size during iteration](playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/) | A dict iterator compares the size it saw at creation with `ma_used`; a same-size delete-plus-add passes that check and raises the keys-changed message later. Snapshot first (`for k in list(d):`, `for k, v in list(d.items()):`), or copy under the lock that guards the writes (`dictloop.py`: `LockedDict.swap()`); `json.dumps(d, indent=1)` on 3.12 and `json.dumps(d, default=fn)` are no snapshot either. |
+| `sqlite3.IntegrityError: UNIQUE constraint failed: users.email` (or `: t.id`, `: index 'ux'`, `: t.a, t.b`), or a duplicate that raised nothing under a NULL or a letter case | [sqlite3 UNIQUE constraint failed](playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/) | The message and code separate six constraint kinds: primary key 1555, UNIQUE 2067, NOT NULL 1299, CHECK 275, FOREIGN KEY 787 and a trigger's RAISE 1811. Use `ON CONFLICT(email) DO UPDATE` for a profile sync and `DO NOTHING` + `rowcount 0` (409) for a signup; `INSERT OR IGNORE` swallows UNIQUE, NOT NULL and CHECK but still raises 787 on a foreign key. `sqliteconflict.py` builds the clause and reads `sqlite_errorname`. |
 
 ## Recorded with
 
@@ -101,8 +102,8 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.12.16 | all |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, offset-naive/aware datetime, dictionary changed size during iteration |
-| SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database, offset-naive/aware datetime |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, offset-naive/aware datetime, dictionary changed size during iteration, sqlite3 UNIQUE constraint failed |
+| SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database, offset-naive/aware datetime, sqlite3 UNIQUE constraint failed |
 | pytest | 8.3.4 | all |
 | numpy | 2.5.4 (OpenBLAS wheel, default 4 threads on 4 CPUs) | MemoryError RAM or RLIMIT_DATA |
 | pandas | 3.1.1 | offset-naive/aware datetime |
@@ -178,7 +179,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [ENOENT errno 2](playbooks/linux/enoent-errno-2-no-such-file-or-directory-which-name-is-missing/) | 68 | 6 | 74 |
 | [offset-naive and offset-aware datetimes](playbooks/python/cant-compare-offset-naive-and-offset-aware-datetimes-utcnow/) | 58 | 9 | 67 |
 | [dictionary changed size during iteration](playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/) | 60 | 9 | 69 |
-| **Total** | **1546** | **217** | **1763** |
+| [sqlite3 UNIQUE constraint failed](playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/) | 67 | 0 | 67 |
+| **Total** | **1613** | **217** | **1830** |
 
 What the live tests start:
 
@@ -270,7 +272,7 @@ What the live tests start:
   dictloop.py's snapshot helpers, and `LockedDict.swap()` overwriting an existing key.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 32 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 33 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
@@ -278,13 +280,13 @@ ModuleNotFoundError script root, 431 header limits, JSONDecodeError Expecting va
 readonly database, RecursionError C limit, executor shutdown, 413 Request Entity Too Large,
 asyncpg: another operation in progress, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER,
 asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit,
-ImportError cannot import name, ENOENT errno 2, offset-naive and offset-aware datetimes and
-dictionary changed size during iteration) on
+ImportError cannot import name, ENOENT errno 2, offset-naive and offset-aware datetimes,
+dictionary changed size during iteration and the sqlite3 UNIQUE constraint) on
 Python 3.12. A new playbook with a `tests/` folder joins the matrix without editing the
-workflow. The same 32 run locally via
+workflow. The same 33 run locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 32 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 33 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -375,9 +377,15 @@ mutate_driver.py in child interpreters, plus the quick-fix snippets, dictloop.py
 and LockedDict.swap(); its probes, not run in CI, need Linux x86-64 with CPython 3.12.16 and
 the saved sources under `sources/docs/` and `sources/src/`.
 
+The sqlite3 UNIQUE constraint failed playbook needs only pytest and runs on the standard
+library: its 67 checks are 20 replay checks and 47 module checks against sqliteconflict.py
+and recipes.py on in-memory databases; its probes, not run in CI, need Linux x86-64 with
+CPython 3.12.16 and SQLite 3.46.1 and the saved sources under `sources/docs/` and
+`sources/src/` (its WordPress REST probe is not shipped; the recorded JSON it wrote is).
+
 ## Layout
 
-    run_all.sh          run all 32 playbooks
+    run_all.sh          run all 33 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you

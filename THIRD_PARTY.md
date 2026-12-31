@@ -115,6 +115,12 @@ represented there are:
   `sqlite_os_unix.c`, `sqlite_util.c`, `sqlite_vdbe.c`, `sqlite_wal.c`, `sqlite_pager.c`,
   `sqlite.h.in`, public domain) and CPython 3.12.16 `Modules/_sqlite/util.c` and
   `connection.c` (PSF-2.0).
+- sqlite3 UNIQUE constraint failed sources
+  (`playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/sources/`):
+  the SQLite documentation pages for ON CONFLICT, UPSERT, INSERT, result codes, foreign key
+  support, CREATE TRIGGER and PRAGMA (SQLite is in the public domain); CPython 3.12.16
+  sqlite3 documentation (PSF-2.0); and verbatim copies of CPython 3.12.16
+  `Modules/_sqlite/util.c`, `cursor.c` and `connection.c` (PSF-2.0).
 - RecursionError C limit sources
   (`playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/sources/`):
   the Python 3.12 documentation pages for sys, exceptions, threading, faulthandler, resource,
