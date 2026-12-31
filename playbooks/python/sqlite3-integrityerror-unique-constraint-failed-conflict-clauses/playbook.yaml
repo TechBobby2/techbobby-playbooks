@@ -1,0 +1,13 @@
+slug: sqlite3-integrityerror-unique-constraint-failed-conflict-clauses
+category: python
+article_url: https://techbobby.com/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/
+date: 2026-12-31
+python: "3.12"
+tests_count: 67
+status: verified
+measured_on:
+  python: 3.12.16
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4
+  sqlite: "3.46.1"

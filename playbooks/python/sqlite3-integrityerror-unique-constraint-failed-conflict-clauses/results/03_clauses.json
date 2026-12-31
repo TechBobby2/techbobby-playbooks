@@ -1,0 +1,299 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "clauses": [
+   "default_abort",
+   "abort",
+   "rollback",
+   "fail",
+   "ignore",
+   "replace",
+   "upsert_update",
+   "upsert_nothing"
+  ]
+ },
+ "order": [
+  "default_abort",
+  "abort",
+  "rollback",
+  "fail",
+  "ignore",
+  "replace",
+  "upsert_update",
+  "upsert_nothing"
+ ],
+ "cells": {
+  "default_abort": {
+   "clause": "default_abort",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.email",
+   "errorname": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "id_after": 1,
+   "name_after": "Ada",
+   "audit": [],
+   "lastrowid": 1,
+   "changes": 0,
+   "in_transaction": false,
+   "multi_error": "UNIQUE constraint failed: t.email",
+   "multi_emails": [
+    "a@x"
+   ],
+   "tx_in_transaction_after": true,
+   "tx_after": [
+    [
+     "a@x",
+     "Ada"
+    ]
+   ],
+   "tx_error": "UNIQUE constraint failed: t.email",
+   "identical_runs": 5
+  },
+  "abort": {
+   "clause": "abort",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.email",
+   "errorname": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "id_after": 1,
+   "name_after": "Ada",
+   "audit": [],
+   "lastrowid": 1,
+   "changes": 0,
+   "in_transaction": false,
+   "multi_error": "UNIQUE constraint failed: t.email",
+   "multi_emails": [
+    "a@x"
+   ],
+   "tx_in_transaction_after": true,
+   "tx_after": [
+    [
+     "a@x",
+     "Ada"
+    ]
+   ],
+   "tx_error": "UNIQUE constraint failed: t.email",
+   "identical_runs": 5
+  },
+  "rollback": {
+   "clause": "rollback",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.email",
+   "errorname": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "id_after": 1,
+   "name_after": "Ada",
+   "audit": [],
+   "lastrowid": 1,
+   "changes": 0,
+   "in_transaction": false,
+   "multi_error": "UNIQUE constraint failed: t.email",
+   "multi_emails": [
+    "a@x"
+   ],
+   "tx_in_transaction_after": false,
+   "tx_after": [
+    [
+     "a@x",
+     "Ada"
+    ]
+   ],
+   "tx_error": "UNIQUE constraint failed: t.email",
+   "identical_runs": 5
+  },
+  "fail": {
+   "clause": "fail",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.email",
+   "errorname": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "id_after": 1,
+   "name_after": "Ada",
+   "audit": [],
+   "lastrowid": 1,
+   "changes": 0,
+   "in_transaction": false,
+   "multi_error": "UNIQUE constraint failed: t.email",
+   "multi_emails": [
+    "a@x",
+    "ok1@x"
+   ],
+   "tx_in_transaction_after": true,
+   "tx_after": [
+    [
+     "a@x",
+     "Ada"
+    ]
+   ],
+   "tx_error": "UNIQUE constraint failed: t.email",
+   "identical_runs": 5
+  },
+  "ignore": {
+   "clause": "ignore",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "errorname": null,
+   "rowcount": 0,
+   "rows_after": 1,
+   "id_after": 1,
+   "name_after": "Ada",
+   "audit": [],
+   "lastrowid": 1,
+   "changes": 0,
+   "in_transaction": false,
+   "multi_error": null,
+   "multi_emails": [
+    "a@x",
+    "ok1@x",
+    "ok3@x"
+   ],
+   "tx_in_transaction_after": true,
+   "tx_after": [
+    [
+     "a@x",
+     "Ada"
+    ]
+   ],
+   "tx_error": null,
+   "identical_runs": 5
+  },
+  "replace": {
+   "clause": "replace",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "errorname": null,
+   "rowcount": 1,
+   "rows_after": 1,
+   "id_after": 2,
+   "name_after": "New",
+   "audit": [
+    [
+     "insert",
+     "a@x"
+    ]
+   ],
+   "lastrowid": 2,
+   "changes": 1,
+   "in_transaction": false,
+   "multi_error": null,
+   "multi_emails": [
+    "a@x",
+    "ok1@x",
+    "ok3@x"
+   ],
+   "tx_in_transaction_after": true,
+   "tx_after": [
+    [
+     "a@x",
+     "New"
+    ]
+   ],
+   "tx_error": null,
+   "recursive_audit": [
+    [
+     "delete",
+     "a@x"
+    ],
+    [
+     "insert",
+     "a@x"
+    ]
+   ],
+   "identical_runs": 5
+  },
+  "upsert_update": {
+   "clause": "upsert_update",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "errorname": null,
+   "rowcount": 1,
+   "rows_after": 1,
+   "id_after": 1,
+   "name_after": "New",
+   "audit": [
+    [
+     "update",
+     "a@x"
+    ]
+   ],
+   "lastrowid": 1,
+   "changes": 1,
+   "in_transaction": false,
+   "multi_error": null,
+   "multi_emails": [
+    "a@x",
+    "ok1@x",
+    "ok3@x"
+   ],
+   "tx_in_transaction_after": true,
+   "tx_after": [
+    [
+     "a@x",
+     "New"
+    ]
+   ],
+   "tx_error": null,
+   "identical_runs": 5
+  },
+  "upsert_nothing": {
+   "clause": "upsert_nothing",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "errorname": null,
+   "rowcount": 0,
+   "rows_after": 1,
+   "id_after": 1,
+   "name_after": "Ada",
+   "audit": [],
+   "lastrowid": 1,
+   "changes": 0,
+   "in_transaction": false,
+   "multi_error": null,
+   "multi_emails": [
+    "a@x",
+    "ok1@x",
+    "ok3@x"
+   ],
+   "tx_in_transaction_after": true,
+   "tx_after": [
+    [
+     "a@x",
+     "Ada"
+    ]
+   ],
+   "tx_error": null,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "clauses": 8,
+  "runs_each": 5,
+  "total_runs": 40,
+  "identical_cells": 8,
+  "raised": 4,
+  "no_exception": 4,
+  "tx_ended_with_rollback": true,
+  "tx_kept_after_abort": true,
+  "replace_id_after": 2,
+  "upsert_id_after": 1,
+  "replace_recursive_ops": [
+   "delete",
+   "insert"
+  ],
+  "replace_default_ops": [
+   "insert"
+  ]
+ }
+}

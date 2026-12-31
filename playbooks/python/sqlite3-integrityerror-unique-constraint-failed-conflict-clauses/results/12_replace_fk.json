@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "order": [
+  "fk_cascade",
+  "fk_set_null",
+  "fk_restrict",
+  "fk_no_action",
+  "fk_cascade_off",
+  "fk_cascade_upsert",
+  "pk_conflict_replace",
+  "unique_conflict_replace",
+  "replace_autoincrement",
+  "replace_without_rowid"
+ ],
+ "cases": {
+  "fk_cascade": {
+   "result": "parent id 2, children 0",
+   "identical_runs": 5,
+   "recursive_triggers": 0
+  },
+  "fk_set_null": {
+   "result": "parent id 2, children 1, pid NULL",
+   "identical_runs": 5,
+   "recursive_triggers": 0
+  },
+  "fk_restrict": {
+   "result": "IntegrityError FOREIGN KEY constraint failed, parent id 1, children 1",
+   "identical_runs": 5,
+   "recursive_triggers": 0
+  },
+  "fk_no_action": {
+   "result": "IntegrityError FOREIGN KEY constraint failed, parent id 1, children 1",
+   "identical_runs": 5,
+   "recursive_triggers": 0
+  },
+  "fk_cascade_off": {
+   "result": "foreign_keys 0, parent id 2, children 1, pid 1",
+   "identical_runs": 5
+  },
+  "fk_cascade_upsert": {
+   "result": "parent id 1, children 1",
+   "identical_runs": 5
+  },
+  "pk_conflict_replace": {
+   "result": "id 1 kept, rows 2",
+   "identical_runs": 5
+  },
+  "unique_conflict_replace": {
+   "result": "id 3 assigned, rows 2",
+   "identical_runs": 5
+  },
+  "replace_autoincrement": {
+   "result": "id 2, seq 2",
+   "identical_runs": 5
+  },
+  "replace_without_rowid": {
+   "result": "rows 1, v 2",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 10,
+  "runs_each": 5,
+  "total_runs": 50,
+  "identical": 10
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "checks": {
+  "quote_plain": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "\"users\""
+  },
+  "quote_embedded": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "\"we\"\"ird\""
+  },
+  "quote_empty": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "ValueError"
+  },
+  "index_unique": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "sqlite_autoindex_users_1"
+  },
+  "index_composite": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": [
+    "a",
+    "b"
+   ]
+  },
+  "index_no_pk_row": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "none"
+  },
+  "index_partial": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "partial"
+  },
+  "target_found": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "sqlite_autoindex_users_1"
+  },
+  "target_missing": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "None"
+  },
+  "upsert_insert": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": [
+    1,
+    "Ada",
+    "pro"
+   ]
+  },
+  "upsert_update": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "id_same": true,
+    "name": "Ada L."
+   }
+  },
+  "upsert_composite": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "qty": 2,
+    "rows": 1
+   }
+  },
+  "upsert_atomic_do_nothing": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "inserted": false,
+    "name": "Ada"
+   }
+  },
+  "upsert_do_nothing_new": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "inserted": true
+   }
+  },
+  "upsert_all_keys": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "first": 1,
+    "again": 0,
+    "rows": 1
+   }
+  },
+  "ignore_duplicate": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "inserted": false
+   }
+  },
+  "ignore_new": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "inserted": true
+   }
+  },
+  "ignore_fk_raises": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "SQLITE_CONSTRAINT_FOREIGNKEY 787 rows=0"
+  },
+  "many_ok": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "changed": 3,
+    "rows": 3
+   }
+  },
+  "many_empty": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": 0
+  },
+  "many_mismatch": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "ValueError"
+  },
+  "classify_six": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "unique": "unique",
+    "primarykey": "primarykey",
+    "notnull": "notnull",
+    "check": "check",
+    "foreignkey": "foreignkey",
+    "trigger": "trigger"
+   }
+  },
+  "is_unique_true": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": true
+  },
+  "is_unique_false": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": false
+  },
+  "error_detail_shape": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": {
+    "type": "IntegrityError",
+    "message": "UNIQUE constraint failed: users.email",
+    "code": 2067,
+    "name": "SQLITE_CONSTRAINT_UNIQUE",
+    "kind": "unique"
+   }
+  },
+  "row_count": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": 2
+  },
+  "missing_key": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "ValueError"
+  },
+  "empty_values": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "ValueError"
+  },
+  "quoted_table": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "2"
+  },
+  "partial_target_refused": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "ON CONFLICT clause does not match any PRIMARY KEY or UNIQUE constraint"
+  },
+  "many_autocommit_rollback": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "rows=0 in_transaction=False"
+  },
+  "many_keeps_outer_tx": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "in_transaction=True rows_after_rollback=0"
+  },
+  "many_outer_failure": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "caller_rows=1 in_transaction=True"
+  },
+  "rowid_classify": {
+   "ok": true,
+   "identical_runs": 5,
+   "detail": "SQLITE_CONSTRAINT_ROWID 2579 unique"
+  }
+ },
+ "stress": [
+  {
+   "attempts": 5748,
+   "errors": 0,
+   "rows": 50
+  },
+  {
+   "attempts": 5947,
+   "errors": 0,
+   "rows": 50
+  },
+  {
+   "attempts": 5993,
+   "errors": 0,
+   "rows": 50
+  },
+  {
+   "attempts": 6058,
+   "errors": 0,
+   "rows": 50
+  },
+  {
+   "attempts": 6126,
+   "errors": 0,
+   "rows": 50
+  }
+ ],
+ "summary": {
+  "checks": 34,
+  "checks_ok": 34,
+  "checks_runs_each": 5,
+  "checks_identical": 34,
+  "stress_runs": 5,
+  "stress_snapshots_5": [
+   5748,
+   5947,
+   5993,
+   6058,
+   6126
+  ],
+  "stress_errors": 0,
+  "stress_rows": [
+   50,
+   50,
+   50,
+   50,
+   50
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "order": [
+  "unique",
+  "not_null",
+  "check",
+  "foreign_key",
+  "foreign_key_multi_row",
+  "register_duplicate"
+ ],
+ "cases": {
+  "unique": {
+   "case": "unique",
+   "raised": false,
+   "name": null,
+   "code": null,
+   "rowcount": 0,
+   "rows_after": 1,
+   "result": "no error rowcount=0 rows=1",
+   "identical_runs": 5
+  },
+  "not_null": {
+   "case": "not_null",
+   "raised": false,
+   "name": null,
+   "code": null,
+   "rowcount": 0,
+   "rows_after": 0,
+   "result": "no error rowcount=0 rows=0",
+   "identical_runs": 5
+  },
+  "check": {
+   "case": "check",
+   "raised": false,
+   "name": null,
+   "code": null,
+   "rowcount": 0,
+   "rows_after": 0,
+   "result": "no error rowcount=0 rows=0",
+   "identical_runs": 5
+  },
+  "foreign_key": {
+   "case": "foreign_key",
+   "raised": true,
+   "name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+   "code": 787,
+   "rowcount": null,
+   "rows_after": 0,
+   "result": "raised SQLITE_CONSTRAINT_FOREIGNKEY 787 rows=0",
+   "identical_runs": 5
+  },
+  "foreign_key_multi_row": {
+   "case": "foreign_key_multi_row",
+   "raised": true,
+   "name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+   "code": 787,
+   "rowcount": null,
+   "rows_after": 0,
+   "result": "raised SQLITE_CONSTRAINT_FOREIGNKEY 787 rows=0",
+   "identical_runs": 5
+  },
+  "register_duplicate": {
+   "case": "register_duplicate",
+   "raised": false,
+   "name": null,
+   "code": null,
+   "rowcount": 0,
+   "rows_after": 1,
+   "first": true,
+   "second": false,
+   "result": "first=True second=False name=Ada rows=1",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 6,
+  "runs_each": 5,
+  "total_runs": 30,
+  "identical": 6,
+  "ignored": 3,
+  "raised": 2,
+  "fk_name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+  "fk_code": 787
+ }
+}

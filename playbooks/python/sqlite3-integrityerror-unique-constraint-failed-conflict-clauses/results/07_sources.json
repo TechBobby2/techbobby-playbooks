@@ -1,0 +1,205 @@
+{
+ "total": 19,
+ "verified": 19,
+ "docs_total": 15,
+ "source_total": 4,
+ "quotes": [
+  {
+   "kind": "doc",
+   "key": "integrity_error",
+   "file": "sqlite3.html",
+   "page": "Python 3.12 docs, sqlite3 exceptions",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.IntegrityError",
+   "quote": "Exception raised when the relational integrity of the database is affected, e.g. a foreign key check fails.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "err_code",
+   "file": "sqlite3.html",
+   "page": "Python 3.12 docs, sqlite3 exception attributes",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Error.sqlite_errorcode",
+   "quote": "The numeric error code from the SQLite API",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "err_name",
+   "file": "sqlite3.html",
+   "page": "Python 3.12 docs, sqlite3 exception attributes",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Error.sqlite_errorname",
+   "quote": "The symbolic name of the numeric error code from the SQLite API",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "timeout",
+   "file": "sqlite3.html",
+   "page": "Python 3.12 docs, sqlite3.connect timeout",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.connect",
+   "quote": "How many seconds the connection should wait before raising an OperationalError when a table is locked.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "upsert_desc",
+   "file": "lang_upsert.html",
+   "page": "SQLite docs, UPSERT",
+   "url": "https://www.sqlite.org/lang_upsert.html",
+   "quote": "UPSERT is a clause added to INSERT that causes the INSERT to behave as an UPDATE or a no-op if the INSERT would violate a uniqueness constraint.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "upsert_only_unique",
+   "file": "lang_upsert.html",
+   "page": "SQLite docs, UPSERT",
+   "url": "https://www.sqlite.org/lang_upsert.html",
+   "quote": "The UPSERT processing happens only for uniqueness constraints.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "excluded",
+   "file": "lang_upsert.html",
+   "page": "SQLite docs, UPSERT",
+   "url": "https://www.sqlite.org/lang_upsert.html",
+   "quote": "To use the value that would have been inserted had the constraint not failed, add the special \"excluded.\" table qualifier to the column name.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "conflict_allowed",
+   "file": "lang_conflict.html",
+   "page": "SQLite docs, ON CONFLICT",
+   "url": "https://www.sqlite.org/lang_conflict.html",
+   "quote": "The ON CONFLICT clause is allowed on UNIQUE, NOT NULL, and PRIMARY KEY constraints only.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "abort_desc",
+   "file": "lang_conflict.html",
+   "page": "SQLite docs, ON CONFLICT",
+   "url": "https://www.sqlite.org/lang_conflict.html",
+   "quote": "the ABORT resolution algorithm aborts the current SQL statement with an SQLITE_CONSTRAINT error and backs out any changes made by the current SQL statement; but changes caused by prior SQL statements within the same transaction are preserved and the transaction remains active.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "fail_desc",
+   "file": "lang_conflict.html",
+   "page": "SQLite docs, ON CONFLICT",
+   "url": "https://www.sqlite.org/lang_conflict.html",
+   "quote": "The FAIL behavior only works for uniqueness, NOT NULL, and CHECK constraints. A foreign key constraint violation causes an ABORT.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "ignore_foreign",
+   "file": "lang_conflict.html",
+   "page": "SQLite docs, ON CONFLICT",
+   "url": "https://www.sqlite.org/lang_conflict.html",
+   "quote": "However, the IGNORE conflict resolution algorithm works like ABORT for foreign key constraint errors.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "replace_triggers",
+   "file": "lang_conflict.html",
+   "page": "SQLite docs, ON CONFLICT",
+   "url": "https://www.sqlite.org/lang_conflict.html",
+   "quote": "When the REPLACE conflict resolution strategy deletes rows in order to satisfy a constraint, delete triggers fire if and only if recursive triggers are enabled.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "raise_trigger",
+   "file": "lang_createtrigger.html",
+   "page": "SQLite docs, CREATE TRIGGER (RAISE)",
+   "url": "https://www.sqlite.org/lang_createtrigger.html",
+   "quote": "An error code of SQLITE_CONSTRAINT is returned to the application, along with the specified error message.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "fk_default",
+   "file": "foreignkeys.html",
+   "page": "SQLite docs, Foreign Key Support",
+   "url": "https://www.sqlite.org/foreignkeys.html",
+   "quote": "Foreign key constraints are disabled by default (for backwards compatibility), so must be enabled separately for each database connection.",
+   "verified": true
+  },
+  {
+   "kind": "doc",
+   "key": "rescode_unique",
+   "file": "rescode.html",
+   "page": "SQLite docs, Result Codes",
+   "url": "https://www.sqlite.org/rescode.html#constraint_unique",
+   "quote": "The SQLITE_CONSTRAINT_UNIQUE error code is an extended error code for SQLITE_CONSTRAINT indicating that a UNIQUE constraint failed.",
+   "verified": true
+  },
+  {
+   "kind": "source",
+   "key": "util_class",
+   "file": "Modules__sqlite_util.c",
+   "start": 58,
+   "end": 60,
+   "lines": [
+    "        case SQLITE_CONSTRAINT:",
+    "        case SQLITE_MISMATCH:",
+    "            return state->IntegrityError;"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/util.c#L58-L60",
+   "quote": "        case SQLITE_CONSTRAINT:\n        case SQLITE_MISMATCH:\n            return state->IntegrityError;",
+   "verified": true
+  },
+  {
+   "kind": "source",
+   "key": "util_setattr",
+   "file": "Modules__sqlite_util.c",
+   "start": 87,
+   "end": 87,
+   "lines": [
+    "    int rc = PyObject_SetAttrString(exc, \"sqlite_errorcode\", code);"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/util.c#L87-L87",
+   "quote": "    int rc = PyObject_SetAttrString(exc, \"sqlite_errorcode\", code);",
+   "verified": true
+  },
+  {
+   "kind": "source",
+   "key": "util_extended",
+   "file": "Modules__sqlite_util.c",
+   "start": 131,
+   "end": 135,
+   "lines": [
+    "    int extended_errcode = sqlite3_extended_errcode(db);",
+    "    // sqlite3_errmsg() always returns an UTF-8 encoded message",
+    "    const char *errmsg = sqlite3_errmsg(db);",
+    "    raise_exception(exc_class, extended_errcode, errmsg);",
+    "    return extended_errcode;"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/util.c#L131-L135",
+   "quote": "    int extended_errcode = sqlite3_extended_errcode(db);\n    // sqlite3_errmsg() always returns an UTF-8 encoded message\n    const char *errmsg = sqlite3_errmsg(db);\n    raise_exception(exc_class, extended_errcode, errmsg);\n    return extended_errcode;",
+   "verified": true
+  },
+  {
+   "kind": "source",
+   "key": "cursor_rowcount",
+   "file": "Modules__sqlite_cursor.c",
+   "start": 942,
+   "end": 946,
+   "lines": [
+    "        if (rc == SQLITE_DONE) {",
+    "            if (self->statement->is_dml) {",
+    "                self->rowcount += (long)sqlite3_changes(self->connection->db);",
+    "            }",
+    "            stmt_reset(self->statement);"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/cursor.c#L942-L946",
+   "quote": "        if (rc == SQLITE_DONE) {\n            if (self->statement->is_dml) {\n                self->rowcount += (long)sqlite3_changes(self->connection->db);\n            }\n            stmt_reset(self->statement);",
+   "verified": true
+  }
+ ]
+}

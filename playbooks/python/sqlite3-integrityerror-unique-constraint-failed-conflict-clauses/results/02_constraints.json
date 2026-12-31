@@ -1,0 +1,221 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": 16
+ },
+ "order": [
+  "pk_integer",
+  "pk_text",
+  "unique_col",
+  "unique_composite",
+  "unique_null",
+  "unique_null_composite",
+  "unique_binary",
+  "collate_nocase",
+  "partial_unique",
+  "partial_inactive",
+  "expr_index",
+  "not_null",
+  "check",
+  "foreign_key",
+  "without_rowid",
+  "trigger_raise"
+ ],
+ "cells": {
+  "pk_integer": {
+   "case": "pk_integer",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.id",
+   "code": 1555,
+   "name": "SQLITE_CONSTRAINT_PRIMARYKEY",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "pk_text": {
+   "case": "pk_text",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.id",
+   "code": 1555,
+   "name": "SQLITE_CONSTRAINT_PRIMARYKEY",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "unique_col": {
+   "case": "unique_col",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.email",
+   "code": 2067,
+   "name": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "unique_composite": {
+   "case": "unique_composite",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.a, t.b",
+   "code": 2067,
+   "name": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "unique_null": {
+   "case": "unique_null",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "code": null,
+   "name": null,
+   "rowcount": 1,
+   "rows_after": 2,
+   "identical_runs": 5
+  },
+  "unique_null_composite": {
+   "case": "unique_null_composite",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "code": null,
+   "name": null,
+   "rowcount": 1,
+   "rows_after": 2,
+   "identical_runs": 5
+  },
+  "unique_binary": {
+   "case": "unique_binary",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "code": null,
+   "name": null,
+   "rowcount": 1,
+   "rows_after": 2,
+   "identical_runs": 5
+  },
+  "collate_nocase": {
+   "case": "collate_nocase",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.email",
+   "code": 2067,
+   "name": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "partial_unique": {
+   "case": "partial_unique",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.email",
+   "code": 2067,
+   "name": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "partial_inactive": {
+   "case": "partial_inactive",
+   "raised": false,
+   "type": null,
+   "message": null,
+   "code": null,
+   "name": null,
+   "rowcount": 1,
+   "rows_after": 2,
+   "identical_runs": 5
+  },
+  "expr_index": {
+   "case": "expr_index",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: index 'ux'",
+   "code": 2067,
+   "name": "SQLITE_CONSTRAINT_UNIQUE",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "not_null": {
+   "case": "not_null",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "NOT NULL constraint failed: t.name",
+   "code": 1299,
+   "name": "SQLITE_CONSTRAINT_NOTNULL",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "check": {
+   "case": "check",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "CHECK constraint failed: age >= 0",
+   "code": 275,
+   "name": "SQLITE_CONSTRAINT_CHECK",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "foreign_key": {
+   "case": "foreign_key",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "FOREIGN KEY constraint failed",
+   "code": 787,
+   "name": "SQLITE_CONSTRAINT_FOREIGNKEY",
+   "rowcount": null,
+   "rows_after": 0,
+   "identical_runs": 5
+  },
+  "without_rowid": {
+   "case": "without_rowid",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "UNIQUE constraint failed: t.a, t.b",
+   "code": 1555,
+   "name": "SQLITE_CONSTRAINT_PRIMARYKEY",
+   "rowcount": null,
+   "rows_after": 1,
+   "identical_runs": 5
+  },
+  "trigger_raise": {
+   "case": "trigger_raise",
+   "raised": true,
+   "type": "IntegrityError",
+   "message": "value rejected by tr",
+   "code": 1811,
+   "name": "SQLITE_CONSTRAINT_TRIGGER",
+   "rowcount": null,
+   "rows_after": 0,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 16,
+  "runs_each": 5,
+  "total_runs": 80,
+  "raised": 12,
+  "allowed": 4,
+  "identical_cells": 16,
+  "distinct_codes": 6,
+  "error_names": {
+   "SQLITE_CONSTRAINT_PRIMARYKEY": 3,
+   "SQLITE_CONSTRAINT_UNIQUE": 5,
+   "SQLITE_CONSTRAINT_NOTNULL": 1,
+   "SQLITE_CONSTRAINT_CHECK": 1,
+   "SQLITE_CONSTRAINT_FOREIGNKEY": 1,
+   "SQLITE_CONSTRAINT_TRIGGER": 1
+  },
+  "title_message_cases": 8,
+  "other_message_cases": 4
+ }
+}

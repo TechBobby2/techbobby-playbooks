@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "methods": [
+   "try_error",
+   "select_insert",
+   "or_ignore",
+   "upsert",
+   "or_replace"
+  ],
+  "size": 10000,
+  "reps": 5,
+  "sync": "FULL",
+  "duplicate_every": 10
+ },
+ "rows": {
+  "try_error": {
+   "median_ms": 9.804,
+   "min_ms": 9.713,
+   "max_ms": 9.937,
+   "runs_ms": [
+    9.804,
+    9.803,
+    9.937,
+    9.915,
+    9.713
+   ],
+   "rows": 10000
+  },
+  "select_insert": {
+   "median_ms": 17.127,
+   "min_ms": 16.831,
+   "max_ms": 17.348,
+   "runs_ms": [
+    17.348,
+    17.127,
+    17.158,
+    16.943,
+    16.831
+   ],
+   "rows": 10000
+  },
+  "or_ignore": {
+   "median_ms": 8.999,
+   "min_ms": 8.958,
+   "max_ms": 9.143,
+   "runs_ms": [
+    8.999,
+    9.061,
+    8.958,
+    9.143,
+    8.996
+   ],
+   "rows": 10000
+  },
+  "upsert": {
+   "median_ms": 9.418,
+   "min_ms": 9.372,
+   "max_ms": 9.682,
+   "runs_ms": [
+    9.418,
+    9.682,
+    9.461,
+    9.372,
+    9.383
+   ],
+   "rows": 10000
+  },
+  "or_replace": {
+   "median_ms": 9.345,
+   "min_ms": 9.24,
+   "max_ms": 9.585,
+   "runs_ms": [
+    9.416,
+    9.585,
+    9.31,
+    9.24,
+    9.345
+   ],
+   "rows": 10000
+  }
+ },
+ "summary": {
+  "methods": 5,
+  "reps": 5,
+  "size": 10000,
+  "sync": "FULL",
+  "rows_each": 10000,
+  "order": [
+   "or_ignore",
+   "or_replace",
+   "upsert",
+   "try_error",
+   "select_insert"
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": [
+   "before",
+   "before_clean",
+   "after",
+   "or_ignore",
+   "catch_update"
+  ],
+  "changed_lines": [
+   14
+  ],
+  "total_lines": 26
+ },
+ "order": [
+  "before",
+  "before_clean",
+  "after",
+  "or_ignore",
+  "catch_update"
+ ],
+ "rows": {
+  "before": {
+   "returncode": 1,
+   "stdout": "",
+   "stderr_last": "sqlite3.IntegrityError: UNIQUE constraint failed: users.email",
+   "stderr_lines": 6,
+   "identical_runs": 5,
+   "file": "snippet_before.py",
+   "lines": 26
+  },
+  "before_clean": {
+   "returncode": 0,
+   "stdout": "users: 2 rows, ada@example.com -> Ada",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_before_clean.py",
+   "lines": 26
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "users: 1 rows, ada@example.com -> Ada L.",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_after.py",
+   "lines": 26
+  },
+  "or_ignore": {
+   "returncode": 0,
+   "stdout": "users: 1 rows, ada@example.com -> Ada",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_or_ignore.py",
+   "lines": 26
+  },
+  "catch_update": {
+   "returncode": 0,
+   "stdout": "users: 1 rows, ada@example.com -> Ada L.",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_catch_update.py",
+   "lines": 29
+  }
+ },
+ "summary": {
+  "layouts": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "before_rc": 1,
+  "before_identical": 5,
+  "before_clean_rc": 0,
+  "after_rc": 0,
+  "after_identical": 5,
+  "or_ignore_rc": 0,
+  "catch_update_rc": 0,
+  "changed_lines": [
+   14
+  ],
+  "changed_line": 14,
+  "total_lines": 26,
+  "before_error": "sqlite3.IntegrityError: UNIQUE constraint failed: users.email",
+  "after_stdout": "users: 1 rows, ada@example.com -> Ada L.",
+  "identical_all": 5
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "order": [
+  "integer_pk_nulls",
+  "text_pk_nulls",
+  "text_pk_not_null",
+  "without_rowid_pk_nulls",
+  "duplicate_precheck",
+  "duplicate_index_refused"
+ ],
+ "cases": {
+  "integer_pk_nulls": {
+   "case": "integer_pk_nulls",
+   "raised": false,
+   "name": null,
+   "code": null,
+   "notnull": 0,
+   "rows_after": 2,
+   "ids": "1,2",
+   "result": "ids=1,2 rows=2",
+   "identical_runs": 5
+  },
+  "text_pk_nulls": {
+   "case": "text_pk_nulls",
+   "raised": false,
+   "name": null,
+   "code": null,
+   "notnull": 0,
+   "rows_after": 2,
+   "result": "notnull=0 rows=2",
+   "identical_runs": 5
+  },
+  "text_pk_not_null": {
+   "case": "text_pk_not_null",
+   "raised": true,
+   "name": "SQLITE_CONSTRAINT_NOTNULL",
+   "code": 1299,
+   "notnull": 1,
+   "rows_after": 0,
+   "result": "raised SQLITE_CONSTRAINT_NOTNULL 1299 rows=0",
+   "identical_runs": 5
+  },
+  "without_rowid_pk_nulls": {
+   "case": "without_rowid_pk_nulls",
+   "raised": true,
+   "name": "SQLITE_CONSTRAINT_NOTNULL",
+   "code": 1299,
+   "notnull": 1,
+   "rows_after": 0,
+   "result": "raised SQLITE_CONSTRAINT_NOTNULL 1299 rows=0",
+   "identical_runs": 5
+  },
+  "duplicate_precheck": {
+   "case": "duplicate_precheck",
+   "raised": false,
+   "groups": 2,
+   "result": "groups=2 NULL:2 a@x:2",
+   "identical_runs": 5
+  },
+  "duplicate_index_refused": {
+   "case": "duplicate_index_refused",
+   "raised": true,
+   "name": "SQLITE_CONSTRAINT_UNIQUE",
+   "code": 2067,
+   "result": "raised SQLITE_CONSTRAINT_UNIQUE 2067 UNIQUE constraint failed: users.email",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 6,
+  "runs_each": 5,
+  "total_runs": 30,
+  "identical": 6,
+  "integer_pk_null_rows": 2,
+  "text_pk_null_rows": 2,
+  "duplicate_groups": 2
+ }
+}

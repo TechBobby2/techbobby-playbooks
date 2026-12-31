@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "order": [
+  "missing_table",
+  "partial_target_none",
+  "partial_upsert_refused",
+  "ignore_swallows_not_null",
+  "do_nothing_keeps_not_null",
+  "upsert_many_rolls_back",
+  "operational_classify",
+  "quote_non_string",
+  "row_count_quoted",
+  "partial_target_where",
+  "without_rowid_nothing",
+  "upsert_many_autocommit_rollback",
+  "upsert_many_caller_commit_kept",
+  "upsert_many_caller_error_kept",
+  "null_composite_upsert",
+  "partial_leaves_index",
+  "falsy_values",
+  "rowid_code"
+ ],
+ "cases": {
+  "missing_table": {
+   "result": "indexes=[]",
+   "identical_runs": 5
+  },
+  "partial_target_none": {
+   "result": "None",
+   "identical_runs": 5
+  },
+  "partial_upsert_refused": {
+   "result": "ON CONFLICT clause does not match any PRIMARY KEY or UNIQUE constraint",
+   "identical_runs": 5
+  },
+  "ignore_swallows_not_null": {
+   "result": "inserted=False rows=0",
+   "identical_runs": 5
+  },
+  "do_nothing_keeps_not_null": {
+   "result": "SQLITE_CONSTRAINT_NOTNULL: NOT NULL constraint failed: users.name",
+   "identical_runs": 5
+  },
+  "upsert_many_rolls_back": {
+   "result": "rows=0 SQLITE_CONSTRAINT_NOTNULL",
+   "identical_runs": 5
+  },
+  "operational_classify": {
+   "result": "other|False|SQLITE_ERROR",
+   "identical_runs": 5
+  },
+  "quote_non_string": {
+   "result": "identifier must be a non-empty string",
+   "identical_runs": 5
+  },
+  "row_count_quoted": {
+   "result": "1",
+   "identical_runs": 5
+  },
+  "partial_target_where": {
+   "result": "rows=1",
+   "identical_runs": 5
+  },
+  "without_rowid_nothing": {
+   "result": "second=False v=1",
+   "identical_runs": 5
+  },
+  "upsert_many_autocommit_rollback": {
+   "result": "rows=0 in_transaction=False SQLITE_CONSTRAINT_NOTNULL",
+   "identical_runs": 5
+  },
+  "upsert_many_caller_commit_kept": {
+   "result": "in_transaction=True rows_after_rollback=0",
+   "identical_runs": 5
+  },
+  "upsert_many_caller_error_kept": {
+   "result": "caller_rows=1 in_transaction=True SQLITE_CONSTRAINT_NOTNULL",
+   "identical_runs": 5
+  },
+  "null_composite_upsert": {
+   "result": "rows=2",
+   "identical_runs": 5
+  },
+  "partial_leaves_index": {
+   "result": "rows=2",
+   "identical_runs": 5
+  },
+  "falsy_values": {
+   "result": "rows=1 v=1 note=''",
+   "identical_runs": 5
+  },
+  "rowid_code": {
+   "result": "SQLITE_CONSTRAINT_ROWID 2579 unique True",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 18,
+  "runs_each": 5,
+  "total_runs": 90,
+  "identical": 18
+ }
+}

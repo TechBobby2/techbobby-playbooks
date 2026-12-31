@@ -1,0 +1,417 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "methods": [
+   "check_then_insert",
+   "insert_then_update",
+   "insert_or_ignore",
+   "upsert"
+  ],
+  "threads": 4,
+  "iterations": 200,
+  "attempts": 800
+ },
+ "order": [
+  "check_then_insert",
+  "insert_then_update",
+  "insert_or_ignore",
+  "upsert"
+ ],
+ "cells": {
+  "check_then_insert": {
+   "runs": [
+    {
+     "method": "check_then_insert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 1,
+     "uncaught": 1,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 20.0
+    },
+    {
+     "method": "check_then_insert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 3,
+     "uncaught": 3,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 34.5
+    },
+    {
+     "method": "check_then_insert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 5,
+     "uncaught": 5,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 10.0
+    },
+    {
+     "method": "check_then_insert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 13.7
+    },
+    {
+     "method": "check_then_insert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 2,
+     "uncaught": 2,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 34.3
+    }
+   ],
+   "uncaught": {
+    "median": 2,
+    "min": 0,
+    "max": 5
+   },
+   "integrity": {
+    "median": 2,
+    "min": 0,
+    "max": 5
+   },
+   "ignored": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "locked": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "rows": {
+    "median": 200,
+    "min": 200,
+    "max": 200
+   },
+   "elapsed_ms": {
+    "median": 20.0,
+    "min": 10.0,
+    "max": 34.5
+   }
+  },
+  "insert_then_update": {
+   "runs": [
+    {
+     "method": "insert_then_update",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 600,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.5
+    },
+    {
+     "method": "insert_then_update",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 600,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 39.5
+    },
+    {
+     "method": "insert_then_update",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 600,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.6
+    },
+    {
+     "method": "insert_then_update",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 600,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 39.7
+    },
+    {
+     "method": "insert_then_update",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 600,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.7
+    }
+   ],
+   "uncaught": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "integrity": {
+    "median": 600,
+    "min": 600,
+    "max": 600
+   },
+   "ignored": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "locked": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "rows": {
+    "median": 200,
+    "min": 200,
+    "max": 200
+   },
+   "elapsed_ms": {
+    "median": 38.7,
+    "min": 38.5,
+    "max": 39.7
+   }
+  },
+  "insert_or_ignore": {
+   "runs": [
+    {
+     "method": "insert_or_ignore",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 600,
+     "rows": 200,
+     "elapsed_ms": 35.9
+    },
+    {
+     "method": "insert_or_ignore",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 600,
+     "rows": 200,
+     "elapsed_ms": 21.0
+    },
+    {
+     "method": "insert_or_ignore",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 600,
+     "rows": 200,
+     "elapsed_ms": 36.7
+    },
+    {
+     "method": "insert_or_ignore",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 600,
+     "rows": 200,
+     "elapsed_ms": 35.9
+    },
+    {
+     "method": "insert_or_ignore",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 600,
+     "rows": 200,
+     "elapsed_ms": 35.9
+    }
+   ],
+   "uncaught": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "integrity": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "ignored": {
+    "median": 600,
+    "min": 600,
+    "max": 600
+   },
+   "locked": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "rows": {
+    "median": 200,
+    "min": 200,
+    "max": 200
+   },
+   "elapsed_ms": {
+    "median": 35.9,
+    "min": 21.0,
+    "max": 36.7
+   }
+  },
+  "upsert": {
+   "runs": [
+    {
+     "method": "upsert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.7
+    },
+    {
+     "method": "upsert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.3
+    },
+    {
+     "method": "upsert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.5
+    },
+    {
+     "method": "upsert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.4
+    },
+    {
+     "method": "upsert",
+     "threads": 4,
+     "iterations": 200,
+     "attempts": 800,
+     "integrity": 0,
+     "uncaught": 0,
+     "locked": 0,
+     "ignored": 0,
+     "rows": 200,
+     "elapsed_ms": 38.3
+    }
+   ],
+   "uncaught": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "integrity": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "ignored": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "locked": {
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "rows": {
+    "median": 200,
+    "min": 200,
+    "max": 200
+   },
+   "elapsed_ms": {
+    "median": 38.4,
+    "min": 38.3,
+    "max": 38.7
+   }
+  }
+ },
+ "summary": {
+  "methods": 4,
+  "runs_each": 5,
+  "total_runs": 20,
+  "threads": 4,
+  "iterations": 200,
+  "attempts": 800,
+  "check_uncaught_median": 2,
+  "check_uncaught_min": 0,
+  "check_uncaught_max": 5,
+  "check_locked_total": 0,
+  "insert_update_integrity_median": 600,
+  "insert_update_uncaught_median": 0,
+  "insert_ignore_ignored_median": 600,
+  "upsert_uncaught_median": 0,
+  "rows_median": 200,
+  "all_rows_equal": true,
+  "no_locked_errors": true
+ }
+}
