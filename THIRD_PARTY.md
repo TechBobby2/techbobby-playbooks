@@ -126,6 +126,11 @@ represented there are:
   the Python 3.12 documentation pages for ssl, socket, select and selectors (PSF-2.0) and the
   OpenSSL 3.5 `SSL_get_error(3)` manual page (OpenSSL / Apache-2.0); and verbatim copies of
   CPython 3.12.16 source lines (`Modules/_ssl.c`, `Lib/ssl.py`, `Lib/selectors.py`; PSF-2.0).
+- RuntimeError no current event loop sources
+  (`playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/sources/`):
+  the Python 3.12 and 3.14 asyncio documentation pages and the Python 3.14 what's new page
+  (PSF-2.0); and verbatim copies of CPython 3.12.16 and 3.14.10 source lines
+  (`Lib/asyncio/events.py`, `runners.py`, `base_events.py`, `tasks.py`; PSF-2.0).
 - RecursionError C limit sources
   (`playbooks/python/recursionerror-maximum-recursion-depth-exceeded-c-limit/sources/`):
   the Python 3.12 documentation pages for sys, exceptions, threading, faulthandler, resource,

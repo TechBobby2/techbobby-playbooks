@@ -1,8 +1,8 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 34/34 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 35/35 playbooks)
 
-Thirty-four reproductions of operational errors. Each playbook has a probe that records its
+Thirty-five reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
@@ -13,8 +13,8 @@ that compare the record with the verdict.
   PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError,
   MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop-limit, ImportError cannot
   import name, ENOENT errno 2, the offset-naive/aware datetime, the dictionary changed
-  size during iteration, the sqlite3 UNIQUE constraint and the ssl.SSLWantReadError
-  playbooks; loopback
+  size during iteration, the sqlite3 UNIQUE constraint, the ssl.SSLWantReadError and the
+  RuntimeError no current event loop playbooks; loopback
   sockets where a playbook uses them, fresh child interpreters for the asyncio task exception,
   asyncio CancelledError, thread limit and MemoryError playbooks); no proxies, load balancers, or real networks are in these numbers,
   and nothing here is a benchmark.
@@ -31,7 +31,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all thirty-four playbooks.
+runs all thirty-five playbooks.
 
 ## What a measurement looks like
 
@@ -92,6 +92,7 @@ the READMEs keep the recorded precision.
 | `RuntimeError: dictionary changed size during iteration`, `dictionary keys changed during iteration`, `Set changed size during iteration`, `OrderedDict mutated during iteration`, `deque mutated during iteration`, or a loop that ends without an error after one key | [dictionary changed size during iteration](playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/) | A dict iterator compares the size it saw at creation with `ma_used`; a same-size delete-plus-add passes that check and raises the keys-changed message later. Snapshot first (`for k in list(d):`, `for k, v in list(d.items()):`), or copy under the lock that guards the writes (`dictloop.py`: `LockedDict.swap()`); `json.dumps(d, indent=1)` on 3.12 and `json.dumps(d, default=fn)` are no snapshot either. |
 | `sqlite3.IntegrityError: UNIQUE constraint failed: users.email` (or `: t.id`, `: index 'ux'`, `: t.a, t.b`), or a duplicate that raised nothing under a NULL or a letter case | [sqlite3 UNIQUE constraint failed](playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/) | The message and code separate six constraint kinds: primary key 1555, UNIQUE 2067, NOT NULL 1299, CHECK 275, FOREIGN KEY 787 and a trigger's RAISE 1811. Use `ON CONFLICT(email) DO UPDATE` for a profile sync and `DO NOTHING` + `rowcount 0` (409) for a signup; `INSERT OR IGNORE` swallows UNIQUE, NOT NULL and CHECK but still raises 787 on a foreign key. `sqliteconflict.py` builds the clause and reads `sqlite_errorname`. |
 | `ssl.SSLWantReadError: The operation did not complete (read) (_ssl.c:2581)`, `SSLWantWriteError`, `The operation did not complete (write) (_ssl.c:2428)`, `do_handshake_on_connect`, `select()` readable but `recv()` raises SSLWantReadError, `BAD_LENGTH` after a `send()` retry | [ssl.SSLWantReadError](playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/) | The two classes are `SSLError`s (errno 2 read, 3 write), not `BlockingIOError`. Take the wait direction from the exception and retry the same call before one deadline: after `recv(1)` of a 100-byte record 99 bytes sit in `pending()` while `select()` is blind, a TLS 1.3 session ticket makes a fresh socket readable with no application data (1 to 2 events per run), and a retry after `SSLWantWriteError` (or `send_all()` `TimeoutError`) must pass the same bytes or close the connection. `sslwant.py` holds the loop. |
+| `RuntimeError: There is no current event loop in thread 'MainThread'`, `no running event loop`, `Event loop is closed`, `asyncio.run() cannot be called from a running event loop` | [RuntimeError no current event loop](playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/) | The message is an empty thread-local slot. On 3.12 the first `get_event_loop()` in a fresh main thread creates a loop with one DeprecationWarning; `asyncio.run()` clears the slot on return when it builds the loop itself, a closed loop stays current, and a worker thread never has one. On 3.14 the first call raises. `asyncio.run()` needs no current loop and costs 47.716 µs against 0.204 µs for a cached loop; `loopguard.py` gives a thread its own loop and classifies the messages. |
 
 ## Recorded with
 
@@ -102,9 +103,10 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | Component | Version | Playbook |
 |---|---|---|
 | CPython | 3.12.16 | all |
+| CPython | 3.14.10 (standalone build installed with `uv` on the same host) | RuntimeError no current event loop (comparison column and thread names) |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, offset-naive/aware datetime, dictionary changed size during iteration, sqlite3 UNIQUE constraint failed, ssl.SSLWantReadError |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, offset-naive/aware datetime, dictionary changed size during iteration, sqlite3 UNIQUE constraint failed, ssl.SSLWantReadError, RuntimeError no current event loop |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database, offset-naive/aware datetime, sqlite3 UNIQUE constraint failed |
 | pytest | 8.3.4 | all |
 | numpy | 2.5.4 (OpenBLAS wheel, default 4 threads on 4 CPUs) | MemoryError RAM or RLIMIT_DATA |
@@ -183,7 +185,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [dictionary changed size during iteration](playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/) | 60 | 9 | 69 |
 | [sqlite3 UNIQUE constraint failed](playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/) | 67 | 0 | 67 |
 | [ssl.SSLWantReadError](playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/) | 20 | 28 | 48 |
-| **Total** | **1633** | **245** | **1878** |
+| [RuntimeError no current event loop](playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/) | 15 | 34 | 49 |
+| **Total** | **1648** | **279** | **1927** |
 
 What the live tests start:
 
@@ -280,9 +283,13 @@ What the live tests start:
   `readable()`, a non-blocking handshake and its timeout, `wrap_nonblocking()`,
   `recv_some`/`recv_exact`, `unwrap()`, `send_all()` and its `TimeoutError`, the three
   recipes, a 200-round-trip echo, and the `snippet_select.py` `recv_wait()` deadline.
+- RuntimeError no current event loop: 34 module tests drive `sandbox/loopguard.py` on real
+  loops and threads (`asyncio.run`, `Runner`, `run_in_thread`, `thread_loop` cancelling a
+  pending task, `run_sequential`, `shutdown`, `cancel_pending`); no network or child
+  process is needed.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 34 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 35 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
@@ -291,13 +298,13 @@ readonly database, RecursionError C limit, executor shutdown, 413 Request Entity
 asyncpg: another operation in progress, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER,
 asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit,
 ImportError cannot import name, ENOENT errno 2, offset-naive and offset-aware datetimes,
-dictionary changed size during iteration, the sqlite3 UNIQUE constraint and the
-ssl.SSLWantReadError) on
+dictionary changed size during iteration, the sqlite3 UNIQUE constraint, the
+ssl.SSLWantReadError and the RuntimeError no current event loop) on
 Python 3.12. A new playbook with a `tests/` folder joins the matrix without editing the
-workflow. The same 34 run locally via
+workflow. The same 35 run locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 34 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 35 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -401,9 +408,16 @@ and `socketpair`s; its probes, not run in CI, need Linux x86-64 with CPython 3.1
 OpenSSL 3.5.10 and the saved sources under `sources/docs/` and `sources/src/` (its WordPress
 REST probe is not shipped; the recorded JSON it wrote is).
 
+The RuntimeError no current event loop playbook needs only pytest and runs on the standard
+library: its 49 checks are 15 replay checks and 34 module checks against loopguard.py on
+real loops and threads; its probes, not run in CI, need Linux x86-64 with CPython 3.12.16,
+a standalone CPython 3.14.10 under `.pythons/` for the comparison and thread-name probes,
+and the saved sources under `sources/docs/`, `sources/docs314/`, `sources/src/` and
+`sources/src314/` (its WordPress REST probe is not shipped; the recorded JSON it wrote is).
+
 ## Layout
 
-    run_all.sh          run all 34 playbooks
+    run_all.sh          run all 35 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you

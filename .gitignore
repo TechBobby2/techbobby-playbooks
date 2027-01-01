@@ -38,6 +38,7 @@ playbooks/*/*/results/*.json
 !playbooks/python/runtimeerror-dictionary-changed-size-during-iteration-threads-copy/results/*.json
 !playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/results/*.json
 !playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/results/*.json
+!playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/results/*.json
 nginx-src/
 docs/
 !playbooks/python/importerror-cannot-import-name-partial-module-cycle-or-shadow/sources/docs/
@@ -52,3 +53,5 @@ docs/
 !playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/sources/docs/*
 !playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/sources/docs/
 !playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/sources/docs/*
+!playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/sources/docs/
+!playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/sources/docs/*
