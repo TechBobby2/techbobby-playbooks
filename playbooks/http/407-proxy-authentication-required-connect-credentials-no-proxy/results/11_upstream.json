@@ -1,0 +1,72 @@
+{
+ "fetched_at": "2027-01-01T21:24:37+0900",
+ "files": {
+  "src/request.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/urllib/request.py",
+   "bytes": 104270,
+   "sha256_live": "b6a7860356d99186e7ad1b35c47f2f09d7524a398096214d8c276277947b672c",
+   "sha256_saved": "b6a7860356d99186e7ad1b35c47f2f09d7524a398096214d8c276277947b672c",
+   "identical": true
+  },
+  "src/client.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/http/client.py",
+   "bytes": 59574,
+   "sha256_live": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+   "sha256_saved": "c2c0694155837d72fc710a4138e5d1e53ae1a652b117a2e23a5b1b0db527a0f9",
+   "identical": true
+  },
+  "docs/rfc9110.txt": {
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+   "bytes": 502941,
+   "sha256_live": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "sha256_saved": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+   "identical": true
+  },
+  "docs/rfc9112.txt": {
+   "url": "https://www.rfc-editor.org/rfc/rfc9112.txt",
+   "bytes": 109913,
+   "sha256_live": "e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937",
+   "sha256_saved": "e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937",
+   "identical": true
+  },
+  "docs/urllib.request.html": {
+   "url": "https://docs.python.org/3.12/library/urllib.request.html",
+   "bytes": 225345,
+   "sha256_live": "999b37af3088d49b01de531362b858dda756037846d0d72df7d32937f1f9d74b",
+   "sha256_saved": "999b37af3088d49b01de531362b858dda756037846d0d72df7d32937f1f9d74b",
+   "identical": true
+  },
+  "docs/httpx-env.html": {
+   "url": "https://www.python-httpx.org/environment_variables/",
+   "bytes": 30998,
+   "sha256_live": "ebe8385fc589f732e0de6b721979b3b26da9896e0d5af68b66b313479c8a5ee0",
+   "sha256_saved": "ebe8385fc589f732e0de6b721979b3b26da9896e0d5af68b66b313479c8a5ee0",
+   "identical": true
+  },
+  "docs/requests-advanced.html": {
+   "url": "https://requests.readthedocs.io/en/latest/user/advanced/",
+   "bytes": 111924,
+   "sha256_live": "a7bdf2489868a33b60e69dc16cb97d660ec1be30e9611026a1260dd08a3e6199",
+   "sha256_saved": "a7bdf2489868a33b60e69dc16cb97d660ec1be30e9611026a1260dd08a3e6199",
+   "identical": true
+  },
+  "docs/curl-manpage.html": {
+   "url": "https://curl.se/docs/manpage.html",
+   "bytes": 467935,
+   "sha256_live": "7fd83ffdea24824d782fce029c6fed132ce66cc04661b49ae66b0716d084e958",
+   "sha256_saved": "7fd83ffdea24824d782fce029c6fed132ce66cc04661b49ae66b0716d084e958",
+   "identical": true
+  },
+  "docs/aiohttp-client-advanced.html": {
+   "url": "https://docs.aiohttp.org/en/stable/client_advanced.html",
+   "bytes": 110486,
+   "sha256_live": "faaf6d1c0c9fe404af2755d859013b033134653beee97d66b64d690ef1a0ae65",
+   "sha256_saved": "faaf6d1c0c9fe404af2755d859013b033134653beee97d66b64d690ef1a0ae65",
+   "identical": true
+  }
+ },
+ "files_identical": 9,
+ "files_total": 9,
+ "quotes_total": 25,
+ "quotes_verified_live": 25
+}

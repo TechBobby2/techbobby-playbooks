@@ -1,0 +1,265 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "clients": [
+   "requests",
+   "httpx",
+   "urllib",
+   "aiohttp",
+   "curl"
+  ],
+  "schemes": [
+   "http",
+   "https"
+  ]
+ },
+ "order": [
+  "requests_http",
+  "requests_https",
+  "httpx_http",
+  "httpx_https",
+  "urllib_http",
+  "urllib_https",
+  "aiohttp_http",
+  "aiohttp_https",
+  "curl_http",
+  "curl_https"
+ ],
+ "cells": {
+  "requests_http": {
+   "client": "requests",
+   "scheme": "http",
+   "outcome": {
+    "kind": "status",
+    "status": 407,
+    "body": "proxy says no"
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "GET http://127.0.0.1:<port>/x HTTP/1.1",
+    "headers": [
+     "host",
+     "user-agent",
+     "accept-encoding",
+     "accept",
+     "connection"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "requests_https": {
+   "client": "requests",
+   "scheme": "https",
+   "outcome": {
+    "kind": "exception",
+    "exc_type": "ProxyError",
+    "message": "HTTPSConnectionPool(host='127.0.0.1', port=<port>): Max retries exceeded with url: /x (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 407 Proxy Authentication Required')))",
+    "chain": [
+     "ProxyError: HTTPSConnectionPool(host='127.0.0.1', port=<port>): Max retries exceeded with url: /x (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection fail",
+     "MaxRetryError: HTTPSConnectionPool(host='127.0.0.1', port=<port>): Max retries exceeded with url: /x (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection f",
+     "ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 407 Proxy Authentication Required'))",
+     "OSError: Tunnel connection failed: 407 Proxy Authentication Required"
+    ]
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "CONNECT 127.0.0.1:<port> HTTP/1.1",
+    "headers": [
+     "host"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "httpx_http": {
+   "client": "httpx",
+   "scheme": "http",
+   "outcome": {
+    "kind": "status",
+    "status": 407,
+    "body": "proxy says no"
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "GET http://127.0.0.1:<port>/x HTTP/1.1",
+    "headers": [
+     "host",
+     "accept",
+     "accept-encoding",
+     "connection",
+     "user-agent"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "httpx_https": {
+   "client": "httpx",
+   "scheme": "https",
+   "outcome": {
+    "kind": "exception",
+    "exc_type": "ProxyError",
+    "message": "407 Proxy Authentication Required",
+    "chain": [
+     "ProxyError: 407 Proxy Authentication Required",
+     "ProxyError: 407 Proxy Authentication Required"
+    ]
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "CONNECT 127.0.0.1:<port> HTTP/1.1",
+    "headers": [
+     "host",
+     "accept"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "urllib_http": {
+   "client": "urllib",
+   "scheme": "http",
+   "outcome": {
+    "kind": "http_error",
+    "status": 407,
+    "exc_type": "HTTPError",
+    "message": "HTTP Error 407: Proxy Authentication Required"
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "GET http://127.0.0.1:<port>/x HTTP/1.1",
+    "headers": [
+     "accept-encoding",
+     "host",
+     "user-agent",
+     "connection"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "urllib_https": {
+   "client": "urllib",
+   "scheme": "https",
+   "outcome": {
+    "kind": "exception",
+    "exc_type": "URLError",
+    "message": "<urlopen error Tunnel connection failed: 407 Proxy Authentication Required>",
+    "chain": [
+     "URLError: <urlopen error Tunnel connection failed: 407 Proxy Authentication Required>",
+     "OSError: Tunnel connection failed: 407 Proxy Authentication Required"
+    ]
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "CONNECT 127.0.0.1:<port> HTTP/1.1",
+    "headers": [
+     "host"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "aiohttp_http": {
+   "client": "aiohttp",
+   "scheme": "http",
+   "outcome": {
+    "kind": "status",
+    "status": 407,
+    "body": "proxy says no"
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "GET http://127.0.0.1:<port>/x HTTP/1.1",
+    "headers": [
+     "host",
+     "accept",
+     "accept-encoding",
+     "user-agent"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "aiohttp_https": {
+   "client": "aiohttp",
+   "scheme": "https",
+   "outcome": {
+    "kind": "exception",
+    "exc_type": "ClientHttpProxyError",
+    "message": "407, message='Proxy Authentication Required', url='http://127.0.0.1:<port>'",
+    "chain": [
+     "ClientHttpProxyError: 407, message='Proxy Authentication Required', url='http://127.0.0.1:<port>'"
+    ]
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "CONNECT 127.0.0.1:<port> HTTP/1.1",
+    "headers": [
+     "host",
+     "accept",
+     "accept-encoding",
+     "user-agent"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "curl_http": {
+   "client": "curl",
+   "scheme": "http",
+   "outcome": {
+    "kind": "status",
+    "status": 407,
+    "body": "proxy says no"
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "GET http://127.0.0.1:<port>/x HTTP/1.1",
+    "headers": [
+     "host",
+     "user-agent",
+     "accept",
+     "proxy-connection"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  },
+  "curl_https": {
+   "client": "curl",
+   "scheme": "https",
+   "outcome": {
+    "kind": "exit",
+    "rc": 56,
+    "stderr": "curl: (56) CONNECT tunnel failed, response 407",
+    "body": ""
+   },
+   "wire": {
+    "requests_to_proxy": 1,
+    "line": "CONNECT 127.0.0.1:<port> HTTP/1.1",
+    "headers": [
+     "host",
+     "user-agent",
+     "proxy-connection"
+    ],
+    "proxy_authorization": false
+   },
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "clients": 5,
+  "schemes": 2,
+  "cases": 10,
+  "runs_each": 5,
+  "total_runs": 50,
+  "identical_cells": 10,
+  "status_cells": 4,
+  "exception_cells": 5,
+  "exit_cells": 1,
+  "https_exit_cells": 5,
+  "http_status_cells": 4
+ }
+}

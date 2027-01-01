@@ -1,0 +1,95 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": [
+   "before",
+   "after",
+   "handler",
+   "requests_http",
+   "curl_http"
+  ],
+  "changed_lines": [
+   28
+  ],
+  "total_lines": 35
+ },
+ "order": [
+  "before",
+  "after",
+  "handler",
+  "requests_http",
+  "curl_http"
+ ],
+ "rows": {
+  "before": {
+   "returncode": 1,
+   "stdout": "HTTPError 407 Proxy Authentication Required",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_before.py",
+   "lines": 35
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "200 origin-ok",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_after.py",
+   "lines": 35
+  },
+  "handler": {
+   "returncode": 0,
+   "stdout": "200 origin-ok requests 2",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_handler.py",
+   "lines": 36
+  },
+  "requests_http": {
+   "returncode": 0,
+   "stdout": "status 407 proxy says no",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_requests.py",
+   "lines": 31
+  },
+  "curl_http": {
+   "returncode": 0,
+   "stdout": "rc 0 body proxy says no",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_curl.py",
+   "lines": 30
+  }
+ },
+ "summary": {
+  "layouts": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "before_rc": 1,
+  "before_identical": 5,
+  "before_error": "HTTPError 407 Proxy Authentication Required",
+  "after_rc": 0,
+  "after_identical": 5,
+  "after_stdout": "200 origin-ok",
+  "handler_rc": 0,
+  "handler_stdout": "200 origin-ok requests 2",
+  "requests_rc": 0,
+  "requests_stdout": "status 407 proxy says no",
+  "curl_rc": 0,
+  "curl_stdout": "rc 0 body proxy says no",
+  "changed_lines": [
+   28
+  ],
+  "changed_line": 28,
+  "total_lines": 35,
+  "identical_all": 5,
+  "silent_layouts": 2
+ }
+}

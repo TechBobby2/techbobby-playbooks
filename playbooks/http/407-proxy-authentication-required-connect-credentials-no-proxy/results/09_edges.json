@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "hierarchy_requests",
+   "hierarchy_httpx",
+   "hierarchy_aiohttp",
+   "hierarchy_urllib",
+   "requests_cause_chain",
+   "curl_fail_http407",
+   "curl_wrong_user_https",
+   "407_without_challenge",
+   "origin_401_through_proxy",
+   "proxy_url_without_scheme",
+   "socks_without_pysocks",
+   "getproxies_scan",
+   "manual_proxy_authorization",
+   "urllib_handler_preemptive",
+   "httpx_trust_env_off"
+  ]
+ },
+ "order": [
+  "hierarchy_requests",
+  "hierarchy_httpx",
+  "hierarchy_aiohttp",
+  "hierarchy_urllib",
+  "requests_cause_chain",
+  "curl_fail_http407",
+  "curl_wrong_user_https",
+  "407_without_challenge",
+  "origin_401_through_proxy",
+  "proxy_url_without_scheme",
+  "socks_without_pysocks",
+  "getproxies_scan",
+  "manual_proxy_authorization",
+  "urllib_handler_preemptive",
+  "httpx_trust_env_off"
+ ],
+ "cells": {
+  "hierarchy_requests": {
+   "result": "ConnectionError=True RequestException=True OSError=True",
+   "identical_runs": 5
+  },
+  "hierarchy_httpx": {
+   "result": "TransportError=True HTTPError=True OSError=False",
+   "identical_runs": 5
+  },
+  "hierarchy_aiohttp": {
+   "result": "ClientResponseError=True ClientConnectionError=False ClientError=True",
+   "identical_runs": 5
+  },
+  "hierarchy_urllib": {
+   "result": "OSError=True HTTPError=False",
+   "identical_runs": 5
+  },
+  "requests_cause_chain": {
+   "result": "ProxyError -> MaxRetryError: HTTPSConnectionPool(host='127.0.0.1', port=<port>): Max retries exceeded with url: /x (Cau -> ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 407 Proxy Authentication -> OSError: Tunnel connection failed: 407 Proxy Authentication Required",
+   "identical_runs": 5
+  },
+  "curl_fail_http407": {
+   "result": "exit 22 curl: (22) The requested URL returned error: 407",
+   "identical_runs": 5
+  },
+  "curl_wrong_user_https": {
+   "result": "exit 56 curl: (56) CONNECT tunnel failed, response 407",
+   "identical_runs": 5
+  },
+  "407_without_challenge": {
+   "result": "requests=407 urllib=HTTPError 407",
+   "identical_runs": 5
+  },
+  "origin_401_through_proxy": {
+   "result": "status=401 body=who are you",
+   "identical_runs": 5
+  },
+  "proxy_url_without_scheme": {
+   "result": "ProxyError: HTTPConnectionPool(host='127.0.0.1', port=<port>): Max retries exceeded with url",
+   "identical_runs": 5
+  },
+  "socks_without_pysocks": {
+   "result": "InvalidSchema: Missing dependencies for SOCKS support.",
+   "identical_runs": 5
+  },
+  "getproxies_scan": {
+   "result": "both=http://lower:2 upper_only_plus_request_method=None",
+   "identical_runs": 5
+  },
+  "manual_proxy_authorization": {
+   "result": "status=200 origin_saw_proxy_authorization=False",
+   "identical_runs": 5
+  },
+  "urllib_handler_preemptive": {
+   "result": "status=200 proxy_authorization_per_request=[False, True]",
+   "identical_runs": 5
+  },
+  "httpx_trust_env_off": {
+   "result": "trust_env=False:status=200 trust_env=True:ConnectError",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 15,
+  "runs_each": 5,
+  "total_runs": 75,
+  "identical": 15
+ }
+}

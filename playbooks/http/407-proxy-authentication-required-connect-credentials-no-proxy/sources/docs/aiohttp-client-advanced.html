@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Advanced Client Usage &#8212; aiohttp 3.14.5 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=ee51e14b" />
+    <link rel="stylesheet" type="text/css" href="_static/aiohttp.css?v=9042f6b9" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/css/logo-adjustments.css?v=f2060474" />
+    <script src="_static/documentation_options.js?v=bcfd2f37"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Client Middleware Cookbook" href="client_middleware_cookbook.html" />
+    <link rel="prev" title="Client Quickstart" href="client_quickstart.html" />
+ 
+<link rel="stylesheet" href="_static/custom.css" type="text/css" />
+
+
+<link rel="canonical" href="http://docs.aiohttp.org/en/stable/client_advanced.html"/>
+
+<meta name="viewport" content="width=device-width, initial-scale=0.9, maximum-scale=0.9" />
+<link href="https://fonts.googleapis.com/css?family=Lato|Roboto+Mono" rel="stylesheet">
+
+  <script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="aiohttp" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/client_advanced.html" /><meta name="readthedocs-http-status" content="200" /></head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="advanced-client-usage">
+<span id="aiohttp-client-advanced"></span><h1>Advanced Client Usage<a class="headerlink" href="#advanced-client-usage" title="Link to this heading">¶</a></h1>
+<section id="client-session">
+<span id="aiohttp-client-session"></span><h2>Client Session<a class="headerlink" href="#client-session" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> is the heart and the main entry point for all
+client API operations.</p>
+<p>Create the session first, use the instance for performing HTTP
+requests and initiating WebSocket connections.</p>
+<p>The session contains a cookie storage and connection pool, thus
+cookies and connections are shared between HTTP requests sent by the
+same session.</p>
+</section>
+<section id="custom-request-headers">
+<h2>Custom Request Headers<a class="headerlink" href="#custom-request-headers" title="Link to this heading">¶</a></h2>
+<p>If you need to add HTTP headers to a request, pass them in a
+<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> to the <em>headers</em> parameter.</p>
+<p>For example, if you want to specify the content-type directly:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;http://example.com/image&#39;</span>
+<span class="n">payload</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">&#39;GIF89a</span><span class="se">\x01\x00\x01\x00\x00\xff\x00</span><span class="s1">,</span><span class="se">\x00\x00</span><span class="s1">&#39;</span>
+          <span class="sa">b</span><span class="s1">&#39;</span><span class="se">\x00\x00\x01\x00\x01\x00\x00\x02\x00</span><span class="s1">;&#39;</span>
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;content-type&#39;</span><span class="p">:</span> <span class="s1">&#39;image/gif&#39;</span><span class="p">}</span>
+
+<span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span>
+                   <span class="n">data</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span>
+                   <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>You also can set default headers for all session requests:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="s2">&quot;Basic bG9naW46cGFzcw==&quot;</span><span class="p">}</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://httpbin.org/headers&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
+        <span class="n">json_body</span> <span class="o">=</span> <span class="k">await</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="n">json_body</span><span class="p">[</span><span class="s1">&#39;headers&#39;</span><span class="p">][</span><span class="s1">&#39;Authorization&#39;</span><span class="p">]</span> <span class="o">==</span> \
+            <span class="s1">&#39;Basic bG9naW46cGFzcw==&#39;</span>
+</pre></div>
+</div>
+<p>Typical use case is sending JSON body. You can specify content type
+directly as shown above, but it is more convenient to use special keyword
+<code class="docutils literal notranslate"><span class="pre">json</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;example&#39;</span><span class="p">:</span> <span class="s1">&#39;text&#39;</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>For <em>text/plain</em></p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="s1">&#39;Привет, Мир!&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="authentication">
+<h2>Authentication<a class="headerlink" href="#authentication" title="Link to this heading">¶</a></h2>
+<p>For HTTP Basic Authentication, build the <code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header using
+<a class="reference internal" href="client_reference.html#aiohttp.encode_basic_auth" title="aiohttp.encode_basic_auth"><code class="xref py py-func docutils literal notranslate"><span class="pre">encode_basic_auth()</span></code></a> and pass it via <code class="docutils literal notranslate"><span class="pre">headers</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">aiohttp</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientSession</span><span class="p">,</span> <span class="n">encode_basic_auth</span>
+
+<span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="n">encode_basic_auth</span><span class="p">(</span><span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;pass&quot;</span><span class="p">)}</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">(</span><span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.14: </span>The <code class="docutils literal notranslate"><span class="pre">auth</span></code> parameter and the <a class="reference internal" href="client_reference.html#aiohttp.BasicAuth" title="aiohttp.BasicAuth"><code class="xref py py-class docutils literal notranslate"><span class="pre">BasicAuth</span></code></a> class are deprecated and
+will be removed in 4.0. Use <a class="reference internal" href="client_reference.html#aiohttp.encode_basic_auth" title="aiohttp.encode_basic_auth"><code class="xref py py-func docutils literal notranslate"><span class="pre">encode_basic_auth()</span></code></a> together with the
+<code class="docutils literal notranslate"><span class="pre">headers</span></code> parameter as shown above.</p>
+</div>
+<p>For HTTP digest authentication, use the <a class="reference internal" href="client_reference.html#aiohttp.DigestAuthMiddleware" title="aiohttp.DigestAuthMiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">DigestAuthMiddleware</span></code></a> client middleware:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">aiohttp</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientSession</span><span class="p">,</span> <span class="n">DigestAuthMiddleware</span>
+
+<span class="c1"># Create the middleware with your credentials</span>
+<span class="n">digest_auth</span> <span class="o">=</span> <span class="n">DigestAuthMiddleware</span><span class="p">(</span><span class="n">login</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">&quot;password&quot;</span><span class="p">)</span>
+
+<span class="c1"># Pass it to the ClientSession as a tuple</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">(</span><span class="n">middlewares</span><span class="o">=</span><span class="p">(</span><span class="n">digest_auth</span><span class="p">,))</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="c1"># The middleware will automatically handle auth challenges</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://example.com/protected&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="k">await</span> <span class="n">resp</span><span class="o">.</span><span class="n">text</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="client_reference.html#aiohttp.DigestAuthMiddleware" title="aiohttp.DigestAuthMiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">DigestAuthMiddleware</span></code></a> implements HTTP Digest Authentication according to RFC 7616,
+providing a more secure alternative to Basic Authentication. It supports all
+standard hash algorithms including MD5, SHA, SHA-256, SHA-512 and their session
+variants, as well as both ‘auth’ and ‘auth-int’ quality of protection (qop) options.
+The middleware automatically handles the authentication flow by intercepting 401 responses
+and retrying with proper credentials.</p>
+<p>Note that if the request is redirected and the redirect URL contains
+credentials, those credentials will supersede any previously set credentials.
+In other words, if <code class="docutils literal notranslate"><span class="pre">http://user&#64;example.com</span></code> redirects to
+<code class="docutils literal notranslate"><span class="pre">http://other_user&#64;example.com</span></code>, the second request will be authenticated
+as <code class="docutils literal notranslate"><span class="pre">other_user</span></code>. Providing both the <code class="docutils literal notranslate"><span class="pre">auth</span></code> parameter and authentication in
+the <em>initial</em> URL will result in a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ValueError</span></code></a>.</p>
+<p>For other authentication flows, the <code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header can be set
+directly:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Authorization&quot;</span><span class="p">:</span> <span class="s2">&quot;Bearer eyJh...0M30&quot;</span><span class="p">}</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">(</span><span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>The authentication header for a session may be updated as and when required.
+For example:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">session</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;Authorization&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Bearer eyJh...1OH0&quot;</span>
+</pre></div>
+</div>
+<p>Note that a <em>copy</em> of the headers dictionary is set as an attribute when
+creating a <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> instance (as a <a class="reference external" href="https://multidict.aio-libs.org/en/stable/multidict/#multidict.CIMultiDict" title="(in multidict v7.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">multidict.CIMultiDict</span></code></a>
+object). Updating the original dictionary does not have any effect.</p>
+<p>In cases where the authentication header value expires periodically, an
+<a class="reference external" href="https://docs.python.org/3/library/asyncio.html#module-asyncio" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">asyncio</span></code></a> task may be used to update the session’s default headers in the
+background.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header will be removed if you get redirected
+to a different host or protocol.</p>
+</div>
+</section>
+<section id="client-middleware">
+<span id="aiohttp-client-middleware"></span><h2>Client Middleware<a class="headerlink" href="#client-middleware" title="Link to this heading">¶</a></h2>
+<p>The client supports middleware to intercept requests and responses. This can be
+useful for authentication, logging, request/response modification, retries etc.</p>
+<p>For more examples and common middleware patterns, see the <a class="reference internal" href="client_middleware_cookbook.html#aiohttp-client-middleware-cookbook"><span class="std std-ref">Client Middleware Cookbook</span></a>.</p>
+<section id="creating-a-middleware">
+<h3>Creating a middleware<a class="headerlink" href="#creating-a-middleware" title="Link to this heading">¶</a></h3>
+<p>To create a middleware, define an async function (or callable class) that accepts a request object
+and a handler function, and returns a response. Middlewares must follow the
+<a class="reference internal" href="client_reference.html#aiohttp.ClientMiddlewareType" title="aiohttp.ClientMiddlewareType"><code class="xref py py-type docutils literal notranslate"><span class="pre">ClientMiddlewareType</span></code></a> signature:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">auth_middleware</span><span class="p">(</span><span class="n">req</span><span class="p">:</span> <span class="n">ClientRequest</span><span class="p">,</span> <span class="n">handler</span><span class="p">:</span> <span class="n">ClientHandlerType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClientResponse</span><span class="p">:</span>
+    <span class="n">req</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">&quot;Authorization&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_auth_header</span><span class="p">()</span>
+    <span class="k">return</span> <span class="k">await</span> <span class="n">handler</span><span class="p">(</span><span class="n">req</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="using-middlewares">
+<h3>Using Middlewares<a class="headerlink" href="#using-middlewares" title="Link to this heading">¶</a></h3>
+<p>You can apply middlewares to a client session or to individual requests:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Apply to all requests in a session</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">(</span><span class="n">middlewares</span><span class="o">=</span><span class="p">(</span><span class="n">my_middleware</span><span class="p">,))</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://example.com&quot;</span><span class="p">)</span>
+
+<span class="c1"># Apply to a specific request</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://example.com&quot;</span><span class="p">,</span> <span class="n">middlewares</span><span class="o">=</span><span class="p">(</span><span class="n">my_middleware</span><span class="p">,))</span>
+</pre></div>
+</div>
+</section>
+<section id="middleware-chaining">
+<h3>Middleware Chaining<a class="headerlink" href="#middleware-chaining" title="Link to this heading">¶</a></h3>
+<p>Multiple middlewares are applied in the order they are listed:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Middlewares are applied in order: logging -&gt; auth -&gt; request</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">(</span><span class="n">middlewares</span><span class="o">=</span><span class="p">(</span><span class="n">logging_middleware</span><span class="p">,</span> <span class="n">auth_middleware</span><span class="p">))</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://example.com&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+<p>A key aspect to understand about the middleware sequence is that the execution flow follows this pattern:</p>
+<ol class="arabic simple">
+<li><p>The first middleware in the list is called first and executes its code before calling the handler</p></li>
+<li><p>The handler is the next middleware in the chain (or the request handler if there are no more middlewares)</p></li>
+<li><p>When the handler returns a response, execution continues from the last middleware right after the handler call</p></li>
+<li><p>This creates a nested “onion-like” pattern for execution</p></li>
+</ol>
+<p>For example, with <code class="docutils literal notranslate"><span class="pre">middlewares=(middleware1,</span> <span class="pre">middleware2)</span></code>, the execution order would be:</p>
+<ol class="arabic simple">
+<li><p>Enter <code class="docutils literal notranslate"><span class="pre">middleware1</span></code> (pre-request code)</p></li>
+<li><p>Enter <code class="docutils literal notranslate"><span class="pre">middleware2</span></code> (pre-request code)</p></li>
+<li><p>Execute the actual request handler</p></li>
+<li><p>Exit <code class="docutils literal notranslate"><span class="pre">middleware2</span></code> (post-response code)</p></li>
+<li><p>Exit <code class="docutils literal notranslate"><span class="pre">middleware1</span></code> (post-response code)</p></li>
+</ol>
+<p>This flat structure means that a middleware is applied on each retry attempt inside the client’s retry loop,
+not just once before all retries. This allows middleware to modify requests freshly on each retry attempt.</p>
+<p>For example, if we had a retry middleware and a logging middleware, and we want every retried request to be
+logged separately, then we’d need to specify <code class="docutils literal notranslate"><span class="pre">middlewares=(retry_mw,</span> <span class="pre">logging_mw)</span></code>. If we reversed the order
+to <code class="docutils literal notranslate"><span class="pre">middlewares=(logging_mw,</span> <span class="pre">retry_mw)</span></code>, then we’d only log once regardless of how many retries are done.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Client middleware is a powerful feature but should be used judiciously.
+Each middleware adds overhead to request processing. For simple use cases
+like adding static headers, you can often use request parameters
+(e.g., <code class="docutils literal notranslate"><span class="pre">headers</span></code>) or session configuration instead.</p>
+</div>
+</section>
+</section>
+<section id="custom-cookies">
+<h2>Custom Cookies<a class="headerlink" href="#custom-cookies" title="Link to this heading">¶</a></h2>
+<p>To send your own cookies to the server, you can use the <em>cookies</em>
+parameter of <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> constructor:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;http://httpbin.org/cookies&#39;</span>
+<span class="n">cookies</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;cookies_are&#39;</span><span class="p">:</span> <span class="s1">&#39;working&#39;</span><span class="p">}</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">(</span><span class="n">cookies</span><span class="o">=</span><span class="n">cookies</span><span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="k">await</span> <span class="n">resp</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
+           <span class="s2">&quot;cookies&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;cookies_are&quot;</span><span class="p">:</span> <span class="s2">&quot;working&quot;</span><span class="p">}}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">httpbin.org/cookies</span></code> endpoint returns request cookies
+in JSON-encoded body.
+To access session cookies see <a class="reference internal" href="client_reference.html#aiohttp.ClientSession.cookie_jar" title="aiohttp.ClientSession.cookie_jar"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ClientSession.cookie_jar</span></code></a>.</p>
+</div>
+<p><a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> may be used for sharing cookies
+between multiple requests:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="s2">&quot;http://httpbin.org/cookies/set?my_cookie=my_value&quot;</span><span class="p">,</span>
+        <span class="n">allow_redirects</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">cookies</span><span class="p">[</span><span class="s2">&quot;my_cookie&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="s2">&quot;my_value&quot;</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://httpbin.org/cookies&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
+        <span class="n">json_body</span> <span class="o">=</span> <span class="k">await</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="n">json_body</span><span class="p">[</span><span class="s2">&quot;cookies&quot;</span><span class="p">][</span><span class="s2">&quot;my_cookie&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;my_value&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="response-headers-and-cookies">
+<h2>Response Headers and Cookies<a class="headerlink" href="#response-headers-and-cookies" title="Link to this heading">¶</a></h2>
+<p>We can view the server’s response <a class="reference internal" href="client_reference.html#aiohttp.ClientResponse.headers" title="aiohttp.ClientResponse.headers"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ClientResponse.headers</span></code></a> using
+a <a class="reference external" href="https://multidict.aio-libs.org/en/stable/multidict/#multidict.CIMultiDictProxy" title="(in multidict v7.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CIMultiDictProxy</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">headers</span> <span class="o">==</span> <span class="p">{</span>
+    <span class="s1">&#39;ACCESS-CONTROL-ALLOW-ORIGIN&#39;</span><span class="p">:</span> <span class="s1">&#39;*&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;CONTENT-TYPE&#39;</span><span class="p">:</span> <span class="s1">&#39;application/json&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;DATE&#39;</span><span class="p">:</span> <span class="s1">&#39;Tue, 15 Jul 2014 16:49:51 GMT&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;SERVER&#39;</span><span class="p">:</span> <span class="s1">&#39;gunicorn/18.0&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;CONTENT-LENGTH&#39;</span><span class="p">:</span> <span class="s1">&#39;331&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;CONNECTION&#39;</span><span class="p">:</span> <span class="s1">&#39;keep-alive&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>The dictionary is special, though: it’s made just for HTTP
+headers. According to <a class="reference external" href="http://tools.ietf.org/html/rfc7230#section-3.2">RFC 7230</a>, HTTP Header names
+are case-insensitive. It also supports multiple values for the same
+key as HTTP protocol does.</p>
+<p>So, we can access the headers using any capitalization we want:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s1">&#39;Content-Type&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;application/json&#39;</span>
+
+<span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;content-type&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;application/json&#39;</span>
+</pre></div>
+</div>
+<p>All headers are converted from binary data using UTF-8 with
+<code class="docutils literal notranslate"><span class="pre">surrogateescape</span></code> option. That works fine on most cases but
+sometimes unconverted data is needed if a server uses nonstandard
+encoding. While these headers are malformed from <span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7230.html"><strong>RFC 7230</strong></a>
+perspective they may be retrieved by using
+<a class="reference internal" href="client_reference.html#aiohttp.ClientResponse.raw_headers" title="aiohttp.ClientResponse.raw_headers"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ClientResponse.raw_headers</span></code></a> property:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">raw_headers</span> <span class="o">==</span> <span class="p">(</span>
+    <span class="p">(</span><span class="sa">b</span><span class="s1">&#39;SERVER&#39;</span><span class="p">,</span> <span class="sa">b</span><span class="s1">&#39;nginx&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">b</span><span class="s1">&#39;DATE&#39;</span><span class="p">,</span> <span class="sa">b</span><span class="s1">&#39;Sat, 09 Jan 2016 20:28:40 GMT&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">b</span><span class="s1">&#39;CONTENT-TYPE&#39;</span><span class="p">,</span> <span class="sa">b</span><span class="s1">&#39;text/html; charset=utf-8&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">b</span><span class="s1">&#39;CONTENT-LENGTH&#39;</span><span class="p">,</span> <span class="sa">b</span><span class="s1">&#39;12150&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="sa">b</span><span class="s1">&#39;CONNECTION&#39;</span><span class="p">,</span> <span class="sa">b</span><span class="s1">&#39;keep-alive&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>If a response contains some <em>HTTP Cookies</em>, you can quickly access them:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;http://example.com/some/cookie/setting/url&#39;</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">cookies</span><span class="p">[</span><span class="s1">&#39;example_cookie_name&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Response cookies contain only values, that were in <code class="docutils literal notranslate"><span class="pre">Set-Cookie</span></code> headers
+of the <strong>last</strong> request in redirection chain. To gather cookies between all
+redirection requests please use <a class="reference internal" href="#aiohttp-client-session"><span class="std std-ref">aiohttp.ClientSession</span></a> object.</p>
+</div>
+</section>
+<section id="redirection-history">
+<h2>Redirection History<a class="headerlink" href="#redirection-history" title="Link to this heading">¶</a></h2>
+<p>If a request was redirected, it is possible to view previous responses using
+the <a class="reference internal" href="client_reference.html#aiohttp.ClientResponse.history" title="aiohttp.ClientResponse.history"><code class="xref py py-attr docutils literal notranslate"><span class="pre">history</span></code></a> attribute:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">resp</span> <span class="o">=</span> <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;http://example.com/some/redirect/&#39;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+<span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="n">URL</span><span class="p">(</span><span class="s1">&#39;http://example.com/some/other/url/&#39;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="mi">301</span>
+<span class="k">assert</span> <span class="n">resp</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="n">URL</span><span class="p">(</span>
+    <span class="s1">&#39;http://example.com/some/redirect/&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If no redirects occurred or <code class="docutils literal notranslate"><span class="pre">allow_redirects</span></code> is set to <code class="docutils literal notranslate"><span class="pre">False</span></code>,
+history will be an empty sequence.</p>
+</section>
+<section id="cookie-jar">
+<h2>Cookie Jar<a class="headerlink" href="#cookie-jar" title="Link to this heading">¶</a></h2>
+<section id="cookie-safety">
+<span id="aiohttp-client-cookie-safety"></span><h3>Cookie Safety<a class="headerlink" href="#cookie-safety" title="Link to this heading">¶</a></h3>
+<p>By default <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> uses strict version of
+<a class="reference internal" href="client_reference.html#aiohttp.CookieJar" title="aiohttp.CookieJar"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.CookieJar</span></code></a>. <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a> explicitly forbids cookie
+accepting from URLs with IP address instead of DNS name
+(e.g. <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:80/cookie</span></code>).</p>
+<p>It’s good but sometimes for testing we need to enable support for such
+cookies. It should be done by passing <code class="docutils literal notranslate"><span class="pre">unsafe=True</span></code> to
+<a class="reference internal" href="client_reference.html#aiohttp.CookieJar" title="aiohttp.CookieJar"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.CookieJar</span></code></a> constructor:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">jar</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">CookieJar</span><span class="p">(</span><span class="n">unsafe</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">cookie_jar</span><span class="o">=</span><span class="n">jar</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="cookie-quoting-routine">
+<span id="aiohttp-client-cookie-quoting-routine"></span><h3>Cookie Quoting Routine<a class="headerlink" href="#cookie-quoting-routine" title="Link to this heading">¶</a></h3>
+<p>The client uses the <code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleCookie</span></code> quoting routines
+conform to the <span class="target" id="index-2"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2109.html"><strong>RFC 2109</strong></a>, which in turn references the character definitions
+from <span class="target" id="index-3"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc2068.html"><strong>RFC 2068</strong></a>. They provide a two-way quoting algorithm where any non-text
+character is translated into a 4 character sequence: a forward-slash
+followed by the three-digit octal equivalent of the character.
+Any <code class="docutils literal notranslate"><span class="pre">\</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;</span></code> is quoted with a preceding <code class="docutils literal notranslate"><span class="pre">\</span></code> slash.
+Because of the way browsers really handle cookies (as opposed to what the RFC
+says) we also encode <code class="docutils literal notranslate"><span class="pre">,</span></code> and <code class="docutils literal notranslate"><span class="pre">;</span></code>.</p>
+<p>Some backend systems does not support quoted cookies. You can skip this
+quotation routine by passing <code class="docutils literal notranslate"><span class="pre">quote_cookie=False</span></code> to the
+<a class="reference internal" href="client_reference.html#aiohttp.CookieJar" title="aiohttp.CookieJar"><code class="xref py py-class docutils literal notranslate"><span class="pre">CookieJar</span></code></a> constructor:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">jar</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">CookieJar</span><span class="p">(</span><span class="n">quote_cookie</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">cookie_jar</span><span class="o">=</span><span class="n">jar</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="dummy-cookie-jar">
+<span id="aiohttp-client-dummy-cookie-jar"></span><h3>Dummy Cookie Jar<a class="headerlink" href="#dummy-cookie-jar" title="Link to this heading">¶</a></h3>
+<p>Sometimes cookie processing is not desirable. For this purpose it’s
+possible to pass <a class="reference internal" href="client_reference.html#aiohttp.DummyCookieJar" title="aiohttp.DummyCookieJar"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.DummyCookieJar</span></code></a> instance into client
+session:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">jar</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">DummyCookieJar</span><span class="p">()</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">cookie_jar</span><span class="o">=</span><span class="n">jar</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="uploading-pre-compressed-data">
+<h2>Uploading pre-compressed data<a class="headerlink" href="#uploading-pre-compressed-data" title="Link to this heading">¶</a></h2>
+<p>To upload data that is already compressed before passing it to
+aiohttp, call the request function with the used compression algorithm
+name (usually <code class="docutils literal notranslate"><span class="pre">deflate</span></code> or <code class="docutils literal notranslate"><span class="pre">gzip</span></code>) as the value of the
+<code class="docutils literal notranslate"><span class="pre">Content-Encoding</span></code> header:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">my_coroutine</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">headers</span><span class="p">,</span> <span class="n">my_data</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">my_data</span><span class="p">)</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Content-Encoding&#39;</span><span class="p">:</span> <span class="s1">&#39;deflate&#39;</span><span class="p">}</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">&#39;http://httpbin.org/post&#39;</span><span class="p">,</span>
+                            <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
+                            <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="disabling-content-type-validation-for-json-responses">
+<h2>Disabling content type validation for JSON responses<a class="headerlink" href="#disabling-content-type-validation-for-json-responses" title="Link to this heading">¶</a></h2>
+<p>The standard explicitly restricts JSON <code class="docutils literal notranslate"><span class="pre">Content-Type</span></code> HTTP header to
+<code class="docutils literal notranslate"><span class="pre">application/json</span></code> or any extended form, e.g. <code class="docutils literal notranslate"><span class="pre">application/vnd.custom-type+json</span></code>.
+Unfortunately, some servers send a wrong type, like <code class="docutils literal notranslate"><span class="pre">text/html</span></code>.</p>
+<p>This can be worked around in two ways:</p>
+<ol class="arabic">
+<li><p>Pass the expected type explicitly (in this case checking will be strict, without the extended form support,
+so <code class="docutils literal notranslate"><span class="pre">custom/xxx+type</span></code> won’t be accepted):</p>
+<p><code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">resp.json(content_type='custom/type')</span></code>.</p>
+</li>
+<li><p>Disable the check entirely:</p>
+<p><code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">resp.json(content_type=None)</span></code>.</p>
+</li>
+</ol>
+</section>
+<section id="client-tracing">
+<span id="aiohttp-client-tracing"></span><h2>Client Tracing<a class="headerlink" href="#client-tracing" title="Link to this heading">¶</a></h2>
+<p>The execution flow of a specific request can be followed attaching
+listeners coroutines to the signals provided by the
+<a class="reference internal" href="tracing_reference.html#aiohttp.TraceConfig" title="aiohttp.TraceConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TraceConfig</span></code></a> instance, this instance will be used as a
+parameter for the <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> constructor having as a
+result a client that triggers the different signals supported by the
+<a class="reference internal" href="tracing_reference.html#aiohttp.TraceConfig" title="aiohttp.TraceConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TraceConfig</span></code></a>. By default any instance of
+<a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> class comes with the signals ability
+disabled. The following snippet shows how the start and the end
+signals of a request flow can be followed:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_request_start</span><span class="p">(</span>
+        <span class="n">session</span><span class="p">,</span> <span class="n">trace_config_ctx</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Starting request&quot;</span><span class="p">)</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_request_end</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">trace_config_ctx</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ending request&quot;</span><span class="p">)</span>
+
+<span class="n">trace_config</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TraceConfig</span><span class="p">()</span>
+<span class="n">trace_config</span><span class="o">.</span><span class="n">on_request_start</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">on_request_start</span><span class="p">)</span>
+<span class="n">trace_config</span><span class="o">.</span><span class="n">on_request_end</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">on_request_end</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span>
+        <span class="n">trace_configs</span><span class="o">=</span><span class="p">[</span><span class="n">trace_config</span><span class="p">])</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;http://example.com/some/redirect/&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">trace_configs</span></code> is a list that can contain instances of
+<a class="reference internal" href="tracing_reference.html#aiohttp.TraceConfig" title="aiohttp.TraceConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TraceConfig</span></code></a> class that allow run the signals handlers coming
+from different <a class="reference internal" href="tracing_reference.html#aiohttp.TraceConfig" title="aiohttp.TraceConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TraceConfig</span></code></a> instances.  The following example
+shows how two different <a class="reference internal" href="tracing_reference.html#aiohttp.TraceConfig" title="aiohttp.TraceConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TraceConfig</span></code></a> that have a different
+nature are installed to perform their job in each signal handle:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mylib.traceconfig</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuditRequest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mylib.traceconfig</span><span class="w"> </span><span class="kn">import</span> <span class="n">XRay</span>
+
+<span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span>
+        <span class="n">trace_configs</span><span class="o">=</span><span class="p">[</span><span class="n">AuditRequest</span><span class="p">(),</span> <span class="n">XRay</span><span class="p">()])</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;http://example.com/some/redirect/&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>All signals take as a parameters first, the <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a>
+instance used by the specific request related to that signals and
+second, a <a class="reference external" href="https://docs.python.org/3/library/types.html#types.SimpleNamespace" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleNamespace</span></code></a> instance called
+<code class="docutils literal notranslate"><span class="pre">trace_config_ctx</span></code>. The <code class="docutils literal notranslate"><span class="pre">trace_config_ctx</span></code> object can be used to
+share the state through to the different signals that belong to the
+same request and to the same <a class="reference internal" href="tracing_reference.html#aiohttp.TraceConfig" title="aiohttp.TraceConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TraceConfig</span></code></a> class, perhaps:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_request_start</span><span class="p">(</span>
+        <span class="n">session</span><span class="p">,</span> <span class="n">trace_config_ctx</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+    <span class="n">trace_config_ctx</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_request_end</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">trace_config_ctx</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+    <span class="n">elapsed</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_event_loop</span><span class="p">()</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">trace_config_ctx</span><span class="o">.</span><span class="n">start</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Request took </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">elapsed</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">trace_config_ctx</span></code> param is by default a
+<a class="reference external" href="https://docs.python.org/3/library/types.html#types.SimpleNamespace" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleNamespace</span></code></a> that is initialized at the beginning of the
+request flow. However, the factory used to create this object can be
+overwritten using the <code class="docutils literal notranslate"><span class="pre">trace_config_ctx_factory</span></code> constructor param of
+the <a class="reference internal" href="tracing_reference.html#aiohttp.TraceConfig" title="aiohttp.TraceConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">TraceConfig</span></code></a> class.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">trace_request_ctx</span></code> param can given at the beginning of the
+request execution, accepted by all of the HTTP verbs,  and will be
+passed as a keyword argument for the <code class="docutils literal notranslate"><span class="pre">trace_config_ctx_factory</span></code>
+factory. This param is useful to pass data that is only available at
+request time, perhaps:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_request_start</span><span class="p">(</span>
+        <span class="n">session</span><span class="p">,</span> <span class="n">trace_config_ctx</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">trace_config_ctx</span><span class="o">.</span><span class="n">trace_request_ctx</span><span class="p">)</span>
+
+
+<span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;http://example.com/some/redirect/&#39;</span><span class="p">,</span>
+            <span class="n">trace_request_ctx</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;foo&#39;</span><span class="p">:</span> <span class="s1">&#39;bar&#39;</span><span class="p">})</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="tracing_reference.html#aiohttp-client-tracing-reference"><span class="std std-ref">Tracing Reference</span></a> section for
+more information about the different signals supported.</p>
+</div>
+</section>
+<section id="connectors">
+<h2>Connectors<a class="headerlink" href="#connectors" title="Link to this heading">¶</a></h2>
+<p>To tweak or change <em>transport</em> layer of requests you can pass a custom
+<em>connector</em> to <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> and family. For example:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">()</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">connector</span><span class="o">=</span><span class="n">conn</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>By default <em>session</em> object takes the ownership of the connector, among
+other things closing the connections once the <em>session</em> is closed. If
+you are keen on share the same <em>connector</em> through different <em>session</em>
+instances you must give the  <em>connector_owner</em> parameter as <strong>False</strong>
+for each <em>session</em> instance.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="client_reference.html#aiohttp-client-reference-connectors"><span class="std std-ref">Connectors</span></a> section for
+more information about different connector types and
+configuration options.</p>
+</div>
+<section id="limiting-connection-pool-size">
+<h3>Limiting connection pool size<a class="headerlink" href="#limiting-connection-pool-size" title="Link to this heading">¶</a></h3>
+<p>To limit amount of simultaneously opened connections you can pass <em>limit</em>
+parameter to <em>connector</em>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The example limits total amount of parallel connections to <cite>30</cite>.</p>
+<p>The default is <cite>100</cite>.</p>
+<p>If you explicitly want not to have limits, pass <cite>0</cite>. For example:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To limit amount of simultaneously opened connection to the same
+endpoint (<code class="docutils literal notranslate"><span class="pre">(host,</span> <span class="pre">port,</span> <span class="pre">is_ssl)</span></code> triple) you can pass <em>limit_per_host</em>
+parameter to <em>connector</em>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">limit_per_host</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The example limits amount of parallel connections to the same to <cite>30</cite>.</p>
+<p>The default is <cite>0</cite> (no limit on per host bases).</p>
+</section>
+<section id="tuning-the-dns-cache">
+<h3>Tuning the DNS cache<a class="headerlink" href="#tuning-the-dns-cache" title="Link to this heading">¶</a></h3>
+<p>By default <a class="reference internal" href="client_reference.html#aiohttp.TCPConnector" title="aiohttp.TCPConnector"><code class="xref py py-class docutils literal notranslate"><span class="pre">TCPConnector</span></code></a> comes with the DNS cache
+table enabled, and resolutions will be cached by default for <cite>10</cite> seconds.
+This behavior can be changed either to change of the TTL for a resolution,
+as can be seen in the following example:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">ttl_dns_cache</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or disabling the use of the DNS cache table, meaning that all requests will
+end up making a DNS resolution, as the following example shows:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">use_dns_cache</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="resolving-using-custom-nameservers">
+<h3>Resolving using custom nameservers<a class="headerlink" href="#resolving-using-custom-nameservers" title="Link to this heading">¶</a></h3>
+<p>In order to specify the nameservers to when resolving the hostnames,
+<a class="reference internal" href="glossary.html#term-aiodns"><span class="xref std std-term">aiodns</span></a> is required:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">aiohttp.resolver</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncResolver</span>
+
+<span class="n">resolver</span> <span class="o">=</span> <span class="n">AsyncResolver</span><span class="p">(</span><span class="n">nameservers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;8.8.8.8&quot;</span><span class="p">,</span> <span class="s2">&quot;8.8.4.4&quot;</span><span class="p">])</span>
+<span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">resolver</span><span class="o">=</span><span class="n">resolver</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="unix-domain-sockets">
+<h3>Unix domain sockets<a class="headerlink" href="#unix-domain-sockets" title="Link to this heading">¶</a></h3>
+<p>If your HTTP server uses UNIX domain sockets you can use
+<a class="reference internal" href="client_reference.html#aiohttp.UnixConnector" title="aiohttp.UnixConnector"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnixConnector</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">UnixConnector</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;/path/to/socket&#39;</span><span class="p">)</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">connector</span><span class="o">=</span><span class="n">conn</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Request URLs continue to work much the same as any other connector.
+The protocol is still HTTP, therefore the <code class="docutils literal notranslate"><span class="pre">http://</span></code> scheme should still be used.
+While the connector always routes to the socket, the domain/port in the URL is
+still used to create the <code class="docutils literal notranslate"><span class="pre">Host</span></code> header and must be included.
+For example:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;http://localhost/get&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+<section id="custom-socket-creation">
+<h3>Custom socket creation<a class="headerlink" href="#custom-socket-creation" title="Link to this heading">¶</a></h3>
+<p>If the default socket is insufficient for your use case, pass an optional
+<code class="docutils literal notranslate"><span class="pre">socket_factory</span></code> to the <a class="reference internal" href="client_reference.html#aiohttp.TCPConnector" title="aiohttp.TCPConnector"><code class="xref py py-class docutils literal notranslate"><span class="pre">TCPConnector</span></code></a>, which implements
+<a class="reference internal" href="client_reference.html#aiohttp.SocketFactoryType" title="aiohttp.SocketFactoryType"><code class="xref py py-class docutils literal notranslate"><span class="pre">SocketFactoryType</span></code></a>. This will be used to create all sockets for the
+lifetime of the class object. For example, we may want to change the
+conditions under which we consider a connection dead. The following would
+make all sockets respect 9*7200 = 18 hours:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">socket_factory</span><span class="p">(</span><span class="n">addr_info</span><span class="p">):</span>
+    <span class="n">family</span><span class="p">,</span> <span class="n">type_</span><span class="p">,</span> <span class="n">proto</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">addr_info</span>
+    <span class="n">sock</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">type_</span><span class="p">,</span> <span class="n">proto</span><span class="o">=</span><span class="n">proto</span><span class="p">)</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span>  <span class="n">socket</span><span class="o">.</span><span class="n">SO_KEEPALIVE</span><span class="p">,</span>  <span class="kc">True</span><span class="p">)</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_TCP</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">TCP_KEEPIDLE</span><span class="p">,</span>  <span class="mi">7200</span><span class="p">)</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">IPPROTO_TCP</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">TCP_KEEPCNT</span><span class="p">,</span>      <span class="mi">9</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sock</span>
+
+<span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">socket_factory</span><span class="o">=</span><span class="n">socket_factory</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">socket_factory</span></code> may also be used for binding to the specific network
+interface on supported platforms:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">socket_factory</span><span class="p">(</span><span class="n">addr_info</span><span class="p">):</span>
+    <span class="n">family</span><span class="p">,</span> <span class="n">type_</span><span class="p">,</span> <span class="n">proto</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">addr_info</span>
+    <span class="n">sock</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">type_</span><span class="p">,</span> <span class="n">proto</span><span class="o">=</span><span class="n">proto</span><span class="p">)</span>
+    <span class="n">sock</span><span class="o">.</span><span class="n">setsockopt</span><span class="p">(</span>
+        <span class="n">socket</span><span class="o">.</span><span class="n">SOL_SOCKET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SO_BINDTODEVICE</span><span class="p">,</span> <span class="sa">b</span><span class="s1">&#39;eth0&#39;</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">sock</span>
+
+<span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">socket_factory</span><span class="o">=</span><span class="n">socket_factory</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="named-pipes-in-windows">
+<h3>Named pipes in Windows<a class="headerlink" href="#named-pipes-in-windows" title="Link to this heading">¶</a></h3>
+<p>If your HTTP server uses Named pipes you can use
+<code class="xref py py-class docutils literal notranslate"><span class="pre">NamedPipeConnector</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">NamedPipeConnector</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">.\pipe\&lt;name-of-pipe&gt;&#39;</span><span class="p">)</span>
+<span class="n">session</span> <span class="o">=</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">connector</span><span class="o">=</span><span class="n">conn</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It will only work with the ProactorEventLoop</p>
+</section>
+</section>
+<section id="ssl-control-for-tcp-sockets">
+<h2>SSL control for TCP sockets<a class="headerlink" href="#ssl-control-for-tcp-sockets" title="Link to this heading">¶</a></h2>
+<p>By default <em>aiohttp</em> uses strict checks for HTTPS protocol. Certification
+checks can be relaxed by setting <em>ssl</em> to <code class="docutils literal notranslate"><span class="pre">False</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://example.com&#39;</span><span class="p">,</span> <span class="n">ssl</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you need to setup custom ssl parameters (use own certification
+files for example) you can create a <a class="reference external" href="https://docs.python.org/3/library/ssl.html#ssl.SSLContext" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ssl.SSLContext</span></code></a> instance and
+pass it into the <a class="reference internal" href="client_reference.html#aiohttp.ClientSession.request" title="aiohttp.ClientSession.request"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ClientSession.request()</span></code></a> methods or set it for the
+entire session with <code class="docutils literal notranslate"><span class="pre">ClientSession(connector=TCPConnector(ssl=ssl_context))</span></code>.</p>
+<p>There are explicit errors when ssl verification fails</p>
+<p><a class="reference internal" href="client_reference.html#aiohttp.ClientConnectorSSLError" title="aiohttp.ClientConnectorSSLError"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.ClientConnectorSSLError</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://expired.badssl.com/&#39;</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientConnectorSSLError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">ssl</span><span class="o">.</span><span class="n">SSLError</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="client_reference.html#aiohttp.ClientConnectorCertificateError" title="aiohttp.ClientConnectorCertificateError"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.ClientConnectorCertificateError</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://wrong.host.badssl.com/&#39;</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientConnectorCertificateError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">ssl</span><span class="o">.</span><span class="n">CertificateError</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you need to skip both ssl related errors</p>
+<p><a class="reference internal" href="client_reference.html#aiohttp.ClientSSLError" title="aiohttp.ClientSSLError"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.ClientSSLError</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://expired.badssl.com/&#39;</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSSLError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">ssl</span><span class="o">.</span><span class="n">SSLError</span><span class="p">)</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://wrong.host.badssl.com/&#39;</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSSLError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">ssl</span><span class="o">.</span><span class="n">CertificateError</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="example-use-certifi">
+<h3>Example: Use certifi<a class="headerlink" href="#example-use-certifi" title="Link to this heading">¶</a></h3>
+<p>By default, Python uses the system CA certificates. In rare cases, these may not be
+installed or Python is unable to find them, resulting in a error like
+<cite>ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate</cite></p>
+<p>One way to work around this problem is to use the <cite>certifi</cite> package:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">ssl_context</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">(</span><span class="n">cafile</span><span class="o">=</span><span class="n">certifi</span><span class="o">.</span><span class="n">where</span><span class="p">())</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">ClientSession</span><span class="p">(</span><span class="n">connector</span><span class="o">=</span><span class="n">TCPConnector</span><span class="p">(</span><span class="n">ssl</span><span class="o">=</span><span class="n">ssl_context</span><span class="p">))</span> <span class="k">as</span> <span class="n">sess</span><span class="p">:</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+<section id="example-use-self-signed-certificate">
+<h3>Example: Use self-signed certificate<a class="headerlink" href="#example-use-self-signed-certificate" title="Link to this heading">¶</a></h3>
+<p>If you need to verify <em>self-signed</em> certificates, you need to add a call to
+<a class="reference external" href="https://docs.python.org/3/library/ssl.html#ssl.SSLContext.load_cert_chain" title="(in Python v3.15)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ssl.SSLContext.load_cert_chain()</span></code></a> with the key pair:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">ssl_context</span> <span class="o">=</span> <span class="n">ssl</span><span class="o">.</span><span class="n">create_default_context</span><span class="p">()</span>
+<span class="n">ssl_context</span><span class="o">.</span><span class="n">load_cert_chain</span><span class="p">(</span><span class="s2">&quot;/path/to/client/public/device.pem&quot;</span><span class="p">,</span>
+                            <span class="s2">&quot;/path/to/client/private/device.key&quot;</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">sess</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;https://example.com&quot;</span><span class="p">,</span> <span class="n">ssl</span><span class="o">=</span><span class="n">ssl_context</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+<section id="example-verify-certificate-fingerprint">
+<h3>Example: Verify certificate fingerprint<a class="headerlink" href="#example-verify-certificate-fingerprint" title="Link to this heading">¶</a></h3>
+<p>You may also verify certificates via <em>SHA256</em> fingerprint:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Attempt to connect to https://www.python.org</span>
+<span class="c1"># with a pin to a bogus certificate:</span>
+<span class="n">bad_fp</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">&#39;0&#39;</span><span class="o">*</span><span class="mi">64</span>
+<span class="n">exc</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="k">await</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://www.python.org&#39;</span><span class="p">,</span>
+                          <span class="n">ssl</span><span class="o">=</span><span class="n">aiohttp</span><span class="o">.</span><span class="n">Fingerprint</span><span class="p">(</span><span class="n">bad_fp</span><span class="p">))</span>
+<span class="k">except</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">FingerprintMismatch</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="n">exc</span> <span class="o">=</span> <span class="n">e</span>
+<span class="k">assert</span> <span class="n">exc</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="k">assert</span> <span class="n">exc</span><span class="o">.</span><span class="n">expected</span> <span class="o">==</span> <span class="n">bad_fp</span>
+
+<span class="c1"># www.python.org cert&#39;s actual fingerprint</span>
+<span class="k">assert</span> <span class="n">exc</span><span class="o">.</span><span class="n">got</span> <span class="o">==</span> <span class="sa">b</span><span class="s1">&#39;...&#39;</span>
+</pre></div>
+</div>
+<p>Note that this is the fingerprint of the DER-encoded certificate.
+If you have the certificate in PEM format, you can convert it to
+DER with e.g:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">openssl</span> <span class="n">x509</span> <span class="o">-</span><span class="ow">in</span> <span class="n">crt</span><span class="o">.</span><span class="n">pem</span> <span class="o">-</span><span class="n">inform</span> <span class="n">PEM</span> <span class="o">-</span><span class="n">outform</span> <span class="n">DER</span> <span class="o">&gt;</span> <span class="n">crt</span><span class="o">.</span><span class="n">der</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Tip: to convert from a hexadecimal digest to a binary byte-string,
+you can use <a class="reference external" href="https://docs.python.org/3/library/binascii.html#binascii.unhexlify" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">binascii.unhexlify()</span></code></a>.</p>
+<p><em>ssl</em> parameter could be passed
+to <a class="reference internal" href="client_reference.html#aiohttp.TCPConnector" title="aiohttp.TCPConnector"><code class="xref py py-class docutils literal notranslate"><span class="pre">TCPConnector</span></code></a> as default, the value from
+<a class="reference internal" href="client_reference.html#aiohttp.ClientSession.get" title="aiohttp.ClientSession.get"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ClientSession.get()</span></code></a> and others override default.</p>
+</div>
+</section>
+</section>
+<section id="proxy-support">
+<span id="aiohttp-client-proxy-support"></span><h2>Proxy support<a class="headerlink" href="#proxy-support" title="Link to this heading">¶</a></h2>
+<p>aiohttp supports plain HTTP proxies and HTTP proxies that can be
+upgraded to HTTPS via the HTTP CONNECT method. aiohttp has a limited
+support for proxies that must be connected to via <code class="docutils literal notranslate"><span class="pre">https://</span></code> — see
+the info box below for more details.
+To connect, use the <em>proxy</em> parameter:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://python.org&quot;</span><span class="p">,</span>
+                           <span class="n">proxy</span><span class="o">=</span><span class="s2">&quot;http://proxy.com&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>It also supports proxy authorization:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">aiohttp</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode_basic_auth</span>
+
+<span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="n">proxy_headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Proxy-Authorization&quot;</span><span class="p">:</span> <span class="n">encode_basic_auth</span><span class="p">(</span><span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;pass&quot;</span><span class="p">)}</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://python.org&quot;</span><span class="p">,</span>
+                           <span class="n">proxy</span><span class="o">=</span><span class="s2">&quot;http://proxy.com&quot;</span><span class="p">,</span>
+                           <span class="n">proxy_headers</span><span class="o">=</span><span class="n">proxy_headers</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Authentication credentials can be passed in proxy URL:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://python.org&quot;</span><span class="p">,</span>
+            <span class="n">proxy</span><span class="o">=</span><span class="s2">&quot;http://user:pass@some.proxy.com&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>And you may set default proxy:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">proxy_headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Proxy-Authorization&quot;</span><span class="p">:</span> <span class="n">encode_basic_auth</span><span class="p">(</span><span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;pass&quot;</span><span class="p">)}</span>
+<span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span>
+    <span class="n">proxy</span><span class="o">=</span><span class="s2">&quot;http://proxy.com&quot;</span><span class="p">,</span> <span class="n">proxy_headers</span><span class="o">=</span><span class="n">proxy_headers</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://python.org&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.14: </span>The <code class="docutils literal notranslate"><span class="pre">proxy_auth</span></code> parameter is deprecated and will be removed in 4.0. Use
+<a class="reference internal" href="client_reference.html#aiohttp.encode_basic_auth" title="aiohttp.encode_basic_auth"><code class="xref py py-func docutils literal notranslate"><span class="pre">encode_basic_auth()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">proxy_headers={&quot;Proxy-Authorization&quot;:</span> <span class="pre">...}</span></code>
+as shown above.</p>
+</div>
+<p>Contrary to the <code class="docutils literal notranslate"><span class="pre">requests</span></code> library, it won’t read environment
+variables by default. But you can do so by passing
+<code class="docutils literal notranslate"><span class="pre">trust_env=True</span></code> into <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.ClientSession</span></code></a>
+constructor.:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">(</span><span class="n">trust_env</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;http://python.org&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>aiohttp uses <a class="reference external" href="https://docs.python.org/3/library/urllib.request.html#urllib.request.getproxies" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">urllib.request.getproxies()</span></code></a>
+for reading the proxy configuration (e.g. from the <em>HTTP_PROXY</em> etc. environment variables) and applies them for the <em>HTTP</em>, <em>HTTPS</em>, <em>WS</em> and <em>WSS</em> schemes.</p>
+<p>Hosts defined in <code class="docutils literal notranslate"><span class="pre">no_proxy</span></code> will bypass the proxy.</p>
+</div>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.8: </span><em>WS_PROXY</em> and <em>WSS_PROXY</em> are supported since aiohttp v3.8.</p>
+</div>
+<p>Proxy credentials are given from <code class="docutils literal notranslate"><span class="pre">~/.netrc</span></code> file if present (see
+<a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">aiohttp.ClientSession</span></code></a> for more details).</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>As of now (Python 3.10), support for TLS in TLS is disabled for the transports that
+<a class="reference external" href="https://docs.python.org/3/library/asyncio.html#module-asyncio" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">asyncio</span></code></a> uses. If the further release of Python (say v3.11)
+toggles one attribute, it’ll <em>just work™</em>.</p>
+<p>aiohttp v3.8 and higher is ready for this to happen and has code in
+place supports TLS-in-TLS, hence sending HTTPS requests over HTTPS
+proxy tunnels.</p>
+<p>⚠️ For as long as your Python runtime doesn’t declare the support for
+TLS-in-TLS, please don’t file bugs with aiohttp but rather try to
+help the CPython upstream enable this feature. Meanwhile, if you
+<em>really</em> need this to work, there’s a patch that may help you make
+it happen, include it into your app’s code base:
+<a class="reference external" href="https://github.com/aio-libs/aiohttp/discussions/6044#discussioncomment-1432443">https://github.com/aio-libs/aiohttp/discussions/6044#discussioncomment-1432443</a>.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>When supplying a custom <a class="reference external" href="https://docs.python.org/3/library/ssl.html#ssl.SSLContext" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ssl.SSLContext</span></code></a> instance, bear in
+mind that it will be used not only to establish a TLS session with
+the HTTPS endpoint you’re hitting but also to establish a TLS tunnel
+to the HTTPS proxy. To avoid surprises, make sure to set up the trust
+chain that would recognize TLS certificates used by both the endpoint
+and the proxy.</p>
+</div>
+</section>
+<section id="graceful-shutdown">
+<h2>Graceful Shutdown<a class="headerlink" href="#graceful-shutdown" title="Link to this heading">¶</a></h2>
+<p>When <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> closes at the end of an <code class="docutils literal notranslate"><span class="pre">async</span> <span class="pre">with</span></code>
+block (or through a direct <a class="reference internal" href="client_reference.html#aiohttp.ClientSession.close" title="aiohttp.ClientSession.close"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ClientSession.close()</span></code></a> call), the
+underlying connection remains open due to asyncio internal details. In
+practice, the underlying connection will close after a short
+while. However, if the event loop is stopped before the underlying
+connection is closed, a <code class="docutils literal notranslate"><span class="pre">ResourceWarning:</span> <span class="pre">unclosed</span> <span class="pre">transport</span></code>
+warning is emitted (when warnings are enabled).</p>
+<p>To avoid this situation, a small delay must be added before closing
+the event loop to allow any open underlying connections to close.</p>
+<p>For a <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> without SSL, a simple zero-sleep (<code class="docutils literal notranslate"><span class="pre">await</span>
+<span class="pre">asyncio.sleep(0)</span></code>) will suffice:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">read_website</span><span class="p">():</span>
+    <span class="k">async</span> <span class="k">with</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span><span class="p">()</span> <span class="k">as</span> <span class="n">session</span><span class="p">:</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;http://example.org/&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">resp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="c1"># Zero-sleep to allow underlying connections to close</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For a <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> with SSL, the application must wait a
+short duration before closing:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="o">...</span>
+<span class="c1"># Wait 250 ms for the underlying SSL connections to close</span>
+<span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.250</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that the appropriate amount of time to wait will vary from
+application to application.</p>
+<p>All if this will eventually become obsolete when the asyncio internals
+are changed so that aiohttp itself can wait on the underlying
+connection to close. Please follow issue <a class="reference external" href="https://github.com/aio-libs/aiohttp/issues/1925">#1925</a> for the progress
+on this.</p>
+</section>
+<section id="character-set-detection">
+<h2>Character Set Detection<a class="headerlink" href="#character-set-detection" title="Link to this heading">¶</a></h2>
+<p>If you encounter a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UnicodeDecodeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">UnicodeDecodeError</span></code></a> when using <a class="reference internal" href="client_reference.html#aiohttp.ClientResponse.text" title="aiohttp.ClientResponse.text"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ClientResponse.text()</span></code></a>
+this may be because the response does not include the charset needed
+to decode the body.</p>
+<p>If you know the correct encoding for a request, you can simply specify
+the encoding as a parameter (e.g. <code class="docutils literal notranslate"><span class="pre">resp.text(&quot;windows-1252&quot;)</span></code>).</p>
+<p>Alternatively, <a class="reference internal" href="client_reference.html#aiohttp.ClientSession" title="aiohttp.ClientSession"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientSession</span></code></a> accepts a <code class="docutils literal notranslate"><span class="pre">fallback_charset_resolver</span></code> parameter which
+can be used to introduce charset guessing functionality. When a charset is not found
+in the Content-Type header, this function will be called to get the charset encoding. For
+example, this can be used with the <code class="docutils literal notranslate"><span class="pre">chardetng_py</span></code> library.:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">chardetng_py</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">charset_resolver</span><span class="p">(</span><span class="n">resp</span><span class="p">:</span> <span class="n">ClientResponse</span><span class="p">,</span> <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">tld</span> <span class="o">=</span> <span class="n">resp</span><span class="o">.</span><span class="n">url</span><span class="o">.</span><span class="n">host</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">maxsplit</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">detect</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">allow_utf8</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tld</span><span class="o">=</span><span class="n">tld</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+
+<span class="n">ClientSession</span><span class="p">(</span><span class="n">fallback_charset_resolver</span><span class="o">=</span><span class="n">charset_resolver</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Or, if <code class="docutils literal notranslate"><span class="pre">chardetng_py</span></code> doesn’t work for you, then <code class="docutils literal notranslate"><span class="pre">charset-normalizer</span></code> is another option:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">charset_normalizer</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect</span>
+
+<span class="n">ClientSession</span><span class="p">(</span><span class="n">fallback_charset_resolver</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">detect</span><span class="p">(</span><span class="n">b</span><span class="p">)[</span><span class="s2">&quot;encoding&quot;</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="index.html">
+              <img class="logo" src="_static/aiohttp-plain.svg" alt="Logo of aiohttp"/>
+            </a></p>
+<h1 class="logo"><a href="index.html">aiohttp</a></h1>
+
+
+
+<p class="blurb">Async HTTP client/server for asyncio and Python</p>
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=aio-libs&repo=aiohttp&type=star&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+
+
+<ul class="badges">
+  
+  <li><a href="https://github.com/aio-libs/aiohttp/actions?query=workflow%3ACI">
+    <img src="https://github.com/aio-libs/aiohttp/workflows/CI/badge.svg"
+	 alt="Azure Pipelines CI status"
+	 height="20"
+    />
+  </a>
+  
+  <li><a href="https://codecov.io/github/aio-libs/aiohttp">
+    <img src="https://codecov.io/github/aio-libs/aiohttp/coverage.svg?branch=master"
+	 alt="Code coverage status"
+	 height="20"
+    />
+  </a>
+  
+  <li><a href="https://badge.fury.io/py/aiohttp">
+    <img src="https://badge.fury.io/py/aiohttp.svg"
+	 alt="Latest PyPI package version"
+	 height="20"
+    />
+  </a>
+  
+  <li><a href="https://gitter.im/aio-libs/Lobby">
+    <img src="https://badges.gitter.im/Join%20Chat.svg"
+	 alt="Chat on Gitter"
+	 height="20"
+    />
+  </a>
+  
+</ul>
+<h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="client.html">Client</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="client_quickstart.html">Quickstart</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Advanced Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="client_middleware_cookbook.html">Client Middleware Cookbook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="client_reference.html">Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tracing_reference.html">Tracing Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="http_request_lifecycle.html">The aiohttp Request Lifecycle</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utilities.html">Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="misc.html">Miscellaneous</a></li>
+<li class="toctree-l1"><a class="reference internal" href="external.html">Who uses aiohttp?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="threat_model.html">Threat Model</a></li>
+</ul>
+
+
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &copy;aiohttp contributors.
+      
+      |
+      Powered by <a href="http://sphinx-doc.org/">Sphinx 9.0.4</a>
+      
+      |
+      <a href="_sources/client_advanced.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+    <a href="https://github.com/aio-libs/aiohttp" class="github">
+        <img style="position: absolute; top: 0; right: 0; border: 0;" src="https://s3.amazonaws.com/github/ribbons/forkme_right_darkblue_121621.png" alt="Fork me on GitHub"  class="github"/>
+    </a>
+    
+
+    
+  </body>
+</html>

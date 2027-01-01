@@ -1,0 +1,133 @@
+{
+ "meta": {
+  "reps": 5,
+  "calls": 100
+ },
+ "order": [
+  "direct_http",
+  "proxy_http_keepalive",
+  "direct_https",
+  "direct_https_per_request",
+  "proxy_https_keepalive",
+  "proxy_https_per_request"
+ ],
+ "rows": {
+  "direct_http": {
+   "calls": 100,
+   "reps": 5,
+   "url_scheme": "http",
+   "median_ms": 0.396,
+   "min_ms": 0.385,
+   "max_ms": 0.462,
+   "requests_to_proxy": 0,
+   "proxy_requests_identical": true,
+   "runs": [
+    0.462,
+    0.409,
+    0.396,
+    0.395,
+    0.385
+   ]
+  },
+  "proxy_http_keepalive": {
+   "calls": 100,
+   "reps": 5,
+   "url_scheme": "http",
+   "median_ms": 0.756,
+   "min_ms": 0.653,
+   "max_ms": 0.969,
+   "requests_to_proxy": 100,
+   "proxy_requests_identical": true,
+   "runs": [
+    0.969,
+    0.756,
+    0.703,
+    0.653,
+    0.773
+   ]
+  },
+  "direct_https": {
+   "calls": 100,
+   "reps": 5,
+   "url_scheme": "https",
+   "median_ms": 0.467,
+   "min_ms": 0.449,
+   "max_ms": 0.477,
+   "requests_to_proxy": 0,
+   "proxy_requests_identical": true,
+   "runs": [
+    0.473,
+    0.467,
+    0.477,
+    0.449,
+    0.458
+   ]
+  },
+  "direct_https_per_request": {
+   "calls": 100,
+   "reps": 5,
+   "url_scheme": "https",
+   "median_ms": 6.312,
+   "min_ms": 5.995,
+   "max_ms": 6.648,
+   "requests_to_proxy": 0,
+   "proxy_requests_identical": true,
+   "runs": [
+    6.063,
+    6.648,
+    6.325,
+    6.312,
+    5.995
+   ]
+  },
+  "proxy_https_keepalive": {
+   "calls": 100,
+   "reps": 5,
+   "url_scheme": "https",
+   "median_ms": 0.518,
+   "min_ms": 0.508,
+   "max_ms": 0.62,
+   "requests_to_proxy": 1,
+   "proxy_requests_identical": true,
+   "runs": [
+    0.594,
+    0.62,
+    0.508,
+    0.518,
+    0.518
+   ]
+  },
+  "proxy_https_per_request": {
+   "calls": 100,
+   "reps": 5,
+   "url_scheme": "https",
+   "median_ms": 6.737,
+   "min_ms": 6.551,
+   "max_ms": 7.037,
+   "requests_to_proxy": 100,
+   "proxy_requests_identical": true,
+   "runs": [
+    7.037,
+    6.551,
+    6.737,
+    6.693,
+    6.953
+   ]
+  }
+ },
+ "summary": {
+  "layouts": 6,
+  "reps": 5,
+  "calls": 100,
+  "total_requests": 3000,
+  "direct_http_ms": 0.396,
+  "proxy_http_ms": 0.756,
+  "direct_https_ms": 0.467,
+  "direct_https_per_request_ms": 6.312,
+  "proxy_https_ms": 0.518,
+  "proxy_https_per_request_ms": 6.737,
+  "connect_keepalive": 1,
+  "connect_per_request": 100,
+  "proxy_http_entries": 100
+ }
+}

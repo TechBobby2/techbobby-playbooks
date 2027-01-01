@@ -1,0 +1,1505 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "clients": [
+   "requests",
+   "httpx",
+   "urllib",
+   "aiohttp",
+   "curl"
+  ],
+  "case_names": [
+   "HTTP_PROXY_upper",
+   "http_proxy_lower",
+   "both_lower_wins",
+   "upper_request_method",
+   "lower_request_method",
+   "ALL_PROXY_upper",
+   "all_proxy_lower",
+   "no_proxy_exact",
+   "no_proxy_star",
+   "no_proxy_cidr",
+   "no_proxy_localhost",
+   "no_proxy_suffix",
+   "no_proxy_wrong_port",
+   "no_proxy_right_port",
+   "lower_no_proxy_lower",
+   "https_upper",
+   "https_lower",
+   "https_http_only"
+  ]
+ },
+ "order": [
+  "HTTP_PROXY_upper|requests",
+  "HTTP_PROXY_upper|httpx",
+  "HTTP_PROXY_upper|urllib",
+  "HTTP_PROXY_upper|aiohttp",
+  "HTTP_PROXY_upper|curl",
+  "http_proxy_lower|requests",
+  "http_proxy_lower|httpx",
+  "http_proxy_lower|urllib",
+  "http_proxy_lower|aiohttp",
+  "http_proxy_lower|curl",
+  "both_lower_wins|requests",
+  "both_lower_wins|httpx",
+  "both_lower_wins|urllib",
+  "both_lower_wins|aiohttp",
+  "both_lower_wins|curl",
+  "upper_request_method|requests",
+  "upper_request_method|httpx",
+  "upper_request_method|urllib",
+  "upper_request_method|aiohttp",
+  "upper_request_method|curl",
+  "lower_request_method|requests",
+  "lower_request_method|httpx",
+  "lower_request_method|urllib",
+  "lower_request_method|aiohttp",
+  "lower_request_method|curl",
+  "ALL_PROXY_upper|requests",
+  "ALL_PROXY_upper|httpx",
+  "ALL_PROXY_upper|urllib",
+  "ALL_PROXY_upper|aiohttp",
+  "ALL_PROXY_upper|curl",
+  "all_proxy_lower|requests",
+  "all_proxy_lower|httpx",
+  "all_proxy_lower|urllib",
+  "all_proxy_lower|aiohttp",
+  "all_proxy_lower|curl",
+  "no_proxy_exact|requests",
+  "no_proxy_exact|httpx",
+  "no_proxy_exact|urllib",
+  "no_proxy_exact|aiohttp",
+  "no_proxy_exact|curl",
+  "no_proxy_star|requests",
+  "no_proxy_star|httpx",
+  "no_proxy_star|urllib",
+  "no_proxy_star|aiohttp",
+  "no_proxy_star|curl",
+  "no_proxy_cidr|requests",
+  "no_proxy_cidr|httpx",
+  "no_proxy_cidr|urllib",
+  "no_proxy_cidr|aiohttp",
+  "no_proxy_cidr|curl",
+  "no_proxy_localhost|requests",
+  "no_proxy_localhost|httpx",
+  "no_proxy_localhost|urllib",
+  "no_proxy_localhost|aiohttp",
+  "no_proxy_localhost|curl",
+  "no_proxy_suffix|requests",
+  "no_proxy_suffix|httpx",
+  "no_proxy_suffix|urllib",
+  "no_proxy_suffix|aiohttp",
+  "no_proxy_suffix|curl",
+  "no_proxy_wrong_port|requests",
+  "no_proxy_wrong_port|httpx",
+  "no_proxy_wrong_port|urllib",
+  "no_proxy_wrong_port|aiohttp",
+  "no_proxy_wrong_port|curl",
+  "no_proxy_right_port|requests",
+  "no_proxy_right_port|httpx",
+  "no_proxy_right_port|urllib",
+  "no_proxy_right_port|aiohttp",
+  "no_proxy_right_port|curl",
+  "lower_no_proxy_lower|requests",
+  "lower_no_proxy_lower|httpx",
+  "lower_no_proxy_lower|urllib",
+  "lower_no_proxy_lower|aiohttp",
+  "lower_no_proxy_lower|curl",
+  "https_upper|requests",
+  "https_upper|httpx",
+  "https_upper|urllib",
+  "https_upper|aiohttp",
+  "https_upper|curl",
+  "https_lower|requests",
+  "https_lower|httpx",
+  "https_lower|urllib",
+  "https_lower|aiohttp",
+  "https_lower|curl",
+  "https_http_only|requests",
+  "https_http_only|httpx",
+  "https_http_only|urllib",
+  "https_http_only|aiohttp",
+  "https_http_only|curl"
+ ],
+ "cells": {
+  "HTTP_PROXY_upper|requests": {
+   "case": "HTTP_PROXY_upper",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "HTTP_PROXY_upper|httpx": {
+   "case": "HTTP_PROXY_upper",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "HTTP_PROXY_upper|urllib": {
+   "case": "HTTP_PROXY_upper",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "HTTP_PROXY_upper|aiohttp": {
+   "case": "HTTP_PROXY_upper",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "HTTP_PROXY_upper|curl": {
+   "case": "HTTP_PROXY_upper",
+   "client": "curl",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "http_proxy_lower|requests": {
+   "case": "http_proxy_lower",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "http_proxy_lower|httpx": {
+   "case": "http_proxy_lower",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "http_proxy_lower|urllib": {
+   "case": "http_proxy_lower",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "http_proxy_lower|aiohttp": {
+   "case": "http_proxy_lower",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "http_proxy_lower|curl": {
+   "case": "http_proxy_lower",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "both_lower_wins|requests": {
+   "case": "both_lower_wins",
+   "client": "requests",
+   "via": "B",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "B",
+    "B",
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  "both_lower_wins|httpx": {
+   "case": "both_lower_wins",
+   "client": "httpx",
+   "via": "B",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "B",
+    "B",
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  "both_lower_wins|urllib": {
+   "case": "both_lower_wins",
+   "client": "urllib",
+   "via": "B",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "B",
+    "B",
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  "both_lower_wins|aiohttp": {
+   "case": "both_lower_wins",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "both_lower_wins|curl": {
+   "case": "both_lower_wins",
+   "client": "curl",
+   "via": "B",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "B",
+    "B",
+    "B",
+    "B",
+    "B"
+   ]
+  },
+  "upper_request_method|requests": {
+   "case": "upper_request_method",
+   "client": "requests",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "upper_request_method|httpx": {
+   "case": "upper_request_method",
+   "client": "httpx",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "upper_request_method|urllib": {
+   "case": "upper_request_method",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "upper_request_method|aiohttp": {
+   "case": "upper_request_method",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "upper_request_method|curl": {
+   "case": "upper_request_method",
+   "client": "curl",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "lower_request_method|requests": {
+   "case": "lower_request_method",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "lower_request_method|httpx": {
+   "case": "lower_request_method",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "lower_request_method|urllib": {
+   "case": "lower_request_method",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "lower_request_method|aiohttp": {
+   "case": "lower_request_method",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "lower_request_method|curl": {
+   "case": "lower_request_method",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "ALL_PROXY_upper|requests": {
+   "case": "ALL_PROXY_upper",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "ALL_PROXY_upper|httpx": {
+   "case": "ALL_PROXY_upper",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "ALL_PROXY_upper|urllib": {
+   "case": "ALL_PROXY_upper",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "ALL_PROXY_upper|aiohttp": {
+   "case": "ALL_PROXY_upper",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "ALL_PROXY_upper|curl": {
+   "case": "ALL_PROXY_upper",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "all_proxy_lower|requests": {
+   "case": "all_proxy_lower",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "all_proxy_lower|httpx": {
+   "case": "all_proxy_lower",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "all_proxy_lower|urllib": {
+   "case": "all_proxy_lower",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "all_proxy_lower|aiohttp": {
+   "case": "all_proxy_lower",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "all_proxy_lower|curl": {
+   "case": "all_proxy_lower",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_exact|requests": {
+   "case": "no_proxy_exact",
+   "client": "requests",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_exact|httpx": {
+   "case": "no_proxy_exact",
+   "client": "httpx",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_exact|urllib": {
+   "case": "no_proxy_exact",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_exact|aiohttp": {
+   "case": "no_proxy_exact",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_exact|curl": {
+   "case": "no_proxy_exact",
+   "client": "curl",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_star|requests": {
+   "case": "no_proxy_star",
+   "client": "requests",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_star|httpx": {
+   "case": "no_proxy_star",
+   "client": "httpx",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_star|urllib": {
+   "case": "no_proxy_star",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_star|aiohttp": {
+   "case": "no_proxy_star",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_star|curl": {
+   "case": "no_proxy_star",
+   "client": "curl",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_cidr|requests": {
+   "case": "no_proxy_cidr",
+   "client": "requests",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_cidr|httpx": {
+   "case": "no_proxy_cidr",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_cidr|urllib": {
+   "case": "no_proxy_cidr",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_cidr|aiohttp": {
+   "case": "no_proxy_cidr",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_cidr|curl": {
+   "case": "no_proxy_cidr",
+   "client": "curl",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_localhost|requests": {
+   "case": "no_proxy_localhost",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_localhost|httpx": {
+   "case": "no_proxy_localhost",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_localhost|urllib": {
+   "case": "no_proxy_localhost",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_localhost|aiohttp": {
+   "case": "no_proxy_localhost",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_localhost|curl": {
+   "case": "no_proxy_localhost",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_suffix|requests": {
+   "case": "no_proxy_suffix",
+   "client": "requests",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_suffix|httpx": {
+   "case": "no_proxy_suffix",
+   "client": "httpx",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_suffix|urllib": {
+   "case": "no_proxy_suffix",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_suffix|aiohttp": {
+   "case": "no_proxy_suffix",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_suffix|curl": {
+   "case": "no_proxy_suffix",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_wrong_port|requests": {
+   "case": "no_proxy_wrong_port",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_wrong_port|httpx": {
+   "case": "no_proxy_wrong_port",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_wrong_port|urllib": {
+   "case": "no_proxy_wrong_port",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_wrong_port|aiohttp": {
+   "case": "no_proxy_wrong_port",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_wrong_port|curl": {
+   "case": "no_proxy_wrong_port",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_right_port|requests": {
+   "case": "no_proxy_right_port",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "no_proxy_right_port|httpx": {
+   "case": "no_proxy_right_port",
+   "client": "httpx",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_right_port|urllib": {
+   "case": "no_proxy_right_port",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_right_port|aiohttp": {
+   "case": "no_proxy_right_port",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "no_proxy_right_port|curl": {
+   "case": "no_proxy_right_port",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "lower_no_proxy_lower|requests": {
+   "case": "lower_no_proxy_lower",
+   "client": "requests",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "lower_no_proxy_lower|httpx": {
+   "case": "lower_no_proxy_lower",
+   "client": "httpx",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "lower_no_proxy_lower|urllib": {
+   "case": "lower_no_proxy_lower",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "lower_no_proxy_lower|aiohttp": {
+   "case": "lower_no_proxy_lower",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "lower_no_proxy_lower|curl": {
+   "case": "lower_no_proxy_lower",
+   "client": "curl",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "https_upper|requests": {
+   "case": "https_upper",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_upper|httpx": {
+   "case": "https_upper",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_upper|urllib": {
+   "case": "https_upper",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_upper|aiohttp": {
+   "case": "https_upper",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "https_upper|curl": {
+   "case": "https_upper",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_lower|requests": {
+   "case": "https_lower",
+   "client": "requests",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_lower|httpx": {
+   "case": "https_lower",
+   "client": "httpx",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_lower|urllib": {
+   "case": "https_lower",
+   "client": "urllib",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_lower|aiohttp": {
+   "case": "https_lower",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "https_lower|curl": {
+   "case": "https_lower",
+   "client": "curl",
+   "via": "A",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+   ]
+  },
+  "https_http_only|requests": {
+   "case": "https_http_only",
+   "client": "requests",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "https_http_only|httpx": {
+   "case": "https_http_only",
+   "client": "httpx",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "https_http_only|urllib": {
+   "case": "https_http_only",
+   "client": "urllib",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "https_http_only|aiohttp": {
+   "case": "https_http_only",
+   "client": "aiohttp",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  },
+  "https_http_only|curl": {
+   "case": "https_http_only",
+   "client": "curl",
+   "via": "direct",
+   "ok": true,
+   "identical_runs": 5,
+   "vias": [
+    "direct",
+    "direct",
+    "direct",
+    "direct",
+    "direct"
+   ]
+  }
+ },
+ "summary": {
+  "cases": 18,
+  "clients": 5,
+  "runs_each": 5,
+  "total_runs": 450,
+  "identical_cells": 90,
+  "ok_cells": 90,
+  "proxied_cells": 42,
+  "direct_cells": 48
+ },
+ "trust_env": {
+  "cases": [
+   "HTTP_PROXY_upper",
+   "ALL_PROXY_upper",
+   "all_proxy_lower",
+   "no_proxy_exact",
+   "no_proxy_cidr",
+   "no_proxy_right_port",
+   "no_proxy_wrong_port",
+   "https_upper"
+  ],
+  "cells": {
+   "HTTP_PROXY_upper": {
+    "via": "A",
+    "ok": true,
+    "identical_runs": 5
+   },
+   "ALL_PROXY_upper": {
+    "via": "direct",
+    "ok": true,
+    "identical_runs": 5
+   },
+   "all_proxy_lower": {
+    "via": "direct",
+    "ok": true,
+    "identical_runs": 5
+   },
+   "no_proxy_exact": {
+    "via": "direct",
+    "ok": true,
+    "identical_runs": 5
+   },
+   "no_proxy_cidr": {
+    "via": "A",
+    "ok": true,
+    "identical_runs": 5
+   },
+   "no_proxy_right_port": {
+    "via": "A",
+    "ok": true,
+    "identical_runs": 5
+   },
+   "no_proxy_wrong_port": {
+    "via": "A",
+    "ok": true,
+    "identical_runs": 5
+   },
+   "https_upper": {
+    "via": "A",
+    "ok": true,
+    "identical_runs": 5
+   }
+  },
+  "runs_each": 5,
+  "total_runs": 40
+ },
+ "session_proxies": {
+  "case": "session_proxies_vs_env",
+  "cases": 1,
+  "env_proxy": "A",
+  "session_proxy": "B",
+  "runs_each": 5,
+  "total_runs": 5,
+  "identical_runs": 5,
+  "via": "A",
+  "env_requests": 1,
+  "session_requests": 0,
+  "status": 200,
+  "ok": true,
+  "env_wins": 5,
+  "session_wins": 0,
+  "runs": [
+   {
+    "via": "A",
+    "env_requests": 1,
+    "session_requests": 0,
+    "status": 200,
+    "outcome": "status"
+   },
+   {
+    "via": "A",
+    "env_requests": 1,
+    "session_requests": 0,
+    "status": 200,
+    "outcome": "status"
+   },
+   {
+    "via": "A",
+    "env_requests": 1,
+    "session_requests": 0,
+    "status": 200,
+    "outcome": "status"
+   },
+   {
+    "via": "A",
+    "env_requests": 1,
+    "session_requests": 0,
+    "status": 200,
+    "outcome": "status"
+   },
+   {
+    "via": "A",
+    "env_requests": 1,
+    "session_requests": 0,
+    "status": 200,
+    "outcome": "status"
+   }
+  ]
+ }
+}

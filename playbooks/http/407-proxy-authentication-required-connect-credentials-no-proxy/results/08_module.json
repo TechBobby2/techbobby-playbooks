@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "stress_runs": 5
+ },
+ "order": [
+  "classify_status_407",
+  "classify_status_401",
+  "classify_status_200",
+  "classify_none",
+  "classify_httperror_407",
+  "classify_urlerror_tunnel",
+  "classify_httpx_proxy_error",
+  "classify_requests_proxy_error",
+  "classify_aiohttp_proxy_error",
+  "classify_proxy_unreachable",
+  "classify_connect_error",
+  "classify_other",
+  "classify_curl_ok",
+  "classify_curl_0_status_407",
+  "classify_curl_56_407",
+  "classify_curl_22_407",
+  "classify_curl_22_other",
+  "classify_curl_7",
+  "classify_curl_6_host",
+  "classify_curl_5_proxy",
+  "classify_curl_0_status_407_str",
+  "classify_curl_0_status_407_spaced",
+  "classify_curl_0_status_000_str",
+  "classify_curl_0_status_unparsed",
+  "redact_password",
+  "redact_no_userinfo",
+  "redact_user_only",
+  "with_credentials_encodes",
+  "credentials_roundtrip",
+  "bypass_star",
+  "bypass_exact",
+  "bypass_suffix",
+  "bypass_dot_suffix",
+  "bypass_cidr",
+  "bypass_cidr_nomatch",
+  "bypass_wrong_port",
+  "bypass_right_port",
+  "bypass_localhost_ip",
+  "bypass_empty",
+  "env_lower_wins",
+  "env_upper_httpoxy",
+  "env_lower_request_method",
+  "env_all_proxy",
+  "env_no_proxy_exact",
+  "env_no_proxy_cidr",
+  "env_no_proxy_miss",
+  "env_https_specific",
+  "env_https_http_only",
+  "env_none"
+ ],
+ "cells": {
+  "classify_status_407": {
+   "result": "proxy_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_status_401": {
+   "result": "origin_401",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_status_200": {
+   "result": "ok",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_none": {
+   "result": "ok",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_httperror_407": {
+   "result": "proxy_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_urlerror_tunnel": {
+   "result": "tunnel_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_httpx_proxy_error": {
+   "result": "tunnel_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_requests_proxy_error": {
+   "result": "tunnel_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_aiohttp_proxy_error": {
+   "result": "tunnel_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_proxy_unreachable": {
+   "result": "proxy_unreachable",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_connect_error": {
+   "result": "connect_failed",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_other": {
+   "result": "other",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_ok": {
+   "result": "ok",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_0_status_407": {
+   "result": "proxy_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_56_407": {
+   "result": "tunnel_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_22_407": {
+   "result": "proxy_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_22_other": {
+   "result": "http_error",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_7": {
+   "result": "connect_failed",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_6_host": {
+   "result": "host_unresolved",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_5_proxy": {
+   "result": "proxy_unreachable",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_0_status_407_str": {
+   "result": "proxy_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_0_status_407_spaced": {
+   "result": "proxy_407",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_0_status_000_str": {
+   "result": "ok",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_curl_0_status_unparsed": {
+   "result": "ok",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "redact_password": {
+   "result": "http://ops:***@proxy.example:3128",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "redact_no_userinfo": {
+   "result": "http://proxy.example:3128",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "redact_user_only": {
+   "result": "http://ops@proxy.example:3128",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "with_credentials_encodes": {
+   "result": "http://ops:p%40ss%3A1@proxy.example:3128",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "credentials_roundtrip": {
+   "result": "http://ops:***@proxy.example:3128",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_star": {
+   "result": "True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_exact": {
+   "result": "True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_suffix": {
+   "result": "True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_dot_suffix": {
+   "result": "True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_cidr": {
+   "result": "True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_cidr_nomatch": {
+   "result": "False",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_wrong_port": {
+   "result": "False",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_right_port": {
+   "result": "True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_localhost_ip": {
+   "result": "False",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "bypass_empty": {
+   "result": "False",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_lower_wins": {
+   "result": "('http://lower:2', 'proxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_upper_httpoxy": {
+   "result": "(None, 'httpoxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_lower_request_method": {
+   "result": "('http://lower:2', 'proxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_all_proxy": {
+   "result": "('http://all:3', 'proxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_no_proxy_exact": {
+   "result": "(None, 'no_proxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_no_proxy_cidr": {
+   "result": "(None, 'no_proxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_no_proxy_miss": {
+   "result": "('http://p:1', 'proxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_https_specific": {
+   "result": "('http://s:4', 'proxy')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_https_http_only": {
+   "result": "(None, 'none')",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "env_none": {
+   "result": "(None, 'none')",
+   "ok": true,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "checks": 49,
+  "checks_runs_each": 5,
+  "total_check_runs": 245,
+  "checks_ok": 49,
+  "checks_identical": 49,
+  "stress_runs": 5,
+  "stress_rounds": 50,
+  "stress_tasks": 200,
+  "stress_calls": 10000,
+  "stress_total_calls": 50000,
+  "stress_errors": 0,
+  "stress_ms_median": 21.3,
+  "stress_ms_min": 21.0,
+  "stress_ms_max": 22.3
+ }
+}
