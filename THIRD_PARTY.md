@@ -214,6 +214,14 @@ represented there are:
   `url_request_job.cc`, `content/browser/loader/navigation_url_loader_impl.h`, `.cc`;
   BSD-3-Clause).
 
+- 407 Proxy Authentication Required sources
+  (`playbooks/http/407-proxy-authentication-required-connect-credentials-no-proxy/sources/`):
+  the RFC 9110 and RFC 9112 texts (IETF Trust); the Python 3.12 `urllib.request`
+  documentation page (PSF-2.0); the httpx environment variables, requests advanced usage
+  and aiohttp client advanced pages (BSD-3-Clause, Apache-2.0 and Apache-2.0); the curl 8.14
+  manual page (curl license); and verbatim copies of source lines from CPython 3.12.16
+  (`Lib/urllib/request.py`, `Lib/http/client.py`; PSF-2.0).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 

@@ -1,8 +1,8 @@
 # techbobby-playbooks
 
-[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 35/35 playbooks)
+[![tests](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml/badge.svg)](https://github.com/TechBobby2/techbobby-playbooks/actions/workflows/tests.yml) (CI: 36/36 playbooks)
 
-Thirty-five reproductions of operational errors. Each playbook has a probe that records its
+Thirty-six reproductions of operational errors. Each playbook has a probe that records its
 output as JSON, a small classifier in `sandbox/` to copy into your own handler, and pytest checks
 that compare the record with the verdict.
 
@@ -13,11 +13,12 @@ that compare the record with the verdict.
   PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError,
   MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop-limit, ImportError cannot
   import name, ENOENT errno 2, the offset-naive/aware datetime, the dictionary changed
-  size during iteration, the sqlite3 UNIQUE constraint, the ssl.SSLWantReadError and the
-  RuntimeError no current event loop playbooks; loopback
-  sockets where a playbook uses them, fresh child interpreters for the asyncio task exception,
-  asyncio CancelledError, thread limit and MemoryError playbooks); no proxies, load balancers, or real networks are in these numbers,
-  and nothing here is a benchmark.
+  size during iteration, the sqlite3 UNIQUE constraint, the ssl.SSLWantReadError, the
+  RuntimeError no current event loop and the 407 Proxy Authentication Required playbooks;
+  loopback sockets where a playbook uses them (the 407 playbook starts its own loopback
+  proxy), fresh child interpreters for the asyncio task exception, asyncio CancelledError,
+  thread limit, MemoryError and 407 playbooks); no proxy beyond that loopback lab, no load
+  balancers and no real networks are in these numbers, and nothing here is a benchmark.
 - The nginx playbook is a Python model of the nginx 1.27.3 decision table; no nginx binary was
   measured.
 - Most tests replay recorded JSON and tables, so a new library release stays invisible until its
@@ -31,7 +32,7 @@ that compare the record with the verdict.
     python3 -m pytest playbooks/linux/exit-137-vs-139-vs-143-signal-vs-shell-code-128-n/tests -q
 
 That runs the Linux exit-code playbook in a few seconds with only pytest installed. `./run_all.sh`
-runs all thirty-five playbooks.
+runs all thirty-six playbooks.
 
 ## What a measurement looks like
 
@@ -93,6 +94,7 @@ the READMEs keep the recorded precision.
 | `sqlite3.IntegrityError: UNIQUE constraint failed: users.email` (or `: t.id`, `: index 'ux'`, `: t.a, t.b`), or a duplicate that raised nothing under a NULL or a letter case | [sqlite3 UNIQUE constraint failed](playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/) | The message and code separate six constraint kinds: primary key 1555, UNIQUE 2067, NOT NULL 1299, CHECK 275, FOREIGN KEY 787 and a trigger's RAISE 1811. Use `ON CONFLICT(email) DO UPDATE` for a profile sync and `DO NOTHING` + `rowcount 0` (409) for a signup; `INSERT OR IGNORE` swallows UNIQUE, NOT NULL and CHECK but still raises 787 on a foreign key. `sqliteconflict.py` builds the clause and reads `sqlite_errorname`. |
 | `ssl.SSLWantReadError: The operation did not complete (read) (_ssl.c:2581)`, `SSLWantWriteError`, `The operation did not complete (write) (_ssl.c:2428)`, `do_handshake_on_connect`, `select()` readable but `recv()` raises SSLWantReadError, `BAD_LENGTH` after a `send()` retry | [ssl.SSLWantReadError](playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/) | The two classes are `SSLError`s (errno 2 read, 3 write), not `BlockingIOError`. Take the wait direction from the exception and retry the same call before one deadline: after `recv(1)` of a 100-byte record 99 bytes sit in `pending()` while `select()` is blind, a TLS 1.3 session ticket makes a fresh socket readable with no application data (1 to 2 events per run), and a retry after `SSLWantWriteError` (or `send_all()` `TimeoutError`) must pass the same bytes or close the connection. `sslwant.py` holds the loop. |
 | `RuntimeError: There is no current event loop in thread 'MainThread'`, `no running event loop`, `Event loop is closed`, `asyncio.run() cannot be called from a running event loop` | [RuntimeError no current event loop](playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/) | The message is an empty thread-local slot. On 3.12 the first `get_event_loop()` in a fresh main thread creates a loop with one DeprecationWarning; `asyncio.run()` clears the slot on return when it builds the loop itself, a closed loop stays current, and a worker thread never has one. On 3.14 the first call raises. `asyncio.run()` needs no current loop and costs 47.716 µs against 0.204 µs for a cached loop; `loopguard.py` gives a thread its own loop and classifies the messages. |
+| `407 Proxy Authentication Required` as a response or `ProxyError: 407 Proxy Authentication Required` on CONNECT, `Tunnel connection failed: 407 Proxy Authentication Required`, `ClientHttpProxyError: 407, message='Proxy Authentication Required'`, curl exit 56 on HTTPS or exit 0 with the proxy's body on HTTP, `HTTP_PROXY` ignored by curl, a `NO_PROXY` CIDR or port entry ignored | [407 Proxy Authentication Required](playbooks/http/407-proxy-authentication-required-connect-credentials-no-proxy/) | Plain HTTP hands the 407 back as a response in requests, httpx, aiohttp and curl, while HTTPS fails inside CONNECT under a different name in each client; a 407 always comes from the proxy. Put percent-encoded credentials in the proxy URL, set the lower-case `http_proxy`, keep `NO_PROXY` entries as hosts or IPs, give aiohttp `proxy=` or `trust_env=True`, and reuse one Session: a fresh HTTPS call took 6.312 ms against 0.467 ms direct. |
 
 ## Recorded with
 
@@ -106,16 +108,16 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | CPython | 3.14.10 (standalone build installed with `uv` on the same host) | RuntimeError no current event loop (comparison column and thread names) |
 | glibc | 2.41 | all |
 | Linux kernel | 6.12.118 (host build string `6.12.118-guest-1.2`) | all except thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError |
-| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, offset-naive/aware datetime, dictionary changed size during iteration, sqlite3 UNIQUE constraint failed, ssl.SSLWantReadError, RuntimeError no current event loop |
+| Linux kernel | 6.12.123 (host build string `6.12.123-guest-1.2`) | thread limits, Content-Encoding, CLOSE_WAIT, ModuleNotFoundError, 431 header limits, JSONDecodeError, SQLite readonly database, RecursionError C limit, executor shutdown, PermissionError errno 1 EPERM, SSL WRONG_VERSION_NUMBER, asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit, ImportError cannot import name, ENOENT errno 2, offset-naive/aware datetime, dictionary changed size during iteration, sqlite3 UNIQUE constraint failed, ssl.SSLWantReadError, RuntimeError no current event loop, 407 Proxy Authentication Required |
 | SQLite | 3.46.1 (Python sqlite3 module, stdlib) | SQLite readonly database, offset-naive/aware datetime, sqlite3 UNIQUE constraint failed |
 | pytest | 8.3.4 | all |
 | numpy | 2.5.4 (OpenBLAS wheel, default 4 threads on 4 CPUs) | MemoryError RAM or RLIMIT_DATA |
 | pandas | 3.1.1 | offset-naive/aware datetime |
-| requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError, SSL WRONG_VERSION_NUMBER, ERR_TOO_MANY_REDIRECTS hop limit |
-| urllib3 | 2.8.0 | HTTP truncation, Content-Encoding, SSL WRONG_VERSION_NUMBER |
-| httpx | 0.28.1 | HTTP truncation, Content-Encoding, 431 header limits, JSONDecodeError, SSL WRONG_VERSION_NUMBER, ERR_TOO_MANY_REDIRECTS hop limit |
+| requests | 2.34.2 | HTTP truncation, Content-Encoding, JSONDecodeError, SSL WRONG_VERSION_NUMBER, ERR_TOO_MANY_REDIRECTS hop limit, 407 Proxy Authentication Required |
+| urllib3 | 2.8.0 | HTTP truncation, Content-Encoding, SSL WRONG_VERSION_NUMBER, 407 Proxy Authentication Required |
+| httpx | 0.28.1 | HTTP truncation, Content-Encoding, 431 header limits, JSONDecodeError, SSL WRONG_VERSION_NUMBER, ERR_TOO_MANY_REDIRECTS hop limit, 407 Proxy Authentication Required |
 | h11 | 0.16.0 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits |
-| aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits, 413 body limits, ERR_TOO_MANY_REDIRECTS hop limit |
+| aiohttp | 3.14.5 | HTTP truncation, WebSocket, Content-Encoding, 431 header limits, 413 body limits, ERR_TOO_MANY_REDIRECTS hop limit, 407 Proxy Authentication Required |
 | httptools | 0.9.0 | 431 header limits |
 | starlette | 1.10.0 | 431 header limits, JSONDecodeError, 413 body limits |
 | pydantic | 2.14.3 | JSONDecodeError |
@@ -138,8 +140,8 @@ data; the pins live in each playbook's `playbook.yaml` and `requirements.txt`.
 | Redis | 6.2.14 (redislite 6.2.912183 wheel binary) | Redis OOM |
 | redis-py | 8.1.0 | Redis OOM |
 | OpenSSL | 3.5.7 (Python `ssl` module and CLI) | TLS alert 40 |
-| curl | 8.14.1 | curl exit codes, Content-Encoding, 431 header limits, 413 body limits, SSL WRONG_VERSION_NUMBER, ERR_TOO_MANY_REDIRECTS hop limit |
-| OpenSSL | 3.5.10 (Python `ssl` module, openssl CLI, curl build) | SSL WRONG_VERSION_NUMBER, ssl.SSLWantReadError |
+| curl | 8.14.1 | curl exit codes, Content-Encoding, 431 header limits, 413 body limits, SSL WRONG_VERSION_NUMBER, ERR_TOO_MANY_REDIRECTS hop limit, 407 Proxy Authentication Required |
+| OpenSSL | 3.5.10 (Python `ssl` module, openssl CLI, curl build) | SSL WRONG_VERSION_NUMBER, ssl.SSLWantReadError, 407 Proxy Authentication Required |
 | Chromium | 159.0.8154.6 (headless via Playwright 1.65.3) | ERR_TOO_MANY_REDIRECTS hop limit |
 
 ## Tests and CI
@@ -186,7 +188,8 @@ versions above. Counts from `pytest --collect-only -q`:
 | [sqlite3 UNIQUE constraint failed](playbooks/python/sqlite3-integrityerror-unique-constraint-failed-conflict-clauses/) | 67 | 0 | 67 |
 | [ssl.SSLWantReadError](playbooks/python/ssl-sslwantreaderror-the-operation-did-not-complete-wait-on-what/) | 20 | 28 | 48 |
 | [RuntimeError no current event loop](playbooks/python/runtimeerror-no-current-event-loop-in-thread-mainthread/) | 15 | 34 | 49 |
-| **Total** | **1648** | **279** | **1927** |
+| [407 Proxy Authentication Required](playbooks/http/407-proxy-authentication-required-connect-credentials-no-proxy/) | 17 | 50 | 67 |
+| **Total** | **1665** | **329** | **1994** |
 
 What the live tests start:
 
@@ -287,9 +290,13 @@ What the live tests start:
   loops and threads (`asyncio.run`, `Runner`, `run_in_thread`, `thread_loop` cancelling a
   pending task, `run_sequential`, `shutdown`, `cancel_pending`); no network or child
   process is needed.
+- 407 Proxy Authentication Required: 50 module tests call `sandbox/proxyguard.py` with
+  exception objects built from the installed requests, httpx and aiohttp packages, check
+  the status and curl classifiers (the status passed as text included), the URL helpers
+  and the environment resolver; no socket is opened and no child process is started.
 
 `.github/workflows/tests.yml` discovers every `playbooks/*/*/` directory that has a `tests/`
-folder and runs each one as its own matrix job on every push and pull request: all 35 playbooks
+folder and runs each one as its own matrix job on every push and pull request: all 36 playbooks
 today (nginx 499 vs 408, HTTP truncation, WebSocket 1006, PostgreSQL 53300, PostgreSQL deadlock,
 curl exit codes, Linux exits, pthread_create thread limits, Content-Encoding gzip, asyncio task
 exception, UnicodeDecodeError, Gunicorn timeout, Redis OOM, TLS alert 40, CLOSE_WAIT sockets,
@@ -299,12 +306,13 @@ asyncpg: another operation in progress, PermissionError errno 1 EPERM, SSL WRONG
 asyncio CancelledError, MemoryError RAM or RLIMIT_DATA, ERR_TOO_MANY_REDIRECTS hop limit,
 ImportError cannot import name, ENOENT errno 2, offset-naive and offset-aware datetimes,
 dictionary changed size during iteration, the sqlite3 UNIQUE constraint, the
-ssl.SSLWantReadError and the RuntimeError no current event loop) on
+ssl.SSLWantReadError, the RuntimeError no current event loop and the 407 Proxy Authentication
+Required) on
 Python 3.12. A new playbook with a `tests/` folder joins the matrix without editing the
-workflow. The same 35 run locally via
+workflow. The same 36 run locally via
 `./run_all.sh`:
 
-    ./run_all.sh                 # create .venv, install the pinned requirements, run all 35 playbooks
+    ./run_all.sh                 # create .venv, install the pinned requirements, run all 36 playbooks
     ./run_all.sh --no-install    # use the current python3 and its installed packages
 
 Each playbook can also be run from its own directory:
@@ -415,9 +423,16 @@ a standalone CPython 3.14.10 under `.pythons/` for the comparison and thread-nam
 and the saved sources under `sources/docs/`, `sources/docs314/`, `sources/src/` and
 `sources/src314/` (its WordPress REST probe is not shipped; the recorded JSON it wrote is).
 
+The 407 Proxy Authentication Required playbook pins requests 2.34.2, urllib3 2.8.0, httpx
+0.28.1, aiohttp 3.14.5 and pytest 8.3.4: its 67 checks are 17 replay checks and 50 module
+checks against proxyguard.py with those client packages installed; its probes, not run in
+CI, need Linux x86-64 with CPython 3.12.16, requests 2.34.2, httpx 0.28.1, aiohttp 3.14.5 and
+curl 8.14.1, loopback only, and the saved sources under `sources/docs/` and `sources/src/`
+(its WordPress posts-listing probe is not shipped; the recorded JSON it wrote is).
+
 ## Layout
 
-    run_all.sh          run all 35 playbooks
+    run_all.sh          run all 36 playbooks
     THIRD_PARTY.md      licenses for sources/, vendor/ and certs/
     playbooks/<category>/<slug>/
         README.md       short answer, measurement, how to run it, what it cannot tell you
