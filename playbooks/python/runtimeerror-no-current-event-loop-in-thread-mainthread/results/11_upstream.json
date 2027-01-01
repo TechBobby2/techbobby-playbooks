@@ -1,0 +1,100 @@
+{
+ "fetched_at": "2027-01-01T12:16:36+0900",
+ "files": {
+  "src/events.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/events.py",
+   "bytes": 29339,
+   "sha256_live": "6a18b7eee5926622c146e61a7eb39726b4656e07ca41d36b06936ffb2354f0ed",
+   "sha256_saved": "6a18b7eee5926622c146e61a7eb39726b4656e07ca41d36b06936ffb2354f0ed",
+   "identical": true
+  },
+  "src/runners.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/runners.py",
+   "bytes": 7230,
+   "sha256_live": "739e0ecbb335cfec821a39f9e225583b5911bb6e3894ef93782005f852c54263",
+   "sha256_saved": "739e0ecbb335cfec821a39f9e225583b5911bb6e3894ef93782005f852c54263",
+   "identical": true
+  },
+  "src/base_events.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/Lib/asyncio/base_events.py",
+   "bytes": 78567,
+   "sha256_live": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+   "sha256_saved": "53b71bbbd79e7fb2251460119afc379ebd71bbc599d9018313cc62ef218ae795",
+   "identical": true
+  },
+  "docs/asyncio-eventloop.html": {
+   "url": "https://docs.python.org/3.12/library/asyncio-eventloop.html",
+   "bytes": 230565,
+   "sha256_live": "5a9f81bce1c27df464654f044406052c004d522c8210260a54ff07f013021ad7",
+   "sha256_saved": "5a9f81bce1c27df464654f044406052c004d522c8210260a54ff07f013021ad7",
+   "identical": true
+  },
+  "docs/asyncio-runner.html": {
+   "url": "https://docs.python.org/3.12/library/asyncio-runner.html",
+   "bytes": 33463,
+   "sha256_live": "a911cb423ae7c9a5af4c17645e364e8ab4bcde7abf2ca2cc8e7b81ebaf11ecef",
+   "sha256_saved": "a911cb423ae7c9a5af4c17645e364e8ab4bcde7abf2ca2cc8e7b81ebaf11ecef",
+   "identical": true
+  },
+  "docs/asyncio-policy.html": {
+   "url": "https://docs.python.org/3.12/library/asyncio-policy.html",
+   "bytes": 44909,
+   "sha256_live": "ce26aac8924fe0d1bda11ffcd4ebcd78680492cf3c60250abdb11d2fdf38a2b4",
+   "sha256_saved": "ce26aac8924fe0d1bda11ffcd4ebcd78680492cf3c60250abdb11d2fdf38a2b4",
+   "identical": true
+  },
+  "src314/events.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.14.10/Lib/asyncio/events.py",
+   "bytes": 29555,
+   "sha256_live": "62e2c619c38407309c0d2c98638642174ee7be5b874676c0225392fed4a00b0f",
+   "sha256_saved": "62e2c619c38407309c0d2c98638642174ee7be5b874676c0225392fed4a00b0f",
+   "identical": true
+  },
+  "src314/runners.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.14.10/Lib/asyncio/runners.py",
+   "bytes": 7491,
+   "sha256_live": "d3b0765c4bd022dac4d101a034ba8c16b6e9c598e44d7b9d82b3239f3106fe65",
+   "sha256_saved": "d3b0765c4bd022dac4d101a034ba8c16b6e9c598e44d7b9d82b3239f3106fe65",
+   "identical": true
+  },
+  "src314/base_events.py": {
+   "url": "https://raw.githubusercontent.com/python/cpython/v3.14.10/Lib/asyncio/base_events.py",
+   "bytes": 81508,
+   "sha256_live": "3e54aa78ed18af0ee5a93384a63fd522496d1805b56ab6561e54c4fdb0869127",
+   "sha256_saved": "3e54aa78ed18af0ee5a93384a63fd522496d1805b56ab6561e54c4fdb0869127",
+   "identical": true
+  },
+  "docs314/asyncio-eventloop.html": {
+   "url": "https://docs.python.org/3.14/library/asyncio-eventloop.html",
+   "bytes": 258493,
+   "sha256_live": "7a5e93b6420b4e29c25c056e3db8bea062521428d0dbd69dc74a15fd792a3efa",
+   "sha256_saved": "7a5e93b6420b4e29c25c056e3db8bea062521428d0dbd69dc74a15fd792a3efa",
+   "identical": true
+  },
+  "docs314/asyncio-runner.html": {
+   "url": "https://docs.python.org/3.14/library/asyncio-runner.html",
+   "bytes": 36153,
+   "sha256_live": "f4389e80868cc8a92e75b790dcf0e5dcf69903ab3712990c1dc9858b89c06546",
+   "sha256_saved": "f4389e80868cc8a92e75b790dcf0e5dcf69903ab3712990c1dc9858b89c06546",
+   "identical": true
+  },
+  "docs314/asyncio-policy.html": {
+   "url": "https://docs.python.org/3.14/library/asyncio-policy.html",
+   "bytes": 31255,
+   "sha256_live": "cd67d8569695d89c0346c169931cc5c7b81eed6bda794a6685f69ee61ba6d32e",
+   "sha256_saved": "cd67d8569695d89c0346c169931cc5c7b81eed6bda794a6685f69ee61ba6d32e",
+   "identical": true
+  },
+  "docs314/whatsnew-3.14.html": {
+   "url": "https://docs.python.org/3.14/whatsnew/3.14.html",
+   "bytes": 535261,
+   "sha256_live": "3beb0fb7877d946179a8a378aca0b7094a1fc8c6a74f85e26018eba8b2e83360",
+   "sha256_saved": "3beb0fb7877d946179a8a378aca0b7094a1fc8c6a74f85e26018eba8b2e83360",
+   "identical": true
+  }
+ },
+ "files_identical": 13,
+ "files_total": 13,
+ "quotes_total": 32,
+ "quotes_verified_live": 32
+}

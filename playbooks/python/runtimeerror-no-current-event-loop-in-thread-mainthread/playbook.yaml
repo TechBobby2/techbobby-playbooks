@@ -1,0 +1,13 @@
+slug: runtimeerror-no-current-event-loop-in-thread-mainthread
+category: python
+article_url: https://techbobby.com/runtimeerror-no-current-event-loop-in-thread-mainthread/
+date: 2027-01-01
+python: "3.12"
+tests_count: 49
+status: verified
+measured_on:
+  python: 3.12.16
+  python_comparison: 3.14.10
+  libc: glibc 2.41
+  kernel: 6.12.123-guest-1.2
+  cpus: 4

@@ -1,0 +1,101 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": [
+   "before",
+   "before_fresh",
+   "after",
+   "worker",
+   "runner"
+  ],
+  "changed_lines": [
+   10
+  ],
+  "total_lines": 19
+ },
+ "order": [
+  "before",
+  "before_fresh",
+  "after",
+  "worker",
+  "runner"
+ ],
+ "rows": {
+  "before": {
+   "returncode": 1,
+   "stdout": "first: pong",
+   "stderr_last": "RuntimeError: There is no current event loop in thread 'MainThread'.",
+   "stderr_warning": "",
+   "stderr_lines": 12,
+   "identical_runs": 5,
+   "file": "snippet_before.py",
+   "lines": 19
+  },
+  "before_fresh": {
+   "returncode": 0,
+   "stdout": "second: pong",
+   "stderr_last": "  return asyncio.get_event_loop().run_until_complete(fetch())",
+   "stderr_warning": "DeprecationWarning: There is no current event loop",
+   "stderr_lines": 2,
+   "identical_runs": 5,
+   "file": "snippet_before_fresh.py",
+   "lines": 18
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "first: pong\nsecond: pong",
+   "stderr_last": "",
+   "stderr_warning": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_after.py",
+   "lines": 19
+  },
+  "worker": {
+   "returncode": 0,
+   "stdout": "main: pong\nworker: pong",
+   "stderr_last": "",
+   "stderr_warning": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_worker.py",
+   "lines": 33
+  },
+  "runner": {
+   "returncode": 0,
+   "stdout": "first: pong\nsecond: pong\nsame_loop: True",
+   "stderr_last": "",
+   "stderr_warning": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_runner.py",
+   "lines": 20
+  }
+ },
+ "summary": {
+  "layouts": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "before_rc": 1,
+  "before_identical": 5,
+  "before_fresh_rc": 0,
+  "before_fresh_identical": 5,
+  "before_fresh_warning": "DeprecationWarning: There is no current event loop",
+  "after_rc": 0,
+  "after_identical": 5,
+  "worker_rc": 0,
+  "runner_rc": 0,
+  "changed_lines": [
+   10
+  ],
+  "changed_line": 10,
+  "total_lines": 19,
+  "before_error": "RuntimeError: There is no current event loop in thread 'MainThread'.",
+  "after_stdout": "first: pong\nsecond: pong",
+  "before_stdout": "first: pong",
+  "worker_stdout": "main: pong\nworker: pong",
+  "runner_stdout": "first: pong\nsecond: pong\nsame_loop: True",
+  "identical_all": 5
+ }
+}

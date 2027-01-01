@@ -1,0 +1,125 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "warn_as_error",
+   "warn_category",
+   "runtime_hierarchy",
+   "already_running",
+   "another_loop_running",
+   "close_running",
+   "close_twice",
+   "set_bad_type",
+   "set_none_fresh",
+   "closed_current",
+   "runner_closed_run",
+   "runner_run_after_close",
+   "loop_factory",
+   "run_non_coroutine",
+   "thread_name_spaces",
+   "main_thread_name",
+   "get_running_loop_outside",
+   "runner_get_loop_lazy"
+  ]
+ },
+ "order": [
+  "warn_as_error",
+  "warn_category",
+  "runtime_hierarchy",
+  "already_running",
+  "another_loop_running",
+  "close_running",
+  "close_twice",
+  "set_bad_type",
+  "set_none_fresh",
+  "closed_current",
+  "runner_closed_run",
+  "runner_run_after_close",
+  "loop_factory",
+  "run_non_coroutine",
+  "thread_name_spaces",
+  "main_thread_name",
+  "get_running_loop_outside",
+  "runner_get_loop_lazy"
+ ],
+ "cells": {
+  "warn_as_error": {
+   "result": "DeprecationWarning: There is no current event loop",
+   "identical_runs": 5
+  },
+  "warn_category": {
+   "result": "DeprecationWarning exact=True",
+   "identical_runs": 5
+  },
+  "runtime_hierarchy": {
+   "result": "Exception=True OSError=False",
+   "identical_runs": 5
+  },
+  "already_running": {
+   "result": "RuntimeError: This event loop is already running",
+   "identical_runs": 5
+  },
+  "another_loop_running": {
+   "result": "RuntimeError: Cannot run the event loop while another loop is running",
+   "identical_runs": 5
+  },
+  "close_running": {
+   "result": "RuntimeError: Cannot close a running event loop",
+   "identical_runs": 5
+  },
+  "close_twice": {
+   "result": "closed=True second=ok",
+   "identical_runs": 5
+  },
+  "set_bad_type": {
+   "result": "TypeError: loop must be an instance of AbstractEventLoop or None, not 'str'",
+   "identical_runs": 5
+  },
+  "set_none_fresh": {
+   "result": "RuntimeError: There is no current event loop in thread 'MainThread'.",
+   "identical_runs": 5
+  },
+  "closed_current": {
+   "result": "returned closed=True run=RuntimeError: Event loop is closed",
+   "identical_runs": 5
+  },
+  "runner_closed_run": {
+   "result": "closed",
+   "identical_runs": 5
+  },
+  "runner_run_after_close": {
+   "result": "RuntimeError: Runner is closed",
+   "identical_runs": 5
+  },
+  "loop_factory": {
+   "result": "loop_factory=pong",
+   "identical_runs": 5
+  },
+  "run_non_coroutine": {
+   "result": "ValueError: a coroutine was expected, got 123",
+   "identical_runs": 5
+  },
+  "thread_name_spaces": {
+   "result": "RuntimeError: There is no current event loop in thread 'a b'.",
+   "identical_runs": 5
+  },
+  "main_thread_name": {
+   "result": "MainThread main=True daemon=False",
+   "identical_runs": 5
+  },
+  "get_running_loop_outside": {
+   "result": "RuntimeError: no running event loop",
+   "identical_runs": 5
+  },
+  "runner_get_loop_lazy": {
+   "result": "same=True closed_after=True",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 18,
+  "runs_each": 5,
+  "total_runs": 90,
+  "identical": 18
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "python_implementation": "CPython",
+ "python_compiler": "GCC 14.2.0",
+ "python_build": "main Dec 19 2026 03:02:40",
+ "libc": "glibc 2.41",
+ "cpus": 4,
+ "mem": {
+  "MemTotal": 3929,
+  "SwapTotal": 0
+ },
+ "default_selector": "EpollSelector",
+ "rlimit_nofile_soft": 1024,
+ "rlimit_nofile_hard": 4096,
+ "tmpdir": "/tmp",
+ "tmp_fstype": "tmpfs",
+ "gil_enabled": true,
+ "switch_interval": 0.005,
+ "threads_at_start": 1,
+ "policy": "_UnixDefaultEventLoopPolicy",
+ "policy_module": "asyncio.unix_events",
+ "event_loop_class": "_UnixSelectorEventLoop",
+ "event_loop_module": "asyncio.unix_events",
+ "get_event_loop_type": "builtin_function_or_method",
+ "get_event_loop_module": "_asyncio",
+ "warnings_filters": 5,
+ "python_binaries": "python3, python3.12",
+ "recorded_at": "2027-01-01T12:09:51+0900"
+}

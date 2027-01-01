@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "worker_get",
+   "two_workers",
+   "worker_own_loop",
+   "worker_asyncio_run",
+   "threadpool_worker",
+   "to_thread_worker",
+   "two_loops_isolated"
+  ]
+ },
+ "order": [
+  "worker_get",
+  "two_workers",
+  "worker_own_loop",
+  "worker_asyncio_run",
+  "threadpool_worker",
+  "to_thread_worker",
+  "two_loops_isolated"
+ ],
+ "cells": {
+  "worker_get": {
+   "outcome": "raised",
+   "exc": "RuntimeError",
+   "message": "There is no current event loop in thread 'worker-a'.",
+   "message_b": null,
+   "thread": "worker-a",
+   "same_object": null,
+   "result": "raised RuntimeError: There is no current event loop in thread 'worker-a'.",
+   "identical_runs": 5
+  },
+  "two_workers": {
+   "outcome": "raised",
+   "exc": "RuntimeError",
+   "message": "There is no current event loop in thread 'worker-a'.",
+   "message_b": "There is no current event loop in thread 'worker-b'.",
+   "thread": "worker-a, worker-b",
+   "same_object": null,
+   "result": "worker-a: There is no current event loop in thread 'worker-a'. | worker-b: There is no current event loop in thread 'worker-b'.",
+   "identical_runs": 5
+  },
+  "worker_own_loop": {
+   "outcome": "returned",
+   "exc": null,
+   "message": "RuntimeError: There is no current event loop in thread 'MainThread'.",
+   "message_b": null,
+   "thread": null,
+   "same_object": true,
+   "result": "worker=ok worker_same=True main_after=RuntimeError: There is no current event loop in thread 'MainThread'.",
+   "identical_runs": 5
+  },
+  "worker_asyncio_run": {
+   "outcome": "returned",
+   "exc": null,
+   "message": "RuntimeError: There is no current event loop in thread 'MainThread'.",
+   "message_b": null,
+   "thread": null,
+   "same_object": null,
+   "result": "main=ok worker=ok main_after=RuntimeError: There is no current event loop in thread 'MainThread'.",
+   "identical_runs": 5
+  },
+  "threadpool_worker": {
+   "outcome": "raised",
+   "exc": "RuntimeError",
+   "message": "There is no current event loop in thread 'ThreadPoolExecutor-0_0'.",
+   "message_b": null,
+   "thread": "ThreadPoolExecutor-0_0",
+   "same_object": null,
+   "result": "raised RuntimeError: There is no current event loop in thread 'ThreadPoolExecutor-0_0'.",
+   "identical_runs": 5
+  },
+  "to_thread_worker": {
+   "outcome": "raised",
+   "exc": "RuntimeError",
+   "message": "There is no current event loop in thread 'asyncio_0'.",
+   "message_b": null,
+   "thread": "asyncio_0",
+   "same_object": null,
+   "result": "raised RuntimeError: There is no current event loop in thread 'asyncio_0'.",
+   "identical_runs": 5
+  },
+  "two_loops_isolated": {
+   "outcome": "returned",
+   "exc": null,
+   "message": null,
+   "message_b": null,
+   "thread": null,
+   "same_object": true,
+   "result": "a_own=True b_own=True a=ok b=ok",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 7,
+  "runs_each": 5,
+  "total_runs": 35,
+  "identical_cells": 7,
+  "worker_message": "There is no current event loop in thread 'worker-a'.",
+  "worker_a_message": "There is no current event loop in thread 'worker-a'.",
+  "worker_b_message": "There is no current event loop in thread 'worker-b'.",
+  "worker_own_same": true,
+  "worker_own_after": "RuntimeError: There is no current event loop in thread 'MainThread'.",
+  "worker_run_after": "RuntimeError: There is no current event loop in thread 'MainThread'.",
+  "threadpool_message": "There is no current event loop in thread 'ThreadPoolExecutor-0_0'.",
+  "to_thread_message": "There is no current event loop in thread 'asyncio_0'.",
+  "isolated_same": true
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "cases": [
+   "same_thread",
+   "other_thread"
+  ]
+ },
+ "order": [
+  "same_thread",
+  "other_thread"
+ ],
+ "cells": {
+  "same_thread": {
+   "outcome": "TimeoutError",
+   "exc": "TimeoutError",
+   "done_at_timeout": false,
+   "result": "TimeoutError after 300.2 ms (timeout 300 ms) done_at_timeout=False",
+   "case": "same_thread",
+   "elapsed_ms_median": 300.2,
+   "elapsed_ms_min": 300.2,
+   "elapsed_ms_max": 300.2,
+   "identical_runs": 5
+  },
+  "other_thread": {
+   "outcome": "returned",
+   "value": "pong",
+   "result": "returned pong in 0.266 ms from another thread",
+   "case": "other_thread",
+   "elapsed_ms_median": 0.2,
+   "elapsed_ms_min": 0.136,
+   "elapsed_ms_max": 0.266,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 2,
+  "runs_each": 5,
+  "total_runs": 10,
+  "identical": 2,
+  "timeout_ms": 300,
+  "same_thread_outcome": "TimeoutError",
+  "same_thread_exc": "TimeoutError",
+  "same_thread_done_at_timeout": false,
+  "same_thread_ms_median": 300.2,
+  "same_thread_ms_min": 300.2,
+  "same_thread_ms_max": 300.2,
+  "other_thread_value": "pong",
+  "other_thread_ms_median": 0.2,
+  "other_thread_ms_min": 0.136,
+  "other_thread_ms_max": 0.266,
+  "same_thread_result": "TimeoutError after 300.2 ms (timeout 300 ms) done_at_timeout=False",
+  "other_thread_result": "returned pong in 0.2 ms from another thread"
+ }
+}
