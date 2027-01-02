@@ -222,6 +222,14 @@ represented there are:
   manual page (curl license); and verbatim copies of source lines from CPython 3.12.16
   (`Lib/urllib/request.py`, `Lib/http/client.py`; PSF-2.0).
 
+- sqlite3.ProgrammingError thread guard sources
+  (`playbooks/python/sqlite3-programmingerror-sqlite-objects-created-in-a-thread/sources/`):
+  the Python 3.12 `sqlite3` and `threading` documentation pages (PSF-2.0); the SQLite
+  `threadsafe.html` page (SQLite is in the public domain); the FastAPI SQL databases
+  tutorial page (MIT); the SQLAlchemy SQLite dialect page (MIT); and verbatim copies of
+  CPython 3.12.16 source lines (`Modules/_sqlite/connection.c`, `cursor.c`, `module.c` and
+  `__init__.py`; PSF-2.0).
+
 Quotations in README files and recorded JSON files come from these upstream sources and remain
 subject to the same terms.
 
