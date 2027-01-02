@@ -1,0 +1,300 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "order": [
+  "execute",
+  "executemany",
+  "executescript",
+  "cursor",
+  "cursor_execute",
+  "cursor_fetchone",
+  "cursor_next",
+  "cursor_close",
+  "commit",
+  "rollback",
+  "close",
+  "create_function",
+  "create_aggregate",
+  "backup",
+  "blobopen",
+  "iterdump",
+  "set_authorizer",
+  "set_progress_handler",
+  "in_transaction",
+  "total_changes",
+  "isolation_level",
+  "row_factory_set",
+  "interrupt",
+  "description",
+  "rowcount"
+ ],
+ "cells": {
+  "execute": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "executemany": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "executescript": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "cursor": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "cursor_execute": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "cursor_fetchone": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "cursor_next": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "cursor_close": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "commit": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "rollback": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "close": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "create_function": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "create_aggregate": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "backup": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "blobopen": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "iterdump": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "set_authorizer": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "set_progress_handler": {
+   "outcome": {
+    "kind": "raised",
+    "exc_type": "ProgrammingError",
+    "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+    "value": null
+   },
+   "identical_runs": 5
+  },
+  "in_transaction": {
+   "outcome": {
+    "kind": "allowed",
+    "exc_type": null,
+    "message": null,
+    "value": false
+   },
+   "identical_runs": 5
+  },
+  "total_changes": {
+   "outcome": {
+    "kind": "allowed",
+    "exc_type": null,
+    "message": null,
+    "value": 0
+   },
+   "identical_runs": 5
+  },
+  "isolation_level": {
+   "outcome": {
+    "kind": "allowed",
+    "exc_type": null,
+    "message": null,
+    "value": ""
+   },
+   "identical_runs": 5
+  },
+  "row_factory_set": {
+   "outcome": {
+    "kind": "allowed",
+    "exc_type": null,
+    "message": null,
+    "value": "set"
+   },
+   "identical_runs": 5
+  },
+  "interrupt": {
+   "outcome": {
+    "kind": "allowed",
+    "exc_type": null,
+    "message": null,
+    "value": "None"
+   },
+   "identical_runs": 5
+  },
+  "description": {
+   "outcome": {
+    "kind": "allowed",
+    "exc_type": null,
+    "message": null,
+    "value": [
+     "id",
+     "name"
+    ]
+   },
+   "identical_runs": 5
+  },
+  "rowcount": {
+   "outcome": {
+    "kind": "allowed",
+    "exc_type": null,
+    "message": null,
+    "value": -1
+   },
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 25,
+  "runs_each": 5,
+  "total_runs": 125,
+  "raised_cells": 18,
+  "allowed_cells": 7,
+  "identical_cells": 25,
+  "message": "SQLite objects created in a thread can only be used in that same thread. The object was created in thread id <created> and this is thread id <this>.",
+  "raised_ops": [
+   "execute",
+   "executemany",
+   "executescript",
+   "cursor",
+   "cursor_execute",
+   "cursor_fetchone",
+   "cursor_next",
+   "cursor_close",
+   "commit",
+   "rollback",
+   "close",
+   "create_function",
+   "create_aggregate",
+   "backup",
+   "blobopen",
+   "iterdump",
+   "set_authorizer",
+   "set_progress_handler"
+  ],
+  "allowed_ops": [
+   "in_transaction",
+   "total_changes",
+   "isolation_level",
+   "row_factory_set",
+   "interrupt",
+   "description",
+   "rowcount"
+  ]
+ }
+}

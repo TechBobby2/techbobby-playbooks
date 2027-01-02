@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "runs_each": 5,
+  "layouts": [
+   "before",
+   "after",
+   "locked",
+   "thread_local",
+   "trap_unlocked"
+  ],
+  "changed_lines": [
+   14
+  ],
+  "total_lines": 32
+ },
+ "order": [
+  "before",
+  "after",
+  "locked",
+  "thread_local",
+  "trap_unlocked"
+ ],
+ "rows": {
+  "before": {
+   "returncode": 1,
+   "stdout": "ProgrammingError: SQLite objects created in a thread can only be used in that same thread",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_before.py",
+   "lines": 32
+  },
+  "after": {
+   "returncode": 0,
+   "stdout": "rows=2 thread=worker-1",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_after.py",
+   "lines": 32
+  },
+  "locked": {
+   "returncode": 0,
+   "stdout": "rows=4",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_locked.py",
+   "lines": 28
+  },
+  "thread_local": {
+   "returncode": 0,
+   "stdout": "rows=4",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_threadlocal.py",
+   "lines": 29
+  },
+  "trap_unlocked": {
+   "returncode": 0,
+   "stdout": "rows=2",
+   "stderr_last": "",
+   "stderr_lines": 0,
+   "identical_runs": 5,
+   "file": "snippet_trap_unlocked.py",
+   "lines": 36
+  }
+ },
+ "summary": {
+  "layouts": 5,
+  "runs_each": 5,
+  "total_runs": 25,
+  "before_rc": 1,
+  "before_identical": 5,
+  "before_error": "ProgrammingError: SQLite objects created in a thread can only be used in that same thread",
+  "after_rc": 0,
+  "after_identical": 5,
+  "after_stdout": "rows=2 thread=worker-1",
+  "locked_stdout": "rows=4",
+  "thread_local_stdout": "rows=4",
+  "trap_rc": 0,
+  "trap_stdout": "rows=2",
+  "changed_lines": [
+   14
+  ],
+  "changed_line": 14,
+  "total_lines": 32,
+  "identical_all": 5,
+  "trap_silent": true
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "reps": 5,
+  "calls": 1000
+ },
+ "order": [
+  "single_shared",
+  "shared_locked_4",
+  "thread_local_4",
+  "connect_per_call_1",
+  "connect_per_call_4",
+  "pool_queue_4"
+ ],
+ "rows": {
+  "single_shared": {
+   "calls": 1000,
+   "threads": 1,
+   "connections": 1,
+   "rows_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "ms_per_call_all": [
+    0.0088,
+    0.0091,
+    0.0089,
+    0.0088,
+    0.0088
+   ],
+   "median_ms": 0.0088,
+   "min_ms": 0.0088,
+   "max_ms": 0.0091
+  },
+  "shared_locked_4": {
+   "calls": 1000,
+   "threads": 4,
+   "connections": 1,
+   "rows_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "ms_per_call_all": [
+    0.0112,
+    0.0116,
+    0.0111,
+    0.0112,
+    0.0115
+   ],
+   "median_ms": 0.0112,
+   "min_ms": 0.0111,
+   "max_ms": 0.0116
+  },
+  "thread_local_4": {
+   "calls": 1000,
+   "threads": 4,
+   "connections": 4,
+   "rows_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "ms_per_call_all": [
+    0.0146,
+    0.0123,
+    0.0213,
+    0.0214,
+    0.0112
+   ],
+   "median_ms": 0.0146,
+   "min_ms": 0.0112,
+   "max_ms": 0.0214
+  },
+  "connect_per_call_1": {
+   "calls": 1000,
+   "threads": 1,
+   "connections": 1000,
+   "rows_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "ms_per_call_all": [
+    0.0969,
+    0.0914,
+    0.0916,
+    0.0873,
+    0.0891
+   ],
+   "median_ms": 0.0914,
+   "min_ms": 0.0873,
+   "max_ms": 0.0969
+  },
+  "connect_per_call_4": {
+   "calls": 1000,
+   "threads": 4,
+   "connections": 1000,
+   "rows_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "ms_per_call_all": [
+    0.0589,
+    0.0604,
+    0.0565,
+    0.0635,
+    0.0639
+   ],
+   "median_ms": 0.0604,
+   "min_ms": 0.0565,
+   "max_ms": 0.0639
+  },
+  "pool_queue_4": {
+   "calls": 1000,
+   "threads": 4,
+   "connections": 4,
+   "rows_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "ms_per_call_all": [
+    0.0151,
+    0.0153,
+    0.0164,
+    0.0156,
+    0.0223
+   ],
+   "median_ms": 0.0156,
+   "min_ms": 0.0151,
+   "max_ms": 0.0223
+  }
+ },
+ "summary": {
+  "layouts": 6,
+  "reps": 5,
+  "calls": 1000,
+  "total_calls": 30000
+ }
+}

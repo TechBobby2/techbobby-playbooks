@@ -1,0 +1,531 @@
+{
+ "meta": {
+  "reps": 5,
+  "calls": 1000,
+  "threads": 4
+ },
+ "order": [
+  "per_request_default",
+  "per_request_50ms",
+  "per_request_timeout0"
+ ],
+ "cells": {
+  "per_request_default": {
+   "case": "per_request_default",
+   "timeout_s": 5.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 86.6,
+   "runs": 5,
+   "locked_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "ok_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "rows_all": [
+    1000,
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "locked_by_stage_all": {
+    "connect": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "insert": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "commit": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "select": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "locked_total": 0,
+   "locked_median": 0,
+   "locked_min": 0,
+   "locked_max": 0,
+   "locked_pct_median": 0.0,
+   "locked_pct_total": 0.0,
+   "ok_median": 1000,
+   "rows_median": 1000,
+   "identical_runs": 5
+  },
+  "per_request_50ms": {
+   "case": "per_request_50ms",
+   "timeout_s": 0.05,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 999,
+   "locked": 1,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 1,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 999,
+   "elapsed_ms": 83.7,
+   "runs": 5,
+   "locked_all": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "ok_all": [
+    999,
+    1000,
+    1000,
+    1000,
+    999
+   ],
+   "rows_all": [
+    999,
+    1000,
+    1000,
+    1000,
+    999
+   ],
+   "locked_by_stage_all": {
+    "connect": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "insert": [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "commit": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "select": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "locked_total": 2,
+   "locked_median": 0,
+   "locked_min": 0,
+   "locked_max": 1,
+   "locked_pct_median": 0.0,
+   "locked_pct_total": 0.0,
+   "ok_median": 1000,
+   "rows_median": 1000,
+   "identical_runs": 2
+  },
+  "per_request_timeout0": {
+   "case": "per_request_timeout0",
+   "timeout_s": 0.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 304,
+   "locked": 696,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 527,
+    "commit": 166,
+    "select": 3
+   },
+   "other": {},
+   "rows": 307,
+   "elapsed_ms": 45.5,
+   "runs": 5,
+   "locked_all": [
+    696,
+    733,
+    695,
+    690,
+    705
+   ],
+   "ok_all": [
+    304,
+    267,
+    305,
+    310,
+    295
+   ],
+   "rows_all": [
+    307,
+    271,
+    311,
+    314,
+    296
+   ],
+   "locked_by_stage_all": {
+    "connect": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "insert": [
+     527,
+     544,
+     539,
+     523,
+     538
+    ],
+    "commit": [
+     166,
+     185,
+     150,
+     163,
+     166
+    ],
+    "select": [
+     3,
+     4,
+     6,
+     4,
+     1
+    ]
+   },
+   "locked_total": 3519,
+   "locked_median": 696,
+   "locked_min": 690,
+   "locked_max": 733,
+   "locked_pct_median": 69.6,
+   "locked_pct_total": 70.4,
+   "ok_median": 304,
+   "rows_median": 307,
+   "identical_runs": 1
+  }
+ },
+ "summary": {
+  "cases": 3,
+  "reps": 5,
+  "calls": 1000,
+  "threads": 4,
+  "calls_per_case": 5000,
+  "total_calls": 15000
+ },
+ "runs": [
+  {
+   "case": "per_request_default",
+   "timeout_s": 5.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 86.6
+  },
+  {
+   "case": "per_request_default",
+   "timeout_s": 5.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 90.4
+  },
+  {
+   "case": "per_request_default",
+   "timeout_s": 5.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 100.6
+  },
+  {
+   "case": "per_request_default",
+   "timeout_s": 5.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 74.3
+  },
+  {
+   "case": "per_request_default",
+   "timeout_s": 5.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 82.9
+  },
+  {
+   "case": "per_request_50ms",
+   "timeout_s": 0.05,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 999,
+   "locked": 1,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 1,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 999,
+   "elapsed_ms": 83.7
+  },
+  {
+   "case": "per_request_50ms",
+   "timeout_s": 0.05,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 99.0
+  },
+  {
+   "case": "per_request_50ms",
+   "timeout_s": 0.05,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 89.0
+  },
+  {
+   "case": "per_request_50ms",
+   "timeout_s": 0.05,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 1000,
+   "locked": 0,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 0,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 1000,
+   "elapsed_ms": 87.8
+  },
+  {
+   "case": "per_request_50ms",
+   "timeout_s": 0.05,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 999,
+   "locked": 1,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 1,
+    "commit": 0,
+    "select": 0
+   },
+   "other": {},
+   "rows": 999,
+   "elapsed_ms": 88.7
+  },
+  {
+   "case": "per_request_timeout0",
+   "timeout_s": 0.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 304,
+   "locked": 696,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 527,
+    "commit": 166,
+    "select": 3
+   },
+   "other": {},
+   "rows": 307,
+   "elapsed_ms": 45.5
+  },
+  {
+   "case": "per_request_timeout0",
+   "timeout_s": 0.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 267,
+   "locked": 733,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 544,
+    "commit": 185,
+    "select": 4
+   },
+   "other": {},
+   "rows": 271,
+   "elapsed_ms": 45.2
+  },
+  {
+   "case": "per_request_timeout0",
+   "timeout_s": 0.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 305,
+   "locked": 695,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 539,
+    "commit": 150,
+    "select": 6
+   },
+   "other": {},
+   "rows": 311,
+   "elapsed_ms": 53.6
+  },
+  {
+   "case": "per_request_timeout0",
+   "timeout_s": 0.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 310,
+   "locked": 690,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 523,
+    "commit": 163,
+    "select": 4
+   },
+   "other": {},
+   "rows": 314,
+   "elapsed_ms": 37.1
+  },
+  {
+   "case": "per_request_timeout0",
+   "timeout_s": 0.0,
+   "threads": 4,
+   "calls": 1000,
+   "journal_mode": "delete",
+   "ok": 295,
+   "locked": 705,
+   "locked_by_stage": {
+    "connect": 0,
+    "insert": 538,
+    "commit": 166,
+    "select": 1
+   },
+   "other": {},
+   "rows": 296,
+   "elapsed_ms": 37.4
+  }
+ ]
+}

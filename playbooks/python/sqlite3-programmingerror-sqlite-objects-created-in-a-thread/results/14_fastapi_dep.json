@@ -1,0 +1,28 @@
+{
+ "empty_dir_before": true,
+ "db_created_on_import": true,
+ "post_statuses": [
+  200,
+  200
+ ],
+ "post_bodies": [
+  {
+   "name": "alpha"
+  },
+  {
+   "name": "beta"
+  }
+ ],
+ "get_status": 200,
+ "get_rows": [
+  [
+   1,
+   "alpha"
+  ],
+  [
+   2,
+   "beta"
+  ]
+ ],
+ "ok": true
+}

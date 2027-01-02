@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "order": [
+  "cross_thread_write",
+  "commit_commits_other",
+  "rollback_undoes_other",
+  "begin_nested",
+  "autocommit_rollback",
+  "cursor_hijack",
+  "with_block_commit",
+  "with_block_raise",
+  "locked_two_threads",
+  "threadlocal_isolation"
+ ],
+ "cells": {
+  "cross_thread_write": {
+   "result": {
+    "rows": 3
+   },
+   "identical_runs": 5
+  },
+  "commit_commits_other": {
+   "result": {
+    "rows": 4,
+    "in_transaction_before": true,
+    "in_transaction_after": false
+   },
+   "identical_runs": 5
+  },
+  "rollback_undoes_other": {
+   "result": {
+    "rows": 2
+   },
+   "identical_runs": 5
+  },
+  "begin_nested": {
+   "result": {
+    "result": "OperationalError: cannot start a transaction within a transaction"
+   },
+   "identical_runs": 5
+  },
+  "autocommit_rollback": {
+   "result": {
+    "rows": 3,
+    "in_transaction": false
+   },
+   "identical_runs": 5
+  },
+  "cursor_hijack": {
+   "result": {
+    "first": "s0",
+    "second": "X"
+   },
+   "identical_runs": 5
+  },
+  "with_block_commit": {
+   "result": {
+    "rows": 4
+   },
+   "identical_runs": 5
+  },
+  "with_block_raise": {
+   "result": {
+    "rows": 4,
+    "raised": true
+   },
+   "identical_runs": 5
+  },
+  "locked_two_threads": {
+   "result": {
+    "rows": 4
+   },
+   "identical_runs": 5
+  },
+  "threadlocal_isolation": {
+   "result": {
+    "before_commit": 2,
+    "after_commit": 3
+   },
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 10,
+  "runs_each": 5,
+  "total_runs": 50,
+  "identical_cases": 10
+ }
+}

@@ -1,0 +1,974 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "per_thread": 300
+ },
+ "order": [
+  "t2_c128",
+  "t4_c128",
+  "t8_c128",
+  "t2_c0",
+  "t4_c0",
+  "t8_c0"
+ ],
+ "cells": {
+  "t2_c128": {
+   "threads": 2,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 600,
+   "runs": 5,
+   "errors_all": [
+    2,
+    0,
+    0,
+    1,
+    0
+   ],
+   "errors_total": 3,
+   "errors_min": 0,
+   "errors_max": 2,
+   "errors_median": 0,
+   "runs_with_errors": 2,
+   "kinds": {
+    "InterfaceError: bad parameter or other API misuse": 3
+   },
+   "lost_all": [
+    1,
+    2,
+    0,
+    0,
+    1
+   ],
+   "lost_total": 4,
+   "runs_with_loss": 3,
+   "dup_all": [
+    1,
+    2,
+    0,
+    0,
+    1
+   ],
+   "dup_total": 4,
+   "runs_with_dup": 3,
+   "rows_all": [
+    598,
+    600,
+    600,
+    599,
+    600
+   ],
+   "distinct_all": [
+    597,
+    598,
+    600,
+    599,
+    599
+   ],
+   "ok_all": [
+    598,
+    600,
+    600,
+    599,
+    600
+   ],
+   "identical_runs": 1,
+   "sample_duplicates": [
+    [
+     "0:60",
+     2
+    ]
+   ],
+   "sample_missing": [
+    "1:138"
+   ]
+  },
+  "t4_c128": {
+   "threads": 4,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 1200,
+   "runs": 5,
+   "errors_all": [
+    4,
+    1,
+    1,
+    1,
+    2
+   ],
+   "errors_total": 9,
+   "errors_min": 1,
+   "errors_max": 4,
+   "errors_median": 1,
+   "runs_with_errors": 5,
+   "kinds": {
+    "InterfaceError: bad parameter or other API misuse": 9
+   },
+   "lost_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lost_total": 0,
+   "runs_with_loss": 0,
+   "dup_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dup_total": 0,
+   "runs_with_dup": 0,
+   "rows_all": [
+    1196,
+    1199,
+    1199,
+    1199,
+    1198
+   ],
+   "distinct_all": [
+    1196,
+    1199,
+    1199,
+    1199,
+    1198
+   ],
+   "ok_all": [
+    1196,
+    1199,
+    1199,
+    1199,
+    1198
+   ],
+   "identical_runs": 1,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  "t8_c128": {
+   "threads": 8,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 2400,
+   "runs": 5,
+   "errors_all": [
+    5,
+    1,
+    1,
+    4,
+    0
+   ],
+   "errors_total": 11,
+   "errors_min": 0,
+   "errors_max": 5,
+   "errors_median": 1,
+   "runs_with_errors": 4,
+   "kinds": {
+    "InterfaceError: bad parameter or other API misuse": 11
+   },
+   "lost_all": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "lost_total": 2,
+   "runs_with_loss": 2,
+   "dup_all": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "dup_total": 2,
+   "runs_with_dup": 2,
+   "rows_all": [
+    2395,
+    2399,
+    2399,
+    2396,
+    2400
+   ],
+   "distinct_all": [
+    2394,
+    2399,
+    2399,
+    2396,
+    2399
+   ],
+   "ok_all": [
+    2395,
+    2399,
+    2399,
+    2396,
+    2400
+   ],
+   "identical_runs": 1,
+   "sample_duplicates": [
+    [
+     "2:261",
+     2
+    ]
+   ],
+   "sample_missing": [
+    "6:133"
+   ]
+  },
+  "t2_c0": {
+   "threads": 2,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 600,
+   "runs": 5,
+   "errors_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors_total": 0,
+   "errors_min": 0,
+   "errors_max": 0,
+   "errors_median": 0,
+   "runs_with_errors": 0,
+   "kinds": {},
+   "lost_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lost_total": 0,
+   "runs_with_loss": 0,
+   "dup_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dup_total": 0,
+   "runs_with_dup": 0,
+   "rows_all": [
+    600,
+    600,
+    600,
+    600,
+    600
+   ],
+   "distinct_all": [
+    600,
+    600,
+    600,
+    600,
+    600
+   ],
+   "ok_all": [
+    600,
+    600,
+    600,
+    600,
+    600
+   ],
+   "identical_runs": 5,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  "t4_c0": {
+   "threads": 4,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 1200,
+   "runs": 5,
+   "errors_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors_total": 0,
+   "errors_min": 0,
+   "errors_max": 0,
+   "errors_median": 0,
+   "runs_with_errors": 0,
+   "kinds": {},
+   "lost_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lost_total": 0,
+   "runs_with_loss": 0,
+   "dup_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dup_total": 0,
+   "runs_with_dup": 0,
+   "rows_all": [
+    1200,
+    1200,
+    1200,
+    1200,
+    1200
+   ],
+   "distinct_all": [
+    1200,
+    1200,
+    1200,
+    1200,
+    1200
+   ],
+   "ok_all": [
+    1200,
+    1200,
+    1200,
+    1200,
+    1200
+   ],
+   "identical_runs": 5,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  "t8_c0": {
+   "threads": 8,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 2400,
+   "runs": 5,
+   "errors_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors_total": 0,
+   "errors_min": 0,
+   "errors_max": 0,
+   "errors_median": 0,
+   "runs_with_errors": 0,
+   "kinds": {},
+   "lost_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lost_total": 0,
+   "runs_with_loss": 0,
+   "dup_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "dup_total": 0,
+   "runs_with_dup": 0,
+   "rows_all": [
+    2400,
+    2400,
+    2400,
+    2400,
+    2400
+   ],
+   "distinct_all": [
+    2400,
+    2400,
+    2400,
+    2400,
+    2400
+   ],
+   "ok_all": [
+    2400,
+    2400,
+    2400,
+    2400,
+    2400
+   ],
+   "identical_runs": 5,
+   "sample_duplicates": [],
+   "sample_missing": []
+  }
+ },
+ "summary": {
+  "cases": 6,
+  "runs_each": 5,
+  "total_runs": 30,
+  "threads": 3,
+  "cached_settings": 2,
+  "per_thread": 300,
+  "total_inserts": 42000,
+  "runs_cached_128": 15,
+  "runs_cached_0": 15,
+  "errors_cached_128": 23,
+  "errors_cached_0": 0,
+  "runs_with_errors_cached_128": 11,
+  "runs_with_errors_cached_0": 0,
+  "runs_with_loss_cached_128": 5,
+  "runs_with_dup_cached_128": 5,
+  "lost_cached_128": 6,
+  "dup_cached_128": 6,
+  "lost_cached_0": 0,
+  "dup_cached_0": 0,
+  "clean_runs_cached_0": 15
+ },
+ "runs": [
+  {
+   "threads": 2,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 598,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 2
+   },
+   "errors_total": 2,
+   "rows": 598,
+   "distinct": 597,
+   "dup_extra": 1,
+   "dup_values": 1,
+   "lost_after_ok": 1,
+   "sample_duplicates": [
+    [
+     "0:60",
+     2
+    ]
+   ],
+   "sample_missing": [
+    "1:138"
+   ]
+  },
+  {
+   "threads": 2,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 598,
+   "dup_extra": 2,
+   "dup_values": 2,
+   "lost_after_ok": 2,
+   "sample_duplicates": [
+    [
+     "1:269",
+     2
+    ],
+    [
+     "1:299",
+     2
+    ]
+   ],
+   "sample_missing": [
+    "0:218",
+    "1:199"
+   ]
+  },
+  {
+   "threads": 2,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 600,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 2,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 599,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 1
+   },
+   "errors_total": 1,
+   "rows": 599,
+   "distinct": 599,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 2,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 599,
+   "dup_extra": 1,
+   "dup_values": 1,
+   "lost_after_ok": 1,
+   "sample_duplicates": [
+    [
+     "0:299",
+     2
+    ]
+   ],
+   "sample_missing": [
+    "1:1"
+   ]
+  },
+  {
+   "threads": 4,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1196,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 4
+   },
+   "errors_total": 4,
+   "rows": 1196,
+   "distinct": 1196,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1199,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 1
+   },
+   "errors_total": 1,
+   "rows": 1199,
+   "distinct": 1199,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1199,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 1
+   },
+   "errors_total": 1,
+   "rows": 1199,
+   "distinct": 1199,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1199,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 1
+   },
+   "errors_total": 1,
+   "rows": 1199,
+   "distinct": 1199,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1198,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 2
+   },
+   "errors_total": 2,
+   "rows": 1198,
+   "distinct": 1198,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2395,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 5
+   },
+   "errors_total": 5,
+   "rows": 2395,
+   "distinct": 2394,
+   "dup_extra": 1,
+   "dup_values": 1,
+   "lost_after_ok": 1,
+   "sample_duplicates": [
+    [
+     "2:261",
+     2
+    ]
+   ],
+   "sample_missing": [
+    "6:133"
+   ]
+  },
+  {
+   "threads": 8,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2399,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 1
+   },
+   "errors_total": 1,
+   "rows": 2399,
+   "distinct": 2399,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2399,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 1
+   },
+   "errors_total": 1,
+   "rows": 2399,
+   "distinct": 2399,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2396,
+   "errors": {
+    "InterfaceError: bad parameter or other API misuse": 4
+   },
+   "errors_total": 4,
+   "rows": 2396,
+   "distinct": 2396,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 128,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2400,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 2400,
+   "distinct": 2399,
+   "dup_extra": 1,
+   "dup_values": 1,
+   "lost_after_ok": 1,
+   "sample_duplicates": [
+    [
+     "4:89",
+     2
+    ]
+   ],
+   "sample_missing": [
+    "5:51"
+   ]
+  },
+  {
+   "threads": 2,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 600,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 2,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 600,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 2,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 600,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 2,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 600,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 2,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 600,
+   "ok": 600,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 600,
+   "distinct": 600,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1200,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 1200,
+   "distinct": 1200,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1200,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 1200,
+   "distinct": 1200,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1200,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 1200,
+   "distinct": 1200,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1200,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 1200,
+   "distinct": 1200,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 4,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 1200,
+   "ok": 1200,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 1200,
+   "distinct": 1200,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2400,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 2400,
+   "distinct": 2400,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2400,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 2400,
+   "distinct": 2400,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2400,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 2400,
+   "distinct": 2400,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2400,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 2400,
+   "distinct": 2400,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  },
+  {
+   "threads": 8,
+   "cached_statements": 0,
+   "per_thread": 300,
+   "expected": 2400,
+   "ok": 2400,
+   "errors": {},
+   "errors_total": 0,
+   "rows": 2400,
+   "distinct": 2400,
+   "dup_extra": 0,
+   "dup_values": 0,
+   "lost_after_ok": 0,
+   "sample_duplicates": [],
+   "sample_missing": []
+  }
+ ]
+}

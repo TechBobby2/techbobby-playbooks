@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "runs_each": 5
+ },
+ "order": [
+  "close_other_thread",
+  "interrupt_other_thread",
+  "in_transaction_other_thread",
+  "description_other_thread",
+  "created_in_worker_used_in_main",
+  "created_and_used_in_worker",
+  "flag_close_other_thread",
+  "with_enter_main_exit_worker",
+  "asyncio_to_thread_default_conn",
+  "threadpool_worker_reuse_threadlocal",
+  "execute_after_close",
+  "cursor_execute_after_close",
+  "main_cursor_used_in_worker",
+  "row_factory_other_thread",
+  "create_function_other_thread",
+  "nested_with_same_thread",
+  "memory_flag_shared",
+  "flag_cursor_used_in_worker"
+ ],
+ "cells": {
+  "close_other_thread": {
+   "result": "ProgrammingError: thread_affinity",
+   "identical_runs": 5
+  },
+  "interrupt_other_thread": {
+   "result": "allowed: None",
+   "identical_runs": 5
+  },
+  "in_transaction_other_thread": {
+   "result": "allowed: False",
+   "identical_runs": 5
+  },
+  "description_other_thread": {
+   "result": "allowed: ['id', 'name']",
+   "identical_runs": 5
+  },
+  "created_in_worker_used_in_main": {
+   "result": "thread_affinity: created_was_worker=True current_was_main=True",
+   "identical_runs": 5
+  },
+  "created_and_used_in_worker": {
+   "result": "allowed: 2",
+   "identical_runs": 5
+  },
+  "flag_close_other_thread": {
+   "result": "allowed: closed=True",
+   "identical_runs": 5
+  },
+  "with_enter_main_exit_worker": {
+   "result": "ProgrammingError: thread_affinity",
+   "identical_runs": 5
+  },
+  "asyncio_to_thread_default_conn": {
+   "result": "ProgrammingError: thread_affinity",
+   "identical_runs": 5
+  },
+  "threadpool_worker_reuse_threadlocal": {
+   "result": "allowed: same_conn=True opened=1",
+   "identical_runs": 5
+  },
+  "execute_after_close": {
+   "result": "ProgrammingError: closed_object",
+   "identical_runs": 5
+  },
+  "cursor_execute_after_close": {
+   "result": "ProgrammingError: closed_object",
+   "identical_runs": 5
+  },
+  "main_cursor_used_in_worker": {
+   "result": "ProgrammingError: thread_affinity",
+   "identical_runs": 5
+  },
+  "row_factory_other_thread": {
+   "result": "allowed: set",
+   "identical_runs": 5
+  },
+  "create_function_other_thread": {
+   "result": "ProgrammingError: thread_affinity",
+   "identical_runs": 5
+  },
+  "nested_with_same_thread": {
+   "result": "allowed: rows=4",
+   "identical_runs": 5
+  },
+  "memory_flag_shared": {
+   "result": "allowed: rows=1",
+   "identical_runs": 5
+  },
+  "flag_cursor_used_in_worker": {
+   "result": "allowed: rows=2",
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "cases": 18,
+  "runs_each": 5,
+  "total_runs": 90,
+  "identical": 18
+ }
+}

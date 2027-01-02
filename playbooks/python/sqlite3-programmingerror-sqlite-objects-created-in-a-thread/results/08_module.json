@@ -1,0 +1,382 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "stress_runs": 5
+ },
+ "order": [
+  "classify_thread_affinity",
+  "thread_ids_pair",
+  "thread_ids_none",
+  "is_thread_affinity_false",
+  "thread_message_prefix",
+  "classify_closed_object",
+  "classify_transaction_state_commit",
+  "classify_transaction_state_begin",
+  "classify_transaction_state_database_error",
+  "classify_database_locked",
+  "classify_api_misuse",
+  "classify_recursive_cursor",
+  "classify_other",
+  "threadlocal_same_thread_same_conn",
+  "threadlocal_two_threads_two_conns",
+  "threadlocal_query",
+  "threadlocal_run_rowcount",
+  "threadlocal_transaction_commit",
+  "threadlocal_transaction_rollback",
+  "threadlocal_close_thread_conn",
+  "threadlocal_close_all_count",
+  "threadlocal_close_all_twice",
+  "threadlocal_after_close_all_reopens",
+  "threadlocal_concurrent_increments",
+  "threadlocal_kwargs_forwarded",
+  "threadlocal_check_same_thread_default_false",
+  "threadlocal_custom_kwargs_preserved",
+  "locked_same_thread_query",
+  "locked_cross_thread_query",
+  "locked_run_rowcount",
+  "locked_transaction_commit",
+  "locked_transaction_rollback",
+  "locked_transaction_serializes",
+  "locked_query_materialized",
+  "locked_closed_is_classified",
+  "locked_owner_recorded",
+  "locked_reentrant_transaction",
+  "locked_concurrent_increments",
+  "connect_factory_threadlocal",
+  "connect_factory_locked",
+  "connect_factory_bad_mode",
+  "threadlocal_memory_is_per_thread",
+  "locked_memory_is_shared",
+  "locked_queue_fair_handoff",
+  "locked_nested_outer_rollback",
+  "threadlocal_nested_outer_rollback",
+  "locked_run_inside_transaction_rolls_back",
+  "threadlocal_run_inside_transaction_rolls_back",
+  "locked_nested_inner_rollback",
+  "threadlocal_nested_inner_rollback",
+  "locked_inner_conflict_keeps_original_error",
+  "threadlocal_inner_conflict_keeps_original_error",
+  "threadlocal_releases_dead_threads",
+  "locked_commit_failure_rolls_back",
+  "threadlocal_commit_failure_rolls_back",
+  "locked_rejects_autocommit_true",
+  "threadlocal_rejects_autocommit_true",
+  "autocommit_true_rollback_noop"
+ ],
+ "cells": {
+  "classify_thread_affinity": {
+   "result": "ProgrammingError -> thread_affinity",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "thread_ids_pair": {
+   "result": "created!=current=True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "thread_ids_none": {
+   "result": "None",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "is_thread_affinity_false": {
+   "result": "False",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "thread_message_prefix": {
+   "result": "SQLite objects created in a thread",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_closed_object": {
+   "result": "closed_object",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_transaction_state_commit": {
+   "result": "cannot commit - no transaction is active -> transaction_state",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_transaction_state_begin": {
+   "result": "cannot start a transaction within a transaction -> transaction_state",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_transaction_state_database_error": {
+   "result": "transaction_state",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_database_locked": {
+   "result": "database_locked",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_api_misuse": {
+   "result": "api_misuse",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_recursive_cursor": {
+   "result": "recursive_cursor",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "classify_other": {
+   "result": "other",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_same_thread_same_conn": {
+   "result": "same=True opened=1",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_two_threads_two_conns": {
+   "result": "opened=3 distinct=True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_query": {
+   "result": "rows=2",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_run_rowcount": {
+   "result": "rowcount=1",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_transaction_commit": {
+   "result": "rows=1",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_transaction_rollback": {
+   "result": "rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_close_thread_conn": {
+   "result": "opened=2 new=True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_close_all_count": {
+   "result": "closed=1 opened=2 alive=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_close_all_twice": {
+   "result": "1,0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_after_close_all_reopens": {
+   "result": "rows=[(1,)]",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_concurrent_increments": {
+   "result": "rows=200 opened=5",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_kwargs_forwarded": {
+   "result": "busy_timeout=7500",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_check_same_thread_default_false": {
+   "result": "check_same_thread=False",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_custom_kwargs_preserved": {
+   "result": "check_same_thread=True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_same_thread_query": {
+   "result": "rows=[(2,)]",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_cross_thread_query": {
+   "result": "rows=[(2,)]",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_run_rowcount": {
+   "result": "rowcount=1",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_transaction_commit": {
+   "result": "rows=1",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_transaction_rollback": {
+   "result": "rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_transaction_serializes": {
+   "result": "order=['first-enter', 'first-exit', 'second-enter'] rows=2",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_query_materialized": {
+   "result": "rows=2",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_closed_is_classified": {
+   "result": "closed_object",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_owner_recorded": {
+   "result": "owner=True",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_reentrant_transaction": {
+   "result": "rows=2",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_concurrent_increments": {
+   "result": "rows=200",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "connect_factory_threadlocal": {
+   "result": "ThreadLocalConnection",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "connect_factory_locked": {
+   "result": "LockedConnection",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "connect_factory_bad_mode": {
+   "result": "ValueError: unknown mode 'shared'",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_memory_is_per_thread": {
+   "result": "other_thread=OperationalError",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_memory_is_shared": {
+   "result": "other_thread=1",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_queue_fair_handoff": {
+   "result": "rows=[(42,)]",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_nested_outer_rollback": {
+   "result": "rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_nested_outer_rollback": {
+   "result": "rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_run_inside_transaction_rolls_back": {
+   "result": "rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_run_inside_transaction_rolls_back": {
+   "result": "rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_nested_inner_rollback": {
+   "result": "rows=[('outer',)]",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_nested_inner_rollback": {
+   "result": "rows=[('outer',)]",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_inner_conflict_keeps_original_error": {
+   "result": "UNIQUE constraint failed: items.name; rows=['dup']",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_inner_conflict_keeps_original_error": {
+   "result": "UNIQUE constraint failed: items.name; rows=['dup']",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_releases_dead_threads": {
+   "result": "opened=200 alive=0 closed=0 fds=4->4",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_commit_failure_rolls_back": {
+   "result": "database is locked; in_transaction=False; rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_commit_failure_rolls_back": {
+   "result": "database is locked; in_transaction=False; rows=0",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "locked_rejects_autocommit_true": {
+   "result": "ValueError: autocommit=True is not supported",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "threadlocal_rejects_autocommit_true": {
+   "result": "ValueError: autocommit=True is not supported",
+   "ok": true,
+   "identical_runs": 5
+  },
+  "autocommit_true_rollback_noop": {
+   "result": "in_transaction=True rows=1 after rollback()",
+   "ok": true,
+   "identical_runs": 5
+  }
+ },
+ "summary": {
+  "checks": 58,
+  "checks_runs_each": 5,
+  "total_check_runs": 290,
+  "checks_ok": 58,
+  "checks_identical": 58,
+  "stress_runs": 5,
+  "stress_rounds": 30,
+  "stress_threads": 4,
+  "stress_ops": 100,
+  "stress_calls": 12000,
+  "stress_total_calls": 60000,
+  "stress_errors": 0,
+  "stress_rows_all": [
+   12000,
+   12000,
+   12000,
+   12000,
+   12000
+  ],
+  "stress_ms_median": 1061.6,
+  "stress_ms_min": 1023.4,
+  "stress_ms_max": 1157.8
+ }
+}

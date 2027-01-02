@@ -1,0 +1,2296 @@
+{
+ "meta": {
+  "runs_each": 5,
+  "runs": {
+   "module_conn": 5,
+   "shared_flag": 20,
+   "locked": 5,
+   "thread_local": 5,
+   "per_request": 5,
+   "dependency": 5,
+   "aiosqlite": 5
+  }
+ },
+ "order": [
+  "module_conn",
+  "shared_flag",
+  "locked",
+  "thread_local",
+  "per_request",
+  "dependency",
+  "aiosqlite"
+ ],
+ "cells": {
+  "module_conn": {
+   "layout": "module_conn",
+   "sequential": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "concurrent_200": 0,
+   "concurrent_500": 16,
+   "errors": {
+    "500 ProgrammingError: SQLite objects created in a thread can only be used ": 20
+   },
+   "rows": 0,
+   "worker_threads": 6,
+   "thread_ids": [
+    139802812847808,
+    139802829633216,
+    139802838025920,
+    139802846418624,
+    139802863204032,
+    139803617486528
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20,
+   "runs": 5,
+   "failures_all": [
+    16,
+    16,
+    16,
+    16,
+    16
+   ],
+   "successes_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "failures_median": 16,
+   "failures_min": 16,
+   "failures_max": 16,
+   "successes_median": 0,
+   "successes_min": 0,
+   "successes_max": 0,
+   "identical_runs": 5,
+   "rows_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "worker_threads_all": [
+    6,
+    5,
+    8,
+    6,
+    6
+   ],
+   "connections_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "dependency_threads_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "same_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "connection_on_handler_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "shared_flag": {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 15,
+   "concurrent_500": 1,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 1
+   },
+   "rows": 20,
+   "worker_threads": 4,
+   "thread_ids": [
+    139884291401408,
+    139884299794112,
+    139884828272320,
+    139884861843136
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20,
+   "runs": 20,
+   "failures_all": [
+    1,
+    1,
+    2,
+    4,
+    3,
+    3,
+    4,
+    3,
+    8,
+    5,
+    1,
+    0,
+    7,
+    0,
+    2,
+    5,
+    1,
+    4,
+    4,
+    4
+   ],
+   "successes_all": [
+    15,
+    15,
+    14,
+    12,
+    13,
+    13,
+    12,
+    13,
+    8,
+    11,
+    15,
+    16,
+    9,
+    16,
+    14,
+    11,
+    15,
+    12,
+    12,
+    12
+   ],
+   "failures_median": 3.0,
+   "failures_min": 0,
+   "failures_max": 8,
+   "successes_median": 13.0,
+   "successes_min": 8,
+   "successes_max": 16,
+   "identical_runs": 4,
+   "rows_all": [
+    20,
+    20,
+    20,
+    19,
+    20,
+    20,
+    20,
+    19,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    19,
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "worker_threads_all": [
+    4,
+    6,
+    6,
+    7,
+    5,
+    5,
+    7,
+    6,
+    7,
+    8,
+    6,
+    6,
+    7,
+    7,
+    5,
+    6,
+    6,
+    6,
+    8,
+    6
+   ],
+   "connections_all": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "dependency_threads_all": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "same_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "connection_on_handler_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "locked": {
+   "layout": "locked",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140584236852928,
+    140584245245632,
+    140584253638336,
+    140584262031040,
+    140584270423744,
+    140584832440000,
+    140584857618112,
+    140585117660864
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20,
+   "runs": 5,
+   "failures_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "successes_all": [
+    16,
+    16,
+    16,
+    16,
+    16
+   ],
+   "failures_median": 0,
+   "failures_min": 0,
+   "failures_max": 0,
+   "successes_median": 16,
+   "successes_min": 16,
+   "successes_max": 16,
+   "identical_runs": 5,
+   "rows_all": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "worker_threads_all": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "connections_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "dependency_threads_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "same_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "connection_on_handler_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "thread_local": {
+   "layout": "thread_local",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140403311355584,
+    140403319748288,
+    140403328140992,
+    140403336533696,
+    140403344926400,
+    140403353319104,
+    140403906942656,
+    140404192163520
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 8,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20,
+   "runs": 5,
+   "failures_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "successes_all": [
+    16,
+    16,
+    16,
+    16,
+    16
+   ],
+   "failures_median": 0,
+   "failures_min": 0,
+   "failures_max": 0,
+   "successes_median": 16,
+   "successes_min": 16,
+   "successes_max": 16,
+   "identical_runs": 5,
+   "rows_all": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "worker_threads_all": [
+    8,
+    8,
+    8,
+    8,
+    7
+   ],
+   "connections_all": [
+    8,
+    8,
+    8,
+    8,
+    7
+   ],
+   "dependency_threads_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "same_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "connection_on_handler_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "per_request": {
+   "layout": "per_request",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140291180836544,
+    140291189229248,
+    140291197621952,
+    140291206014656,
+    140291214407360,
+    140291700922048,
+    140291709314752,
+    140292128753344
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 20,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20,
+   "runs": 5,
+   "failures_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "successes_all": [
+    16,
+    16,
+    16,
+    16,
+    16
+   ],
+   "failures_median": 0,
+   "failures_min": 0,
+   "failures_max": 0,
+   "successes_median": 16,
+   "successes_min": 16,
+   "successes_max": 16,
+   "identical_runs": 5,
+   "rows_all": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "worker_threads_all": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "connections_all": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "dependency_threads_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "same_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "connection_on_handler_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "dependency": {
+   "layout": "dependency",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 9,
+   "thread_ids": [
+    140574061483712,
+    140574069876416,
+    140574078269120,
+    140574564783808,
+    140574573176512,
+    140574581569216,
+    140574589961920,
+    140574598354624,
+    140575219119808
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": 8,
+   "same_thread_in_dependency": false,
+   "expected_rows": 20,
+   "runs": 5,
+   "failures_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "successes_all": [
+    16,
+    16,
+    16,
+    16,
+    16
+   ],
+   "failures_median": 0,
+   "failures_min": 0,
+   "failures_max": 0,
+   "successes_median": 16,
+   "successes_min": 16,
+   "successes_max": 16,
+   "identical_runs": 4,
+   "rows_all": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "worker_threads_all": [
+    9,
+    8,
+    8,
+    8,
+    8
+   ],
+   "connections_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "dependency_threads_all": [
+    8,
+    8,
+    6,
+    6,
+    7
+   ],
+   "same_thread_all": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "connection_on_handler_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "aiosqlite": {
+   "layout": "aiosqlite",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 1,
+   "thread_ids": [
+    140539265631936
+   ],
+   "connection_thread": 140539181659840,
+   "connection_on_handler_thread": false,
+   "connections": 1,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20,
+   "runs": 5,
+   "failures_all": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "successes_all": [
+    16,
+    16,
+    16,
+    16,
+    16
+   ],
+   "failures_median": 0,
+   "failures_min": 0,
+   "failures_max": 0,
+   "successes_median": 16,
+   "successes_min": 16,
+   "successes_max": 16,
+   "identical_runs": 5,
+   "rows_all": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "worker_threads_all": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "connections_all": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "dependency_threads_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "same_thread_all": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "connection_on_handler_thread_all": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "summary": {
+  "layouts": 7,
+  "runs_each": 5,
+  "runs_shared_flag": 20,
+  "total_runs": 50,
+  "sequential": 4,
+  "concurrent": 16,
+  "clients": 8,
+  "requests_per_run": 20,
+  "total_requests": 1000,
+  "layouts_clean": 5,
+  "unique_error_kinds": 8,
+  "shared_runs_with_failure": 18,
+  "shared_runs_zero_failure": 2
+ },
+ "error_kinds": [
+  "500 DatabaseError: cannot start a transaction within a transaction",
+  "500 IndexError: tuple index out of range",
+  "500 OperationalError: cannot commit - no transaction is active",
+  "500 OperationalError: cannot start a transaction within a transaction",
+  "500 OperationalError: not an error",
+  "500 ProgrammingError: SQLite objects created in a thread can only be used ",
+  "500 SystemError: error return without exception set",
+  "500 TypeError: 'NoneType' object is not subscriptable"
+ ],
+ "runs": [
+  {
+   "layout": "module_conn",
+   "sequential": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "concurrent_200": 0,
+   "concurrent_500": 16,
+   "errors": {
+    "500 ProgrammingError: SQLite objects created in a thread can only be used ": 20
+   },
+   "rows": 0,
+   "worker_threads": 6,
+   "thread_ids": [
+    139802812847808,
+    139802829633216,
+    139802838025920,
+    139802846418624,
+    139802863204032,
+    139803617486528
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "module_conn",
+   "sequential": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "concurrent_200": 0,
+   "concurrent_500": 16,
+   "errors": {
+    "500 ProgrammingError: SQLite objects created in a thread can only be used ": 20
+   },
+   "rows": 0,
+   "worker_threads": 5,
+   "thread_ids": [
+    140674053691072,
+    140674062083776,
+    140674556991168,
+    140674582169280,
+    140674970207936
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "module_conn",
+   "sequential": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "concurrent_200": 0,
+   "concurrent_500": 16,
+   "errors": {
+    "500 ProgrammingError: SQLite objects created in a thread can only be used ": 20
+   },
+   "rows": 0,
+   "worker_threads": 8,
+   "thread_ids": [
+    140702482671296,
+    140702491064000,
+    140702499456704,
+    140702507849408,
+    140702516242112,
+    140702524634816,
+    140703078258368,
+    140703363479232
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "module_conn",
+   "sequential": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "concurrent_200": 0,
+   "concurrent_500": 16,
+   "errors": {
+    "500 ProgrammingError: SQLite objects created in a thread can only be used ": 20
+   },
+   "rows": 0,
+   "worker_threads": 6,
+   "thread_ids": [
+    139811000129216,
+    139811008521920,
+    139811016914624,
+    139811033700032,
+    139811050485440,
+    139811520247488
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "module_conn",
+   "sequential": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "concurrent_200": 0,
+   "concurrent_500": 16,
+   "errors": {
+    "500 ProgrammingError: SQLite objects created in a thread can only be used ": 20
+   },
+   "rows": 0,
+   "worker_threads": 6,
+   "thread_ids": [
+    140574833219264,
+    140574841611968,
+    140574850004672,
+    140574858397376,
+    140575437199040,
+    140575487555264
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 15,
+   "concurrent_500": 1,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 1
+   },
+   "rows": 20,
+   "worker_threads": 4,
+   "thread_ids": [
+    139884291401408,
+    139884299794112,
+    139884828272320,
+    139884861843136
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 15,
+   "concurrent_500": 1,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 1
+   },
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    140164378654400,
+    140164865169088,
+    140164873561792,
+    140164881954496,
+    140164890347200,
+    140165442954944
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 14,
+   "concurrent_500": 2,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 2
+   },
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    139699406481088,
+    139699414873792,
+    139699423266496,
+    139699431659200,
+    139699440051904,
+    139700203775680
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 12,
+   "concurrent_500": 4,
+   "errors": {
+    "500 OperationalError: cannot start a transaction within a transaction": 1,
+    "500 TypeError: 'NoneType' object is not subscriptable": 3
+   },
+   "rows": 19,
+   "worker_threads": 7,
+   "thread_ids": [
+    139809196582592,
+    139809204975296,
+    139809213368000,
+    139809221760704,
+    139809230153408,
+    139809238546112,
+    139810062034624
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 13,
+   "concurrent_500": 3,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 2,
+    "500 OperationalError: cannot commit - no transaction is active": 1
+   },
+   "rows": 20,
+   "worker_threads": 5,
+   "thread_ids": [
+    140267885668032,
+    140267894060736,
+    140267902453440,
+    140267910846144,
+    140268531611328
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 13,
+   "concurrent_500": 3,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 3
+   },
+   "rows": 20,
+   "worker_threads": 5,
+   "thread_ids": [
+    140708514076352,
+    140708530861760,
+    140708539254464,
+    140708556039872,
+    140709168412352
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 12,
+   "concurrent_500": 4,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 2,
+    "500 OperationalError: cannot commit - no transaction is active": 2
+   },
+   "rows": 20,
+   "worker_threads": 7,
+   "thread_ids": [
+    140036729202368,
+    140036737595072,
+    140037232502464,
+    140037240895168,
+    140037249287872,
+    140037257680576,
+    140037878445760
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 13,
+   "concurrent_500": 3,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 3
+   },
+   "rows": 19,
+   "worker_threads": 6,
+   "thread_ids": [
+    140117628921536,
+    140117637314240,
+    140117645706944,
+    140117654099648,
+    140118157399744,
+    140118420973248
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 8,
+   "concurrent_500": 8,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 8
+   },
+   "rows": 20,
+   "worker_threads": 7,
+   "thread_ids": [
+    139742800770752,
+    139743287285440,
+    139743295678144,
+    139743304070848,
+    139743312463552,
+    139743320856256,
+    139743941621440
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 11,
+   "concurrent_500": 5,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 5
+   },
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140233232348864,
+    140233718863552,
+    140233727256256,
+    140233735648960,
+    140233744041664,
+    140233752434368,
+    140233760827072,
+    140234515859136
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 15,
+   "concurrent_500": 1,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 1
+   },
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    139950838249152,
+    139951324763840,
+    139951333156544,
+    139951341549248,
+    139951349941952,
+    139951903598272
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    140703900350144,
+    140703908742848,
+    140703917135552,
+    140703925528256,
+    140704487544512,
+    140704760555200
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 9,
+   "concurrent_500": 7,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 6,
+    "500 IndexError: tuple index out of range": 1
+   },
+   "rows": 20,
+   "worker_threads": 7,
+   "thread_ids": [
+    140312244627136,
+    140312253019840,
+    140312261412544,
+    140312269805248,
+    140312286590656,
+    140312856999616,
+    140313110079168
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 7,
+   "thread_ids": [
+    140008862238400,
+    140008870631104,
+    140008879023808,
+    140008887416512,
+    140009373931200,
+    140009390716608,
+    140009798616768
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 14,
+   "concurrent_500": 2,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 1,
+    "500 DatabaseError: cannot start a transaction within a transaction": 1
+   },
+   "rows": 19,
+   "worker_threads": 5,
+   "thread_ids": [
+    139721476904640,
+    139721485297344,
+    139721502082752,
+    139721518868160,
+    139722055739072
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 11,
+   "concurrent_500": 5,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 5
+   },
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    140608614155968,
+    140608622548672,
+    140608630941376,
+    140608639334080,
+    140609201350336,
+    140609478178496
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 15,
+   "concurrent_500": 1,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 1
+   },
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    139650702231232,
+    139650710623936,
+    139650719016640,
+    139650727409344,
+    139651297818304,
+    139651566253760
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 12,
+   "concurrent_500": 4,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 3,
+    "500 OperationalError: not an error": 1
+   },
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    139920052033216,
+    139920060425920,
+    139920068818624,
+    139920077211328,
+    139920664405696,
+    139920706369216
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 12,
+   "concurrent_500": 4,
+   "errors": {
+    "500 SystemError: error return without exception set": 1,
+    "500 TypeError: 'NoneType' object is not subscriptable": 3
+   },
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140339650221760,
+    140339658614464,
+    140339667007168,
+    140340153521856,
+    140340161914560,
+    140340170307264,
+    140340178699968,
+    140340732356288
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "shared_flag",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 12,
+   "concurrent_500": 4,
+   "errors": {
+    "500 TypeError: 'NoneType' object is not subscriptable": 3,
+    "500 OperationalError: cannot commit - no transaction is active": 1
+   },
+   "rows": 20,
+   "worker_threads": 6,
+   "thread_ids": [
+    139709095335616,
+    139709103728320,
+    139709112121024,
+    139709607028416,
+    139709623813824,
+    139710026467008
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "locked",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140584236852928,
+    140584245245632,
+    140584253638336,
+    140584262031040,
+    140584270423744,
+    140584832440000,
+    140584857618112,
+    140585117660864
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "locked",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140047290439360,
+    140047298832064,
+    140047307224768,
+    140047315617472,
+    140047324010176,
+    140047332402880,
+    140047919597248,
+    140048168478400
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "locked",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140700226148032,
+    140700234540736,
+    140700242933440,
+    140700729448128,
+    140700737840832,
+    140700771411648,
+    140701272614592,
+    140701307233984
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "locked",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    139972950603456,
+    139972958996160,
+    139972967388864,
+    139972975781568,
+    139972984174272,
+    139973487474368,
+    139973504259776,
+    139973898520256
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "locked",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140328367539904,
+    140328375932608,
+    140328384325312,
+    140328392718016,
+    140328946341568,
+    140328963126976,
+    140328971519680,
+    140329381516992
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "thread_local",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140403311355584,
+    140403319748288,
+    140403328140992,
+    140403336533696,
+    140403344926400,
+    140403353319104,
+    140403906942656,
+    140404192163520
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 8,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "thread_local",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140708832868032,
+    140709319382720,
+    140709327775424,
+    140709336168128,
+    140709344560832,
+    140709361346240,
+    140709856253632,
+    140710117729984
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 8,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "thread_local",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140646144796352,
+    140646153189056,
+    140646639703744,
+    140646648096448,
+    140646656489152,
+    140646664881856,
+    140646673274560,
+    140647294039744
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 8,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "thread_local",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140567619032768,
+    140567627425472,
+    140567635818176,
+    140568122332864,
+    140568130725568,
+    140568139118272,
+    140568659203776,
+    140568701167296
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 8,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "thread_local",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 7,
+   "thread_ids": [
+    140408847853248,
+    140408856245952,
+    140409342760640,
+    140409351153344,
+    140409359546048,
+    140409393116864,
+    140409921595072
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 7,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "per_request",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140291180836544,
+    140291189229248,
+    140291197621952,
+    140291206014656,
+    140291214407360,
+    140291700922048,
+    140291709314752,
+    140292128753344
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 20,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "per_request",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140349632657088,
+    140349641049792,
+    140349649442496,
+    140349657835200,
+    140349666227904,
+    140350169528000,
+    140350194706112,
+    140350580573888
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 20,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "per_request",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140432839255744,
+    140432847648448,
+    140432856041152,
+    140432864433856,
+    140432881219264,
+    140433434842816,
+    140433460020928,
+    140433716917952
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 20,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "per_request",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140453374568128,
+    140453382960832,
+    140453391353536,
+    140453399746240,
+    140453408138944,
+    140453416531648,
+    140453970155200,
+    140454255376064
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 20,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "per_request",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140148801005248,
+    140148809397952,
+    140149295912640,
+    140149304305344,
+    140149312698048,
+    140149321090752,
+    140149337876160,
+    140149950248640
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": 20,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "dependency",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 9,
+   "thread_ids": [
+    140574061483712,
+    140574069876416,
+    140574078269120,
+    140574564783808,
+    140574573176512,
+    140574581569216,
+    140574589961920,
+    140574598354624,
+    140575219119808
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": 8,
+   "same_thread_in_dependency": false,
+   "expected_rows": 20
+  },
+  {
+   "layout": "dependency",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    139952138462912,
+    139952146855616,
+    139952155248320,
+    139952163641024,
+    139952172033728,
+    139952180426432,
+    139952767620800,
+    139953019270848
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": 8,
+   "same_thread_in_dependency": true,
+   "expected_rows": 20
+  },
+  {
+   "layout": "dependency",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    139959545616064,
+    139959554008768,
+    139959562401472,
+    139960048916160,
+    139960057308864,
+    139960065701568,
+    139960082486976,
+    139960703252160
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": 6,
+   "same_thread_in_dependency": false,
+   "expected_rows": 20
+  },
+  {
+   "layout": "dependency",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    139910732293824,
+    139910740686528,
+    139910749079232,
+    139910757471936,
+    139910765864640,
+    139910774257344,
+    139911344666304,
+    139911613101760
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": 6,
+   "same_thread_in_dependency": false,
+   "expected_rows": 20
+  },
+  {
+   "layout": "dependency",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 8,
+   "thread_ids": [
+    140633620584128,
+    140633628976832,
+    140633637369536,
+    140633645762240,
+    140633654154944,
+    140633662547648,
+    140634249742016,
+    140634496222912
+   ],
+   "connection_thread": null,
+   "connection_on_handler_thread": null,
+   "connections": null,
+   "dependency_threads": 7,
+   "same_thread_in_dependency": false,
+   "expected_rows": 20
+  },
+  {
+   "layout": "aiosqlite",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 1,
+   "thread_ids": [
+    140539265631936
+   ],
+   "connection_thread": 140539181659840,
+   "connection_on_handler_thread": false,
+   "connections": 1,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "aiosqlite",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 1,
+   "thread_ids": [
+    140693107418816
+   ],
+   "connection_thread": 140693096171200,
+   "connection_on_handler_thread": false,
+   "connections": 1,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "aiosqlite",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 1,
+   "thread_ids": [
+    139778991408832
+   ],
+   "connection_thread": 139778905339584,
+   "connection_on_handler_thread": false,
+   "connections": 1,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "aiosqlite",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 1,
+   "thread_ids": [
+    140000247236288
+   ],
+   "connection_thread": 140000163264192,
+   "connection_on_handler_thread": false,
+   "connections": 1,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  },
+  {
+   "layout": "aiosqlite",
+   "sequential": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_200": 16,
+   "concurrent_500": 0,
+   "errors": {},
+   "rows": 20,
+   "worker_threads": 1,
+   "thread_ids": [
+    140229665179328
+   ],
+   "connection_thread": 140229653931712,
+   "connection_on_handler_thread": false,
+   "connections": 1,
+   "dependency_threads": null,
+   "same_thread_in_dependency": null,
+   "expected_rows": 20
+  }
+ ]
+}

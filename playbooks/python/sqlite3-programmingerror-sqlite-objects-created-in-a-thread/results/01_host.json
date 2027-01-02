@@ -1,0 +1,27 @@
+{
+ "kernel": "6.12.123-guest-1.2",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "python_implementation": "CPython",
+ "python_compiler": "GCC 14.2.0",
+ "python_build": "main Dec 19 2026 03:02:40",
+ "libc": "glibc 2.41",
+ "cpus": 4,
+ "mem": {
+  "MemTotal": 3929,
+  "SwapTotal": 0
+ },
+ "sqlite_version": "3.46.1",
+ "sqlite_module_threadsafety": 3,
+ "sqlite_compile_threadsafe": "THREADSAFE=1",
+ "sqlite_mutex": "MUTEX_PTHREADS",
+ "fastapi": "0.162.7",
+ "starlette": "1.10.0",
+ "anyio": "4.16.0",
+ "uvicorn": "0.54.0",
+ "httpx": "0.28.1",
+ "sqlalchemy": "2.0.57",
+ "aiosqlite": "0.22.1",
+ "pytest": "8.3.4",
+ "recorded_at": "2027-01-02T11:47:28+0900"
+}

@@ -1,0 +1,324 @@
+{
+ "total": 24,
+ "verified": 24,
+ "docs_total": 16,
+ "source_total": 8,
+ "quotes": [
+  {
+   "key": "py_check_same_thread",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.connect",
+   "quote": "If True (default), ProgrammingError will be raised if the database connection is used by a thread other than the one that created it. If False, the connection may be accessed in multiple threads; write operations may need to be serialized by the user to avoid data corruption. See threadsafety for more information.",
+   "verified": true
+  },
+  {
+   "key": "py_cached_statements",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.connect",
+   "quote": "The number of statements that sqlite3 should internally cache for this connection, to avoid parsing overhead. By default, 128 statements.",
+   "verified": true
+  },
+  {
+   "key": "py_threadsafety_serialized",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.threadsafety",
+   "quote": "In serialized mode, SQLite can be safely used by multiple threads with no restriction.",
+   "verified": true
+  },
+  {
+   "key": "py_threadsafety_changed",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.threadsafety",
+   "quote": "Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1.",
+   "verified": true
+  },
+  {
+   "key": "py_in_transaction",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.in_transaction",
+   "quote": "True if a transaction is active (there are uncommitted changes), False otherwise.",
+   "verified": true
+  },
+  {
+   "key": "py_insert_transaction",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#tutorial",
+   "quote": "The INSERT statement implicitly opens a transaction, which needs to be committed before changes are saved in the database",
+   "verified": true
+  },
+  {
+   "key": "py_context_manager",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#how-to-use-the-connection-context-manager",
+   "quote": "The context manager neither implicitly opens a new transaction nor closes the connection.",
+   "verified": true
+  },
+  {
+   "key": "py_interrupt",
+   "kind": "doc",
+   "page": "sqlite3.html",
+   "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.interrupt",
+   "quote": "Call this method from a different thread to abort any queries that might be executing on the connection.",
+   "verified": true
+  },
+  {
+   "key": "sqlite_serialized",
+   "kind": "doc",
+   "page": "sqlite-threadsafe.html",
+   "url": "https://www.sqlite.org/threadsafe.html",
+   "quote": "In serialized mode, API calls to affect or use any SQLite database connection or any object derived from such a database connection can be made safely from multiple threads.",
+   "verified": true
+  },
+  {
+   "key": "sqlite_multithread",
+   "kind": "doc",
+   "page": "sqlite-threadsafe.html",
+   "url": "https://www.sqlite.org/threadsafe.html",
+   "quote": "In this mode, SQLite can be safely used by multiple threads provided that no single database connection nor any object derived from database connection, such as a prepared statement, is used in two or more threads at the same time.",
+   "verified": true
+  },
+  {
+   "key": "sqlite_default",
+   "kind": "doc",
+   "page": "sqlite-threadsafe.html",
+   "url": "https://www.sqlite.org/threadsafe.html",
+   "quote": "The default mode is serialized.",
+   "verified": true
+  },
+  {
+   "key": "fastapi_check_same_thread",
+   "kind": "doc",
+   "page": "fastapi-sql-databases.html",
+   "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/#create-the-app-with-a-single-model",
+   "quote": "Using check_same_thread=False allows FastAPI to use the same SQLite database in different threads. This is necessary as one single request could use more than one thread (for example in dependencies).",
+   "verified": true
+  },
+  {
+   "key": "fastapi_session_per_request",
+   "kind": "doc",
+   "page": "fastapi-sql-databases.html",
+   "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/#create-a-session-dependency",
+   "quote": "We will create a FastAPI dependency with yield that will provide a new Session for each request. This is what ensures that we use a single session per request.",
+   "verified": true
+  },
+  {
+   "key": "sqla_check_false",
+   "kind": "doc",
+   "page": "sqlalchemy-sqlite.html",
+   "url": "https://docs.sqlalchemy.org/en/20/dialects/sqlite.html#concurrency-threading-pooling-behavior",
+   "quote": "SQLAlchemy’s default behavior here is to set check_same_thread to False automatically whenever a file-based database is in use, to establish compatibility with the default pool class QueuePool.",
+   "verified": true
+  },
+  {
+   "key": "sqla_queuepool",
+   "kind": "doc",
+   "page": "sqlalchemy-sqlite.html",
+   "url": "https://docs.sqlalchemy.org/en/20/dialects/sqlite.html#concurrency-threading-pooling-behavior",
+   "quote": "When a file-based database is specified, the dialect will use QueuePool as the source of connections.",
+   "verified": true
+  },
+  {
+   "key": "threading_local",
+   "kind": "doc",
+   "page": "threading.html",
+   "url": "https://docs.python.org/3.12/library/threading.html#thread-local-data",
+   "quote": "The instance’s values will be different for separate threads.",
+   "verified": true
+  },
+  {
+   "key": "conn_init",
+   "kind": "source",
+   "file": "Modules/_sqlite/connection.c",
+   "start": 304,
+   "end": 307,
+   "lines": [
+    "    self->isolation_level = isolation_level;",
+    "    self->autocommit = autocommit;",
+    "    self->check_same_thread = check_same_thread;",
+    "    self->thread_ident = PyThread_get_thread_ident();"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/connection.c#L304-L307",
+   "verified": true
+  },
+  {
+   "key": "conn_cursor",
+   "kind": "source",
+   "file": "Modules/_sqlite/connection.c",
+   "start": 503,
+   "end": 511,
+   "lines": [
+    "static PyObject *",
+    "pysqlite_connection_cursor_impl(pysqlite_Connection *self, PyObject *factory)",
+    "/*[clinic end generated code: output=562432a9e6af2aa1 input=4127345aa091b650]*/",
+    "{",
+    "    PyObject* cursor;",
+    "",
+    "    if (!pysqlite_check_thread(self) || !pysqlite_check_connection(self)) {",
+    "        return NULL;",
+    "    }"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/connection.c#L503-L511",
+   "verified": true
+  },
+  {
+   "key": "conn_commit",
+   "kind": "source",
+   "file": "Modules/_sqlite/connection.c",
+   "start": 676,
+   "end": 682,
+   "lines": [
+    "static PyObject *",
+    "pysqlite_connection_commit_impl(pysqlite_Connection *self)",
+    "/*[clinic end generated code: output=3da45579e89407f2 input=c8793c97c3446065]*/",
+    "{",
+    "    if (!pysqlite_check_thread(self) || !pysqlite_check_connection(self)) {",
+    "        return NULL;",
+    "    }"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/connection.c#L676-L682",
+   "verified": true
+  },
+  {
+   "key": "check_thread",
+   "kind": "source",
+   "file": "Modules/_sqlite/connection.c",
+   "start": 1705,
+   "end": 1718,
+   "lines": [
+    "int pysqlite_check_thread(pysqlite_Connection* self)",
+    "{",
+    "    if (self->check_same_thread) {",
+    "        if (PyThread_get_thread_ident() != self->thread_ident) {",
+    "            PyErr_Format(self->ProgrammingError,",
+    "                        \"SQLite objects created in a thread can only be used in that same thread. \"",
+    "                        \"The object was created in thread id %lu and this is thread id %lu.\",",
+    "                        self->thread_ident, PyThread_get_thread_ident());",
+    "            return 0;",
+    "        }",
+    "",
+    "    }",
+    "    return 1;",
+    "}"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/connection.c#L1705-L1718",
+   "verified": true
+  },
+  {
+   "key": "conn_interrupt",
+   "kind": "source",
+   "file": "Modules/_sqlite/connection.c",
+   "start": 1963,
+   "end": 1979,
+   "lines": [
+    "static PyObject *",
+    "pysqlite_connection_interrupt_impl(pysqlite_Connection *self)",
+    "/*[clinic end generated code: output=f193204bc9e70b47 input=75ad03ade7012859]*/",
+    "{",
+    "    PyObject* retval = NULL;",
+    "",
+    "    if (!pysqlite_check_connection(self)) {",
+    "        goto finally;",
+    "    }",
+    "",
+    "    sqlite3_interrupt(self->db);",
+    "",
+    "    retval = Py_NewRef(Py_None);",
+    "",
+    "finally:",
+    "    return retval;",
+    "}"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/connection.c#L1963-L1979",
+   "verified": true
+  },
+  {
+   "key": "cursor_check",
+   "kind": "source",
+   "file": "Modules/_sqlite/cursor.c",
+   "start": 455,
+   "end": 473,
+   "lines": [
+    "static int check_cursor(pysqlite_Cursor* cur)",
+    "{",
+    "    if (!cur->initialized) {",
+    "        pysqlite_state *state = pysqlite_get_state_by_type(Py_TYPE(cur));",
+    "        PyErr_SetString(state->ProgrammingError,",
+    "                        \"Base Cursor.__init__ not called.\");",
+    "        return 0;",
+    "    }",
+    "",
+    "    if (cur->closed) {",
+    "        PyErr_SetString(cur->connection->state->ProgrammingError,",
+    "                        \"Cannot operate on a closed cursor.\");",
+    "        return 0;",
+    "    }",
+    "",
+    "    return (pysqlite_check_thread(cur->connection)",
+    "            && pysqlite_check_connection(cur->connection)",
+    "            && check_cursor_locked(cur));",
+    "}"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/cursor.c#L455-L473",
+   "verified": true
+  },
+  {
+   "key": "cursor_query",
+   "kind": "source",
+   "file": "Modules/_sqlite/cursor.c",
+   "start": 1286,
+   "end": 1295,
+   "lines": [
+    "    if (!self->connection) {",
+    "        PyTypeObject *tp = Py_TYPE(self);",
+    "        pysqlite_state *state = pysqlite_get_state_by_type(tp);",
+    "        PyErr_SetString(state->ProgrammingError,",
+    "                        \"Base Cursor.__init__ not called.\");",
+    "        return NULL;",
+    "    }",
+    "    if (!pysqlite_check_thread(self->connection) || !pysqlite_check_connection(self->connection)) {",
+    "        return NULL;",
+    "    }"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/cursor.c#L1286-L1295",
+   "verified": true
+  },
+  {
+   "key": "module_threadsafety",
+   "kind": "source",
+   "file": "Modules/_sqlite/module.c",
+   "start": 550,
+   "end": 569,
+   "lines": [
+    " * SQLITE_THREADSAFE) to the corresponding DB-API 2.0 (PEP 249) threadsafety",
+    " * level. */",
+    "static int",
+    "get_threadsafety(pysqlite_state *state)",
+    "{",
+    "    int mode = sqlite3_threadsafe();",
+    "    switch (mode) {",
+    "    case 0:        // Single-thread mode; threads may not share the module.",
+    "        return 0;",
+    "    case 1:        // Serialized mode; threads may share the module,",
+    "        return 3;  // connections, and cursors.",
+    "    case 2:        // Multi-thread mode; threads may share the module, but not",
+    "        return 1;  // connections.",
+    "    default:",
+    "        PyErr_Format(state->InterfaceError,",
+    "                     \"Unable to interpret SQLite threadsafety mode. Got %d, \"",
+    "                     \"expected 0, 1, or 2\", mode);",
+    "        return -1;",
+    "    }",
+    "}"
+   ],
+   "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_sqlite/module.c#L550-L569",
+   "verified": true
+  }
+ ]
+}

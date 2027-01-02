@@ -1,0 +1,110 @@
+{
+ "total_posts": 106,
+ "new_title": "sqlite3.ProgrammingError: SQLite objects created in a thread — 3 fixes",
+ "new_slug": "sqlite3-programmingerror-sqlite-objects-created-in-a-thread",
+ "new_title_chars": 70,
+ "title_hits": [],
+ "core_mentions": [],
+ "adjacent_hits": [
+  {
+   "id": 317,
+   "needle": "check_same_thread",
+   "count": 1
+  },
+  {
+   "id": 317,
+   "needle": "sqlite3",
+   "count": 28
+  },
+  {
+   "id": 1267,
+   "needle": "sqlite3",
+   "count": 4
+  },
+  {
+   "id": 1421,
+   "needle": "check_same_thread",
+   "count": 10
+  },
+  {
+   "id": 1421,
+   "needle": "thread-local",
+   "count": 1
+  },
+  {
+   "id": 1421,
+   "needle": "threading.local",
+   "count": 3
+  },
+  {
+   "id": 1421,
+   "needle": "sqlite3",
+   "count": 20
+  },
+  {
+   "id": 1421,
+   "needle": "programmingerror",
+   "count": 1
+  },
+  {
+   "id": 1749,
+   "needle": "thread-local",
+   "count": 1
+  },
+  {
+   "id": 1870,
+   "needle": "sqlite3",
+   "count": 45
+  },
+  {
+   "id": 1916,
+   "needle": "sqlite3",
+   "count": 1
+  },
+  {
+   "id": 2094,
+   "needle": "sqlite3",
+   "count": 38
+  },
+  {
+   "id": 2123,
+   "needle": "sqlite3",
+   "count": 44
+  },
+  {
+   "id": 2138,
+   "needle": "sqlite3",
+   "count": 2
+  },
+  {
+   "id": 2153,
+   "needle": "thread-local",
+   "count": 10
+  },
+  {
+   "id": 2153,
+   "needle": "threading.local",
+   "count": 1
+  },
+  {
+   "id": 2153,
+   "needle": "sqlite3",
+   "count": 4
+  }
+ ],
+ "adjacent_post_count": 10,
+ "adjacent_post_ids": [
+  317,
+  1267,
+  1421,
+  1749,
+  1870,
+  1916,
+  2094,
+  2123,
+  2138,
+  2153
+ ],
+ "slug_collision": false,
+ "title_collision": false
+}
